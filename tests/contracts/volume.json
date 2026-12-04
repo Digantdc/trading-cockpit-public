@@ -1,0 +1,41 @@
+{
+  "file": "volume.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:52+00:00",
+  "shape": "columnar",
+  "required_keys": [
+    "as_of",
+    "cols",
+    "meta",
+    "method",
+    "rows"
+  ],
+  "columns": {
+    "bar_type": "str",
+    "chg_pct": "number",
+    "close_loc": "mixed",
+    "days_ago": "int",
+    "dol_vol": "int",
+    "event_date": "str",
+    "event_price": "number",
+    "fwd10": "mixed",
+    "fwd20": "mixed",
+    "gap_pct": "number",
+    "mo_bucket": "int",
+    "n_events_12m": "int",
+    "near_ma": "mixed|null",
+    "near_ma_dist_atr": "mixed|null",
+    "pool_exp20": "number",
+    "pool_n": "int",
+    "pool_scope": "str",
+    "pool_up20": "number",
+    "post_rvol5": "mixed",
+    "regime": "str",
+    "rng52w_pos": "int",
+    "rvol": "float",
+    "symbol": "str",
+    "tier": "str",
+    "trend": "str",
+    "vol": "int"
+  }
+}

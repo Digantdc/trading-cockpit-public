@@ -1,0 +1,20 @@
+{
+  "file": "country_lens.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:50+00:00",
+  "shape": "bespoke",
+  "required_keys": [
+    "as_of",
+    "built_at",
+    "country_macro_as_of",
+    "markets",
+    "method"
+  ],
+  "columns": {
+    "as_of": "str",
+    "built_at": "str",
+    "country_macro_as_of": "str",
+    "markets": "dict",
+    "method": "str"
+  }
+}

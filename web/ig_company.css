@@ -1,0 +1,117 @@
+/* ◧ INFOGRAPHICS · company — styles for web/ig_company.js. Skin tokens only (see web/infographics.css header):
+   --text --muted --accent --accent-ink --border --panel --bull --bear --amber --grey-chip-bg, --cvc-orange for
+   reference marks. Text is never dimmed with opacity. Classes are igc-* (this lane) plus four tone modifiers the
+   kit's own patterns take (ig-c-amb, ig-c-grey, ig-c-warn, ig-c-res). */
+
+/* containers the passes insert */
+.igc-blg,.igc-mv,.igc-edd,.igc-dbt,.igc-plab{margin:6px 0 10px}
+.igc-mvres,.igc-eddlite{margin:8px 0 4px}
+.igc-peers,.igc-curve{margin:4px 0 8px}
+.igc-chips{margin-top:6px}
+.igc-mv .ig-sub b.pos{color:var(--bull)}
+.igc-mv .ig-sub b.neg{color:var(--bear)}
+.igc-mv-res .ig-pair{margin-top:8px}
+.igc-ul{margin:0;padding-left:16px;font-size:11.5px;line-height:1.45;color:var(--text)}
+
+/* tone modifiers for the kit's patterns */
+.ig-band.ig-c-amb{background:color-mix(in srgb,var(--amber) 34%,transparent)}
+.ig-chip.ig-c-warn{border:1.5px solid var(--amber);background:var(--panel);color:var(--text);line-height:1.35;padding:1px 7px}
+.ig-pane.ig-c-res{border:1.5px solid var(--accent)}
+
+/* research-status strips: the stage this company is at */
+.ig-st.igc-here{border:1.5px solid var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.ig-st.igc-here .ig-s b{color:var(--accent-ink,var(--accent))}
+.igc-off .ig-st{border-style:dashed}
+
+/* part-of-a-whole bars: dashed outline = the whole (size, the most a part can add), solid = the part */
+.igc-pb{display:grid;gap:6px;margin:6px 0}
+.igc-pbr{display:grid;grid-template-columns:minmax(90px,170px) minmax(60px,1fr) auto;gap:8px;align-items:center;font-size:12px;color:var(--text)}
+.igc-pbk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.igc-pbt{position:relative;height:14px}
+.igc-pbt i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;box-sizing:border-box}
+.igc-pbw{border:1.5px dashed var(--muted);background:transparent}
+.igc-pbp{background:var(--accent)}
+.igc-pbp.igc-t-pos{background:var(--bull)}
+.igc-pbp.igc-t-neg{background:var(--bear)}
+.igc-pbp.igc-t-amb{background:var(--amber)}
+.igc-pbp.igc-t-grey{background:var(--muted)}
+.igc-pbv{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.igc-pbv b{color:var(--text)}
+
+/* Earnings: the quarter-read thumbnail */
+.igc-eth{display:grid;gap:9px}
+.igc-er{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;line-height:1.5;color:var(--text)}
+.igc-er > .ig-pin{margin-top:2px}
+.igc-erb{min-width:0;flex:1}
+.igc-erb .pos{color:var(--bull)}
+.igc-erb .neg{color:var(--bear)}
+.igc-lab{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-right:3px}
+.igc-tk{color:var(--muted)}
+.igc-tv{font-size:13px;color:var(--text)}
+.igc-ok{font-size:10px;padding:0 4px;border:1px solid var(--border);border-radius:3px;color:var(--text);white-space:nowrap}
+.igc-vg{display:inline-block;font-size:10.5px;padding:0 5px;border:1.5px solid var(--border);border-radius:3px;color:var(--text)}
+.igc-vg-beat{border-color:var(--bull)}
+.igc-vg-miss{border-color:var(--bear)}
+.igc-vg-inline{border-color:var(--accent)}
+.igc-vg-x{border-style:dashed}
+.igc-street{font-size:10.5px;color:var(--muted)}
+.igc-sd{margin:1px 0}
+.igc-dn{padding-left:6px;border-left:2px solid var(--bear)}
+.igc-tell{font-size:10px;padding:0 4px;border:1px dashed var(--muted);border-radius:3px;color:var(--text);white-space:nowrap}
+.igc-fds{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
+.igc-fd{position:relative;display:inline-block;width:12px;height:12px}
+.igc-d{position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--grey-chip-bg,var(--border))}
+.igc-d-g{background:var(--bull)}
+.igc-d-a{background:var(--amber)}
+.igc-d-r{background:var(--bear)}
+.igc-d-n{background:var(--grey-chip-bg,var(--border));box-shadow:inset 0 0 0 1px var(--border)}
+.igc-d.igc-d2{left:7px;top:7px;width:6px;height:6px;box-shadow:0 0 0 1px var(--panel)}
+.igc-fsum{font-size:10.5px;color:var(--muted)}
+.igc-ty{color:var(--muted)}
+
+/* Debt: who lenders can take from */
+.igc-rc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--text);margin:2px 0 4px}
+.igc-lend{padding:2px 6px;border:1px solid var(--border);border-radius:4px;background:var(--panel)}
+.igc-arw{font-weight:700;color:var(--accent-ink,var(--accent))}
+.igc-co{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:var(--panel)}
+.igc-spv{padding:2px 6px;border:1px solid var(--border);border-radius:4px;background:var(--panel);color:var(--text)}
+.igc-hit{border:1.5px solid var(--accent);color:var(--text);font-weight:600}
+.igc-dim{border-style:dashed;color:var(--muted)}
+
+/* Product: the stance scale */
+.igc-stance{display:flex;flex-wrap:wrap;align-items:center;gap:5px 2px;font-size:11.5px}
+.igc-stc{padding:1px 8px;border:1px solid var(--border);border-radius:10px;color:var(--muted);background:var(--panel)}
+.igc-stc.on{border:1.5px solid var(--accent);color:var(--text);font-weight:700}
+.igc-sep{color:var(--muted);padding:0 1px}
+
+/* Compare backlog: the panel's own bars, copied small (segment colours come from company_backlog.css) */
+.igc-bcth{display:grid;gap:14px}
+.igc-bcr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:11.5px;color:var(--text)}
+.igc-bcn{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.igc-bct{position:relative;display:block}
+.igc-bcv{font-variant-numeric:tabular-nums;white-space:nowrap}
+.igc-star{font-weight:700}
+
+/* Peers: the first rows of the table, copied small */
+.igc-pt{border-collapse:collapse;font-size:11.5px;color:var(--text);font-variant-numeric:tabular-nums}
+.igc-pt th,.igc-pt td{padding:3px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.igc-pt th:first-child{text-align:left}
+.igc-pt thead th{font-size:10.5px;font-weight:600;color:var(--muted)}
+.igc-pc{color:var(--text)}
+.igc-self th{color:var(--text)}
+.igc-foot th{font-weight:600;color:var(--muted)}
+.igc-win{font-weight:700}
+.igc-dotb{color:var(--accent-ink,var(--accent))}
+
+/* Bonds: the issuer curve, copied small with pins on its own geometry */
+.igc-cw{position:relative}
+.igc-cw svg.igc-csvg{display:block;width:100%;height:auto}
+.igc-cw .ig-pin.igc-pin-off{margin:-21px 0 0 3px}
+.igc-curve-read .ig-howto{grid-template-columns:minmax(0,1fr)}
+
+@media (max-width:640px){
+  .igc-pbr{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .igc-pbk{grid-column:1 / -1}
+  .igc-bcr{grid-template-columns:44px minmax(0,1fr) auto;gap:6px}
+  .igc-pt th,.igc-pt td{padding:3px 5px}
+}

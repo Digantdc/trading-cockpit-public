@@ -1,0 +1,37 @@
+{
+  "file": "macro.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:51+00:00",
+  "shape": "row_list",
+  "required_keys": [
+    "as_of",
+    "block_asof",
+    "method",
+    "regime",
+    "rows"
+  ],
+  "columns": {
+    "asof": "str",
+    "chg1d": "float",
+    "chg1m": "float",
+    "chg3m": "float",
+    "chg5d": "float",
+    "cls": "str",
+    "label": "str",
+    "last": "float",
+    "region": "str",
+    "rng52w": "float",
+    "rsi14": "float",
+    "rv20": "mixed|null",
+    "spark": "list",
+    "stale": "bool",
+    "symbol": "str",
+    "trend": "str",
+    "tv": "str",
+    "unit": "str",
+    "vs200d": "float",
+    "vs50d": "float",
+    "ytd": "float",
+    "z90": "float"
+  }
+}

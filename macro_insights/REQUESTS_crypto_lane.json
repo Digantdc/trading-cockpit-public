@@ -1,0 +1,54 @@
+{
+ "lane": "fix:crypto",
+ "summary": "R6 is done in pipeline/fetch_crypto.py, and the feed has been rebuilt by one manual run at 05:06 UTC. I checked the result against TradingView scanner and websocket values and they match. Changes:\n- btc_dominance_pct is now CRYPTOCAP:BTC.D, labelled 'TradingView top-125 dominance': 59.41, previously 58.14 from our own coin list. A dominance{} block adds the 1D/1W/1M change in points, USDT.D and TOTAL. The old calculation is kept as btc_dominance_board_pct and is used, labelled as a fallback, if the TradingView read fails.\n- The composite now excludes an explicit list of stablecoins, gold tokens (XAUT, PAXG), wrapped/staked copies and tokenized stocks. Each run names the excluded coins in composite.excluded, and each row gets a 'kind' field. The old definition is kept as composite_all.\n- A new breadth{} block gives the median coin's change, % of coins up, % beating BTC and the cap-weighted change excluding BTC, over 1D/1W/1M. Today's 1W: composite +10.92 (n=132), median coin +17.7, 94.7% of coins up.\n- Coin counts: universe_coins still means the count before the $1,000 floor (935 this run); new fields coins_cleared_floor (631) and coins_dropped_floor hold the true after-floor counts.\n- Dating: as_of is now the UTC date, with new fields fetched_at_utc and chg_1d_window_hours.\n- New archive data/crypto_breadth.parquet holds one row per UTC day, through the floor guard. It has 1 row (2026-09-25).\nQA fields composite and btc_dominance_pct are kept. No other consumer reads crypto.json except app.js cryptoTop, and all existing field names keep their meaning. The resume record is macro_insights/LANE_P0-6_crypto_R6.md.",
+ "app_js_requests": [
+  {
+   "where": "web/app.js cryptoTop() ~4741-4743 (the universe/floor sentence)",
+   "old": "`$${fmtNum((c.total_cap_usd || 0) / 1e12, 2)}T of a $${fmtNum((env.universe_cap_usd || 0) / 1e12, 2)}T universe ` +\n    `(${fmtInt(env.universe_coins)} coins cleared the floor). ${led} ` +",
+   "new": "`$${fmtNum((c.total_cap_usd || 0) / 1e12, 2)}T of a $${fmtNum((env.universe_cap_usd || 0) / 1e12, 2)}T universe ` +\n    `(${fmtInt(env.coins_cleared_floor ?? env.universe_coins)} of ${fmtInt(env.universe_coins)} coins cleared the $1,000 dead-feed floor; ` +\n    `${fmtInt(c.excluded_n || 0)} stablecoins, gold tokens and wrapped/staked copies left out of the composite). ${led} ` +",
+   "why": "The strip says 'N coins cleared the floor' but shows the count before the floor (AUDIT D7). The composite now excludes stablecoins, gold tokens and wrapped/staked copies, so it should say so."
+  },
+  {
+   "where": "web/app.js cryptoTop() ~4739 ('top N coins')",
+   "old": "`<b>Cap-weighted composite</b> — top ${fmtInt(c.n)} coins, ` +",
+   "new": "`<b>Cap-weighted composite</b> — ${fmtInt(c.n)} coins from the top 150, ` +",
+   "why": "c.n is now the count after the exclusions (132 today), not the top N coins."
+  },
+  {
+   "where": "web/app.js cryptoTop() ~4744 (dominance chip), after it add breadth chips",
+   "old": "`<span class=\"ibd-stat\"><span class=\"muted\">BTC dominance</span> <b>${fmtPct(dom)}</b></span>` +",
+   "new": "`<span class=\"ibd-stat\" title=\"${esc(env.btc_dominance_label || '')}\"><span class=\"muted\">BTC dominance (TradingView top-125)</span> <b>${fmtPct(dom)}</b>` +\n    (_fin((env.dominance || {}).btc_d_chg_1m_pts) ? ` <span class=\"muted\">${env.dominance.btc_d_chg_1m_pts > 0 ? '+' : ''}${fmtNum(env.dominance.btc_d_chg_1m_pts, 2)} pt in 1M</span>` : '') + `</span>` +\n    (env.breadth ? `<span class=\"ibd-stat\"><span class=\"muted\">Median coin 1W</span> <b class=\"${env.breadth.median_chg_1w > 0 ? 'bull' : env.breadth.median_chg_1w < 0 ? 'bear' : ''}\">${fmtSignedPct(env.breadth.median_chg_1w)}</b></span>` +\n      `<span class=\"ibd-stat\"><span class=\"muted\">Coins up 1W / 1M</span> <b>${fmtPct(env.breadth.up_pct_1w)} / ${fmtPct(env.breadth.up_pct_1m)}</b></span>` +\n      `<span class=\"ibd-stat\"><span class=\"muted\">Beat BTC 1M</span> <b>${fmtPct(env.breadth.beat_btc_pct_1m)}</b></span>` : '') +",
+   "why": "Dominance now matches TradingView's CRYPTOCAP:BTC.D, so label it that way and show its trend. The composite is about 2/3 BTC, so the median coin and breadth show the alt-led part it hides (AUDIT D4)."
+  },
+  {
+   "where": "web/app.js cryptoTop() ~4745-4748 (italic explainer)",
+   "old": "`<i>Built the same way as the country composites on the Countries face: one row per coin, ` +\n    `weighted by market value. Dominance is the read that matters most here — rising dominance in a ` +\n    `falling market is risk leaving the speculative tail first, which is a signal about liquidity ` +\n    `appetite generally, not just about crypto. Snapshot, not a close: this market never shuts.</i></div>`;",
+   "new": "`<i>One row per coin, weighted by market value (market value = price × coins in circulation), so the composite is about two-thirds Bitcoin. The median coin and the share of coins up show what the typical coin did. Example: composite +10.9% on the week while the median coin was +17.7% means smaller coins led. Dominance is Bitcoin's share of the value of TradingView's top-125 coins. Rising dominance in a falling market is risk leaving the speculative tail first, which is a read on liquidity appetite for equities too. ` +\n    `Snapshot taken ${esc(env.fetched_at_utc || '')}; the 1D figure covers ${fmtNum(env.chg_1d_window_hours, 1)} h of that UTC day. This market never shuts.</i></div>`;",
+   "why": "'Built the same way as the country composites' is no longer true: the country composites are index levels built from price history, and this one is not. The new text defines each term inline, gives a worked example, and states the real UTC window (AUDIT D6)."
+  },
+  {
+   "where": "web/app.js TAB_CFG crypto desc ~4043",
+   "old": "these rows keep a single reference exchange each and carry the listing count beside it. Market value is the scanner’s own and agrees across every exchange listing a coin, which is what makes a cap-weighted composite possible — it is built exactly the way the country composites on the Countries face are.",
+   "new": "these rows keep a single reference exchange each. Market value is the scanner’s own price × supply, and it agrees across exchange listings to within about 1%. The composite weights coins by it, leaving out stablecoins, gold tokens, wrapped/staked copies and tokenized stocks.",
+   "why": "Three claims are false (AUDIT D9a/c): the listing count is not drawn beside the ticker, BTC's market value differs across listings ($1.688T-$1.701T), and the composite is not built like the country composites."
+  },
+  {
+   "where": "web/app.js TAB_CFG crypto desc ~4043 (caveats) and face blurb ~7994",
+   "old": "No history is stored yet, so the composite has a level but no chart.",
+   "new": "A daily archive of the composite, median coin, breadth and dominance began on 2026-09-25 (data/crypto_breadth.parquet), so trends appear as it fills.",
+   "why": "The composite has no level at all (AUDIT D9b), and the new archive now stores history. Line 7994 also says 'no history is stored yet'; replace that the same way."
+  }
+ ],
+ "wiring_requests": [
+  "No run-script change needed: run_close_refresh.sh:159 already runs fetch_crypto.py, and the new archive (data/crypto_breadth.parquet) is written inside that same step.",
+  "Add data/crypto_breadth.parquet to the weekly backup and the rebuild-kit DATA_MANIFEST. It is history that cannot be re-fetched.",
+  "Optional, for the D11 weekend gap: add a weekend 06:15 SGT rung that runs only fetch_crypto.py, so the archive gets Saturday and Sunday UTC rows.",
+  "qa_checks (not mine): any new crypto checks (C18-C22) should run AMBER-only for the burn-in, per critic item 19. For example, flag a gap of more than 3 pt between dominance.btc_d_tv and btc_dominance_board_pct, a non-empty peg_suspects, or a missing archive row for the fetch day."
+ ],
+ "issues": [
+  "The liquidity floor depends on the time of day. The scanner's volume counts only the current UTC day, so this 05:06 UTC run cleared only 631 coins, against about 795 at the 22:15 UTC production run. The board's lower ranks and the cleared count therefore move with run time. A fix would use the prior day's volume or volume summed across listings.",
+  "This manual rebuild left the live crypto.json with a 1D figure covering only 5.1 hours of the UTC day. The next 06:15 SGT production run overwrites it and replaces the archive's 2026-09-25 row, since a later run on the same UTC day replaces that day's row.",
+  "D5 is not fixed: young listings still clip the 3M/6M/YTD changes, so composite.chg_3m (+51.7) is inflated for some coins. Breadth is deliberately limited to 1D/1W/1M for this reason.",
+  "TradingView's Perf.W and Perf.1M for crypto run from the close 8 and 31 daily bars back: about 7.9 and 30.9 days at the production run. Copy that says '1W' should not claim exactly 7 days."
+ ]
+}

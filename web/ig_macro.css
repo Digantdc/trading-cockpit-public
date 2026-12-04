@@ -1,0 +1,137 @@
+/* ◧ INFOGRAPHICS · macro — styles for web/ig_macro.js. Skin tokens only (see web/infographics.css header).
+   Text is never dimmed with opacity; reference marks use --cvc-orange; labels outside a coloured parent sit on --panel. */
+.ig-mac-pos{color:var(--bull)} .ig-mac-neg{color:var(--bear)}
+.ig-mac-mut{color:var(--muted)}
+.ig-fig.ig-mac .ig-pb .ig-s b{color:var(--text)}
+.ig-fig.ig-mac .ig-pb .ig-s b.ig-mac-pos{color:var(--bull)} .ig-fig.ig-mac .ig-pb .ig-s b.ig-mac-neg{color:var(--bear)}
+.ig-fig.ig-mac .ig-pt b.ig-mac-pos{color:var(--bull)} .ig-fig.ig-mac .ig-pt b.ig-mac-neg{color:var(--bear)}
+.ig-mac-one .ig-pair{max-width:560px}
+
+/* a real tile, cloned into a thumbnail, with pins on its parts */
+.ig-mac-tthumb{max-width:230px}
+.ig-mac-tthumb .ig-mac-tile{cursor:default;box-shadow:none;margin:0}
+.ig-mac-tile .v,.ig-mac-tile .s{overflow:visible}
+.ig-mac-tile .s{display:block}
+.ig-mac-tile .k .ig-pin,.ig-mac-tile .s .ig-pin{margin-right:5px}
+.ig-mac-tile .v .ig-mac-pin-after{margin:0 0 0 6px;vertical-align:3px}
+.ig-mac-wrap{position:relative;display:block}
+.ig-mac-tile .ig-mac-wrap{display:flex;align-items:center;gap:2px}
+.ig-mac-tile .ig-mac-wrap > svg,.ig-mac-tile .ig-mac-wrap > .mi-prox,.ig-mac-tile .ig-mac-wrap > .mi-pbar,.ig-mac-tile .ig-mac-wrap > .mi-meter{flex:1 1 auto;min-width:0}
+.ig-mac-tile .ig-mac-wrap > .ig-pin{margin:0 0 0 5px}
+.ig-pin.ig-mac-pin-abs{position:absolute}
+
+/* several numbered / labelled dots on one track */
+.ig-mac-dots{margin:6px 0 4px;padding-top:4px}
+.ig-mac-dots.ig-mac-hasup > .ig-track{margin-top:22px}
+.ig-mac-dots > .ig-mk{margin-bottom:8px}
+.ig-mac-dots.ig-mac-hasup > .ig-mk{margin-bottom:22px}
+.ig-mac-dtrack .ig-band.ig-amb{background:var(--amber-bg,var(--grey-chip-bg));background:color-mix(in srgb,var(--amber) 30%,transparent)}
+.ig-mac-d{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);border:1.5px solid var(--panel);box-sizing:border-box;z-index:1}
+.ig-mac-d.ig-mac-dn{width:18px;height:18px;margin:-9px 0 0 -9px;display:inline-flex;align-items:center;justify-content:center;background:var(--panel);border:2px solid var(--text)}
+.ig-mac-d.ig-mac-dn b{font-size:10px;font-weight:700;color:var(--text);line-height:1}
+.ig-mac-d.ig-mac-dn.ig-mac-on{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+.ig-mac-d em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:600;color:var(--text);white-space:nowrap;background:var(--panel);padding:0 3px;border-radius:3px}
+.ig-mac-d em.ig-mac-above{bottom:13px}
+.ig-mac-d em.ig-mac-below{top:13px}
+.ig-mac-d.ig-edge-r em{left:auto;right:-4px;transform:none}
+.ig-mac-d.ig-edge-l em{left:-4px;transform:none}
+.ig-mac-d.ig-mac-static{position:relative;top:auto;margin:0 6px 0 0;flex:none}
+.ig-mac-dots .ig-mark em{top:17px}
+.ig-mac-dots:has(.ig-mac-below) .ig-ends{margin-top:26px}
+.ig-mac-leg{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px}
+.ig-mac-leg li{display:flex;align-items:center;font-size:11.5px;color:var(--text);line-height:1.3}
+.ig-mac-leg li .ig-mac-mut{margin-left:6px}
+
+/* horizontal bars: number on a panel chip at the bar end; orange reference labelled on the first row */
+.ig-mac-hb{display:grid;gap:5px;margin:6px 0}
+.ig-mac-hb.ig-mac-hbhasref{padding-top:20px}
+.ig-mac-hbr{display:grid;grid-template-columns:minmax(84px,150px) 1fr minmax(0,auto);gap:8px;align-items:center;font-size:12px}
+.ig-mac-hbk{color:var(--text)}
+.ig-mac-hbt{position:relative;height:16px;border-radius:3px;background:var(--grey-chip-bg,var(--border))}
+.ig-mac-hbt i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.ig-mac-hbt b{position:absolute;top:50%;transform:translate(4px,-50%);font-size:11px;line-height:15px;font-weight:700;color:var(--text);background:var(--panel);padding:0 4px;border-radius:3px;white-space:nowrap}
+.ig-mac-hbt b.ig-mac-in{transform:translate(calc(-100% - 4px),-50%)}
+.ig-mac-hbref{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--cvc-orange,#d9701a);z-index:1}
+.ig-mac-hbr + .ig-mac-hbr .ig-mac-hbref{top:-6px}
+.ig-mac-hbref em{position:absolute;bottom:21px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:600;color:var(--text);white-space:nowrap;background:var(--panel);padding:0 3px}
+.ig-mac-hbtag{font-size:11px;color:var(--muted)}
+
+/* split bar */
+.ig-mac-stack{margin:10px 0 4px}
+.ig-mac-stack .ig-mac-sk{margin-bottom:5px}
+.ig-mac-sbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--grey-chip-bg,var(--border))}
+.ig-mac-sbar i{display:block;height:100%}
+.ig-mac-sbar i + i{box-shadow:inset 1px 0 0 var(--panel)}
+.ig-mac-s0{background:var(--accent)}
+.ig-mac-s1{background:color-mix(in srgb,var(--accent) 55%,var(--panel))}
+.ig-mac-s2{background:color-mix(in srgb,var(--accent) 25%,var(--panel))}
+.ig-mac-s-pos{background:var(--bull)} .ig-mac-s-neg{background:var(--bear)} .ig-mac-s-mut{background:var(--grey-chip-bg,var(--border))}
+.ig-mac-sleg{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:5px;font-size:11.5px;color:var(--text)}
+.ig-mac-sleg span{display:inline-flex;align-items:center}
+.ig-mac-sleg b{margin-left:4px;font-weight:700}
+.ig-mac-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;border:1px solid var(--border)}
+
+/* small line chart (futures curve, yield curve) */
+.ig-mac-svg{display:block;width:100%;max-width:280px;height:auto;margin:2px 0}
+.ig-mac-svg .ig-mac-ax{stroke:var(--border);stroke-width:1}
+.ig-mac-svg .ig-mac-xt{font-size:10px;fill:var(--muted)}
+.ig-mac-svg .ig-mac-vt{font-size:10px;font-weight:700;fill:var(--text)}
+.ig-mac-svg .ig-mac-l1,.ig-mac-svg .ig-mac-lb,.ig-mac-svg .ig-mac-lc{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round}
+.ig-mac-svg .ig-mac-lb{stroke:var(--bull)} .ig-mac-svg .ig-mac-lc{stroke:var(--bear)}
+.ig-mac-svg .ig-mac-l0{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 3}
+.ig-mac-svg .ig-mac-l1-p{fill:var(--accent)} .ig-mac-svg .ig-mac-lb-p{fill:var(--bull)} .ig-mac-svg .ig-mac-lc-p{fill:var(--bear)}
+
+/* chart thumbnails re-drawn from the Macro ▸ Charts SVG */
+.ig-mac-plot{position:relative}
+.ig-mac-csvg{display:block;width:100%;height:auto}
+.ig-mac-csvg .ig-mac-frame{fill:none;stroke:var(--border);stroke-width:1}
+.ig-mac-csvg .ig-mac-qg{fill:var(--bull-bg,var(--grey-chip-bg));fill:color-mix(in srgb,var(--bull) 14%,transparent)}
+.ig-mac-csvg .ig-mac-qb{fill:var(--bear-bg,var(--grey-chip-bg));fill:color-mix(in srgb,var(--bear) 14%,transparent)}
+.ig-mac-csvg .ig-mac-med{stroke:var(--cvc-orange,#d9701a);stroke-width:1.5;stroke-dasharray:5 4}
+.ig-mac-csvg .ig-mac-dot{fill:var(--accent);stroke:var(--panel);stroke-width:1}
+.ig-mac-csvg .ig-mac-dot.ig-mac-ex{stroke:var(--text);stroke-width:2}
+.ig-mac-csvg .ig-mac-row{stroke:var(--border);stroke-width:1.5}
+.ig-mac-csvg .ig-mac-wt{stroke:var(--cvc-orange,#d9701a);stroke-width:2.5}
+.ig-mac-csvg .ig-mac-svgt{font-size:11px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.ig-mac-sc .ig-mac-csvg .ig-mac-svgt{font-size:15px}
+.ig-mac-csvg .ig-mac-svgk{fill:var(--muted)}
+.ig-pin.ig-mac-pin-ne{margin:-22px 0 0 2px}
+.ig-pin.ig-mac-pin-n{margin-top:-18px}
+.ig-pin.ig-mac-pin-w{margin-left:-20px}
+.ig-mac-st{padding:2px 4px 0 18px}
+
+/* Home ▸ a market tile, re-drawn small */
+.ig-mac-wt{display:grid;gap:5px;font-size:11.5px;color:var(--text)}
+.ig-mac-wt-h{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px}
+.ig-mac-wt-c{margin-left:auto;color:var(--muted)}
+.ig-mac-spark{display:block;width:100%;height:30px}
+.ig-mac-spark polyline{fill:none;stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ig-mac-wt-r{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-variant-numeric:tabular-nums}
+.ig-mac-wt-f{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;color:var(--muted)}
+.ig-mac-bb{position:relative;display:inline-block;width:56px;height:6px;border-radius:3px;background:var(--grey-chip-bg,var(--border));overflow:hidden}
+.ig-mac-bb i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+
+/* Home ▸ heat map corner */
+.ig-mac-heat{border-collapse:separate;border-spacing:2px;font-size:11.5px;color:var(--text)}
+.ig-mac-heat th{font-weight:600;text-align:left;padding:2px 4px;white-space:nowrap;color:var(--text)}
+.ig-mac-heat td.ig-mac-hc{min-width:46px;padding:4px 6px;text-align:right;border-radius:3px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--text)}
+.ig-mac-heat .ig-mac-hmk th,.ig-mac-heat .ig-mac-hmk td{border-top:1px solid var(--border)}
+.ig-mac-heat .ig-pin{vertical-align:1px}
+
+/* folds placed by this file */
+.ig-fold.ig-mac-fx,.ig-fold.ig-mac-flags,.ig-fold.ig-mac-curve{margin:6px 0 10px}
+.mi-c-b > .ig-fold.ig-mac-fx{margin:8px 12px 10px}
+.ig-fold.ig-mac-hw,.ig-fold.ig-mac-hh,.ig-fold.ig-mac-ht{margin:2px 0 10px}
+tr.ig-mac-tr > td{padding:4px 8px 6px;background:var(--panel)}
+.ig-fold.ig-mac-he{margin:2px 0 4px;position:sticky;left:8px;max-width:min(980px,calc(100vw - 48px))}
+.ig-guide.ig-mac-g .ig-flow .ig-st{max-width:240px}
+
+@media (max-width:640px){
+  .ig-mac-tthumb{max-width:none}
+  .ig-mac-leg{grid-template-columns:minmax(0,1fr)}
+  .ig-mac-svg{max-width:none}
+  .ig-mac-heat{font-size:10.5px}
+  .ig-mac-heat td.ig-mac-hc{min-width:34px;padding:3px 4px}
+  .ig-mac-d em{font-size:10px}
+  .ig-flow.ig-mac-rt .ig-st{min-width:0;flex:1 1 40%}
+}

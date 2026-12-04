@@ -1,0 +1,26 @@
+{
+  "file": "dup_lines.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:50+00:00",
+  "shape": "bespoke",
+  "required_keys": [
+    "as_of",
+    "fallback",
+    "method",
+    "n",
+    "n_split",
+    "split",
+    "split_method",
+    "symbols"
+  ],
+  "columns": {
+    "as_of": "str",
+    "fallback": "list",
+    "method": "str",
+    "n": "int",
+    "n_split": "int",
+    "split": "dict",
+    "split_method": "str",
+    "symbols": "dict"
+  }
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "where": "app.js commoditiesTop (~4709-4730)",
+  "old": "function commoditiesTop(env) {\n  const rows = (env && env.rows) || [];\n  if (!rows.length) return '<div class=\"pb-strip\">Commodities feed has not run yet.</div>';\n  const withCurve = rows.filter(r => r.curve_state);\n  const back = withCurve.filter(r => r.curve_state === 'backwardation');\n  const rolls = rows.filter(r => _fin(r.roll_yield));\n  const best = rolls.length ? rolls.reduce((a, b) => (b.roll_yield > a.roll_yield ? b : a)) : null;\n  const worst = rolls.length ? rolls.reduce((a, b) => (b.roll_yield < a.roll_yield ? b : a)) : null;\n  const cc = (env.cross_check || []).filter(c => c && !isNil(c.divergence_pct));\n  const worstCc = cc.length ? cc.reduce((a, b) => (Math.abs(b.divergence_pct) > Math.abs(a.divergence_pct) ? b : a)) : null;\n  const bits = [];\n  bits.push(`<b>${fmtInt(back.length)} of ${fmtInt(withCurve.length)}</b> in backwardation `\n    + `<span class=\"muted\">(the curve pays a long to hold)</span>`);\n  if (best) bits.push(`best roll <b>${esc(best.label)}</b> ${fmtSignedPct(best.roll_yield)}/yr`);\n  if (worst) bits.push(`worst <b>${esc(worst.label)}</b> ${fmtSignedPct(worst.roll_yield)}/yr`);\n  return `<div class=\"pb-strip\">${bits.join(' · ')}. ` +\n    `<i>Roll yield is what the CURVE alone pays or charges over a year, before the price moves at all — ` +\n    `on a held commodity it is often the larger half of the return.` +\n    (worstCc ? ` Cross-checked against TradingView spot symbols; the widest divergence is ${esc(worstCc.root || '')} ` +\n      `at ${fmtNum(Math.abs(worstCc.divergence_pct), 2)}%, inside the platform's 2% gate.` : '') +\n    ` 10-minute delayed, snapshot only.</i></div>`;\n}",
+  "new": "function commoditiesTop(env) {\n  const rows = (env && env.rows) || [];\n  if (!rows.length) return '<div class=\"pb-strip\">Commodities feed has not run yet.</div>';\n  const withCurve = rows.filter(r => r.curve_state);\n  const back = withCurve.filter(r => r.curve_state === 'backwardation');\n  const sp = rows.filter(r => r.term && _fin(r.term.basis_pct));\n  const tight = sp.length ? sp.reduce((a, b) => (b.term.basis_pct < a.term.basis_pct ? b : a)) : null;\n  const loose = sp.length ? sp.reduce((a, b) => (b.term.basis_pct > a.term.basis_pct ? b : a)) : null;\n  const legs = r => `${esc(((r.term || {}).front || {}).contract || '')} → ${esc(((r.term || {}).cmp || {}).contract || '')}`;\n  const cc = (env.cross_check || []).filter(c => c && !isNil(c.divergence_pct));\n  const worstCc = cc.length ? cc.reduce((a, b) => (Math.abs(b.divergence_pct) > Math.abs(a.divergence_pct) ? b : a)) : null;\n  const bits = [];\n  bits.push(`<b>${fmtInt(back.length)} of ${fmtInt(withCurve.length)}</b> curves in backwardation `\n    + `<span class=\"muted\">(the later contract is CHEAPER than the front, usually a tight physical market)</span>`);\n  if (tight && tight.term.basis_pct < 0) bits.push(`steepest backwardation <b>${esc(tight.label)}</b> ${fmtSignedPct(tight.term.basis_pct)} <span class=\"muted\">(${legs(tight)})</span>`);\n  if (loose && loose.term.basis_pct > 0) bits.push(`steepest contango <b>${esc(loose.label)}</b> ${fmtSignedPct(loose.term.basis_pct)} <span class=\"muted\">(${legs(loose)})</span>`);\n  return `<div class=\"pb-strip\">${bits.join(' · ')}. ` +\n    `<i>Spread = later contract ÷ front − 1, NOT annualised. Example: Crude −3.9% means the December WTI contract settled 3.9% below November. ` +\n    `Natural gas and grains compare the same month a year apart, so a winter premium is not read as a carry. ` +\n    `Prices are settled closes for the ${esc(env.session_date || env.as_of || '')} session, never a live next-session print.` +\n    (worstCc ? ` Cross-checked against TradingView spot on the same session: widest gap ${esc(worstCc.root || '')} ` +\n      `${fmtNum(Math.abs(worstCc.divergence_pct), 2)}%, ${worstCc.within_gate === true ? 'inside' : (worstCc.within_gate === false ? 'OUTSIDE' : 'not tested against')} the ${fmtNum(worstCc.gate_pct || 2, 0)}% gate.` : '') +\n    `</i></div>`;\n}",
+  "why": "D5/D9/R7: headline no longer leads with the x12 roll; gate sentence reads within_gate; '10-minute delayed' removed; shows session_date and legs"
+ },
+ {
+  "where": "app.js commodities.desc (~4004)",
+  "old": " Front-month identification uses OPEN INTEREST rather than the scanner\\u2019s expiration field, which returns the Unix epoch on every dated contract and is simply broken. Prices are continuous front contracts, 10-minute delayed per TradingView\\u2019s own feed status, and cross-checked against TVC spot symbols within the platform\\u2019s 2% divergence gate.",
+  "new": " Each row is ONE contract: the month with the most open interest (contracts still open), so price, changes, open interest and the curve all describe the same contract. Prices are the SETTLED close of the last complete session (session_date), taken from TradingView\\u2019s daily bar, never the next session\\u2019s first minutes. Changes are roll-free: a contract switch is not counted as a price move. Gold, silver and WTI are cross-checked against TradingView spot on the same session; the strip says whether each sits inside the 2% gate.",
+  "why": "D6/D9: expiration is not broken (YYYYMMDD); prices are settled, not 10-min delayed; gate not assumed"
+ },
+ {
+  "where": "app.js face blurb (~7993)",
+  "old": "Prices are the continuous front contract, 10-minute delayed.'",
+  "new": "Prices are settled closes of the most-traded contract for the last complete session.'",
+  "why": "D9: false '10-minute delayed'"
+ },
+ {
+  "where": "app.js col price tooltip (~4015)",
+  "old": "'Front-month settlement in the contract\\u2019s own unit (shown beside it). 10-minute delayed.'",
+  "new": "'Settled close of this row\\u2019s contract (the month with the most open interest) for the last complete session, in the contract\\u2019s own unit (shown beside it). Hover the row for the contract and session date.'",
+  "why": "D1/D9"
+ },
+ {
+  "where": "app.js col chg_1d tooltip (~4020)",
+  "old": "'One-session % change of the front contract'",
+  "new": "'One-session % change of this row\\u2019s contract, settle to settle. All Δ columns are roll-free: the jump when one contract expires into the next is removed, so a roll never prints as a move.'",
+  "why": "D3: roll-free deltas"
+ },
+ {
+  "where": "app.js col open_interest tooltip (~4036)",
+  "old": "'Open contracts on the front month — the depth behind the price, and the field used to identify which contract IS the front month, since the scanner\\u2019s own expiration field is broken.'",
+  "new": "'Open interest = contracts still open on this row\\u2019s contract (the most-traded month). It is how the row\\u2019s contract is chosen; later months need at least 1,000 contracts and 3% of this figure before the curve compares against them.'",
+  "why": "D6/D7"
+ },
+ {
+  "where": "app.js col roll_yield tooltip (~4033)",
+  "old": "'The front-to-next basis annualised — what the CURVE alone contributes to a long position over a year, before the price moves at all. Positive = backwardation pays you to hold; negative = contango charges you. On a commodity held through time this is frequently larger than the price move itself.'",
+  "new": "'The spread scaled to a year by the days between the two expiries (front ÷ later − 1) × 365 ÷ days. Positive = backwardation. Months under 45 days apart magnify noise and are flagged; values beyond ±50%/yr print as ±50 and are flagged capped. The un-annualised spread is the steadier number: e.g. Crude −3.9% over 30 days annualises to +48%/yr.'",
+  "why": "D5: day-count annualisation, cap, short_gap"
+ },
+ {
+  "where": "app.js col curve_state chip (~4026)",
+  "old": "          const back = st === 'backwardation';\n          return `<span class=\"chip ${back ? 'chip-green' : 'chip-amber'}\" title=\"${esc(back",
+  "new": "          const back = st === 'backwardation';\n          if (st === 'flat') return `<span class=\"chip chip-grey\" title=\"Later contract within 0.1% of the front: no carry either way.\">Flat</span>`;\n          return `<span class=\"chip chip-grey\" title=\"${esc(back",
+  "why": "owner rule: label chips never green/red; new 'flat' state from feed"
+ },
+ {
+  "where": "app.js loader lift (~13922)",
+  "old": "            r.curve_state = (t && t.state) || null;\n          }",
+  "new": "            r.curve_state = (t && t.state) || null;\n            r.basis = (t && _fin(t.basis_pct)) ? t.basis_pct : null;\n            r.roll_flag = (t && t.roll_flag) || null;\n          }",
+  "why": "lift term.basis_pct/roll_flag so a 'Spread' column can sort/heat; optional column: C('basis','Spread','Later contract / front - 1, not annualised',{num:true,render:fmtSignedPct,heat:[0,5]}) before roll_yield"
+ }
+]

@@ -1,0 +1,78 @@
+# ============================================================================
+# sp500-dashboard — LOCAL repository (no remote by design; see WAVE_BUILD_STATE)
+# The rule: this repo holds CODE and DOCS. It holds no market data, no personal
+# book, and no credentials. Adding a remote requires a scrub review first.
+# NOTE: gitignore has no trailing-comment syntax — a comment must own its line,
+# or it becomes part of the pattern and the file it was meant to exclude leaks.
+# ============================================================================
+
+# --- secrets and personal data — never commit -------------------------------
+.paper-passphrase
+.paper-salt
+# carries SEC_CONTACT (the owner's email) — see pipeline/env.sh.example
+pipeline/env.sh
+# the owner's own simulated book and forward track records
+data/paper_trades.json
+data/picks_log.json
+data/options_picks_log.json
+data/ibd_emails.json
+
+# --- generated data: ~1.4GB of parquet/JSON the pipeline rebuilds ------------
+data/
+web/data/
+web_public/
+# SEO/AEO static pages (pipeline/seo_pages.py) — ~16k generated files; the weekly backup runs git add -A
+seo_site/
+state/seo/
+archive/
+logs/
+state/snapshots/
+*.parquet
+*.log
+
+# --- scratch ----------------------------------------------------------------
+__pycache__/
+*.pyc
+.DS_Store
+.wrangler/
+.deploy-hold
+node_modules/
+
+# --- backups: session snapshots stay on disk, never in git ------------------
+# (*.pyc and __pycache__/ are already listed under scratch above)
+*.bak
+*.bak_*
+backup_*/
+
+# --- secrets read by scheduled jobs (CLOUDFLARE_API_TOKEN, NTFY_TOPIC) -------
+# The weekly backup runs `git add -A` + push, so these must be ignored BEFORE
+# the file exists (PLATFORM_BACKEND_STATE.md, B-1, 2026-09-25).
+.env
+.env.*
+!.env.example
+
+# --- cockpit runtime state and generated indexes (local, rebuildable) --------
+atlas/
+state/*.sqlite
+state/*.sqlite-*
+state/health.json
+state/notify_state.json
+state/briefs/
+state/plab/due/
+state/edd/due/
+state/edd/due.json
+
+# cockpit health snapshot kept for worse-only transition checks
+state/health.prev.json
+# Options Desk focus list carries the owner's positions (never-publish-holdings); the weekly backup runs git add -A
+pipeline/odesk_focus.json
+# one-off IPO build orchestration script with an absolute local path
+state/ipo_build_workflow.js
+
+# stranded-feed guardrail runtime state (cockpit/catchup.py, rewritten every 30 min)
+state/catchup.json
+state/plab/visual/in/
+
+# 360° research lanes: packs are rebuilt by pipeline/dossier_pack.py; staged files are joined into state/dossier/out/
+state/dossier/pack/
+state/dossier/stage/

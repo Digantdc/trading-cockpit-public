@@ -1,0 +1,482 @@
+{
+ "id": "M-007",
+ "name": "Wing pricing — SHAPE × VOL",
+ "slug": "wing-pricing",
+ "category": "Options · empirical tail pricing diagnostic",
+ "asset_class": "US single-name equity options",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Every other options number describes at-the-money vol. None prices the trade actually put on — a far-OTM option. Does this name reach 2 standard deviations more often than the wing is priced for?",
+  "method": "Empirical P(touch a 2sd barrier within the option's life) ÷ driftless-lognormal P(same), with sd measured at the vol prevailing then (SHAPE), × median realised vol over the life ÷ iv30 (VOL)",
+  "inputs": "3y daily OHLC panel + IBKR iv30, near-expiry dte, OI, ATM spread",
+  "output": "wing_edge per name + one-word verdict — a pricing diagnostic, never a size",
+  "method_name": "Empirical touch odds × vol",
+  "inputs_short": "3y OHLC + IBKR iv30, DTE, OI, ATM spread",
+  "features": [
+   "2sd barrier touch rate (3y)",
+   "Lognormal touch odds at iv30",
+   "Realised vol ÷ iv30 (VOL)",
+   "Days to near expiry",
+   "Open interest & ATM spread"
+  ],
+  "output_short": "wing_edge score + one-word verdict",
+  "horizon": "the near expiry's remaining life (~18-33 sessions on the current panel)",
+  "universe": "US names carrying a live iv30 with ≥120 forward windows (126 rows on the 2026-08-31 run)",
+  "used_for": [
+   "5% options sleeve — is this wing dear or cheap; structure choice only",
+   "Options Scanner wing columns · Option Pricer lens S (Skew & tails)",
+   "Options Picks (M-005): wing_edge > 1.3 downgrades a spread to an outright, < 0.8 upgrades to a spread"
+  ],
+  "perf": [
+   [
+    "SHAPE 2.0sd, up wing (pooled)",
+    "2.07 [1.75, 2.46]"
+   ],
+   [
+    "SHAPE 2.0sd, down wing (pooled)",
+    "1.91 [1.44, 2.46]"
+   ],
+   [
+    "VOL factor, median",
+    "0.84"
+   ]
+  ],
+  "surface": {
+   "tab": "Options",
+   "face": "Wing columns"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-13",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-13",
+   "summary": "SHAPE × VOL decomposition with regime-normalised barriers, date-clustered moving-block bootstrap, deal_pinned and drift_driven exclusions. Measured on 139 names, 100,035 observations across 742 dates.",
+   "metrics": {
+    "shape_up_2sd": 2.07,
+    "shape_dn_2sd": 1.91,
+    "vol_factor_median": 0.84,
+    "n_obs": 100035,
+    "n_dates": 742
+   }
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0 not simple arithmetic (bootstrap, regime normalisation); T1 estimates an unobservable touch probability; T2 driftless-GBM null via the reflection principle; T3 changes M-005's structure choice; odds fitted to 3y of the name's own tape.",
+  "feeds": [
+   "M-005",
+   "M-006"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "pricing",
+ "horizon_sessions": 21,
+ "benchmark": null,
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_options.sh US-session ladder (21:35–05:05 SGT), after engine_options_ibkr writes options.json",
+  "data_refresh": "daily",
+  "retrain": "semi-annual",
+  "retrain_note": "no fitted coefficients to refresh on a calendar; the pooled SHAPE/VOL figures and the 1.5/0.8 verdict thresholds are re-tuned only on a re-audit, targeted at semi-annual",
+  "revalidation": "24m",
+  "monitoring": "the pooled SHAPE CIs and the VOL median are re-estimated and printed on every run; the verdict mix (deal_pinned / drift_driven / untradeable) is the drift monitor"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A pricing read inside the 5% options sleeve. It never sizes and never enters a trade; its only mechanical effect is nudging M-005 between an outright and a spread. Every trade is human-reviewed."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "Single data source, no fitted coefficients to persist, but non-obvious statistics: regime-normalised barriers, reflection-principle null, moving-block bootstrap clustered by date, and two hand-built exclusion rules (deal_pinned, drift_driven)."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-08-13"
+ },
+ "links": {
+  "code": "pipeline/engine_options_wings.py",
+  "dev_doc_md": "data/mrm_docs/M-007/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-007/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_options_wings.py",
+   "OPTIONS_ASSESSMENT.md",
+   "valuation-models/OPTION_MODELS_ASSESSMENT.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-007"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView daily OHLCV panel (data/ohlcv.parquet)",
+   "use": "high/low/close for barrier touches, realised vol at the time and over the option's life",
+   "pit": true,
+   "caveat": "today's listings only — survivorship-biased, and a 3-year window is one regime"
+  },
+  {
+   "name": "IBKR chain summary (web/data/options.json)",
+   "use": "iv30, near-expiry dte, oi_total, atm_spread_pct, days_to_earnings",
+   "pit": false,
+   "caveat": "iv30 is a 30-day constant-maturity model IV applied at the near expiry's actual dte (22-46d)"
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Both wings are fat at 2sd and statistically indistinguishable, so the excess is a distributional property and not 2023-26 drift. Read wing_edge as a pricing diagnostic — dear or cheap versus the tape — never as an expected return or a size.",
+   "evidence": [
+    {
+     "label": "SHAPE at 2.0sd, up wing",
+     "value": "2.07 [1.75, 2.46]",
+     "vs": "1.00 = lognormal",
+     "note": "100,035 observations on 742 dates; moving-block bootstrap, 21-day blocks, clustered by date"
+    },
+    {
+     "label": "SHAPE at 2.0sd, down wing",
+     "value": "1.91 [1.44, 2.46]",
+     "vs": "up wing 2.07",
+     "note": "the two wings overlap heavily and both exclude 1 — drift fattens only the upside, vol-clustering fattens both"
+    },
+    {
+     "label": "SHAPE at 1.5sd, down wing",
+     "value": "0.97 (CI includes 1)",
+     "vs": "up wing 1.45, CI excludes 1",
+     "note": "the honest reason the 1.5sd row is not read as a tail statement — that gap is drift"
+    },
+    {
+     "label": "Re-run 18 sessions later (2026-08-31)",
+     "value": "2.05 [1.73, 2.39]",
+     "vs": "2.07 [1.75, 2.46] on 2026-08-13",
+     "note": "the pooled bootstrap re-computes nightly; the headline is unchanged within noise"
+    },
+    {
+     "label": "Net wing at 2sd (SHAPE × VOL)",
+     "value": "≈1.7",
+     "vs": "1.00 = fairly priced",
+     "note": "2.07 × 0.84 — on this sample the fat tail more than paid for the variance risk premium"
+    }
+   ],
+   "caveats": [
+    "Not a P&L backtest: touching a strike is not making money on the option — it ignores the premium paid, the path, and whether you would have sold into the touch.",
+    "One regime (2023-08 → 2026-08). SHAPE is regime-normalised by construction, which is the defence, but it is not a claim about 2008."
+   ]
+  },
+  "purpose": "Price the far-OTM wing: estimate how often a US single name touches a barrier 2 standard deviations away inside the near expiry's life, and compare it with what a constant-sigma lognormal — the model the option is priced off — says it should.",
+  "use": "A pricing read on the Options Scanner and in the Option Pricer's Skew & tails lens, and a structure nudge in Options Picks (M-005): wing_edge > 1.3 downgrades a spread to an outright, wing_edge < 0.8 upgrades an outright to a spread. It is never a sizing signal and never an entry.",
+  "business_need": "Every published number on the options tab (iv30, vrp, term_slope, exp_move) describes at-the-money volatility. None of them prices the contract the 5% options sleeve actually buys. Black-Scholes prices a wing off one constant sigma; real names cluster volatility, so the barrier that is 2sd away today is often 1sd away three weeks later. That gap is measurable and it is what a wing buyer is really buying.",
+  "data_inputs": "Per name: ~3 years (LOOKBACK 756 sessions) of daily high/low/close from the TradingView panel, plus today's iv30, near-expiry dte, oi_total, atm_spread_pct and days_to_earnings from the IBKR chain summary. A row needs ≥300 bars and ≥120 usable forward windows (MIN_OBS) or it is not written.",
+  "methodology": "wing_edge = SHAPE × VOL. SHAPE = empirical P(the forward high over `horizon` sessions exceeds a barrier z·σ_then·√T above spot) ÷ 2·N(−z), the driftless-GBM touch probability from the reflection principle. σ_then is the 20-day realised vol AT EACH HISTORICAL OBSERVATION, not today's — that normalisation strips out the volatility REGIME and leaves the distribution's shape, which is what a constant-sigma model gets wrong. VOL = median realised vol over the option's remaining life ÷ today's iv30; below 1 means IV sat above what the name went on to deliver, the premium seller's edge. Barriers z ∈ {1.5, 2.0, 2.5}; the headline is the 2.0sd up wing. wing_sym = shape_dn ÷ shape_up at 2sd separates a genuine two-sided fat tail from a trend. Pooled CIs are a moving-block bootstrap (2,000 reps, 21-day blocks) resampled over DATES, because 16-33 session forward windows sampled daily across cross-correlated names are nowhere near independent.",
+  "how_built": "pipeline/engine_options_wings.py → web/data/options_wings.json. wing_row() builds one row per symbol; p_touch_lognormal() is the null; deal_pinned() and verdict() are the exclusion and labelling rules; date_clustered_ci() produces the pooled bootstrap. Constants: LOOKBACK 756, MIN_OBS 120, VOL_FLOOR 0.02, ZS (1.5, 2.0, 2.5), Z_HEADLINE 2.0, BOOT_REPS 2000, BLOCK 21. Verdict thresholds: wing_cheap ≥ 1.5, wing_rich ≤ 0.8, liquidity gate oi_total ≥ 5000 and atm_spread_pct ≤ 12, drift rule shape_up20 ≥ 1.5 with shape_dn20 < 1.0.",
+  "assumptions": [
+   "The driftless lognormal is the right null for a wing, because it is what the wing is priced off; the both-wings test is what establishes the empirical excess is not simply drift.",
+   "Normalising each observation by the volatility that prevailed then removes the regime and leaves the shape — the whole defence against 'vol was higher in 2023' (which had ranked one name at 13× on that error alone).",
+   "Barrier probabilities use intraday high/low, i.e. an American-style TOUCH. A European option that finishes below the barrier after touching it pays nothing.",
+   "iv30 is a 30-day constant-maturity model IV applied at the near expiry's actual dte; the mismatch is small but unavoidable until a per-name term structure is fetched.",
+   "A 3-year window contains enough of the name's own behaviour for its empirical touch frequency to mean something (MIN_OBS 120 windows is the floor)."
+  ],
+  "limitations": [
+   "Not a P&L backtest — touching a strike ignores the premium paid, the path and the exit.",
+   "One regime, 2023-08 → 2026-08; SHAPE's normalisation is the defence, not a claim about a crisis.",
+   "Overlapping forward windows: the nominal observation count flatters the sample, which is why the CIs are date-clustered rather than i.i.d.",
+   "Deal stocks break the premise entirely (step function, not a diffusion) and are excluded, not ranked; the rule is a heuristic on collapsed realised vol plus a tight price band.",
+   "A single name can carry a fat up-wing and a thin down-wing — a trend wearing a volatility costume. Those are labelled drift_driven and excluded from the ranked list.",
+   "The verdict order runs the liquidity gate before the drift test, so an illiquid drift name is labelled untradeable; the outputs exporter re-applies the drift rule so such a name cannot head the list.",
+   "126 rows on the current run — coverage is limited to names with a usable iv30, not the whole option universe."
+  ],
+  "testing": "Pooled SHAPE at three barriers with date-clustered moving-block bootstrap CIs, re-computed on every run and printed to the log. The both-wings test at 2.0sd and 2.5sd is the discriminating test (fat tails vs drift) and it passes; at 1.5sd it fails and the engine says so. Self-replication: the 2026-08-31 run reproduces the 2026-08-13 headline (2.05 [1.73, 2.39] vs 2.07 [1.75, 2.46]). No forward P&L test exists and none is claimed.",
+  "period": {
+   "train": "2023-08→2026-08",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-08-13"
+  },
+  "performance": {
+   "headline": [
+    [
+     "SHAPE 2.0sd up / down",
+     "2.07 [1.75, 2.46] / 1.91 [1.44, 2.46]"
+    ],
+    [
+     "SHAPE 2.5sd up / down",
+     "3.65 [3.03, 4.39] / 3.75 [2.74, 4.90]"
+    ],
+    [
+     "SHAPE 1.5sd down (CI includes 1)",
+     "0.97"
+    ],
+    [
+     "VOL factor median (p25 / p75)",
+     "0.84 (0.72 / 0.97)"
+    ],
+    [
+     "Net wing at 2sd",
+     "≈1.7"
+    ],
+    [
+     "Sample",
+     "100,035 obs · 742 dates · 139 names · 3y"
+    ],
+    [
+     "Forward P&L test",
+     "none — pricing diagnostic only"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "repl_err_median",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-007/VALIDATION.md §2 (self-replication 2.05 vs 2.07, no error statistic)",
+     "measurable": false,
+     "reason": "re-run matched; no stat"
+    },
+    {
+     "key": "n_obs",
+     "value": 100035,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "2023-08→2026-08 · 742 dates",
+     "source": "models/M-007/DEVELOPMENT.md §9",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR LIMITED USE as a pricing diagnostic. The pooled fat-tail claim is measured to this platform's bootstrap standard and survives the both-wings test; nothing here is a claim that buying wings makes money, and no per-name CI exists.",
+   "may_use": [
+    "Reading whether a name's 2sd wing is dear or cheap versus its own tape, alongside the verdict word.",
+    "The structure nudge in Options Picks (M-005): outright vs spread at wing_edge 1.3 / 0.8.",
+    "The pooled SHAPE table as evidence that far-OTM wings on this panel were underpriced on 2023-26 data."
+   ],
+   "must_not": [
+    "Sizing, entering or exiting a trade off wing_edge — it is not an expected return.",
+    "Ranking a single name on its own wing_edge as if it carried a confidence interval; only the pooled figures are bootstrapped.",
+    "Reading the 1.5sd row as a tail statement — the down wing's CI includes 1, and that gap is drift.",
+    "Applying it to deal-pinned names or to drift_driven names, which the engine excludes for a reason.",
+    "Treating a European option as paid off by a TOUCH — the barrier statistic is American-style."
+   ],
+   "top_findings": [
+    "No forward P&L test exists; the measured object is a touch frequency, not a return.",
+    "Per-name wing_edge carries no confidence interval, yet the ranked list is read per name.",
+    "The verdict order lets an illiquid drift name escape the drift label; the exporter compensates, the engine does not."
+   ]
+  },
+  "date": "2026-08-13",
+  "validator": "In-engine measurement review (Digant) — date-clustered block bootstrap, both-wings discriminating test, exclusion rules; no independent replication",
+  "rating": "FIT FOR LIMITED USE",
+  "reliance": "CAN rely on the pooled SHAPE/VOL decomposition as a pricing read and on the verdict word as a filter. CANNOT rely on wing_edge as an expected return, on any per-name figure carrying statistical support, on the 1.5sd barrier as a tail statement, or on the result outside the 2023-26 regime.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Every surface carrying wing_edge must state it is a pricing diagnostic and not a sizing signal.",
+    "status": "done"
+   },
+   {
+    "id": "C2",
+    "text": "Move the drift_driven test ahead of the liquidity gate in verdict(), so an illiquid trend name is labelled as drift rather than as untradeable.",
+    "status": "open — worked around in models/M-007/export_outputs.py"
+   },
+   {
+    "id": "C3",
+    "text": "Ship a per-name uncertainty signal (bootstrap CI or at least n_obs-scaled shrinkage) before any per-name ranking is acted on.",
+    "status": "open"
+   },
+   {
+    "id": "C4",
+    "text": "Re-run the pooled measurement on a second regime once the panel spans one, and re-tune the 1.5 / 0.8 verdict thresholds on that re-audit.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Sound and unusually well-posed. The null (driftless GBM, reflection principle) is the model the wing is actually priced off, and normalising each observation by the vol that prevailed then is the correct answer to the regime confound — a naive empirical/implied ratio reports 'vol was higher in 2023', which is exactly the error that had ranked one name at 13×. The decomposition into SHAPE and VOL keeps the two forces readable separately rather than netting them into one opaque number.",
+   "data_quality": "One panel, no joins, so few failure modes. Survivorship is total (today's listings only). Overlapping windows are acknowledged and handled in the CIs. A 300-bar minimum and MIN_OBS 120 keep thin names out. iv30 is a model IV on the underlying, not a chain-derived surface, and is applied at a dte it was not computed for.",
+   "implementation": "Vectorised, one pass per name, no persisted state. The exclusion rules are hand-written heuristics with stated motivating cases. One ordering defect found: verdict() runs the liquidity gate before the drift test, so a name that is both illiquid and drift-driven returns 'untradeable' and keeps a high wing_edge. On the 2026-08-31 file that puts trend names at the top of a naive wing_edge sort.",
+   "replication": "The pooled bootstrap re-runs every night, which is a continuous replication. The 2026-08-31 run reproduces the 2026-08-13 headline within noise (up wing 2.05 [1.73, 2.39] vs 2.07 [1.75, 2.46]; down 1.94 vs 1.91).",
+   "backtesting": "None. The measured object is a barrier-touch frequency, not a P&L. Establishing that buying these wings earns money needs historical option chains, which this project only began banking in 2026-08.",
+   "benchmarking": "The lognormal itself is the benchmark, which is the right one for a pricing question. No alternative tail model (Student-t, jump-diffusion, empirical bootstrap of the whole path) was fitted for comparison.",
+   "sensitivity": "Three barriers are shipped and they behave as theory predicts (SHAPE rises with z). The 1.5sd result is the sensitivity check that fails, and the engine reports the failure rather than burying it. No sensitivity to LOOKBACK, MIN_OBS or the 20-day σ_then window has been run.",
+   "monitoring": "Pooled CIs and the VOL median print on every run; the verdict mix is visible in the output file. There is no stored history of the pooled figures, so drift over months has to be read from the log rather than from a series.",
+   "governance": "Solo owner/developer. The engine header carries the measurement, the caveats and the 'what this is not' section, which is why the diagnostic framing has held on every downstream surface."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 3,
+   "Low": 4
+  }
+ },
+ "outputs": {
+  "source": "outputs.csv",
+  "ranking_column": "wing_edge",
+  "screen_column": "screen",
+  "thesis_column": "thesis",
+  "top_n": 20,
+  "basket_k": 20,
+  "columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol"
+   },
+   {
+    "key": "rank",
+    "label": "#"
+   },
+   {
+    "key": "screen",
+    "label": "Screen"
+   },
+   {
+    "key": "score",
+    "label": "Wing edge",
+    "fmt": "0.00"
+   },
+   {
+    "key": "shape_up20",
+    "label": "SHAPE 2sd",
+    "fmt": "0.00"
+   },
+   {
+    "key": "vol_factor",
+    "label": "VOL",
+    "fmt": "0.00"
+   },
+   {
+    "key": "wing_strike",
+    "label": "2sd strike",
+    "fmt": "0.00"
+   },
+   {
+    "key": "near_dte",
+    "label": "DTE"
+   },
+   {
+    "key": "thesis",
+    "label": "Why"
+   }
+  ],
+  "full_columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol",
+    "fmt": null
+   },
+   {
+    "key": "name",
+    "label": "Name",
+    "fmt": null
+   },
+   {
+    "key": "sector",
+    "label": "Sector",
+    "fmt": null
+   },
+   {
+    "key": "rank",
+    "label": "#",
+    "fmt": null
+   },
+   {
+    "key": "score",
+    "label": "Wing edge",
+    "fmt": "0.00"
+   },
+   {
+    "key": "verdict",
+    "label": "Verdict",
+    "fmt": null
+   },
+   {
+    "key": "shape_up20",
+    "label": "SHAPE up 2sd",
+    "fmt": "0.00"
+   },
+   {
+    "key": "shape_dn20",
+    "label": "SHAPE dn 2sd",
+    "fmt": "0.00"
+   },
+   {
+    "key": "wing_sym",
+    "label": "Wing sym",
+    "fmt": "0.00"
+   },
+   {
+    "key": "vol_factor",
+    "label": "VOL",
+    "fmt": "0.00"
+   },
+   {
+    "key": "iv30",
+    "label": "IV30",
+    "fmt": "0.0"
+   },
+   {
+    "key": "rv20",
+    "label": "RV20",
+    "fmt": "0.0"
+   },
+   {
+    "key": "near_dte",
+    "label": "DTE",
+    "fmt": null
+   },
+   {
+    "key": "n_obs",
+    "label": "Windows",
+    "fmt": null
+   },
+   {
+    "key": "wing_strike",
+    "label": "2sd strike",
+    "fmt": "0.00"
+   },
+   {
+    "key": "wing_strike_pct",
+    "label": "2sd %",
+    "fmt": "0.0"
+   },
+   {
+    "key": "oi_total",
+    "label": "OI",
+    "fmt": null
+   },
+   {
+    "key": "atm_spread_pct",
+    "label": "Spread %",
+    "fmt": "0.0"
+   },
+   {
+    "key": "days_to_earnings",
+    "label": "To earn",
+    "fmt": null
+   }
+  ],
+  "stamp": {
+   "files": [
+    "../../web/data/options_wings.json"
+   ],
+   "key": "as_of"
+  },
+  "full_url": "https://github.com/Digantdc/trading-cockpit/blob/main/models/M-007/outputs.csv"
+ }
+}

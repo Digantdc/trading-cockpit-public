@@ -1,0 +1,39 @@
+{
+  "file": "highlow.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:51+00:00",
+  "shape": "row_list",
+  "required_keys": [
+    "as_of",
+    "fit",
+    "method",
+    "rows"
+  ],
+  "columns": {
+    "approach": "str",
+    "avg_val20": "float",
+    "avg_vol20": "float",
+    "close": "float",
+    "days_to_earnings": "mixed",
+    "dist_atr": "float",
+    "exp20": "float",
+    "hold10_regime": "float",
+    "level_price": "float",
+    "level_type": "str",
+    "name": "str",
+    "near_ma": "mixed|null",
+    "pool_rate": "float",
+    "regime": "str",
+    "retest_kind": "str",
+    "rvol": "float",
+    "sector": "str",
+    "strength": "float",
+    "swing_age_d": "int",
+    "swing_dir": "str",
+    "symbol": "str",
+    "top_drivers": "list",
+    "touches": "int",
+    "up10": "float",
+    "up20": "float"
+  }
+}

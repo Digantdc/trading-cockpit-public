@@ -1,0 +1,13 @@
+{
+  "name": "tutor-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cockpit tutorial MP4 export: holds the ffmpeg-static binary used by render.py (no system ffmpeg)",
+  "scripts": {
+    "ffmpeg-path": "node -e \"console.log(require('ffmpeg-static'))\""
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0"
+  }
+}

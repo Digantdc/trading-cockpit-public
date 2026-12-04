@@ -1,0 +1,378 @@
+{
+ "id": "M-020",
+ "name": "Crash-Odds Model",
+ "slug": "crash-odds-model",
+ "category": "Equity · tail-risk classification (drawdown probability, Moonshot mirror)",
+ "asset_class": "Global listed equities",
+ "summary": {
+  "region": [
+   "US",
+   "India",
+   "Japan",
+   "Korea",
+   "Hong Kong",
+   "Taiwan",
+   "Canada",
+   "Singapore",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "scope": "multi-market (20)",
+  "problem": "What is the probability that a name suffers a -40% or worse peak-to-trough drawdown within the next 12 months, on price/volume/regime information alone?",
+  "method": "RandomForest (depth 6, leaf 200, 400 trees, max_features 0.5) on a point-in-time monthly panel; chronological gate vs a vol-only baseline, then purged year-block out-of-fold isotonic calibration.",
+  "inputs": "Realised volatility (several windows), 52-week drawdown, distance from moving averages, momentum (several horizons), volume/liquidity, an own-market dollar-volume size proxy, market/regime controls — 32 features, no fundamentals (not point-in-time before 2026-08-22).",
+  "output": "p_crash_12m — isotonic-calibrated probability of a >=40% drawdown in the next 252 trading days, per symbol per formation date; plus p_crash_raw and rank_pct.",
+  "method_name": "RandomForest + purged isotonic",
+  "inputs_short": "Price/volume/regime panel, 32 features",
+  "features": [
+   "Realised volatility (multi-window)",
+   "52-week drawdown",
+   "Distance from moving averages",
+   "Momentum (several horizons)",
+   "Dollar-volume size proxy"
+  ],
+  "output_short": "p_crash_12m (calibrated) + raw score + rank",
+  "horizon": "252 trading days (~12 months) forward, measured on daily closes only (not intraday lows)",
+  "universe": "Point-in-time monthly panel, matured 2003-2025 formations (667,002 rows, 116,525 confirmed crashes) for the final fit; scored cross-section 2026-08-31 = 8,279 names across 20 markets",
+  "used_for": [
+   "None — v1 gate optimism did not survive purged out-of-fold evaluation (OOF AUC 0.5517); not wired into web/app.js, run_all.sh or any tab, screen or decision",
+   "Would have been considered as a tail-risk companion to growth-model's Moonshot Odds Model and the 70% value sleeve had validation passed — it did not"
+  ],
+  "perf": [
+   [
+    "Purged out-of-fold AUC (the honest number)",
+    "0.5517 vs 0.50 = coin flip"
+   ],
+   [
+    "Gate AUC vs volatility-only baseline",
+    "0.7218 vs 0.7250 — baseline won"
+   ],
+   [
+    "Purged out-of-fold Brier score",
+    "0.14259 (~= naive base-rate-only Brier of ~0.1442)"
+   ]
+  ],
+  "surface": {
+   "tab": "Model Hub",
+   "face": "Models"
+  }
+ },
+ "perf_class": "classifier",
+ "horizon_sessions": 252,
+ "benchmark": "volatility-only baseline",
+ "target_return": null,
+ "status": "retired",
+ "owner": "Digant",
+ "created": "2026-09-04",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-04",
+   "summary": "Initial build and purged out-of-fold validation, Wave 4 lane J. Gate step (non-purged) showed AUC 0.7218 vs volatility-only baseline 0.7250 (baseline won) and precision@20 0.2923 vs baseline 0.2949 (base rate 0.1346); purged year-block out-of-fold calibration — the honest number — returned AUC 0.5517 and Brier 0.14259, barely above chance. Retired at v1; not wired to any tab, script or decision."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": false,
+   "fitted_to_data": true
+  },
+  "rationale": "T0-T3: RandomForest fitted to 667,002 point-in-time rows estimating an unknown forward probability (T0, T1, T3 pass); theory-laden features (T2). decision_use false: purged OOF AUC 0.552 clears no bar, nothing depends on it; retired at v1.",
+  "feeds": [],
+  "review_as_model": true,
+  "override": {
+   "class": "model",
+   "by": "Digant",
+   "date": "2026-09-15",
+   "why": "Retired: decision_use is false because nothing consumes p_crash_12m, but it is a fitted ML estimator of an unknown probability and stays a model in the inventory, as M-017 does."
+  }
+ },
+ "frequency": {
+  "scoring": "n/a",
+  "scoring_note": "retired, not scheduled",
+  "data_refresh": "n/a (retired)",
+  "retrain": "n/a (retired at v1)",
+  "retrain_note": "A v2 would need to change the validation protocol — not just retrain — to be worth attempting; see state/LANE_W4_J.md.",
+  "revalidation": "24m",
+  "monitoring": "none — not deployed",
+  "revalidation_note": "Tier-3 ladder clock for the record only; re-opening would require a v2 build."
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Not wired to any tab, screen or decision (status=retired); no live materiality today. Had the purged OOF result cleared a usable bar this would have been a High-materiality risk lens (tail risk for the >=25%-of-capital value sleeve and the options book, mirroring why Moonshot is High) — which is exactly why the purged evaluation was run before any wiring was considered."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "RandomForest(depth=6, leaf=200, 400 trees) on a 32-feature, 667k-row point-in-time panel with a rolling-cutoff gate and purged year-block OOF isotonic calibration; hyperparameters and feature set inherited unchanged from Moonshot's own 63-config bake-off, not freshly searched or VIF-pruned for this panel (v1.1 follow-up)."
+ },
+ "cadence": {
+  "last_retrain": "2026-09-04",
+  "last_validation": "2026-09-04"
+ },
+ "outputs": null,
+ "outputs_note": "data/crash_odds.parquet: symbol, asof, region, p_crash_12m, p_crash_raw, rank_pct, features_version — 8,279 names, single asof (2026-08-31), features_version=crash_v1_pricevol. p_crash_12m is isotonic-calibrated and highly discretized (34 distinct values); 60.2% of names (4,986/8,279) sit at the calibration floor of 0.1545 — see Limitations. Not a ranked list for use; retired at v1.",
+ "links": {
+  "code": "pipeline/model_crash.py",
+  "dev_doc_md": "data/mrm_docs/M-020/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-020/VALIDATION.md",
+  "evidence": [
+   "state/crash_model/run.log",
+   "state/LANE_W4_J.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-020-crash-odds"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "Local OHLCV panel (data/ohlcv.parquet)",
+   "use": "Sole feature source: realised vol/momentum/drawdown/MA-distance/volume/liquidity features, and the forward 252-trading-day close series the target is built from",
+   "pit": true,
+   "caveat": "Survivorship checked directly, not assumed: of 10,988 symbols, 0 end more than 180 days before the panel's global max date and only 23 (0.21%) end more than 30 days early. The panel is effectively today's listed universe with history attached, so measured P(crash) is a LOWER BOUND on the true historical crash rate — delisted-for-cause names are almost always absent entirely, not present-then-truncated."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Once look-ahead is purged the model has no usable power: gate-step AUC 0.722 lost to a vol-only baseline (0.725) and on precision@20; purged year-block OOF AUC 0.552, Brier 0.1426, within 0.0016 of a constant base rate. Retired at v1.",
+   "evidence": [
+    {
+     "label": "Gate AUC vs volatility-only baseline",
+     "value": "0.7218",
+     "vs": "0.7250 (baseline)",
+     "note": "baseline won; the gate split lacks the 12-month embargo the purged OOF stage below applies"
+    },
+    {
+     "label": "Gate precision@20",
+     "value": "0.2923",
+     "vs": "0.2949 (baseline) / 0.1346 (base rate)",
+     "note": "gtrain_rows=498,407, gate_rows=85,732, 108 matured cohorts, 32 features, window 2024-09-30..2025-08-31"
+    },
+    {
+     "label": "Purged out-of-fold AUC (production calibration)",
+     "value": "0.5517",
+     "vs": "0.50 = coin flip",
+     "note": "year-block OOF, 12-month embargo each side, folds 2016-2025 — this is the honest number"
+    },
+    {
+     "label": "Purged out-of-fold Brier score",
+     "value": "0.14259",
+     "vs": "~0.1442 = naive Brier at the 17.47% full-sample base rate (116,525/667,002)",
+     "note": "within 0.0016 of predicting the unconditional rate for every name; base rate not logged separately for the OOF-specific fold population"
+    }
+   ],
+   "caveats": [
+    "SURVIVORSHIP: measured P(crash) is a lower bound — only 0.21% of panel symbols end >30 days before the panel's max date, so delisted-for-cause names are almost entirely absent, not present-then-truncated.",
+    "No fundamentals or short interest: neither is point-in-time (valuation history only accrues from 2026-08-22; short interest is a single 2026-08-14 snapshot), so both were excluded as look-ahead risk. Left for v2, earliest 2027-08."
+   ]
+  },
+  "purpose": "Estimate P(a symbol suffers a >=40% peak-to-trough drawdown within the next 12 months) from price/volume/regime information alone — the mirror image of growth-model's Moonshot Odds Model (P(+150% in 12m)), intended as a tail-risk lens for the 70% value sleeve and the options book if it had validated.",
+  "use": "None — retired at v1. Purged out-of-fold AUC (0.5517) did not clear a usable bar, so p_crash_12m is not read anywhere and does not inform sizing, screening or exits.",
+  "business_need": "A risk lens that flags elevated drawdown odds ahead of time would sit naturally beside Moonshot for the 70% value sleeve and the options book, where far-OTM structures are sized against tail risk. v1 tests whether price/volume alone gets there; it does not, and the honest purged read is the deliverable.",
+  "data_inputs": "data/ohlcv.parquet daily close series only — realised vol, 52-week drawdown, distance from moving averages, momentum, volume/liquidity, an own-market dollar-volume size proxy (cs_size, since market cap itself is not point-in-time before 2026-08-22), globally-ranked momentum (cs_r12m, currency-invariant), plus market/regime controls. 32 features total. No fundamentals or short interest (see caveats).",
+  "methodology": "Point-in-time monthly panel, formation date t = a month-end trading day. Target: dd = min(C_t+1..C_t+252)/C_t - 1 on daily CLOSES only (not intraday lows) over the next 252 trading days. y_crash=1 if dd<=-0.40 at any point in the available forward data (confirmed once breached, no more data needed); y_crash=0 only if the full 252-day window was observed and never breached; y_crash=NaN (row dropped, not trained on) if the forward window is incomplete and no breach was yet observed — censoring-aware, but a small correction in practice given survivorship (see caveats): an absent symbol is never caught by this rule because it never appears as a row. RandomForest(depth=6, leaf=200, 400 trees, max_features=0.5) — hyperparameters inherited unchanged from Moonshot's own 63-config bake-off, not freshly searched. Two-stage validation: (1) a GATE model trained strictly before a 12-cohort out-of-time window (2024-09-30..2025-08-31; gtrain_rows=498,407, gate_rows=85,732, 108 matured cohorts, 32 feats) against a trailing-rvol_12m-only baseline, evaluated on identical rows; (2) a FINAL model fit on all matured cohorts (667,002 rows, 116,525 positives) calibrated via purged year-block out-of-fold isotonic regression (12-month embargo each side, folds 2016-2025) — this purged OOF number is the honest one.",
+  "how_built": "pipeline/model_crash.py — mirrors growth-model's train_v3.py harness: cached panel build -> gate fit/eval vs volatility-only baseline -> final fit on all matured cohorts -> purged year-block OOF isotonic calibration -> score current cross-section -> write data/crash_odds.parquet. Runs detached (nohup) with checkpoints under state/crash_model/ and data/_cache/crash_model/, resumable by phase.",
+  "assumptions": [
+   "RandomForest hyperparameters (depth=6, leaf=200, 400 trees, max_features=0.5), inherited unchanged from Moonshot's bake-off, transfer to the opposite tail on the same problem class — not re-searched for v1. The purged OOF result makes this assumption now suspect rather than confirmed, though the gate-vs-OOF gap points more at protocol optimism than at underfitting.",
+   "A daily-close-only drawdown path (dd = min forward close / C_t - 1) is the right target, deliberately not the harsher intraday-low version the panel could support.",
+   "Liquidity/size features are ranked within-market (not globally in USD) because data/fx_series.parquet only has FX history from 2020-02 — too short to convert pre-2020 local-currency dollar volume to USD without look-ahead. Momentum is ranked globally since percent returns are currency-invariant.",
+   "No formal VIF/correlation feature pruning was run — RF's tolerance for collinearity was assumed sufficient; flagged as a v1.1 follow-up, untested here."
+  ],
+  "limitations": [
+   "Purged out-of-fold AUC is 0.5517 — barely above 0.50 and the only number in this card computed on a properly embargoed split. Nothing downstream should treat p_crash_12m as predictive.",
+   "The gate step's apparent pass (AUC 0.7218, prec@20 0.2923 — both of which actually lost to the baseline) used a chronological-only split without the 12-month embargo the final OOF calibration applies; given forward-looking 252-day labels, that gap plausibly explains why gate looked competitive and purged OOF did not. Any future gate must apply the same embargo before its verdict is trusted.",
+   "SURVIVORSHIP: measured P(crash) is a lower bound on the true historical crash rate — delisted-for-cause names are almost entirely absent from the panel (not present-then-truncated), and they are disproportionately the true crashes.",
+   "No fundamentals (not point-in-time before 2026-08-22) and no short interest (single undated snapshot) — both excluded on leakage/PIT grounds, not tested and rejected; a v2 with fundamentals would need >=12 months of valuation_history.parquet accrual, earliest 2027-08, the same constraint M-002 documents.",
+   "p_crash_12m is degenerate: isotonic calibration collapses the cross-section to 34 distinct values, and 60.2% of scored names (4,986/8,279) share the single floor value 0.1545 — consistent with the near-chance AUC; most of the universe gets one bucket, not a spectrum.",
+   "No hyperparameter search and no VIF/correlation feature pruning were run for v1 (inherited from Moonshot's config, a documented scope decision) — flagged as v1.1 follow-ups in the module docstring itself; given the OOF result, re-tuning is unlikely to be the fix."
+  ],
+  "testing": "Two-stage: chronological gate (12-cohort out-of-time window) vs a trailing-rvol_12m-only baseline on identical rows, then purged year-block (12-month embargo) out-of-fold isotonic calibration on the final all-cohorts fit, folds 2016-2025. Full run recorded verbatim in state/crash_model/run.log; reproducible by rerunning pipeline/model_crash.py end to end (not rerun for this card, per task scope).",
+  "period": {
+   "train": "not stated",
+   "test": "2024-09→2025-08",
+   "oos": "holdout",
+   "as_of": "2026-09-04"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Gate AUC vs volatility-only baseline",
+     "0.7218 vs 0.7250 — baseline won"
+    ],
+    [
+     "Gate precision@20 vs baseline / base rate",
+     "0.2923 vs 0.2949 (baseline) / 0.1346 (base rate)"
+    ],
+    [
+     "Purged out-of-fold AUC (the honest number)",
+     "0.5517"
+    ],
+    [
+     "Purged out-of-fold Brier",
+     "0.14259 (~= naive constant-base-rate Brier of ~0.1442 at 17.47%)"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "auc",
+     "value": 0.5517,
+     "unit": "",
+     "ci": null,
+     "vs": 0.5,
+     "window": "purged OOF 2016–25",
+     "source": "models/M-020-crash-odds/DEVELOPMENT.md; VALIDATION.md (purged year-block OOF)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "precision_k",
+     "value": 29.23,
+     "unit": "%",
+     "ci": null,
+     "vs": "vol-only 29.49%, base 13.46%",
+     "window": "gate 2024-09→25-08 (unpurged)",
+     "source": "state/crash_model/run.log (gate_done); MODEL_CARD development.performance.gate",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "brier",
+     "value": 0.14259,
+     "unit": "",
+     "ci": null,
+     "vs": 0.1442,
+     "window": "purged OOF 2016–25",
+     "source": "models/M-020-crash-odds/DEVELOPMENT.md; VALIDATION.md (naive base-rate Brier ~0.1442)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "base_rate",
+     "value": 17.47,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": "final fit · all matured cohorts",
+     "source": "MODEL_CARD development.summary.evidence (17.47% = 116,525 / 667,002); models/M-020-crash-odds/DEVELOPMENT.md",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 667002,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "final fit rows (OOF folds 2016–25)",
+     "source": "models/M-020-crash-odds/DEVELOPMENT.md (final fit 667,002 rows)",
+     "measurable": true,
+     "reason": null
+    }
+   ],
+   "gate": {
+    "cutoff_window": "2024-09-30..2025-08-31",
+    "matured_cohorts": 108,
+    "train_rows": 498407,
+    "test_rows": 85732,
+    "features": 32,
+    "auc": 0.7218,
+    "baseline_auc": 0.725,
+    "precision_at_20": 0.2923,
+    "baseline_precision_at_20": 0.2949,
+    "base_rate": 0.1346,
+    "logged_verdict": "PASS in run.log — superseded here: not embargoed, see limitations"
+   },
+   "purged_oof": {
+    "folds": "2016-2025 (year-block)",
+    "embargo": "12 months each side",
+    "auc": 0.5517,
+    "brier": 0.14259,
+    "final_fit_rows": 667002,
+    "final_fit_positives": 116525
+   },
+   "scored_cross_section": {
+    "asof": "2026-08-31",
+    "n": 8279,
+    "mean_p_crash_12m": 0.1851,
+    "distinct_p_crash_12m_values": 34,
+    "pct_at_calibration_floor": "60.2% (4,986/8,279 at p_crash_12m=0.1545)",
+    "top5_symbols_by_raw_score": [
+     "450080.KS",
+     "BETA",
+     "MXL",
+     "038500.KS",
+     "9936.HK"
+    ]
+   }
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT RELIABLE: purged out-of-fold AUC 0.552 (Brier within 0.0016 of the constant base rate) shows no discriminative power. The gate step's apparent pass (AUC 0.722) had no 12-month embargo and failed once applied. Retired at v1.",
+   "may_use": [
+    "The purged OOF numbers (AUC 0.5517, Brier 0.14259) as the honest record that price/volume-only features do not predict >=40% drawdowns over 12m on this panel — useful negative evidence for scoping a v2.",
+    "data/crash_odds.parquet as a reproducibility artifact / regression fixture for a future v2 harness — not as a live signal."
+   ],
+   "must_not": [
+    "Treat p_crash_12m as predictive of anything — read it nowhere.",
+    "Cite the gate step's AUC 0.7218 / precision@20 0.2923 as validated performance — superseded by the purged OOF result and very likely inflated by a non-purged split.",
+    "Assume the volatility-only baseline is validated either — it was only compared on the same non-purged gate window, not purged itself.",
+    "Extend p_crash_12m's survivorship-biased base rate to any absolute crash-probability claim — it is a measured lower bound."
+   ],
+   "top_findings": [
+    "HIGH — purged out-of-fold AUC is 0.5517 (Brier 0.14259, within 0.0016 of the naive constant-base-rate Brier of ~0.1442) — no material discriminative power once look-ahead is purged; blocks any use.",
+    "MEDIUM — the gate step's chronological split lacks the 12-month embargo the final OOF calibration applies to overlapping 252-day-forward labels; this plausibly explains why gate (AUC 0.7218) looked competitive with the baseline while purged OOF collapsed to 0.5517.",
+    "MEDIUM — survivorship: only 0.21% of panel symbols end >30 days before the panel's max date, so measured P(crash) is a lower bound — delisted-for-cause names are almost entirely absent, not present-then-truncated."
+   ],
+   "other_findings": [
+    "LOW — p_crash_12m is degenerate: isotonic calibration produces only 34 distinct values and pins 60.2% of the scored universe (4,986/8,279) at a single floor probability (0.1545).",
+    "LOW — v1 hyperparameters (depth=6, leaf=200, 400 trees) and feature set are inherited unchanged from Moonshot's own bake-off, not freshly searched or VIF-pruned for this panel — flagged in the module docstring as a v1.1 follow-up; low priority given the embargo/protocol finding above likely dominates."
+   ]
+  },
+  "date": "2026-09-04",
+  "validator": "Self-validated during build (Wave 4 lane J, single-session) — numbers taken directly from state/crash_model/run.log and independently cross-checked against data/crash_odds.parquet; no independent re-implementation or re-run of training was performed for this card (out of scope for this task).",
+  "rating": "NOT RELIABLE",
+  "reliance": "No reliance for any decision. The purged OOF numbers may be relied on as the honest record of v1's (lack of) discriminative power. The gate-step numbers, and the volatility-only baseline's apparent win there, must not be relied on — neither was evaluated under the embargo the purged OOF stage applies.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Before any v2 attempt, re-run the gate step itself under the same 12-month embargo as the final OOF calibration, to check whether the gate-vs-OOF gap closes or whether this feature set simply has no signal on this panel.",
+    "status": "open"
+   },
+   {
+    "id": "C2",
+    "text": "If a v2 is attempted, widen beyond price/volume/regime only after fundamentals become point-in-time (valuation_history.parquet needs >=12 months of history, earliest 2027-08) — the same constraint M-002 documents.",
+    "status": "open — earliest 2027-08"
+   },
+   {
+    "id": "C3",
+    "text": "Independent replication by a separate session/role, not just self-validation, if this model is ever revisited.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The harness (point-in-time monthly panel, rolling gate cutoff, purged year-block OOF isotonic calibration, RandomForest) is a direct, appropriate mirror of growth-model's validated Moonshot Odds Model applied to the opposite tail — same problem class, same overfitting risk — and the target definition (path-based max drawdown from daily closes, censoring-aware label) is the right read of '>=40% drawdown within 12 months' for a risk lens. The gap between the two evaluation stages is itself conceptually informative: it demonstrates why the embargo step exists rather than casting doubt on the harness design.",
+   "data_quality": "Features are price/volume/regime only, correctly excluding fundamentals (not point-in-time before 2026-08-22) and short interest (single undated snapshot) rather than testing them and hoping. Survivorship was measured directly on data/ohlcv.parquet, not assumed: 0 of 10,988 symbols end more than 180 days early, 23 (0.21%) end more than 30 days early — the panel is today's listed universe with history attached, so measured crash rates are a lower bound, in the same direction and for the same reason Moonshot's absolute-return upper bound is documented.",
+   "backtesting": "Two-stage: a chronological gate (train strictly before a 12-cohort out-of-time window, 108 matured cohorts, 498,407 train / 85,732 test rows, 32 features) against a trailing-rvol_12m baseline on identical rows, then a purged year-block (12-month embargo each side) out-of-fold isotonic calibration on the all-cohorts final fit (667,002 rows, 116,525 positives), folds 2016-2025. The gate reported AUC 0.7218 (baseline 0.7250, baseline won) and precision@20 0.2923 (baseline 0.2949, base rate 0.1346); the purged OOF — the stage that actually embargoes the forward-looking label window — returned AUC 0.5517 and Brier 0.14259. The two numbers disagree sharply, and the purged one is the one to trust.",
+   "calibration": "Purged OOF Brier of 0.14259 is close to (0.0016 above) the Brier a constant prediction at the full-sample base rate (17.47% = 116,525/667,002) would score (~0.1442) — i.e. isotonic calibration on this fitted score adds essentially nothing over ignoring every feature and predicting the unconditional rate for every name. Consistent with that, p_crash_12m collapses to 34 distinct values with 60.2% of the scored cross-section (4,986/8,279 names) pinned at the single floor value 0.1545 — the calibrated output is not a spectrum for most of the universe.",
+   "governance": "Correctly recorded as retired rather than left ambiguous or quietly shipped on the gate step's more flattering number — this platform's stated practice is to retire more models than it ships, and this is a clean instance: negative result documented plainly, not hunted for a favourable subgroup, nothing wired into web/app.js or any run script."
+  },
+  "counts": {
+   "High": 1,
+   "Medium": 2,
+   "Low": 2
+  }
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "data": {
+  "priced": {
+   "asOf": null,
+   "headers": {
+    "proposedTickerSymbol": "Symbol",
+    "companyName": "Company Name",
+    "proposedExchange": "Exchange/ Market",
+    "proposedSharePrice": "Price",
+    "sharesOffered": "Shares",
+    "pricedDate": "Date",
+    "dollarValueOfSharesOffered": "Offer Amount",
+    "dealStatus": "Actions"
+   },
+   "rows": [
+    {
+     "dealID": "1145231-95890",
+     "proposedTickerSymbol": "MBTCU",
+     "companyName": "Nocturne Acquisition Corp",
+     "proposedExchange": "NASDAQ Capital",
+     "proposedSharePrice": "10.00",
+     "sharesOffered": "10,000,000",
+     "pricedDate": "3/31/2021",
+     "dollarValueOfSharesOffered": "$100,000,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1148471-96359",
+     "proposedTickerSymbol": "ACHL",
+     "companyName": "Achilles Therapeutics plc",
+     "proposedExchange": "NASDAQ Global Select",
+     "proposedSharePrice": "18.00",
+     "sharesOffered": "9,750,000",
+     "pricedDate": "3/31/2021",
+     "dollarValueOfSharesOffered": "$175,500,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "974668-96483",
+     "proposedTickerSymbol": "COUR",
+     "companyName": "Coursera, Inc.",
+     "proposedExchange": "NYSE",
+     "proposedSharePrice": "33.00",
+     "sharesOffered": "15,730,000",
+     "pricedDate": "3/31/2021",
+     "dollarValueOfSharesOffered": "$519,090,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1148763-96406",
+     "proposedTickerSymbol": "TWOA",
+     "companyName": "two",
+     "proposedExchange": "NYSE",
+     "proposedSharePrice": "10.00",
+     "sharesOffered": "20,000,000",
+     "pricedDate": "3/30/2021",
+     "dollarValueOfSharesOffered": "$200,000,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1148195-96274",
+     "proposedTickerSymbol": "HYW",
+     "companyName": "BitVentures Ltd",
+     "proposedExchange": "NASDAQ Global",
+     "proposedSharePrice": "10.00",
+     "sharesOffered": "3,000,000",
+     "pricedDate": "3/26/2021",
+     "dollarValueOfSharesOffered": "$30,000,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1149283-96469",
+     "proposedTickerSymbol": "ZH",
+     "companyName": "Zhihu Inc.",
+     "proposedExchange": "NYSE",
+     "proposedSharePrice": "9.50",
+     "sharesOffered": "55,000,000",
+     "pricedDate": "3/26/2021",
+     "dollarValueOfSharesOffered": "$522,500,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1149332-96476",
+     "proposedTickerSymbol": "IKNA",
+     "companyName": "ImageneBio, Inc.",
+     "proposedExchange": "NASDAQ Global",
+     "proposedSharePrice": "16.00\t",
+     "sharesOffered": "7,812,500",
+     "pricedDate": "3/26/2021",
+     "dollarValueOfSharesOffered": "$125,000,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1148947-96423",
+     "proposedTickerSymbol": "ALHC",
+     "companyName": "Alignment Healthcare, Inc.",
+     "proposedExchange": "NASDAQ Global Select",
+     "proposedSharePrice": "18.00\t",
+     "sharesOffered": "27,200,000",
+     "pricedDate": "3/26/2021",
+     "dollarValueOfSharesOffered": "$489,600,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1131326-94406",
+     "proposedTickerSymbol": "WMPN",
+     "companyName": "William Penn Bancorporation",
+     "proposedExchange": "NASDAQ Capital",
+     "proposedSharePrice": "10.00",
+     "sharesOffered": "12,650,000",
+     "pricedDate": "3/25/2021",
+     "dollarValueOfSharesOffered": "$126,500,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1137810-95092",
+     "proposedTickerSymbol": "EEIQ",
+     "companyName": "EpicQuest Education Group International Ltd",
+     "proposedExchange": "NASDAQ Capital",
+     "proposedSharePrice": "8.00",
+     "sharesOffered": "750,000",
+     "pricedDate": "3/25/2021",
+     "dollarValueOfSharesOffered": "$6,000,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1141254-95429",
+     "proposedTickerSymbol": "GROY",
+     "companyName": "Gold Royalty Corp.",
+     "proposedExchange": "NYSE MKT",
+     "proposedSharePrice": "5.00",
+     "sharesOffered": "18,000,000",
+     "pricedDate": "3/09/2021",
+     "dollarValueOfSharesOffered": "$90,000,000",
+     "dealStatus": "Priced"
+    },
+    {
+     "dealID": "1146349-96034",
+     "proposedTickerSymbol": "LCAHU",
+     "companyName": "Landcadia Holdings IV, Inc.",
+     "proposedExchange": "NASDAQ Capital",
+     "proposedSharePrice": "10.00",
+     "sharesOffered": "50,000,000",
+     "pricedDate": "3/25/2021",
+     "dollarValueOfSharesOffered": "$500,000,000",
+     "dealStatus": "Priced"
+    }
+   ]
+  },
+  "upcoming": {
+   "upcomingTable": {
+    "asOf": null,
+    "headers": {
+     "proposedTickerSymbol": "Symbol",
+     "companyName": "Company Name",
+     "proposedExchange": "Exchange/ Market",
+     "proposedSharePrice": "Price",
+     "sharesOffered": "Shares",
+     "expectedPriceDate": "Expected IPO Date",
+     "dollarValueOfSharesOffered": "Offer Amount"
+    },
+    "rows": [
+     {
+      "dealID": "1135006-94800",
+      "proposedTickerSymbol": "IDBA",
+      "companyName": "IDEX Biometrics ASA",
+      "proposedExchange": "NASDAQ Capital",
+      "proposedSharePrice": "27.00",
+      "sharesOffered": "800,000",
+      "expectedPriceDate": "3/01/2021",
+      "dollarValueOfSharesOffered": "$21,600,000"
+     }
+    ]
+   },
+   "lastUpdatedTime": "LAST UPDATED: 10/15/2026* - Source: EDGAR\u00ae Online"
+  },
+  "filed": {
+   "asOf": null,
+   "headers": {
+    "proposedTickerSymbol": "Symbol",
+    "companyName": "Company Name",
+    "filedDate": "Date Filed",
+    "dollarValueOfSharesOffered": "Offer Amount"
+   },
+   "rows": [
+    {
+     "dealID": "1153135-96989",
+     "proposedTickerSymbol": "SWIM",
+     "companyName": "Latham Group, Inc.",
+     "filedDate": "3/31/2021",
+     "dollarValueOfSharesOffered": "$380,000,000"
+    },
+    {
+     "dealID": "1153071-96978",
+     "proposedTickerSymbol": "CHSN",
+     "companyName": "Chanson International Holding",
+     "filedDate": "3/31/2021",
+     "dollarValueOfSharesOffered": "$13,560,000"
+    }
+   ]
+  },
+  "withdrawn": {
+   "asOf": null,
+   "headers": {
+    "proposedTickerSymbol": "Symbol",
+    "companyName": "Company Name",
+    "proposedExchange": "Exchange/ Market",
+    "sharesOffered": "Shares",
+    "filedDate": "Date Filed",
+    "dollarValueOfSharesOffered": "Offer Amount",
+    "withdrawDate": "Date Withdrawn"
+   },
+   "rows": [
+    {
+     "dealID": "1150350-96643",
+     "proposedTickerSymbol": null,
+     "companyName": "Thunder Bridge Capital Partners IV, Inc.",
+     "proposedExchange": null,
+     "sharesOffered": "22,500,000",
+     "filedDate": "3/12/2021",
+     "dollarValueOfSharesOffered": "$258,750,000",
+     "withdrawDate": "3/16/2021"
+    },
+    {
+     "dealID": "1135291-94838",
+     "proposedTickerSymbol": null,
+     "companyName": "Castle Advisors, Inc.",
+     "proposedExchange": null,
+     "sharesOffered": "37,629,510",
+     "filedDate": "11/20/2020",
+     "dollarValueOfSharesOffered": "$37,630",
+     "withdrawDate": "3/04/2021"
+    }
+   ]
+  },
+  "month": 3,
+  "year": 2021,
+  "totalResults": 2
+ },
+ "message": null,
+ "status": {
+  "rCode": 200,
+  "bCodeMessage": null,
+  "developerMessage": null
+ }
+}

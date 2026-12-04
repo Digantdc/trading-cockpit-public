@@ -1,0 +1,338 @@
+{
+ "id": "M-010",
+ "name": "Dealer gamma / OI positioning (GEX)",
+ "slug": "dealer-gamma-positioning",
+ "category": "Options · dealer-hedging-flow diagnostic",
+ "asset_class": "US single-name equity options",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Open interest shows WHERE option positions sit. It says nothing about what those positions oblige market makers to DO — dampen a move by hedging into it, or amplify one by hedging against it.",
+  "method": "Sum per-contract BS gamma x OI across the sampled chain (dte <=90d) into net dealer $-gamma per 1% move; locate the zero-crossing (gamma_flip) on a +/-25% grid; find the peak-gamma strike",
+  "inputs": "IBKR sampled option chain (strikes near spot + round numbers), per-contract IV and OI",
+  "output": "gex_1pct_musd, gex_regime, gamma_flip, gamma_peak_strike per name — a diagnostic overlay, no ranked list",
+  "method_name": "BS gamma × OI, dealer-short",
+  "inputs_short": "IBKR sampled chain near spot, per-contract IV/OI",
+  "features": [
+   "Open interest per contract",
+   "Per-contract implied vol",
+   "Black-Scholes gamma",
+   "Expiries ≤ 90 days",
+   "Dealer long-call/short-put sign"
+  ],
+  "output_short": "Dealer $-gamma, flip + peak-strike overlay",
+  "horizon": "current positioning only (no forward claim)",
+  "universe": "US names with a sampled IBKR chain (~1,450 OI rows; gex_regime/gamma_peak_strike fill ~59%, gamma_flip ~25%)",
+  "used_for": [
+   "5% options sleeve — diagnostic overlay, read before a trade, never sized off it",
+   "OI tab positioning read (gex_regime, gamma_peak_strike, gamma_flip, alongside the OI walls)",
+   "Feeds Options Picks (M-005): gamma_peak_strike snaps the chosen strike; gex_regime adds an advisory note only, never changes the structure picked"
+  ],
+  "perf": [
+   [
+    "gex_regime fill (2026-08-15 measurement)",
+    "853 of 1,451 rows (59%), split 544 long / 309 short"
+   ],
+   [
+    "gamma_flip fill",
+    "366 of 1,451 rows (25%)"
+   ],
+   [
+    "Forward test of the dampen/amplify claim",
+    "none"
+   ]
+  ],
+  "surface": {
+   "tab": "OI",
+   "face": "Dealer gamma"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-15",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-15",
+   "summary": "Gamma layer added to the OI tab: gex_1pct_musd, gex_regime, gamma_flip, gamma_flip_dist_pct, gamma_peak_strike, from gamma_profile() in engine_options.py, computed inside engine_options_ibkr.py off the sampled chain. max_pain demoted from 'keep as-is' (2026-08-14 assessment, pre-gamma) to a flagged folk metric.",
+   "metrics": {
+    "gex_regime_fill": 853,
+    "gex_regime_total_rows": 1451,
+    "long_gamma_count": 544,
+    "short_gamma_count": 309,
+    "gamma_flip_fill": 366
+   }
+  }
+ ],
+ "components": [
+  {
+   "name": "Gamma exposure (GEX)",
+   "subtype": "structural",
+   "evidence": "engine_options.py gamma_profile(); engine_options_ibkr.py METHOD_OI docstring",
+   "note": "gex_1pct_musd, gex_regime, gamma_flip, gamma_peak_strike — the new, theory-grounded layer added 2026-08-15; the sign convention is the open assumption."
+  },
+  {
+   "name": "Max pain (legacy)",
+   "subtype": "structural",
+   "evidence": "engine_options.py max_pain_strike(); OPTIONS_METRICS_GUIDE.md §4",
+   "note": "Strike minimising aggregate intrinsic payout at expiry. Rated 'genuinely useful, keep as-is' on 2026-08-14 (before gamma existed); demoted to a flagged folk metric on 2026-08-15 once gamma_peak_strike shipped. Retained on the file, not removed."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "structural",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T0 a +/-25% re-pricing grid for gamma-flip is far beyond arithmetic; T1 estimates unobservable dealer positioning (OI never reveals which side is dealer); T2 BS-gamma plus a sign convention that can invert; T3 it changes M-005's strike.",
+  "feeds": [
+   "M-005"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "descriptive",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "computed inside engine_options_ibkr.py's per-symbol walk during the run_options.sh US-session ladder",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "no data-fitted parameters at all — the dealer-sign convention and the BS-gamma formula are fixed theoretical/heuristic constructs, not calibrated to data; a re-audit would test the sign convention itself, not retrain a coefficient",
+  "revalidation": "24m",
+  "monitoring": "the gex_regime long/short split (544/309 live) and each field's fill-rate are the practical drift signals; no stored history of either series exists yet"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A diagnostic overlay inside the 5% options sleeve. Its only mechanical effect is nudging M-005's strike snap to gamma_peak_strike when one falls inside the delta-target range; every trade is human-reviewed and nothing here sizes or screens."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "Per-contract Black-Scholes gamma summed across a sampled chain plus a grid-search root-find for the flip level; no fitted coefficients, but two compounding, hard-to-see assumptions (chain sampling, dealer sign) both have to be held in mind to read the number correctly."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-08-15"
+ },
+ "links": {
+  "code": "pipeline/engine_options_ibkr.py",
+  "dev_doc_md": "data/mrm_docs/M-010/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-010/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_options_ibkr.py",
+   "pipeline/engine_options.py",
+   "OPTIONS_ASSESSMENT.md",
+   "OPTIONS_METRICS_GUIDE.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-010"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "IBKR sampled option chain (strikes nearest spot + round numbers per expiry)",
+   "use": "per-contract open interest and implied vol feeding the per-contract Black-Scholes gamma sum",
+   "pit": false,
+   "caveat": "a live daily snapshot; open interest is IBKR exchange end-of-day, so an intraday read shows the prior session's positioning, not the current one"
+  },
+  {
+   "name": "IBKR quotes (OPRA live when entitled, else 15-min delayed)",
+   "use": "per-contract implied vol used in the Black-Scholes gamma formula",
+   "pit": false,
+   "caveat": "IBKR has no bulk-chain endpoint, so each expiry is SAMPLED rather than fetched in full; absolute gamma levels are understated"
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Structurally sound, standard desk practice, and the first OI-tab layer to say what positions oblige the other side to DO. It rests on an unverifiable dealer-sign convention known to invert; no forward test of gamma_flip exists.",
+   "evidence": [
+    {
+     "label": "gex_regime fill, 2026-08-15 measurement",
+     "value": "853 of 1,451 rows (544 long_gamma / 309 short_gamma)",
+     "vs": "0 before 2026-08-15",
+     "note": "restricted to expiries <=90d, since gamma scales ~1/sqrt(T) and LEAPS would dilute the number"
+    },
+    {
+     "label": "gamma_peak_strike vs max_pain",
+     "value": "weights by gamma dealers must actually hedge",
+     "vs": "max_pain: raw intrinsic payout at expiry",
+     "note": "max_pain was rated 'genuinely useful, keep as-is' on 2026-08-14, before gamma existed; demoted 2026-08-15 once gamma_peak_strike shipped"
+    },
+    {
+     "label": "Sign convention",
+     "value": "dealers assumed long calls / short puts",
+     "vs": "unobservable — OI records both sides of every contract",
+     "note": "documented in the engine header to invert for covered-call ETFs and heavily overwritten single names"
+    },
+    {
+     "label": "Chain sampling",
+     "value": "strikes nearest spot + round numbers only",
+     "vs": "the full exchange chain",
+     "note": "profile shape and the flip level survive sampling better than the absolute magnitude — compare a name to its own history, not across names"
+    }
+   ],
+   "caveats": [
+    "The sign convention is an assumption, not a measurement, and is known to invert for whole classes of names (covered-call ETFs, heavily overwritten single names).",
+    "Absolute gex levels are understated by chain sampling; only the profile shape and the flip level are read as reasonably robust."
+   ]
+  },
+  "purpose": "Compute what standing option positions oblige market makers to DO: net dealer dollar-gamma per 1% move (gex_1pct_musd), the regime it implies (gex_regime: long/short gamma), the spot level where that regime flips (gamma_flip), and the strike carrying the densest hedging flow (gamma_peak_strike) — a better-grounded successor to the older max_pain folk metric.",
+  "use": "An OI-tab diagnostic read alongside the OI walls, and a strike-snap input to Options Picks (M-005): the chosen strike snaps to gamma_peak_strike when it falls inside the structure's delta-target range. gex_regime otherwise only adds an advisory note to the M-005 thesis (e.g. 'short dealer gamma — hedging amplifies moves'); it does not change which structure is picked.",
+  "business_need": "Positioning data (OI, walls, max pain) says WHERE contracts sit but not what that position structurally obliges the other side of the trade to do. A long-gamma book dampens moves — the mechanism behind a genuine pin; a short-gamma book amplifies them, which is why a name can trend violently through a strike that looks like resistance. Without this layer, a wall reads the same whether it is stabilising or explosive.",
+  "data_inputs": "Per name per run: the IBKR sampled chain (strikes nearest spot plus round-number strikes in a band around spot, per expiry) with per-contract IV and open interest, restricted to expiries <=90 days. Open interest is IBKR exchange end-of-day; quotes/IV are live OPRA when the account is entitled, else 15-minute delayed.",
+  "methodology": "gex_1pct_musd = the dollar change in aggregate dealer delta for a 1% move in spot, in $m, summed over the sampled chain's per-contract Black-Scholes gamma x OI x 100 x S^2 x 0.01, signed + for calls and − for puts under the dealer-long-calls/short-puts convention. gamma_flip = the spot at which that net gamma crosses zero, found by re-pricing the whole profile across a +/-25% grid around spot and linearly interpolating the nearest zero-crossing to spot. gamma_peak_strike = the strike carrying the most absolute dollar gamma (the densest hedging flow). gex_regime = long_gamma (dampening, positive gex) or short_gamma (amplifying, negative gex).",
+  "how_built": "gamma_profile() lives in pipeline/engine_options.py (the shared pure-math module also used by the yfinance engine) and is imported by pipeline/engine_options_ibkr.py, the production IBKR source, so both engines stay in lockstep. Computed inside engine_options_ibkr.py's per-symbol walk over the full sampled chain frames and written onto both web/data/options.json and web/data/oi.json. Gamma is restricted to dte <= max_dte (OI_NEAR_DTE, 90 days).",
+  "assumptions": [
+   "Dealers are net long calls and short puts, the standard convention from typical customer flow; open interest itself never records which side is the dealer, since every contract has both.",
+   "Per-contract Black-Scholes gamma at the row's own IV and dte fairly approximates the hedging gamma a market maker actually carries.",
+   "The sampled chain (strikes nearest spot plus round numbers) is dense enough near spot that the profile's SHAPE and the flip level are usable even though absolute levels are understated.",
+   "Restricting to <=90 days is the right cutoff because gamma scales ~1/sqrt(T); LEAPS strikes are assumed immaterial to the current hedging picture."
+  ],
+  "limitations": [
+   "The sign convention is an assumption, not a measurement, and INVERTS for covered-call ETFs and heavily overwritten single names, where customers are net call sellers.",
+   "Absolute gex/gamma levels are understated because the chain is sampled, not the full exchange book; compare a name against its own history, not against other names.",
+   "No forward test exists that gamma_flip predicts dampened or amplified realized moves — no stored daily-OI history exists to run one against.",
+   "Open interest is exchange end-of-day; an intraday read shows the prior session's positioning, not the current one.",
+   "max_pain is retained on the file as a legacy field but is a folk metric: it assumes every contract is held to expiry and ignores that OI has two sides; prefer gamma_peak_strike.",
+   "Coverage depends on chain sampling reaching enough near-dated strikes; gex_regime/gamma_peak_strike filled on 853 of 1,451 OI rows (~59%) and gamma_flip on 366 (~25%) on the 2026-08-15 measurement."
+  ],
+  "testing": "No independent replication or backtest. Checks performed: internal consistency of the +/-25% grid search (a nearest zero-crossing is well-defined whenever one exists inside the grid); the 2026-08-15 fill-rate count (853/1,451 gex_regime and gamma_peak_strike, 366/1,451 gamma_flip, live split 544 long_gamma / 309 short_gamma); one data bug found and fixed the same run (oi_chg read the wrong JSON key, filled 0 that run). No forward test of the dampening/amplifying claim exists.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-08-15"
+  },
+  "performance": {
+   "headline": [
+    [
+     "gex_regime / gamma_peak_strike fill (2026-08-15)",
+     "853 of 1,451 rows (59%)"
+    ],
+    [
+     "Long / short gamma split",
+     "544 / 309"
+    ],
+    [
+     "gamma_flip fill",
+     "366 of 1,451 rows (25%)"
+    ],
+    [
+     "max_pain fill (legacy)",
+     "1,441 of 1,451 rows"
+    ],
+    [
+     "Forward test of the dampen/amplify claim",
+     "none"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "coverage_pct",
+     "value": 59,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": "853 of 1,451 OI rows · 2026-08-15",
+     "source": "models/M-010/DEVELOPMENT.md §9 (gex_regime fill)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "edge_pp",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-010/VALIDATION.md (backtesting: none)",
+     "measurable": false,
+     "reason": "no forward test"
+    },
+    {
+     "key": "n_obs",
+     "value": 1451,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "OI rows · 2026-08-15",
+     "source": "models/M-010/DEVELOPMENT.md §9",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT VALIDATED as a predictive signal. The gamma cutoff, grid-search flip-finder and Black-Scholes basis are correctly implemented, but the dealer-sign convention is unverifiable and known to invert, and no forward test of the claim exists.",
+   "may_use": [
+    "Reading gex_regime and gamma_peak_strike as a hedging-flow overlay alongside the OI walls, comparing a name against its own history.",
+    "The strike-snap M-005 already performs to gamma_peak_strike when it falls inside a structure's delta-target range.",
+    "gamma_flip as the regime-boundary read (above it hedging stabilises, below it destabilises), never as a support/resistance level."
+   ],
+   "must_not": [
+    "Treating the dealer sign (long calls / short puts) as observed fact — it is a convention that inverts for covered-call ETFs and heavily overwritten single names.",
+    "Comparing gex_1pct_musd magnitude across different names — chain sampling understates levels unevenly; compare only a name against its own history.",
+    "Using max_pain as a primary read — it is a demoted folk metric now superseded by gamma_peak_strike.",
+    "Assuming gamma_flip is a support/resistance price level — it moves as the book changes and is a hedging-regime boundary, not a technical level."
+   ],
+   "top_findings": [
+    "The dealer-sign convention cannot be verified from open interest alone and is documented to invert for whole classes of names, yet gex_regime is read as if observed.",
+    "No forward test exists that gamma_flip predicts dampened or amplified realized moves, because no daily gamma/OI history was stored to test convergence against.",
+    "max_pain's own rating flipped from 'genuinely useful, keep as-is' (2026-08-14, pre-gamma) to a demoted folk metric (2026-08-15, post-gamma) on judgement, not on new evidence either way."
+   ]
+  },
+  "date": "2026-08-15",
+  "validator": "In-engine review (Digant), documented in OPTIONS_METRICS_GUIDE.md §4 — fill-rate audit and sign-convention disclosure; no independent replication and no forward test",
+  "rating": "NOT VALIDATED",
+  "reliance": "CAN rely on the Black-Scholes gamma arithmetic and the grid-search flip-finder as correctly implemented, and on gamma_peak_strike as a better-grounded pin candidate than max_pain. CANNOT rely on the dealer-sign convention as observed fact, on gex magnitude compared across names, or on any dampen/amplify claim as forward-tested.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Run a forward test of gamma_flip / gex_regime against subsequent realized volatility or realized range, once enough daily gamma/OI history is stored to attempt one.",
+    "status": "open — blocked on data depth"
+   },
+   {
+    "id": "C2",
+    "text": "Test the dealer-sign convention itself — e.g. check whether known heavily-overwritten or covered-call names show the documented inversion in practice.",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "Give max_pain and gamma_peak_strike a clear primary/secondary label on the UI, not just in the docs, now that the docs recommend one over the other.",
+    "status": "open — demotion documented in OPTIONS_METRICS_GUIDE.md; the UI field itself is unchanged"
+   },
+   {
+    "id": "C4",
+    "text": "Store daily gamma/OI snapshots going forward so a convergence or dampening test becomes possible.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The underlying idea — that standing gamma exposure obliges a hedging response, and that response either dampens or amplifies price moves — is standard, correct desk practice, and a genuine improvement over presenting only static OI walls. The dependency on an unverifiable sign convention is a real, disclosed weakness inherent to using OI (rather than a broker's own book) for this purpose everywhere it is attempted, not a defect specific to this implementation.",
+   "data_quality": "Chain data is real but sampled (strikes nearest spot plus round numbers), which understates absolute gamma levels while preserving shape near spot. Open interest is exchange EOD, so intraday reads lag by one session. Coverage is partial: gex_regime/gamma_peak_strike fill on ~59% of OI rows, gamma_flip on ~25% (a clean zero-crossing must exist inside the +/-25% grid).",
+   "implementation": "gamma_profile() is a single shared function reused by both the yfinance and IBKR engines, which keeps the two in lockstep — good practice. The <=90-day restriction is theoretically motivated (gamma ~1/sqrt(T)) rather than tuned. One data bug (oi_chg reading the wrong JSON key) was found and fixed the same run it was introduced.",
+   "replication": "Not independently replicated outside the project. The fill-rate counts and the long/short split (544/309) are taken from the engine's own run log, not recomputed by a second party.",
+   "backtesting": "None. Confirming that a long-gamma regime actually dampens realized moves (or that short-gamma amplifies them) needs a stored history of daily gamma/OI to test convergence or realized-range behaviour against — nothing was stored before this card was written.",
+   "benchmarking": "No alternative gamma-exposure methodology (e.g., a vendor's GEX feed, or a full-chain rather than sampled computation) was compared against this implementation.",
+   "sensitivity": "No sensitivity test has been run on the <=90-day cutoff, the +/-25% grid width, or the effect of chain-sampling density on the flip-level estimate.",
+   "monitoring": "The gex_regime long/short split and each field's fill-rate are the only practical drift signals today, and neither has a stored history — both would need to be logged over time to detect drift rather than read off one run.",
+   "governance": "Solo owner/developer. The engine header and OPTIONS_METRICS_GUIDE.md are candid about the sign-convention assumption and about max_pain's demotion, which is good practice, but no second-person review of the gamma math has occurred."
+  },
+  "counts": {
+   "High": 1,
+   "Medium": 3,
+   "Low": 3
+  }
+ },
+ "outputs": null,
+ "outputs_note": "A per-name diagnostic overlay (gex_1pct_musd, gex_regime, gamma_flip, gamma_peak_strike) surfaced on the OI tab and consumed by M-005 for strike snapping — not a ranked or screened list."
+}

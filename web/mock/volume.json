@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-07-08",
+  "method": "(mock) MOCK DATA for frontend development. Volume-climax scanner: a bar is an event when its volume beats every prior day in a look-back window. Tier is the highest record it broke — HVQ (quarter, 63 sessions), HVY (year, 252 sessions), or HVE (all-time). near_ma flags the moving average the event close sat on (nearest within ±1 ATR). bar_type reads the bar: accum = up close in the top 40% of range, distrib = down close in the bottom 40%, else neutral. pool_up20 is the empirical-Bayes-blended base rate — the share of historically similar events (same tier × bar_type × trend) that were higher 20 sessions later, blended with this name's own record. In-sample, survivorship-biased, not advice.",
+  "rows": [
+    {
+      "symbol": "AAPL", "name": "Apple Inc", "sector": "Information Technology",
+      "close": 231.18, "avg_vol20": 58120000, "avg_val20": 13420000000, "days_to_earnings": 41,
+      "tier": "HVY", "event_date": "2026-06-11", "days_ago": 19, "mo_bucket": 12,
+      "rvol": 4.62, "vol": 262410000, "dol_vol": 60110000000, "event_price": 229.10,
+      "chg_pct": -3.4, "gap_pct": -2.1, "close_loc": 0.22, "bar_type": "distrib",
+      "near_ma": "SMA200", "near_ma_dist_atr": -0.18, "trend": "uptrend", "rng52w_pos": 58.4,
+      "n_events_12m": 2, "post_rvol5": 1.74,
+      "fwd10": 2.6, "fwd20": 4.1, "pool_up20": 61.3, "pool_exp20": 1.8, "pool_n": 214, "regime": "risk_on"
+    },
+    {
+      "symbol": "NVDA", "name": "NVIDIA Corp", "sector": "Information Technology",
+      "close": 178.55, "avg_vol20": 191300000, "avg_val20": 33180000000, "days_to_earnings": 54,
+      "tier": "HVE", "event_date": "2026-07-07", "days_ago": 1, "mo_bucket": 3,
+      "rvol": 3.11, "vol": 512800000, "dol_vol": 91060000000, "event_price": 177.60,
+      "chg_pct": 6.8, "gap_pct": 3.2, "close_loc": 0.94, "bar_type": "accum",
+      "near_ma": "EMA21", "near_ma_dist_atr": 0.42, "trend": "uptrend", "rng52w_pos": 97.2,
+      "n_events_12m": 5, "post_rvol5": 2.05,
+      "fwd10": 3.9, "fwd20": 7.4, "pool_up20": 68.9, "pool_exp20": 3.6, "pool_n": 96, "regime": "risk_on"
+    },
+    {
+      "symbol": "WOLF", "name": "Wolfspeed Inc", "sector": "Information Technology",
+      "close": 8.42, "avg_vol20": 14200000, "avg_val20": 118400000, "days_to_earnings": 12,
+      "tier": "HVQ", "event_date": "2026-07-06", "days_ago": 2, "mo_bucket": 6,
+      "rvol": 2.28, "vol": 38900000, "dol_vol": 327600000, "event_price": 8.42,
+      "chg_pct": 1.1, "gap_pct": 0.3, "close_loc": 0.51, "bar_type": "neutral",
+      "near_ma": null, "near_ma_dist_atr": null, "trend": "downtrend", "rng52w_pos": 11.6,
+      "n_events_12m": 3, "post_rvol5": 1.12,
+      "fwd10": -1.4, "fwd20": null, "pool_up20": null, "pool_exp20": null, "pool_n": 0, "regime": "neutral"
+    },
+    {
+      "symbol": "SOFI", "name": "SoFi Technologies", "sector": "Financials",
+      "close": 22.07, "avg_vol20": 62400000, "avg_val20": 1372000000, "days_to_earnings": 28,
+      "tier": "HVY", "event_date": "2026-04-30", "days_ago": 47, "mo_bucket": 9,
+      "rvol": 5.86, "vol": 341200000, "dol_vol": 7480000000, "event_price": 21.92,
+      "chg_pct": 12.4, "gap_pct": 9.7, "close_loc": 0.88, "bar_type": "accum",
+      "near_ma": "SMA50", "near_ma_dist_atr": 0.71, "trend": "recovery", "rng52w_pos": 74.9,
+      "n_events_12m": 4, "post_rvol5": 1.98,
+      "fwd10": 5.2, "fwd20": 9.8, "pool_up20": 63.7, "pool_exp20": 2.9, "pool_n": 141, "regime": "risk_on"
+    },
+    {
+      "symbol": "ADTN", "name": "ADTRAN Holdings", "sector": "Information Technology",
+      "close": 9.13, "avg_vol20": 2100000, "avg_val20": 19200000, "days_to_earnings": null,
+      "tier": "HVQ", "event_date": "2026-05-20", "days_ago": 33, "mo_bucket": 3,
+      "rvol": 3.44, "vol": 7230000, "dol_vol": 65900000, "event_price": 9.11,
+      "chg_pct": -5.7, "gap_pct": -4.9, "close_loc": 0.14, "bar_type": "distrib",
+      "near_ma": "EMA50", "near_ma_dist_atr": -0.33, "trend": "rollover", "rng52w_pos": 38.1,
+      "n_events_12m": 1, "post_rvol5": 0.87,
+      "fwd10": -2.8, "fwd20": -4.3, "pool_up20": 44.2, "pool_exp20": -1.1, "pool_n": 58, "regime": "risk_off"
+    },
+    {
+      "symbol": "NOK", "name": "Nokia Oyj", "sector": "Information Technology",
+      "close": 5.64, "avg_vol20": 28900000, "avg_val20": 163000000, "days_to_earnings": 63,
+      "tier": "HVE", "event_date": "2026-06-25", "days_ago": 9, "mo_bucket": 12,
+      "rvol": 2.71, "vol": 84600000, "dol_vol": 477100000, "event_price": 5.64,
+      "chg_pct": 0.4, "gap_pct": -0.2, "close_loc": 0.47, "bar_type": "neutral",
+      "near_ma": "SMA100", "near_ma_dist_atr": 0.09, "trend": "uptrend", "rng52w_pos": 82.3,
+      "n_events_12m": 2, "post_rvol5": 1.33,
+      "fwd10": 1.2, "fwd20": 2.0, "pool_up20": 57.5, "pool_exp20": 1.4, "pool_n": 73, "regime": "neutral"
+    }
+  ]
+}

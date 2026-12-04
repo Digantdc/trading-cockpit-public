@@ -1,0 +1,845 @@
+{
+ "schema": "country_rr/1",
+ "model": "M-028",
+ "version": "v1",
+ "as_of": "2026-09-30",
+ "horizon": 63,
+ "rule": "B1",
+ "rating": "NOT FIT",
+ "display": false,
+ "status": "ok",
+ "headline": "nothing beats 12-1 momentum of the composites, and 12-1 momentum itself does not clear the display bar",
+ "note": "Rank of each market's expected USD return minus the cap-weighted world over the next 63 US sessions; rank-valid only, never a level or a size. SHADOW: v1 is NOT FIT (nothing beat 12-1 momentum, which itself has no out-of-sample edge 2014-2023); kept for forward tracking only, not for display.",
+ "latest_session": "2026-10-16",
+ "weekdays_behind": 1,
+ "missing_markets": [],
+ "live_tails": {},
+ "scoreboard": {
+  "n_issued_dates": 1,
+  "first_issue": "2026-09-30",
+  "h63": {
+   "note": "no 63-session forecast has matured yet"
+  },
+  "h126": {
+   "note": "no 126-session forecast has matured yet"
+  }
+ },
+ "generated_utc": "2026-10-19T03:47:51+00:00",
+ "rows": [
+  {
+   "market": "Korea",
+   "rank": 1,
+   "score": 1.03627,
+   "components": [
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": 3.0,
+     "value": 1.0363
+    },
+    {
+     "feature": "tot",
+     "label": "terms-of-trade 6m",
+     "z": 2.144,
+     "value": 0.1712
+    },
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": 0.441,
+     "value": -0.846
+    }
+   ],
+   "etf": "AMEX:EWY",
+   "composite": "TVC:KOSPI",
+   "scores": {
+    "B1": 1.0363,
+    "B2": 0.4407,
+    "V1": 3.4407,
+    "V2": 2.9101,
+    "V3": 5.0543,
+    "V5": 3.2039,
+    "V4_63": 0.0168,
+    "V4_126": -0.0026
+   }
+  },
+  {
+   "market": "Taiwan",
+   "rank": 2,
+   "score": 0.73188,
+   "components": [
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": 2.025,
+     "value": 0.7319
+    },
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": -1.226,
+     "value": -3.199
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -0.897,
+     "value": -0.54
+    }
+   ],
+   "etf": "AMEX:EWT",
+   "composite": "TWSE:TAIEX",
+   "scores": {
+    "B1": 0.7319,
+    "B2": -1.2256,
+    "V1": 0.7993,
+    "V2": -0.8783,
+    "V3": -0.8991,
+    "V5": 1.3597,
+    "V4_63": -0.0081,
+    "V4_126": -0.0171
+   }
+  },
+  {
+   "market": "Poland",
+   "rank": 3,
+   "score": 0.3882,
+   "components": [
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": 2.0,
+     "value": 1.422
+    },
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": 1.148,
+     "value": 0.153
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": 0.608,
+     "value": 0.3882
+    }
+   ],
+   "etf": "AMEX:EPOL",
+   "composite": "GPW:WIG20",
+   "scores": {
+    "B1": 0.3882,
+    "B2": 1.1481,
+    "V1": 1.7556,
+    "V2": 4.192,
+    "V3": 4.206,
+    "V5": 1.4959,
+    "V4_63": 0.015,
+    "V4_126": 0.0117
+   }
+  },
+  {
+   "market": "Japan",
+   "rank": 4,
+   "score": 0.36953,
+   "components": [
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": 1.272,
+     "value": 1.123
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -1.269,
+     "value": -0.9
+    },
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": -1.029,
+     "value": -2.921
+    }
+   ],
+   "etf": "AMEX:EWJ",
+   "composite": "TVC:NI225",
+   "scores": {
+    "B1": 0.3695,
+    "B2": -1.0287,
+    "V1": -0.4981,
+    "V2": -0.4951,
+    "V3": -1.5242,
+    "V5": 0.0822,
+    "V4_63": 0.0067,
+    "V4_126": 0.01
+   }
+  },
+  {
+   "market": "Singapore",
+   "rank": 5,
+   "score": 0.36779,
+   "components": [
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -1.321,
+     "value": -0.95
+    },
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": -0.98,
+     "value": -2.8522
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": 0.523,
+     "value": 0.3678
+    }
+   ],
+   "etf": "AMEX:EWS",
+   "composite": "TVC:STI",
+   "scores": {
+    "B1": 0.3678,
+    "B2": -0.98,
+    "V1": -0.4566,
+    "V2": -1.8917,
+    "V3": -1.9569,
+    "V5": -0.6983,
+    "V4_63": 0.0085,
+    "V4_126": 0.0101
+   }
+  },
+  {
+   "market": "Spain",
+   "rank": 6,
+   "score": 0.2921,
+   "components": [
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -1.321,
+     "value": -0.95
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": 0.696,
+     "value": 0.8865
+    },
+    {
+     "feature": "tot",
+     "label": "terms-of-trade 6m",
+     "z": -0.342,
+     "value": -0.0273
+    }
+   ],
+   "etf": "AMEX:EWP",
+   "composite": "BME:IBC",
+   "scores": {
+    "B1": 0.2921,
+    "B2": -0.1066,
+    "V1": 0.1047,
+    "V2": -0.5199,
+    "V3": -0.8616,
+    "V5": 0.0596,
+    "V4_63": 0.019,
+    "V4_126": 0.0243
+   }
+  },
+  {
+   "market": "Norway",
+   "rank": 7,
+   "score": 0.28125,
+   "components": [
+    {
+     "feature": "tot",
+     "label": "terms-of-trade 6m",
+     "z": 3.0,
+     "value": 0.2495
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": -1.842,
+     "value": -0.156
+    },
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": 0.982,
+     "value": -0.0811
+    }
+   ],
+   "etf": "CBOE:ENOR",
+   "composite": "CBOE:ENOR",
+   "scores": {
+    "B1": 0.2812,
+    "B2": 0.9823,
+    "V1": 1.1488,
+    "V2": 0.2596,
+    "V3": 3.2596,
+    "V5": -0.3638,
+    "V4_63": 0.0125,
+    "V4_126": 0.0028
+   }
+  },
+  {
+   "market": "Finland",
+   "rank": 8,
+   "score": 0.27466,
+   "components": [
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": 0.241,
+     "value": 0.6995
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": 0.23,
+     "value": 0.55
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": 0.139,
+     "value": 0.2747
+    }
+   ],
+   "etf": "CBOE:EFNL",
+   "composite": "OMXHEX:OMXH25",
+   "scores": {
+    "B1": 0.2747,
+    "B2": -0.1066,
+    "V1": 0.0328,
+    "V2": 0.5032,
+    "V3": 0.4913,
+    "V5": -0.5273,
+    "V4_63": -0.0031,
+    "V4_126": -0.0049
+   }
+  },
+  {
+   "market": "Sweden",
+   "rank": 9,
+   "score": 0.22769,
+   "components": [
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": 1.263,
+     "value": 1.55
+    },
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": -0.459,
+     "value": -2.117
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": -0.287,
+     "value": 0.483
+    }
+   ],
+   "etf": "AMEX:EWD",
+   "composite": "OMXSTO:OMXS30",
+   "scores": {
+    "B1": 0.2277,
+    "B2": -0.4594,
+    "V1": -0.5137,
+    "V2": 0.463,
+    "V3": 0.3279,
+    "V5": -0.8146,
+    "V4_63": -0.0254,
+    "V4_126": -0.031
+   }
+  },
+  {
+   "market": "Italy",
+   "rank": 10,
+   "score": 0.22498,
+   "components": [
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": 1.826,
+     "value": 1.3507
+    },
+    {
+     "feature": "tot",
+     "label": "terms-of-trade 6m",
+     "z": -0.899,
+     "value": -0.0719
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -0.597,
+     "value": -0.25
+    }
+   ],
+   "etf": "AMEX:EWI",
+   "composite": "INDEX:FTSEMIB",
+   "scores": {
+    "B1": 0.225,
+    "B2": -0.1066,
+    "V1": -0.1721,
+    "V2": 1.0571,
+    "V3": 0.158,
+    "V5": 0.194,
+    "V4_63": 0.0112,
+    "V4_126": 0.016
+   }
+  },
+  {
+   "market": "Canada",
+   "rank": 11,
+   "score": 0.21556,
+   "components": [
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -1.114,
+     "value": -0.75
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": -0.104,
+     "value": 0.2156
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": 0.059,
+     "value": 0.625
+    }
+   ],
+   "etf": "AMEX:EWC",
+   "composite": "TSX:TSX",
+   "scores": {
+    "B1": 0.2156,
+    "B2": -0.026,
+    "V1": -0.1304,
+    "V2": -1.185,
+    "V3": -1.1967,
+    "V5": -0.4253,
+    "V4_63": 0.0166,
+    "V4_126": 0.0221
+   }
+  },
+  {
+   "market": "Switzerland",
+   "rank": 12,
+   "score": 0.17408,
+   "components": [
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": -2.206,
+     "value": -4.5839
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -0.752,
+     "value": -0.4
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": -0.729,
+     "value": 0.3013
+    }
+   ],
+   "etf": "AMEX:EWL",
+   "composite": "SIX:SMI",
+   "scores": {
+    "B1": 0.1741,
+    "B2": -2.2062,
+    "V1": -2.4817,
+    "V2": -3.9627,
+    "V3": -4.3048,
+    "V5": -2.6562,
+    "V4_63": -0.0145,
+    "V4_126": -0.0123
+   }
+  },
+  {
+   "market": "UK",
+   "rank": 13,
+   "score": 0.17337,
+   "components": [
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": 1.065,
+     "value": 0.0352
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": 0.54,
+     "value": 0.85
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": -0.278,
+     "value": 0.1734
+    }
+   ],
+   "etf": "AMEX:EWU",
+   "composite": "FTSE:UKX",
+   "scores": {
+    "B1": 0.1734,
+    "B2": 1.0647,
+    "V1": 0.7863,
+    "V2": 1.0744,
+    "V3": 1.0744,
+    "V5": 0.4793,
+    "V4_63": -0.0003,
+    "V4_126": 0.0003
+   }
+  },
+  {
+   "market": "Netherlands",
+   "rank": 14,
+   "score": 0.16338,
+   "components": [
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -0.907,
+     "value": -0.55
+    },
+    {
+     "feature": "tot",
+     "label": "terms-of-trade 6m",
+     "z": -0.745,
+     "value": -0.0596
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": -0.403,
+     "value": 0.4353
+    }
+   ],
+   "etf": "AMEX:EWN",
+   "composite": "EURONEXT:AEX",
+   "scores": {
+    "B1": 0.1634,
+    "B2": -0.1066,
+    "V1": -0.4262,
+    "V2": -1.736,
+    "V3": -2.4814,
+    "V5": -0.1052,
+    "V4_63": 0.0026,
+    "V4_126": 0.0096
+   }
+  },
+  {
+   "market": "US",
+   "rank": 15,
+   "score": 0.15387,
+   "components": [
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": 1.04,
+     "value": 0.0
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": -0.598,
+     "value": 0.355
+    },
+    {
+     "feature": "tot",
+     "label": "terms-of-trade 6m",
+     "z": 0.439,
+     "value": 0.035
+    }
+   ],
+   "etf": "AMEX:SPY",
+   "composite": "TVC:SPX",
+   "scores": {
+    "B1": 0.1539,
+    "B2": 1.0397,
+    "V1": 0.6809,
+    "V2": 0.1058,
+    "V3": 0.5444,
+    "V5": 1.1993,
+    "V4_63": 0.0095,
+    "V4_126": 0.0119
+   }
+  },
+  {
+   "market": "Australia",
+   "rank": 16,
+   "score": 0.11268,
+   "components": [
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": 1.1,
+     "value": 0.085
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": 0.54,
+     "value": 0.85
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": -0.529,
+     "value": 0.1127
+    }
+   ],
+   "etf": "AMEX:EWA",
+   "composite": "AMEX:EWA",
+   "scores": {
+    "B1": 0.1127,
+    "B2": 1.0999,
+    "V1": 0.5713,
+    "V2": 0.62,
+    "V3": 0.1162,
+    "V5": 0.4513,
+    "V4_63": -0.0063,
+    "V4_126": -0.0034
+   }
+  },
+  {
+   "market": "Denmark",
+   "rank": 17,
+   "score": 0.07156,
+   "components": [
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": -0.727,
+     "value": 0.3021
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": -0.698,
+     "value": 0.0716
+    },
+    {
+     "feature": "tot",
+     "label": "terms-of-trade 6m",
+     "z": -0.488,
+     "value": -0.0391
+    }
+   ],
+   "etf": "CBOE:EDEN",
+   "composite": "OMXCOP:OMXCPI",
+   "scores": {
+    "B1": 0.0716,
+    "B2": -0.1925,
+    "V1": -0.8907,
+    "V2": -1.8014,
+    "V3": -2.2898,
+    "V5": -0.2106,
+    "V4_63": -0.0071,
+    "V4_126": -0.0019
+   }
+  },
+  {
+   "market": "Germany",
+   "rank": 18,
+   "score": 0.06746,
+   "components": [
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": -0.715,
+     "value": 0.0675
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": -0.602,
+     "value": 0.3535
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": -0.494,
+     "value": -0.15
+    }
+   ],
+   "etf": "AMEX:EWG",
+   "composite": "XETR:DAXK",
+   "scores": {
+    "B1": 0.0675,
+    "B2": -0.1066,
+    "V1": -0.8217,
+    "V2": -1.9173,
+    "V3": -2.2467,
+    "V5": -0.2802,
+    "V4_63": 0.0008,
+    "V4_126": 0.0072
+   }
+  },
+  {
+   "market": "China",
+   "rank": 19,
+   "score": 0.06064,
+   "components": [
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": 2.245,
+     "value": 2.5
+    },
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": -1.524,
+     "value": -3.62
+    },
+    {
+     "feature": "tot",
+     "label": "terms-of-trade 6m",
+     "z": -1.049,
+     "value": -0.0838
+    }
+   ],
+   "etf": "NASDAQ:MCHI",
+   "composite": "SSE:000300",
+   "scores": {
+    "B1": 0.0606,
+    "B2": -1.5237,
+    "V1": -2.2669,
+    "V2": -0.4983,
+    "V3": -1.5474,
+    "V5": -2.2945,
+    "V4_63": -0.0572,
+    "V4_126": -0.0632
+   }
+  },
+  {
+   "market": "France",
+   "rank": 20,
+   "score": 0.04782,
+   "components": [
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": 2.305,
+     "value": 1.5473
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": -0.796,
+     "value": 0.0478
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": 0.23,
+     "value": 0.55
+    }
+   ],
+   "etf": "AMEX:EWQ",
+   "composite": "EURONEXT:PX1",
+   "scores": {
+    "B1": 0.0478,
+    "B2": -0.1066,
+    "V1": -0.9027,
+    "V2": 1.6321,
+    "V3": 1.6321,
+    "V5": -0.8329,
+    "V4_63": 0.014,
+    "V4_126": 0.0176
+   }
+  },
+  {
+   "market": "Hong Kong",
+   "rank": 21,
+   "score": -0.04637,
+   "components": [
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": 2.038,
+     "value": 2.3
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": -1.185,
+     "value": -0.0464
+    },
+    {
+     "feature": "slope",
+     "label": "curve 10Y-2Y",
+     "z": -0.675,
+     "value": 0.3235
+    }
+   ],
+   "etf": "AMEX:EWH",
+   "composite": "HSI:HSI",
+   "scores": {
+    "B1": -0.0464,
+    "B2": 0.2704,
+    "V1": -0.9142,
+    "V2": 0.4493,
+    "V3": 0.7005,
+    "V5": -0.799,
+    "V4_63": -0.0262,
+    "V4_126": -0.0288
+   }
+  },
+  {
+   "market": "India",
+   "rank": 22,
+   "score": -0.08923,
+   "components": [
+    {
+     "feature": "carry",
+     "label": "2Y carry vs US",
+     "z": 2.236,
+     "value": 1.689
+    },
+    {
+     "feature": "mom12_1",
+     "label": "12-1 momentum",
+     "z": -1.361,
+     "value": -0.0892
+    },
+    {
+     "feature": "real",
+     "label": "real policy rate",
+     "z": 0.488,
+     "value": 0.8
+    }
+   ],
+   "etf": "AMEX:INDA",
+   "composite": "NSE:NIFTY",
+   "scores": {
+    "B1": -0.0892,
+    "B2": 2.2358,
+    "V1": 0.8744,
+    "V2": 1.339,
+    "V3": 1.339,
+    "V5": 1.4828,
+    "V4_63": 0.0145,
+    "V4_126": 0.0229
+   }
+  }
+ ],
+ "elapsed_s": 3.97
+}

@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options Model Atlas</title>
+<style>
+:root{
+  --bg:#f6f8fa; --panel:#fff; --border:#e3e8ef; --accent:#2962ff; --accent-soft:#e8f0fe;
+  --text:#1f2933; --muted:#6b7684; --bull:#1a7f37; --bull-bg:#e6f4ea;
+  --bear:#c62828; --bear-bg:#fdecea; --amber:#9a6700; --amber-bg:#fff3d6;
+  --chip:#57606a; --chip-bg:#eceff3; --thead:#f9fafc; --row:#eef1f5;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1117; --panel:#161b22; --border:#30363d; --accent:#3b82f6; --accent-soft:#1c2a44;
+  --text:#e6edf3; --muted:#8b949e; --bull:#3fb950; --bull-bg:#12261e;
+  --bear:#f85149; --bear-bg:#2d1618; --amber:#d29922; --amber-bg:#2b2205;
+  --chip:#8b949e; --chip-bg:#21262d; --thead:#1b2129; --row:#21262d;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --panel:#161b22; --border:#30363d; --accent:#3b82f6; --accent-soft:#1c2a44;
+  --text:#e6edf3; --muted:#8b949e; --bull:#3fb950; --bull-bg:#12261e;
+  --bear:#f85149; --bear-bg:#2d1618; --amber:#d29922; --amber-bg:#2b2205;
+  --chip:#8b949e; --chip-bg:#21262d; --thead:#1b2129; --row:#21262d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 20px 96px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:44px 0 4px;letter-spacing:-.01em;scroll-margin-top:20px}
+h3{font-size:15px;margin:26px 0 8px;color:var(--muted);text-transform:uppercase;
+   letter-spacing:.08em;font-weight:600}
+.sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+.lede{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);
+  border-radius:8px;padding:16px 18px;margin:0 0 8px}
+.lede p{margin:0 0 10px} .lede p:last-child{margin:0}
+.fam-note{color:var(--muted);font-size:13.5px;margin:2px 0 12px;max-width:88ch}
+.scroll{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:1080px;font-size:13.2px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--row)}
+thead th{background:var(--thead);position:sticky;top:0;font-size:11px;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--muted);font-weight:600;white-space:nowrap;z-index:1}
+tbody tr:last-child td{border-bottom:none}
+td.m{width:16%;font-weight:600}
+td.m .yr{display:block;font-weight:400;color:var(--muted);font-size:11.5px;font-family:var(--mono)}
+td.i{width:22%} td.p{width:21%} td.c{width:21%} td.u{width:14%;color:var(--muted)}
+td.v{width:6%;text-align:center;white-space:nowrap}
+code{font-family:var(--mono);font-size:.9em;background:var(--chip-bg);padding:1px 5px;border-radius:4px}
+.b{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;
+   letter-spacing:.03em;white-space:nowrap}
+.b.yes{background:var(--bull-bg);color:var(--bull)}
+.b.no{background:var(--bear-bg);color:var(--bear)}
+.b.mid{background:var(--amber-bg);color:var(--amber)}
+.b.key{background:var(--accent-soft);color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 0;font-size:12.5px;color:var(--muted);
+  align-items:center}
+figure{margin:20px 0 8px;background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;padding:18px}
+figcaption{color:var(--muted);font-size:12.5px;margin-top:12px;line-height:1.55}
+svg{display:block;width:100%;height:auto}
+.hi{color:var(--accent);font-weight:600}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.toc a{font-size:12px;text-decoration:none;color:var(--chip);background:var(--chip-bg);
+  padding:4px 10px;border-radius:99px;border:1px solid transparent}
+.toc a:hover{border-color:var(--border);color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Options Model Atlas</h1>
+<p class="sub">Every pricing model worth knowing, what it assumes, what it buys you, and what it costs
+&middot; 2026-08-30</p>
+
+<div class="lede">
+<p><b>One idea organises the whole field.</b> Black&ndash;Scholes makes six assumptions about the world.
+Every model invented since is defined by <span class="hi">which assumption it breaks</span> and what it
+pays to break it. Read the atlas that way and forty models collapse into six arguments.</p>
+<p><b>And one caveat governs all of them.</b> Every model on this page takes volatility as an
+<i>input</i>. None forecasts it. A pricing model is a ruler and a risk calculator &mdash; it makes two
+different contracts comparable and tells you what you are exposed to. The P&amp;L is in the volatility
+forecast and the risk premium, never in the formula.</p>
+</div>
+
+<div class="toc">
+<a href="#map">The assumption map</a><a href="#f0">0 &middot; Before BS</a><a href="#f1">1 &middot; The benchmark</a>
+<a href="#f2">2 &middot; American</a><a href="#f3">3 &middot; Local vol</a><a href="#f4">4 &middot; Stochastic vol</a>
+<a href="#f5">5 &middot; Jumps</a><a href="#f6">6 &middot; Pure jump</a><a href="#f7">7 &middot; Rough vol</a>
+<a href="#f8">8 &middot; Hybrids</a><a href="#f9">9 &middot; Surface fits</a><a href="#f10">10 &middot; Model-free</a>
+<a href="#f11">11 &middot; Machine learning</a><a href="#smile">What each does to the smile</a>
+<a href="#pos">Cost vs payoff</a>
+</div>
+
+<div class="legend">
+<span class="b key">CORE</span> use it
+<span class="b yes">FIT</span> worth building for a daily batch on listed US equity options
+<span class="b mid">MAYBE</span> conditional
+<span class="b no">SKIP</span> needs data or dynamics that a daily vanilla workflow never touches
+</div>
+
+<h2 id="map">The assumption map</h2>
+<p class="fam-note">What Black&ndash;Scholes assumes, and which family exists because that assumption is false.</p>
+<figure>
+<svg viewBox="0 0 980 430" role="img" aria-label="Six Black-Scholes assumptions and the model families that relax each">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+  <rect x="8" y="8" width="200" height="414" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="108" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">BLACK&ndash;SCHOLES</text>
+  <text x="108" y="52" text-anchor="middle" font-size="11" fill="var(--muted)">assumes&hellip;</text>
+
+  <g font-size="12.5" fill="var(--text)">
+    <text x="24" y="86">1 &nbsp;Volatility is constant</text>
+    <text x="24" y="142">2 &nbsp;Prices never jump</text>
+    <text x="24" y="198">3 &nbsp;Returns are lognormal</text>
+    <text x="24" y="254">4 &nbsp;Exercise only at expiry</text>
+    <text x="24" y="310">5 &nbsp;Hedging is free &amp; continuous</text>
+    <text x="24" y="366">6 &nbsp;Rates &amp; dividends are simple</text>
+  </g>
+
+  <g stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ar)" fill="none" opacity=".7">
+    <path d="M212,82 H288"/><path d="M212,138 H288"/><path d="M212,194 H288"/>
+    <path d="M212,250 H288"/><path d="M212,306 H288"/><path d="M212,362 H288"/>
+  </g>
+
+  <g font-size="12">
+    <g>
+      <rect x="296" y="64" width="672" height="36" rx="6" fill="var(--panel)" stroke="var(--border)"/>
+      <text x="310" y="80" fill="var(--text)" font-weight="600">Local vol &middot; Heston &middot; SABR &middot; Bergomi &middot; GARCH &middot; Rough vol</text>
+      <text x="310" y="94" fill="var(--muted)" font-size="11">the smile exists because this is false &mdash; the largest family by far</text>
+    </g>
+    <g>
+      <rect x="296" y="120" width="672" height="36" rx="6" fill="var(--panel)" stroke="var(--border)"/>
+      <text x="310" y="136" fill="var(--text)" font-weight="600">Merton &middot; Kou &middot; Bates &middot; SVCJ &middot; scheduled-date jump</text>
+      <text x="310" y="150" fill="var(--muted)" font-size="11">the only way to make a 1-week smile as steep as the market's</text>
+    </g>
+    <g>
+      <rect x="296" y="176" width="672" height="36" rx="6" fill="var(--panel)" stroke="var(--border)"/>
+      <text x="310" y="192" fill="var(--text)" font-weight="600">Bachelier &middot; Variance Gamma &middot; NIG &middot; CGMY &middot; Meixner</text>
+      <text x="310" y="206" fill="var(--muted)" font-size="11">fat tails, or (Bachelier) prices that are allowed to go negative</text>
+    </g>
+    <g>
+      <rect x="296" y="232" width="672" height="36" rx="6" fill="var(--panel)" stroke="var(--border)"/>
+      <text x="310" y="248" fill="var(--text)" font-weight="600">Binomial &middot; trinomial &middot; PDE &middot; Barone-Adesi&ndash;Whaley &middot; Bjerksund&ndash;Stensland &middot; LSMC</text>
+      <text x="310" y="262" fill="var(--muted)" font-size="11">every US single-stock option you trade is American &mdash; this row is not optional</text>
+    </g>
+    <g>
+      <rect x="296" y="288" width="672" height="36" rx="6" fill="var(--panel)" stroke="var(--border)"/>
+      <text x="310" y="304" fill="var(--text)" font-weight="600">Leland transaction costs &middot; utility indifference pricing &middot; deep hedging</text>
+      <text x="310" y="318" fill="var(--muted)" font-size="11">the assumption a retail trader breaks hardest, and the least modelled</text>
+    </g>
+    <g>
+      <rect x="296" y="344" width="672" height="36" rx="6" fill="var(--panel)" stroke="var(--border)"/>
+      <text x="310" y="360" fill="var(--text)" font-weight="600">Black-76 &middot; Merton-q &middot; Garman&ndash;Kohlhagen &middot; discrete dividends &middot; stochastic rates</text>
+      <text x="310" y="374" fill="var(--muted)" font-size="11">mostly bookkeeping &mdash; but discrete dividends drive early exercise</text>
+    </g>
+  </g>
+  <text x="296" y="404" font-size="11.5" fill="var(--muted)">Assumption 5 is the one nobody can sell you a model for. It is where your spread gate lives.</text>
+</svg>
+<figcaption>Six assumptions, six families. Notice that the models everyone <i>talks</i> about (Heston, rough vol)
+break assumption 1, while the one that actually governs your instruments is assumption 4.</figcaption>
+</figure>
+
+<h2 id="f0">0 &middot; Before Black&ndash;Scholes</h2>
+<p class="fam-note">Worth knowing because one of them came back from the dead in 2020.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Bachelier<span class="yr">1900</span></td>
+<td class="i">The price itself is a random walk with <b>normal</b> (not lognormal) increments.</td>
+<td class="p">Simplest possible closed form. Handles <b>negative prices</b>, which lognormal mathematically cannot. Near-exact for short-dated at-the-money.</td>
+<td class="c">Permits negative equity prices; wrong over long horizons; produces no smile.</td>
+<td class="u">Negative-rate markets, spread options. <b>CME converted WTI options to Bachelier within days when oil hit &minus;$37 in April 2020.</b></td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Sprenkle / Boness / Samuelson<span class="yr">1960s</span></td>
+<td class="i">Lognormal prices, but you must supply the expected return and a risk adjustment.</td>
+<td class="p">Got the lognormal shape right a decade early.</td>
+<td class="c">Needs the stock's drift <i>and</i> the investor's risk aversion &mdash; neither observable. This is exactly the problem BS dissolved.</td>
+<td class="u">Historical interest.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f1">1 &middot; The risk-neutral benchmark</h2>
+<p class="fam-note">The breakthrough was not the formula. It was proving that a continuously hedged option
+does not depend on the stock's expected return &mdash; the drift cancels, so two people who disagree
+completely about direction must still agree on the option's price.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Black&ndash;Scholes&ndash;Merton<span class="yr">1973</span></td>
+<td class="i">Continuous delta-hedging makes the drift irrelevant; price = discounted expectation under the risk-neutral measure.</td>
+<td class="p">Closed form and instant. <b>Invertible</b> &mdash; you can go price&rarr;IV and back, which is what makes contracts comparable at all. Analytic greeks. It is the <b>quoting language of the entire market</b>: "I bought 24 vol" means the BS input, not a belief in BS.</td>
+<td class="c">Every assumption is false. One volatility cannot fit a smile, so a single BS number applied across strikes is internally inconsistent. Formally wrong for American options.</td>
+<td class="u">Universally, as the unit converter &mdash; quoting, comparison, greeks, risk aggregation.</td>
+<td class="v"><span class="b key">CORE</span></td></tr>
+<tr><td class="m">Black-76<span class="yr">1976</span></td>
+<td class="i">Same maths written on a forward or futures price instead of spot.</td>
+<td class="p">Removes any carry assumption; the forward already contains it.</td>
+<td class="c">Inherits all other BS assumptions.</td>
+<td class="u">Commodity options; caps, floors and swaptions.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Merton continuous dividend<span class="yr">1973</span></td>
+<td class="i">Adds a continuous dividend yield <code>q</code>.</td>
+<td class="p">One-line change; correct for broad indices and ETFs.</td>
+<td class="c">Real single stocks pay <b>discrete</b> dividends on known dates &mdash; and the discreteness is precisely what creates early-exercise value on calls.</td>
+<td class="u">Index options.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+<tr><td class="m">Garman&ndash;Kohlhagen<span class="yr">1983</span></td>
+<td class="i">FX options: the foreign interest rate plays the role of a dividend yield.</td>
+<td class="p">The FX vanilla standard.</td>
+<td class="c">FX-specific.</td>
+<td class="u">FX desks.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f2">2 &middot; American exercise and discrete dividends</h2>
+<p class="fam-note">The family that actually governs your instruments, and the one least discussed.
+Every US single-stock option is American &mdash; exercisable any day. Early exercise carries real value
+on calls just before a dividend and on deep in-the-money puts. Pricing them with a European formula is
+a bias, not a rounding error.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Cox&ndash;Ross&ndash;Rubinstein binomial<span class="yr">1979</span></td>
+<td class="i">Chop time into steps; the stock goes up or down at each node; work backwards, checking at every node whether exercising now beats holding.</td>
+<td class="p">Handles American exercise <b>and</b> discrete dividends naturally. Intuitive enough to audit by hand. Effectively what IBKR uses for its own equity model greeks.</td>
+<td class="c">Slow convergence &mdash; hundreds to thousands of steps for stable greeks &mdash; and the price oscillates as steps increase, so greeks are noisy unless computed off the tree's own nodes.</td>
+<td class="u">The reference method for listed American equity options.</td>
+<td class="v"><span class="b yes">FIT</span></td></tr>
+<tr><td class="m">Leisen&ndash;Reimer / Jarrow&ndash;Rudd / Tian<span class="yr">1990s</span></td>
+<td class="i">The same tree with cleverer node placement so the strike sits centred between nodes.</td>
+<td class="p">Leisen&ndash;Reimer converges dramatically faster and monotonically &mdash; smooth greeks at ~50 steps where CRR needs thousands.</td>
+<td class="c">Still one volatility per tree.</td>
+<td class="u">Production trees.</td>
+<td class="v"><span class="b yes">FIT</span></td></tr>
+<tr><td class="m">Trinomial tree<span class="yr">Boyle 1986</span></td>
+<td class="i">Three branches per node instead of two.</td>
+<td class="p">Better convergence; nodes can be aligned to barrier levels.</td>
+<td class="c">More memory and bookkeeping for little gain on vanillas.</td>
+<td class="u">Barrier options.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Finite-difference PDE<span class="yr">Brennan&ndash;Schwartz 1977</span></td>
+<td class="i">Solve the pricing partial differential equation on a grid (Crank&ndash;Nicolson and friends).</td>
+<td class="p">The industrial method. Handles American exercise, barriers and local volatility in one framework. Greeks fall out of the grid.</td>
+<td class="c">Needs care with stability and boundary conditions; more machinery than a daily batch justifies.</td>
+<td class="u">Bank production for vanillas and simple exotics.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Barone-Adesi&ndash;Whaley<span class="yr">1987</span></td>
+<td class="i">Closed-form quadratic approximation of the early-exercise premium added to a European price.</td>
+<td class="p">Roughly 100&times; faster than a tree.</td>
+<td class="c">Accuracy degrades deep in-the-money, at long maturities and with large dividends.</td>
+<td class="u">Fast American pricing; now largely superseded.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+<tr><td class="m"><b>Bjerksund&ndash;Stensland</b><span class="yr">1993 / 2002</span></td>
+<td class="i">Closed-form approximation using a flat exercise boundary (the 2002 version uses two).</td>
+<td class="p">Fast, invertible for IV, accurate to cents across normal equity parameters, and roughly a hundred lines of code. Gives you honest deltas on American options without a grid.</td>
+<td class="c">Still an approximation; weakest very deep in-the-money.</td>
+<td class="u">High-throughput American pricing.</td>
+<td class="v"><span class="b key">CORE</span></td></tr>
+<tr><td class="m">Longstaff&ndash;Schwartz LSMC<span class="yr">2001</span></td>
+<td class="i">Monte Carlo forward, then regress to estimate the continuation value and decide exercise backwards.</td>
+<td class="p">The only practical route to American/Bermudan payoffs with <b>many</b> state variables, where trees explode combinatorially.</td>
+<td class="c">Slow; sensitive to the choice of regression basis; carries a known low bias in the exercise policy.</td>
+<td class="u">Bermudan swaptions, multi-asset callables.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f3">3 &middot; Deterministic (local) volatility</h2>
+<p class="fam-note">Volatility still isn't random &mdash; it is just allowed to depend on where the stock is
+and what time it is. This is enough to fit today's surface perfectly, and not enough to describe how the
+surface moves tomorrow.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Dupire local volatility<span class="yr">1994</span></td>
+<td class="i">There exists a unique &sigma;(S,t) that reproduces <b>every</b> quoted option price exactly, and Dupire's formula reverse-engineers it from the surface.</td>
+<td class="p">Fits today's surface exactly by construction. Arbitrage-free if the input surface is. The universal first layer for exotics.</td>
+<td class="c">Needs a <b>dense, clean, arbitrage-free</b> surface &mdash; the formula involves derivatives of prices, so noise is amplified violently. Its forward dynamics are known to be wrong: it predicts the smile flattens as spot moves, while real smiles are far stickier.</td>
+<td class="u">Exotics, barrier pricing, the base layer under SLV.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Derman&ndash;Kani / Rubinstein implied trees<span class="yr">1994</span></td>
+<td class="i">The same idea built as a recombining tree calibrated to market prices.</td>
+<td class="p">Intuitive; handles American exercise directly.</td>
+<td class="c">Numerically fragile &mdash; noisy inputs produce negative transition probabilities.</td>
+<td class="u">Teaching; historical.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Practitioner / ad-hoc BS<span class="yr">Dumas&ndash;Fleming&ndash;Whaley 1998</span></td>
+<td class="i">Regress implied vol on strike and maturity with a low-order polynomial, then feed it back into BS.</td>
+<td class="p">Trivial to implement, and <b>notoriously hard to beat out-of-sample</b> &mdash; the paper that named it found it matched far more sophisticated models on hedging performance.</td>
+<td class="c">Theoretically incoherent (different vols in the same formula); can admit arbitrage.</td>
+<td class="u">Benchmarking; quick internal surfaces.</td>
+<td class="v"><span class="b yes">FIT</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f4">4 &middot; Stochastic volatility</h2>
+<p class="fam-note">Volatility gets its own random process. The correlation between that process and the
+stock is what <i>generates</i> skew instead of assuming it &mdash; which is the intellectual step that
+matters here.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Hull&ndash;White<span class="yr">1987</span></td>
+<td class="i">Volatility is random but uncorrelated with the stock.</td>
+<td class="p">First clean statement; produces fat tails.</td>
+<td class="c">Zero correlation forces a <b>symmetric</b> smile. Equity smiles are strongly asymmetric, so it cannot fit them at all.</td>
+<td class="u">Historical.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Stein&ndash;Stein<span class="yr">1991</span></td>
+<td class="i">Volatility follows an Ornstein&ndash;Uhlenbeck (mean-reverting) process.</td>
+<td class="p">Analytically tractable.</td>
+<td class="c">Volatility can go negative; still no skew without correlation.</td>
+<td class="u">Historical.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m"><b>Heston</b><span class="yr">1993</span></td>
+<td class="i">Variance follows a mean-reverting square-root (CIR) process correlated with the stock; the negative correlation produces the equity skew endogenously.</td>
+<td class="p">Semi-closed-form via its characteristic function, so calibration is feasible. Economically sensible: mean reversion and vol-of-vol are both real. Good behaviour across the term structure.</td>
+<td class="c">Five parameters and a genuinely multi-modal calibration &mdash; two very different parameter sets fit today equally well and disagree tomorrow. <b>Structurally cannot fit short-dated skew</b>: no continuous diffusion can make a one-week smile as steep as the market's, because a diffusion cannot generate enough tail in five days.</td>
+<td class="u">The reference stochastic-vol model; vanilla surface fitting; the backbone of SLV.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m"><b>SABR</b><span class="yr">Hagan et al. 2002</span></td>
+<td class="i">The forward and its volatility both diffuse. Four parameters: level &alpha;, backbone &beta;, correlation/skew &rho;, vol-of-vol &nu;.</td>
+<td class="p">A closed-form asymptotic formula for implied vol makes it instantaneous. Parameters map onto things traders already say. <b>The market standard smile interpolator</b>, near-universal in rates.</td>
+<td class="c">Fits one expiry at a time &mdash; it is not a term-structure model. Hagan's expansion can produce negative densities (i.e. arbitrage) at low strikes and long maturities.</td>
+<td class="u">Rates smiles everywhere; single-expiry equity fits.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+<tr><td class="m">Bergomi / forward-variance<span class="yr">2005&ndash;</span></td>
+<td class="i">Model the entire forward variance <b>curve</b> as the state variable, rather than instantaneous variance.</td>
+<td class="p">Direct control over the term structure of vol-of-vol &mdash; the "second generation" of stochastic vol.</td>
+<td class="c">Many parameters; heavy machinery.</td>
+<td class="u">Vol-of-vol books, VIX derivatives, cliquets.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">GARCH option pricing<span class="yr">Duan 1995; Heston&ndash;Nandi 2000</span></td>
+<td class="i">A discrete-time GARCH volatility process carried over to a risk-neutral measure.</td>
+<td class="p"><b>The one family that connects directly to a volatility forecast you can estimate from returns</b> &mdash; the same GARCH you would fit econometrically becomes the pricing model. Heston&ndash;Nandi has a closed form.</td>
+<td class="c">Discrete time sits awkwardly with market conventions; little desk adoption, so no shared language.</td>
+<td class="u">Academic work linking forecasting and pricing.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f5">5 &middot; Jump-diffusion</h2>
+<p class="fam-note">Add discontinuities. This is the only honest way to explain why one-week smiles are as
+steep as they are &mdash; and it contains the single most useful idea on this page for a single-name trader.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Merton jump-diffusion<span class="yr">1976</span></td>
+<td class="i">Ordinary diffusion plus Poisson-timed lognormal jumps.</td>
+<td class="p">Closed form &mdash; the price is a Poisson-weighted sum of Black&ndash;Scholes prices. Explains fat tails and steep short-dated skew.</td>
+<td class="c">Jump frequency and jump size are only weakly separately identifiable from prices. Jump risk cannot be hedged away, so the model does not produce a <i>unique</i> price the way BS does.</td>
+<td class="u">Gap risk, credit-equity links.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+<tr><td class="m">Kou double-exponential<span class="yr">2002</span></td>
+<td class="i">Jumps drawn from an asymmetric double-exponential distribution.</td>
+<td class="p">Uniquely tractable for <b>first-passage</b> problems, so barriers and lookbacks stay analytic.</td>
+<td class="c">Same identification problem.</td>
+<td class="u">Barrier options with gap risk.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Bates / SVJ<span class="yr">1996</span></td>
+<td class="i">Heston plus Merton jumps.</td>
+<td class="p">Fits <b>both</b> ends: jumps handle the steep short-dated skew, stochastic vol handles the term structure. The classic "complete" vanilla model.</td>
+<td class="c">Eight parameters. Calibration is a project, not a feature.</td>
+<td class="u">The standard research benchmark for index vanillas.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m"><b>Scheduled-date jump</b><span class="yr">practitioner standard</span></td>
+<td class="i">A jump on a <b>known</b> calendar date &mdash; earnings. Variance is additive, so the event adds a fixed lump to every expiry containing it and nothing to expiries that don't.</td>
+<td class="p"><b>The identification problem vanishes</b> because the date is known: two expiries straddling the event pin the jump size exactly, and the model collapses to arithmetic on two implied vols. Separates the event premium from the ongoing premium &mdash; which are different trades with different risk.</td>
+<td class="c">Needs expiries either side of the event, or a known event count per expiry. Assumes the event is the only jump.</td>
+<td class="u"><b>Every single-name equity vol desk does this.</b> It is how earnings straddles are quoted.</td>
+<td class="v"><span class="b key">CORE</span></td></tr>
+<tr><td class="m">SVCJ<span class="yr">Duffie&ndash;Pan&ndash;Singleton 2000</span></td>
+<td class="i">Jumps in the volatility process as well as in price.</td>
+<td class="p">Captures volatility spikes, which price jumps alone miss.</td>
+<td class="c">Ten-plus parameters.</td>
+<td class="u">Research.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f6">6 &middot; Pure-jump and L&eacute;vy models</h2>
+<p class="fam-note">Drop the diffusion entirely. All movement is jumps, of many sizes, arriving infinitely
+often. Elegant, statistically excellent on statics, and largely irrelevant to a directional trader.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Variance Gamma<span class="yr">Madan&ndash;Seneta 1990; MCC 1998</span></td>
+<td class="i">Brownian motion evaluated on a <b>random clock</b> driven by a gamma process &mdash; time itself runs fast on busy days.</td>
+<td class="p">Fat tails and skew from three parameters. Closed-form characteristic function. The "business time" story is genuinely appealing.</td>
+<td class="c">No vol-of-vol dynamics &mdash; the model has no notion of volatility itself changing regime.</td>
+<td class="u">Research; some FX and equity fitting.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Normal Inverse Gaussian<span class="yr">Barndorff-Nielsen 1997</span></td>
+<td class="i">Brownian motion time-changed by an inverse Gaussian process.</td>
+<td class="p">Flexible tails, analytically convenient, closed under convolution.</td>
+<td class="c">Same lack of dynamics.</td>
+<td class="u">Research.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">CGMY / KoBoL<span class="yr">Carr&ndash;Geman&ndash;Madan&ndash;Yor 2002</span></td>
+<td class="i">Generalises VG with separate control of tail decay on each side and of overall jump activity.</td>
+<td class="p">Perhaps the most flexible static tail description available in four parameters.</td>
+<td class="c">Still purely static; no term-structure dynamics.</td>
+<td class="u">Research.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f7">7 &middot; Rough volatility</h2>
+<p class="fam-note">The current frontier, and a genuinely surprising empirical result: measured volatility is
+far more jagged than any standard random walk allows.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Rough Bergomi<span class="yr">Bayer&ndash;Friz&ndash;Gatheral 2016</span></td>
+<td class="i">Log-volatility is a fractional Brownian motion with Hurst exponent H&nbsp;&asymp;&nbsp;0.1 &mdash; far rougher than the H&nbsp;=&nbsp;0.5 of a standard random walk.</td>
+<td class="p">Reproduces the empirical <b>term structure of at-the-money skew</b> (decaying roughly as T<tt>^</tt>&minus;0.4) that classical stochastic vol systematically gets wrong. The roughness finding replicates across essentially every asset ever tested.</td>
+<td class="c">No closed form &mdash; needs Monte Carlo or a trained neural approximator. Calibration is a research programme.</td>
+<td class="u">Frontier research; production at several banks.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Rough Heston<span class="yr">El Euch&ndash;Rosenbaum 2018</span></td>
+<td class="i">A rough version of Heston whose characteristic function solves a <b>fractional</b> Riccati equation.</td>
+<td class="p">Makes rough volatility semi-analytic, and links to the microstructure of order flow.</td>
+<td class="c">Still computationally heavy.</td>
+<td class="u">Frontier.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Quadratic rough Heston<span class="yr">2020</span></td>
+<td class="i">Adds a quadratic dependence on a rough factor.</td>
+<td class="p">Fits <b>SPX and VIX smiles jointly</b> &mdash; a problem that defeated the field for a decade.</td>
+<td class="c">Very heavy; niche.</td>
+<td class="u">Index vol arbitrage research.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f8">8 &middot; Hybrid production models</h2>
+<p class="fam-note">What banks actually run when money is at stake. Nothing here is a single idea &mdash;
+they are engineering compromises that get the statics and the dynamics simultaneously.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m"><b>Stochastic-local volatility (SLV)</b><span class="yr">Ren&ndash;Madan&ndash;Qian 2007; Guyon&ndash;Henry-Labord&egrave;re</span></td>
+<td class="i">A local-volatility correction layered on top of a stochastic-vol backbone, calibrated so the combination reproduces the surface exactly.</td>
+<td class="p">Fits today's surface <b>exactly</b> like local vol, while keeping believable forward dynamics like stochastic vol. The genuine best of both.</td>
+<td class="c">Calibration is a fixed-point or particle problem &mdash; serious infrastructure.</td>
+<td class="u"><b>The production workhorse for exotics</b>: barriers, autocallables, cliquets. If you ask a bank quant "what do you run", this is usually the honest answer.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">LSV with jumps<span class="yr">&mdash;</span></td>
+<td class="i">SLV plus a jump component.</td>
+<td class="p">The most complete vanilla-consistent framework in production use.</td>
+<td class="c">The most expensive to calibrate and maintain.</td>
+<td class="u">Top-tier exotics books.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Stochastic rates + stochastic vol<span class="yr">e.g. Heston&ndash;Hull&ndash;White</span></td>
+<td class="i">Let interest rates be random too.</td>
+<td class="p">Matters materially for <b>long-dated</b> options, where rate uncertainty is a real share of value.</td>
+<td class="c">An extra dimension for something negligible under two years.</td>
+<td class="u">Long-dated equity, hybrids, insurance guarantees.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f9">9 &middot; Surface parameterizations</h2>
+<p class="fam-note">Not models of the stock at all &mdash; descriptions of the implied vol surface itself.
+This is the unglamorous layer that most desks actually depend on day to day, and the layer most
+relevant to sparse data.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m"><b>SVI</b><span class="yr">Gatheral 2004</span></td>
+<td class="i">A five-parameter formula for total implied variance across strikes, one slice per expiry, whose shape was reverse-engineered from what Heston's asymptotics imply.</td>
+<td class="p">Robust on sparse strikes, fast, and there are <b>published conditions guaranteeing no butterfly arbitrage</b> &mdash; the fitted curve cannot imply a negative probability.</td>
+<td class="c">Descriptive only: it tells you today's smile, never how it moves. Five parameters want roughly eight or more strikes to be stable.</td>
+<td class="u"><b>How most equity desks store and interpolate their surface.</b></td>
+<td class="v"><span class="b yes">FIT</span></td></tr>
+<tr><td class="m">SSVI / eSSVI<span class="yr">Gatheral&ndash;Jacquier 2014</span></td>
+<td class="i">Ties the slices together with a shared shape function so the whole surface is jointly constrained.</td>
+<td class="p">Guarantees <b>calendar and butterfly</b> arbitrage-freedom across the entire surface, not just per slice.</td>
+<td class="c">Less flexible on any individual expiry.</td>
+<td class="u">Production surfaces, risk systems.</td>
+<td class="v"><span class="b yes">FIT</span></td></tr>
+<tr><td class="m">Vanna&ndash;Volga<span class="yr">FX convention</span></td>
+<td class="i">Correct a BS price using just three market points: at-the-money, the 25-delta risk reversal and the 25-delta butterfly.</td>
+<td class="p">Almost free to compute; matches how FX is actually quoted.</td>
+<td class="c">A heuristic with no dynamic justification; tied to FX conventions.</td>
+<td class="u">FX options desks.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Arbitrage-free smoothing<span class="yr">Fengler 2009</span></td>
+<td class="i">Fit a constrained cubic spline directly to the price surface with no-arbitrage as hard constraints.</td>
+<td class="p">No parametric form imposed, yet guaranteed arbitrage-free &mdash; ideal for cleaning raw data.</td>
+<td class="c">Needs reasonable strike density to behave.</td>
+<td class="u">Data cleaning before anything else runs.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+<tr><td class="m"><b>Quadratic in log-moneyness</b><span class="yr">the pragmatic floor</span></td>
+<td class="i">Three parameters only: level, slope (skew) and curvature (smile), fitted to ln(K/F).</td>
+<td class="p"><b>Stable on five to fifteen strikes</b>, which is what a sampled chain actually gives you. Parameters are directly interpretable as ATM vol, skew and convexity.</td>
+<td class="c">Cannot capture true wing behaviour; extrapolates badly beyond the fitted strikes, so it must refuse to.</td>
+<td class="u">Sparse-data smile fitting.</td>
+<td class="v"><span class="b key">CORE</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f10">10 &middot; Model-free approaches</h2>
+<p class="fam-note">The most underrated section. These extract what the market believes without assuming
+any process at all &mdash; and one of them is the conceptual target that everything else here is a
+detour towards.</p>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m"><b>Breeden&ndash;Litzenberger</b><span class="yr">1978</span></td>
+<td class="i">The <b>second derivative</b> of the call price with respect to strike <i>is</i> the risk-neutral probability density. No process, no parameters &mdash; just calculus on observed prices.</td>
+<td class="p">Completely model-free. Recovers the market's entire implied distribution, not a single number. It is the cleanest possible statement of "what does the market think will happen".</td>
+<td class="c">Needs a dense strike grid, and taking a second derivative amplifies quote noise brutally &mdash; in practice it must be run on a smoothed (SVI-fitted) surface, which reintroduces a model through the back door.</td>
+<td class="u">Implied distribution extraction; central banks publish these for policy analysis.</td>
+<td class="v"><span class="b key">CORE</span></td></tr>
+<tr><td class="m">Variance-swap replication<span class="yr">Carr&ndash;Madan 1998; Demeterfi et al. 1999</span></td>
+<td class="i">A strip of options weighted by 1/K&sup2; replicates realized variance exactly, with no model at all.</td>
+<td class="p">Model-free fair variance. <b>This is literally how VIX is computed.</b></td>
+<td class="c">Needs the full strike strip; biased in the presence of jumps.</td>
+<td class="u">VIX, variance swaps, the entire variance risk premium literature.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+<tr><td class="m"><b>Empirical forward distribution</b><span class="yr">&mdash;</span></td>
+<td class="i">Skip the process entirely. Measure what this stock has actually done over the next N days in matched conditions.</td>
+<td class="p">No distributional assumption to be wrong about. Answers the trading question directly rather than a pricing question adjacent to it.</td>
+<td class="c">Needs long history; non-stationary as regimes change; cannot extrapolate to conditions the sample never contained.</td>
+<td class="u">Systematic research; the entire basis of measured-edge work.</td>
+<td class="v"><span class="b key">CORE</span></td></tr>
+<tr><td class="m">Maximum-entropy density<span class="yr">&mdash;</span></td>
+<td class="i">Choose the least-committal probability density consistent with the handful of prices you can observe.</td>
+<td class="p">Degrades gracefully with <b>few strikes</b> &mdash; it assumes nothing beyond what the data forces.</td>
+<td class="c">The choice of prior quietly does a lot of work.</td>
+<td class="u">Research on illiquid or sparse chains.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+</tbody></table></div>
+
+<h2 id="f11">11 &middot; Machine learning and no-model approaches</h2>
+<div class="scroll"><table>
+<thead><tr><th class="m">Model</th><th class="i">Core idea</th><th class="p">Pros</th><th class="c">Cons</th><th class="u">Used for</th><th class="v">You</th></tr></thead>
+<tbody>
+<tr><td class="m">Neural pricers / differential ML<span class="yr">Huge&ndash;Savine 2020</span></td>
+<td class="i">Train a network to approximate a slow pricer, using the pricer's own <b>pathwise derivatives</b> as extra training labels.</td>
+<td class="p">Thousand-fold speedups for calibration and risk; greeks come out for free and are far more accurate than training on prices alone.</td>
+<td class="c">It approximates an existing model and inherits every error in it. Solves a <b>speed</b> problem.</td>
+<td class="u">Bank-scale calibration, XVA, real-time risk.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m"><b>Deep hedging</b><span class="yr">Buehler et al. 2019</span></td>
+<td class="i">Do not price at all. Learn the <b>hedging policy</b> directly, under real transaction costs, discrete rebalancing and position limits; the price is whatever that policy costs.</td>
+<td class="p">Prices what you can actually replicate rather than an idealised frictionless claim. Handles frictions natively instead of bolting them on. Philosophically it is the honest answer to Black&ndash;Scholes assumption 5.</td>
+<td class="c">Data-hungry, opaque, and needs a realistic market simulator &mdash; which is itself a model.</td>
+<td class="u">Frontier work at several banks.</td>
+<td class="v"><span class="b no">SKIP</span></td></tr>
+<tr><td class="m">Gaussian-process surface fitting<span class="yr">&mdash;</span></td>
+<td class="i">Non-parametric surface fit that returns an <b>uncertainty band</b> alongside the fit.</td>
+<td class="p">The error bar is the point: on a sparse chain it tells you where the fitted smile is guessing rather than measuring.</td>
+<td class="c">Sensitive to kernel and hyperparameter choice; no arbitrage guarantee.</td>
+<td class="u">Research on noisy surfaces.</td>
+<td class="v"><span class="b mid">MAYBE</span></td></tr>
+</tbody></table></div>
+
+<h2 id="smile">What each family does to the smile</h2>
+<p class="fam-note">The clearest way to see the difference. Each panel plots implied volatility (vertical)
+against strike (horizontal), with the market's actual quotes as dots.</p>
+<figure>
+<svg viewBox="0 0 960 250" role="img" aria-label="Four panels comparing how model families fit the implied volatility smile">
+  <g font-size="11" fill="var(--muted)">
+  <!-- panel 1 BS -->
+  <g transform="translate(20,20)">
+    <rect width="200" height="150" rx="6" fill="none" stroke="var(--border)"/>
+    <line x1="20" y1="130" x2="185" y2="130" stroke="var(--border)"/>
+    <line x1="20" y1="18" x2="20" y2="130" stroke="var(--border)"/>
+    <line x1="26" y1="80" x2="182" y2="80" stroke="var(--bear)" stroke-width="2.5"/>
+    <g fill="var(--text)">
+      <circle cx="34" cy="46" r="3"/><circle cx="66" cy="66" r="3"/><circle cx="100" cy="82" r="3"/>
+      <circle cx="140" cy="68" r="3"/><circle cx="172" cy="50" r="3"/>
+    </g>
+    <text x="100" y="148" text-anchor="middle" font-weight="600" fill="var(--text)">Black&ndash;Scholes</text>
+  </g>
+  <text x="120" y="196" text-anchor="middle">One flat vol. Misses every</text>
+  <text x="120" y="210" text-anchor="middle">strike but the middle.</text>
+
+  <!-- panel 2 local vol / SVI -->
+  <g transform="translate(260,20)">
+    <rect width="200" height="150" rx="6" fill="none" stroke="var(--border)"/>
+    <line x1="20" y1="130" x2="185" y2="130" stroke="var(--border)"/>
+    <line x1="20" y1="18" x2="20" y2="130" stroke="var(--border)"/>
+    <path d="M26,44 Q100,96 182,48" fill="none" stroke="var(--bull)" stroke-width="2.5"/>
+    <g fill="var(--text)">
+      <circle cx="34" cy="46" r="3"/><circle cx="66" cy="66" r="3"/><circle cx="100" cy="82" r="3"/>
+      <circle cx="140" cy="68" r="3"/><circle cx="172" cy="50" r="3"/>
+    </g>
+    <text x="100" y="148" text-anchor="middle" font-weight="600" fill="var(--text)">SVI / local vol</text>
+  </g>
+  <text x="360" y="196" text-anchor="middle">Fits today exactly &mdash; by</text>
+  <text x="360" y="210" text-anchor="middle">construction. Says nothing</text>
+  <text x="360" y="224" text-anchor="middle">about tomorrow.</text>
+
+  <!-- panel 3 stochastic vol -->
+  <g transform="translate(500,20)">
+    <rect width="200" height="150" rx="6" fill="none" stroke="var(--border)"/>
+    <line x1="20" y1="130" x2="185" y2="130" stroke="var(--border)"/>
+    <line x1="20" y1="18" x2="20" y2="130" stroke="var(--border)"/>
+    <path d="M26,56 Q100,94 182,58" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+    <g fill="var(--text)">
+      <circle cx="34" cy="46" r="3"/><circle cx="66" cy="66" r="3"/><circle cx="100" cy="82" r="3"/>
+      <circle cx="140" cy="68" r="3"/><circle cx="172" cy="50" r="3"/>
+    </g>
+    <text x="100" y="148" text-anchor="middle" font-weight="600" fill="var(--text)">Heston / SABR</text>
+  </g>
+  <text x="600" y="196" text-anchor="middle">Generates a smile from</text>
+  <text x="600" y="210" text-anchor="middle">economics &mdash; but too flat</text>
+  <text x="600" y="224" text-anchor="middle">at short dates.</text>
+
+  <!-- panel 4 jumps -->
+  <g transform="translate(740,20)">
+    <rect width="200" height="150" rx="6" fill="none" stroke="var(--border)"/>
+    <line x1="20" y1="130" x2="185" y2="130" stroke="var(--border)"/>
+    <line x1="20" y1="18" x2="20" y2="130" stroke="var(--border)"/>
+    <path d="M26,36 Q100,100 182,40" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    <g fill="var(--text)">
+      <circle cx="34" cy="38" r="3"/><circle cx="66" cy="62" r="3"/><circle cx="100" cy="96" r="3"/>
+      <circle cx="140" cy="64" r="3"/><circle cx="172" cy="42" r="3"/>
+    </g>
+    <text x="100" y="148" text-anchor="middle" font-weight="600" fill="var(--text)">Jump-diffusion</text>
+  </g>
+  <text x="840" y="196" text-anchor="middle">The only family that makes</text>
+  <text x="840" y="210" text-anchor="middle">a one-week smile steep</text>
+  <text x="840" y="224" text-anchor="middle">enough to match reality.</text>
+  </g>
+</svg>
+<figcaption>Panels 2 and 3 are often confused. SVI <i>describes</i> the smile; Heston <i>explains</i> it.
+A description that fits is more useful than an explanation that doesn't &mdash; which is why desks store
+surfaces in SVI and keep Heston for the dynamics.</figcaption>
+</figure>
+
+<h2 id="pos">Cost versus payoff</h2>
+<p class="fam-note">Horizontal: data density and calibration burden. Vertical: how much a model changes an
+actual decision for someone trading listed vanillas on a daily batch, holding weeks to months.</p>
+<figure>
+<svg viewBox="0 0 960 400" role="img" aria-label="Scatter of model families by calibration burden against decision value">
+  <rect x="70" y="24" width="300" height="250" fill="var(--bull-bg)" opacity=".5" rx="6"/>
+  <text x="80" y="44" font-size="11.5" font-weight="700" fill="var(--bull)">FEASIBLE AND WORTH IT</text>
+  <line x1="70" y1="330" x2="920" y2="330" stroke="var(--border)" stroke-width="1.5"/>
+  <line x1="70" y1="24" x2="70" y2="330" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="495" y="360" text-anchor="middle" font-size="12" fill="var(--muted)">data density + calibration burden &rarr;</text>
+  <text x="24" y="180" font-size="12" fill="var(--muted)" transform="rotate(-90 24 180)" text-anchor="middle">decision value &rarr;</text>
+
+  <g font-size="11.5">
+    <g fill="var(--bull)">
+      <circle cx="112" cy="70" r="7"/><text x="126" y="74" fill="var(--text)" font-weight="600">Scheduled-date jump (earnings)</text>
+      <circle cx="98" cy="112" r="7"/><text x="112" y="116" fill="var(--text)" font-weight="600">Empirical forward distribution</text>
+      <circle cx="160" cy="150" r="7"/><text x="174" y="154" fill="var(--text)" font-weight="600">Bjerksund&ndash;Stensland (American)</text>
+      <circle cx="196" cy="196" r="7"/><text x="210" y="200" fill="var(--text)" font-weight="600">Quadratic smile fit</text>
+      <circle cx="86" cy="238" r="7"/><text x="100" y="242" fill="var(--text)" font-weight="600">Black&ndash;Scholes as unit converter</text>
+    </g>
+    <g fill="var(--amber)">
+      <circle cx="330" cy="120" r="7"/><text x="344" y="124" fill="var(--text)">SVI / SSVI surface</text>
+      <circle cx="392" cy="186" r="7"/><text x="406" y="190" fill="var(--text)">Breeden&ndash;Litzenberger density</text>
+      <circle cx="356" cy="248" r="7"/><text x="370" y="252" fill="var(--text)">SABR</text>
+      <circle cx="300" cy="286" r="7"/><text x="314" y="290" fill="var(--text)">Binomial / Leisen&ndash;Reimer</text>
+    </g>
+    <g fill="var(--bear)">
+      <circle cx="606" cy="240" r="7"/><text x="620" y="244" fill="var(--text)">Heston</text>
+      <circle cx="662" cy="278" r="7"/><text x="676" y="282" fill="var(--text)">Local volatility (Dupire)</text>
+      <circle cx="700" cy="212" r="7"/><text x="714" y="216" fill="var(--text)">Bates / SVJ</text>
+      <circle cx="760" cy="296" r="7"/><text x="774" y="300" fill="var(--text)">Variance Gamma / CGMY</text>
+      <circle cx="836" cy="252" r="7"/><text x="850" y="256" fill="var(--text)">SLV</text>
+      <circle cx="880" cy="196" r="7"/><text x="700" y="176" fill="var(--text)">Rough volatility &rarr;</text>
+    </g>
+  </g>
+  <text x="80" y="308" font-size="11" fill="var(--muted)">Everything in the green box is buildable in a weekend and changes a decision you make.</text>
+</svg>
+<figcaption>The models with the most academic prestige sit bottom-right. That is not a criticism of them
+&mdash; they solve problems (exotics, vol-of-vol books, index-vs-VIX consistency) that a directional
+vanilla trader simply does not have.</figcaption>
+</figure>
+
+<h2>The honest hierarchy</h2>
+<div class="lede">
+<p><b>1. The ruler.</b> Black&ndash;Scholes to convert price&harr;IV; Bjerksund&ndash;Stensland when the
+option is American and the stock pays dividends &mdash; which, for US single names, is always.</p>
+<p><b>2. The description.</b> A smile fit per expiry, so "is this contract rich" can be asked against the
+name's <i>own</i> curve rather than against another company. Quadratic on sparse strikes, SVI when the
+strike count supports it.</p>
+<p><b>3. The event.</b> A scheduled-date jump decomposition, because on a single name the largest single
+lump of variance has a date printed on it, and separating it turns one ambiguous number into two clear ones.</p>
+<p><b>4. The forecast.</b> An empirical forward distribution. This is the only layer that carries alpha.
+Everything above it exists to translate the market's opinion into the same units so the two can be compared.</p>
+<p style="color:var(--muted)"><b>Nothing else on this page is needed to trade listed vanilla options.</b>
+The rest of the field exists because banks must price barriers, autocallables and variance swaps, and must
+hedge them continuously at institutional cost. Those are real problems. They are not yours.</p>
+</div>
+
+<p class="foot">Compiled 2026-08-30 &middot; companion to <code>OPTIONS_PRICING_MODELS.md</code>
+&middot; verdict badges are scoped to one use case: listed US single-name vanillas, daily batch,
+weeks-to-months holding period.</p>
+
+</div>
+</body>
+</html>

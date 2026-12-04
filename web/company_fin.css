@@ -1,0 +1,443 @@
+/* company_fin.css — Competitor Analysis ▸ FINANCIALS sub-tab (2026-10-01).
+   Classes fin-*; colour and type tokens come from styles.css / company.css (--panel, --border, --text,
+   --muted, --accent, --bull, --bear, --amber), so skins and dark mode apply unchanged. */
+#cv-fin{position:relative}
+.fin-wrap{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fin-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 14px;margin:-2px 0 2px}   /* picker only: the intro line was removed 2026-10-20 (owner) */
+.fin-head .fin-meta{font-size:12px;color:var(--muted);line-height:1.5;flex:1 1 320px;min-width:0}
+.fin-head .fin-meta b{color:var(--text);font-weight:600}
+.fin-ctl{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel)}
+.fin-ctl button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;padding:5px 10px;cursor:pointer;line-height:1.2}
+.fin-ctl button+button{border-left:1px solid var(--border)}
+.fin-ctl button.on{background:var(--accent-soft,rgba(37,99,235,.12));color:var(--accent);font-weight:600}
+.fin-ctl button:hover:not(.on){color:var(--text)}
+.fin-ctls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* verdict */
+.fin-verdict{border:1px solid var(--border);border-left:4px solid var(--muted);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.fin-verdict.good{border-left-color:var(--bull)} .fin-verdict.bad{border-left-color:var(--bear)} .fin-verdict.mixed{border-left-color:var(--amber)}
+.fin-hl{font-size:15px;font-weight:600;line-height:1.4;margin:0 0 4px}
+.fin-hl2{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0}
+.fin-hl2 b{color:var(--text);font-weight:600}
+.fin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.fin-kpi{border:1px solid var(--border);border-radius:9px;padding:9px 11px 8px;background:var(--bg);min-width:0;position:relative}
+.fin-kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-kpi .basis{font-size:11.5px;color:var(--text);line-height:1.3;margin-bottom:3px;min-height:15px}
+.fin-kpis.two .basis{min-height:30px}   /* quarterly titles name both the month and the fiscal quarter: two lines, numbers stay aligned */
+.fin-kpi .v{font-size:20px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.fin-kpi .v.good{color:var(--bull)} .fin-kpi .v.bad{color:var(--bear)}
+.fin-kpi .sub{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.fin-kpi .sub b{color:var(--text);font-weight:600}
+.fin-kpi .spark{display:block;width:100%;height:30px;margin-top:5px}
+.fin-kpi .spark .bar{fill:var(--accent);opacity:.5} .fin-kpi .spark .bar.neg{fill:var(--bear);opacity:.7} .fin-kpi .spark .bar.last{opacity:1}
+.fin-kpi .spk-cap{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:var(--muted);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
+.fin-kpi .spk-cap .n{flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.85}
+.fin-kpi .spark .ln{fill:none;stroke:var(--accent);stroke-width:1.5}
+.fin-kpi .spark .zero{stroke:var(--border);stroke-width:1}
+.fin-peerline{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--border)}
+.fin-peerline b{color:var(--text);font-weight:600}
+.fin-peerline .rk{display:inline-block;padding:0 6px;border-radius:999px;border:1px solid var(--border);font-size:11px;margin:0 4px 0 2px;font-variant-numeric:tabular-nums}
+.fin-peerline .rk.good{color:var(--bull);border-color:var(--bull)} .fin-peerline .rk.bad{color:var(--bear);border-color:var(--bear)}
+
+/* charts */
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:12px}
+@media (min-width:1900px){.fin-grid{grid-template-columns:repeat(3,1fr)}}
+.fin-panel{border:1px solid var(--border);border-radius:10px;padding:10px 12px 8px;background:var(--panel);min-width:0;position:relative}
+.fin-panel h4{margin:0 0 4px;font-size:13.5px;font-weight:600;line-height:1.3}
+.fin-panel h4 .muted{font-weight:400;color:var(--muted);font-size:12px}
+.fin-box{position:relative;min-width:0}
+.fin-svg{max-width:100%;height:auto;display:block;overflow:visible;font-family:inherit;font-variant-numeric:tabular-nums}
+.fin-svg .grid{stroke:var(--border);stroke-width:1}
+.fin-svg .zero{stroke:var(--muted);stroke-width:1;opacity:.6}
+.fin-svg .zero.ln0{stroke-dasharray:4 3;opacity:.75}
+.fin-svg .ax{fill:var(--muted);font-size:11px}
+.fin-svg .ax.x{text-anchor:middle;fill:var(--text);opacity:.85}
+.fin-svg .ax.x.sub{fill:var(--muted);opacity:1;font-size:10px}
+.fin-svg .ax.r{text-anchor:end}
+.fin-svg .lab{fill:var(--text);opacity:.82;font-size:10.5px;font-weight:500;text-anchor:middle}
+.fin-svg .lab.last{opacity:1;font-weight:700}
+.fin-svg .lab.pt{fill:var(--text);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.fin-svg .bar{opacity:.92} .fin-svg .bar.neg{opacity:.9}
+.fin-svg .bar.hot,.fin-svg .bar:hover{opacity:1}
+.fin-svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fin-svg .dot{stroke:var(--panel);stroke-width:1.2}
+.fin-svg .hit{fill:transparent;cursor:crosshair}
+.fin-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.fin-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.fin-leg i.ln{height:3px;border-radius:2px;vertical-align:2px}
+.fin-tip{position:absolute;z-index:5;pointer-events:none;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-size:11.5px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:nowrap;display:none}
+.fin-tip b{font-weight:600}
+.fin-note{font-size:11.5px;color:var(--muted);margin:4px 0 0;line-height:1.45}
+
+
+/* latest statement side by side */
+.fin-latest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(560px,100%),1fr));gap:12px}
+@media (min-width:1900px){.fin-latest{grid-template-columns:repeat(3,1fr)}}
+/* two cards per row: the third (cash flow) spans the row with its read + waterfall on the left and the table on the right, so no half-row is left empty */
+@media (min-width:1150px) and (max-width:1899px){.fin-latest .fin-stmt:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-content:start} .fin-latest .fin-stmt:last-child h4,.fin-latest .fin-stmt:last-child .fin-note{grid-column:1/-1} .fin-latest .fin-stmt:last-child .read,.fin-latest .fin-stmt:last-child .fin-funnel{grid-column:1} .fin-latest .fin-stmt:last-child table{grid-column:2;grid-row:2/span 2;align-self:start}}
+.fin-stmt{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:8px 10px;min-width:0;container-type:inline-size}
+.fin-stmt h4{margin:0 0 6px;font-size:13px;font-weight:600} .fin-stmt h4 .muted{font-weight:400;color:var(--muted);font-size:11.5px}
+.fin-stmt table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.fin-stmt th{font-weight:600;color:var(--muted);font-size:10.5px;text-align:right;padding:2px 4px;border-bottom:1px solid var(--border)}
+.fin-stmt th:first-child{text-align:left}
+.fin-stmt td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+.fin-stmt td:first-child{text-align:left;color:var(--text);white-space:normal}
+.fin-stmt tr:last-child td{border-bottom:0}
+.fin-stmt tr.tot td{font-weight:600}
+.fin-stmt td.neg{color:var(--bear)} .fin-stmt td.dash{color:var(--muted)}
+.fin-stmt td .pct{color:var(--muted);font-size:10.5px;margin-left:4px}
+.fin-stmt td .yoy{font-size:10.5px;margin-left:5px;padding:0 4px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.fin-stmt .read{font-size:12.5px;line-height:1.5;margin:0 0 8px;color:var(--text)} .fin-stmt .read b{font-weight:600}
+.fin-stmt td .pbar{display:inline-block;width:44px;height:6px;background:color-mix(in srgb, var(--border) 70%, transparent);border-radius:3px;vertical-align:middle;margin-right:4px;overflow:hidden}
+.fin-stmt td .pbar i{display:block;height:100%;background:var(--accent);opacity:.65}
+.fin-stmt td em{font-style:normal;color:var(--muted);font-size:10.5px;margin-right:6px}
+.fin-funnel{display:flex;flex-direction:column;gap:3px;margin:0 0 10px}
+.fin-funnel .row{display:grid;grid-template-columns:120px 1fr 118px;align-items:center;gap:8px;font-size:11.5px}
+.fin-funnel .row .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .fin-funnel .row.tot .n{color:var(--text);font-weight:600}
+.fin-funnel .row .b{height:10px;background:color-mix(in srgb, var(--border) 60%, transparent);border-radius:3px;overflow:hidden}
+.fin-funnel .row .b i{display:block;height:100%;background:var(--accent);border-radius:3px;opacity:.8} .fin-funnel .row.out .b i{background:var(--cvc-orange,#d9701a)} .fin-funnel .row.tot .b i{background:var(--bull)}
+.fin-funnel .row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} .fin-funnel .row .v em{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:5px}
+/* share-of-revenue waterfall (income statement card): value row · plot · name row; bars float at the running level */
+.fin-wf{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:0;margin:2px 0 4px;font-size:11px}
+.fin-wf .col{display:grid;grid-template-rows:30px 112px auto;min-width:0;text-align:center}
+.fin-wf .v{display:flex;flex-direction:column;justify-content:flex-end;line-height:1.2;font-variant-numeric:tabular-nums;padding-bottom:3px;white-space:nowrap}
+.fin-wf .v b{font-weight:600;font-size:11.5px} .fin-wf .v em{font-style:normal;color:var(--muted);font-size:10px}
+.fin-wf .plot{position:relative;border-bottom:1px solid var(--border)}
+.fin-wf .bar{position:absolute;left:18%;width:64%;bottom:var(--a);height:var(--h);min-height:2px;border-radius:2px;background:var(--accent);opacity:.85;z-index:1}
+.fin-wf .out .bar{background:var(--cvc-orange,#d9701a)} .fin-wf .gain .bar,.fin-wf .end .bar{background:var(--bull)} .fin-wf .neg .bar{background:var(--bear)}
+.fin-wf .lnk{position:absolute;left:50%;width:100%;bottom:var(--e);border-top:1px dashed color-mix(in srgb, var(--muted) 65%, transparent);z-index:0}
+.fin-wf .zero{position:absolute;left:0;right:0;bottom:var(--z);border-top:1px solid var(--muted);opacity:.7;z-index:0}
+.fin-wf .n{color:var(--muted);font-size:10.5px;line-height:1.25;padding:4px 2px 0;hyphens:auto;overflow-wrap:anywhere}
+.fin-wf .tot .n,.fin-wf .end .n,.fin-wf .neg .n{color:var(--text);font-weight:600}
+.fin-wf .end .v b{color:var(--bull)} .fin-wf .neg .v b{color:var(--bear)} .fin-wf .out .v b{color:var(--cvc-orange,#d9701a)}
+.fin-wf-cap{margin:0 0 10px;font-size:10.5px;color:var(--muted);line-height:1.35} .fin-wf-cap b{color:var(--text);font-weight:600}
+/* a narrow card (phone, or two cards per row): the same waterfall as rows (name · floating bar · value) so ten columns never collide */
+@container (max-width:620px){
+ .fin-wf{display:flex;flex-direction:column;gap:2px}
+ .fin-wf .col{grid-template-rows:none;grid-template-columns:104px minmax(0,1fr) 96px;grid-template-areas:"n p v";align-items:center;column-gap:6px;text-align:left}
+ .fin-wf .col .n{grid-area:n;padding:0;hyphens:manual;overflow-wrap:normal;line-height:1.15}
+ .fin-wf .col .plot{grid-area:p;height:16px;border-bottom:0;border-left:1px solid var(--border)}
+ .fin-wf .col .v{grid-area:v;flex-direction:row;justify-content:flex-end;align-items:baseline;gap:5px;padding:0}
+ .fin-wf .bar{left:var(--a);width:var(--h);top:2px;bottom:2px;height:auto;min-height:0;min-width:2px}
+ .fin-wf .lnk{left:var(--e);width:0;top:50%;bottom:auto;height:calc(100% + 2px);border-top:0;border-left:1px dashed color-mix(in srgb, var(--muted) 65%, transparent)}
+ .fin-wf .zero{left:var(--z);right:auto;top:0;bottom:0;width:0;border-top:0;border-left:1px solid var(--muted)}
+}
+.fin-stackrow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;margin:0 0 6px;font-size:11.5px} .fin-stackrow .n{color:var(--muted);padding-top:1px} .fin-stackrow .sb{min-width:0}
+.fin-stack{display:flex;height:12px;border-radius:3px;overflow:hidden;background:color-mix(in srgb, var(--border) 60%, transparent)} .fin-stack i{display:block;height:100%}
+.fin-stack-leg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4} .fin-stack-leg span{white-space:nowrap} .fin-stack-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px} .fin-stack-leg b{color:var(--text);font-weight:600}
+.fin-stack .c1,.fin-stack-leg .c1{background:var(--accent)} .fin-stack .c2,.fin-stack-leg .c2{background:color-mix(in srgb, var(--accent) 55%, transparent)} .fin-stack .c3,.fin-stack-leg .c3{background:color-mix(in srgb, var(--accent) 28%, transparent)}
+.fin-stack .c4,.fin-stack-leg .c4{background:var(--cvc-orange,#d9701a)} .fin-stack .c5,.fin-stack-leg .c5{background:var(--bear)} .fin-stack .c6,.fin-stack-leg .c6{background:color-mix(in srgb, var(--bear) 40%, transparent)} .fin-stack .c7,.fin-stack-leg .c7{background:var(--bull)}
+.fin-stmt td .yoy.pos{color:var(--bull);border-color:color-mix(in srgb, var(--bull) 45%, transparent)}
+.fin-stmt td .yoy.neg{color:var(--bear);border-color:color-mix(in srgb, var(--bear) 45%, transparent)}
+
+/* outlook */
+.fin-outlook{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.fin-ocard{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:10px 12px;min-width:0}
+.fin-ocard h4{margin:0 0 4px;font-size:13px;font-weight:600} .fin-ocard h4 .muted{font-weight:400;color:var(--muted);font-size:11.5px}
+.fin-gi{display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(80px,.8fr) minmax(120px,1.2fr);gap:4px 10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px}
+.fin-gi:last-child{border-bottom:0}
+.fin-gi .m{font-weight:500} .fin-gi .p{color:var(--muted);font-size:11px} .fin-gi .r{text-align:right;font-variant-numeric:tabular-nums}
+.fin-gi .r .d{display:block;font-size:10.5px;color:var(--muted)}
+.fin-gi .r .d.good{color:var(--bull)} .fin-gi .r .d.bad{color:var(--bear)}
+.fin-gsrc{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.fin-gsrc a{color:var(--accent);text-decoration:none} .fin-gsrc a:hover{text-decoration:underline}
+.fin-gnote{font-size:12px;margin:6px 0 0;line-height:1.5}
+.fin-street table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.fin-street th{font-weight:600;color:var(--muted);font-size:10.5px;text-align:right;padding:3px 4px;border-bottom:1px solid var(--border)}
+.fin-street th:first-child,.fin-street td:first-child{text-align:left}
+.fin-street td{padding:4px 4px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+.fin-street tr:last-child td{border-bottom:0}
+.fin-street td.good{color:var(--bull)} .fin-street td.bad{color:var(--bear)} .fin-street td.dash{color:var(--muted)}
+.fin-pill{display:inline-block;padding:1px 7px;border-radius:999px;border:1px solid var(--border);font-size:10.5px;color:var(--muted);vertical-align:1px;margin-left:6px}
+.fin-pill.conf-h{border-color:var(--bull);color:var(--bull)} .fin-pill.conf-l{border-color:var(--amber);color:var(--amber)}
+.fin-guidestrip{border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12px;line-height:1.55;background:var(--panel)}
+.fin-guidestrip p{margin:0} .fin-guidestrip p+p{margin-top:4px} .fin-guidestrip a{color:var(--accent);text-decoration:none} .fin-guidestrip a:hover{text-decoration:underline}
+.fin-guidestrip .gi{white-space:normal} .fin-guidestrip .good{color:var(--bull)} .fin-guidestrip .bad{color:var(--bear)}
+.fin-cav{font-size:11.5px;color:var(--muted);line-height:1.5;margin:2px 0 0}
+.fin-empty{color:var(--muted);font-size:12.5px;padding:8px 0}
+/* 2026-11-11: a record TradingView no longer serves (new code / last record kept / SEC filings) says so */
+.fin-status{margin:2px 0 10px;padding:7px 10px;border-left:3px solid var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent);border-radius:4px;font-size:12.5px;line-height:1.45;color:var(--text)}
+.fin-status a,.fin-empty a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+h3.fin-h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+/* the period picker shares the title line (owner 2026-10-20: a row of its own wasted space) */
+.fin-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px}
+.fin-top h3.fin-h3{margin:0;flex:1 1 360px;min-width:0}
+h3.fin-h3 .muted{font-weight:400;font-size:12px;color:var(--muted)}
+
+@media (max-width:640px){
+  .fin-kpi .v{font-size:18px}
+  .fin-gi{grid-template-columns:1fr auto;grid-template-areas:"m r" "p r"} .fin-gi .m{grid-area:m} .fin-gi .p{grid-area:p} .fin-gi .r{grid-area:r}
+}
+
+/* revenue → cash waterfall (2026-10-20) */
+.fin-panel.fin-flow{grid-column:1/-1}
+.fin-flow-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(560px,100%),1fr));gap:6px 32px}
+.fin-flow-h{font-size:12px;font-weight:600;color:var(--text);margin:6px 0 5px}
+.fin-flow-h .muted{font-weight:400;color:var(--muted)}
+.fin-flow-r{display:grid;grid-template-columns:minmax(0,190px) minmax(60px,1fr) 118px;align-items:center;gap:8px;min-height:22px;font-size:12px;cursor:help;border-radius:4px}
+.fin-flow-r:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.fin-flow-r .l{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:12px}
+.fin-flow-r.tot .l{color:var(--text);font-weight:600;padding-left:0}
+.fin-flow-r .t{position:relative;height:14px}
+.fin-flow-r .t i{position:absolute;top:0;bottom:0;border-radius:2px}
+.fin-flow-r .t i.tot{background:var(--accent)} .fin-flow-r .t i.tot.neg{background:var(--bear)}
+.fin-flow-r .t i.dn{background:var(--cvc-orange,#d9701a)} .fin-flow-r .t i.up{background:var(--bull);opacity:.8}
+.fin-flow-r .t b.z{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--muted);opacity:.6}
+.fin-flow-r .n{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);white-space:nowrap}
+.fin-flow-r.tot .n b{color:var(--text);font-weight:600} .fin-flow-r .n .pc{color:var(--muted);margin-left:6px;display:inline-block;min-width:30px}
+@media (max-width:640px){.fin-flow-r{grid-template-columns:minmax(0,120px) minmax(36px,1fr) 104px;font-size:11.5px;gap:6px}.fin-flow-r .l{padding-left:6px;white-space:normal;line-height:1.2;padding-top:2px;padding-bottom:2px}}
+/* tile mini bars (net cash = cash vs debt; net buybacks = FCF vs payouts) */
+.fin-kpi .fin-mb{display:grid;gap:3px;margin-top:6px}
+.fin-mb .r{display:grid;grid-template-columns:minmax(0,88px) 1fr auto;gap:6px;align-items:center;font-size:10.5px;color:var(--muted);line-height:1.1}
+.fin-mb .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-mb .t{position:relative;height:8px}
+.fin-mb .t i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--accent)}
+.fin-mb .t i.bad,.fin-mb .t i.neg{background:var(--bear);opacity:.8}
+.fin-mb .t i.out{background:var(--cvc-orange,#d9701a)}
+.fin-mb .n{font-variant-numeric:tabular-nums;color:var(--text)}
+
+.fin-wf-cap .cv-more{margin-top:3px}
+.fin-cav .cv-more-s{margin-left:4px;color:var(--muted)}
+/* ── Outlook: guided items as a table with actual-vs-guided bars; last quarter vs the Street and the next report beside it ── */
+.fin-ol{margin-top:12px}
+.fin-ol h4{margin:0 0 6px;font-size:13px;font-weight:600}
+.fin-ol h4 .muted{font-weight:400;font-size:11.5px;color:var(--muted)}
+.fin-ol h4 a{color:var(--accent);text-decoration:none} .fin-ol h4 a:hover{text-decoration:underline}
+.fo-lay{display:grid;grid-template-columns:minmax(230px,270px) minmax(0,1fr);gap:10px;align-items:start}
+.fo-side{display:grid;gap:8px} .fo-side.only{grid-template-columns:repeat(auto-fill,minmax(230px,270px))}
+@media (max-width:900px){.fo-lay{grid-template-columns:minmax(0,1fr)} .fo-side{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+.fo-card{border:1px solid var(--border);border-top:3px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--panel);min-width:0}
+.fo-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;font-size:11.5px;font-weight:600;color:var(--text);line-height:1.3}
+.fo-k>span:first-child{flex:1 1 auto;min-width:0}
+.fo-per{font-weight:500;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.fo-v{margin-top:3px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
+.fo-when{font-size:11px;font-weight:600;color:var(--amber);margin-left:4px}
+.fo-t{margin-top:2px;font-size:11px;color:var(--muted);line-height:1.4}
+.fo-chip{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:color-mix(in srgb, var(--muted) 14%, transparent);color:var(--text);white-space:nowrap}
+.fo-chip.pos,.fo-chip.good{background:color-mix(in srgb, var(--bull) 18%, transparent);color:var(--bull)}
+.fo-chip.neg,.fo-chip.bad{background:color-mix(in srgb, var(--bear) 18%, transparent);color:var(--bear)}
+.fo-sr{display:grid;grid-template-columns:52px auto minmax(0,1fr) auto;align-items:baseline;gap:6px;margin-top:4px;font-size:12px;font-variant-numeric:tabular-nums}
+.fo-sr .l{color:var(--muted);font-size:11px} .fo-sr b{font-weight:600} .fo-sr .e{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo-tw{overflow-x:auto;border:1px solid var(--border);border-top:3px solid var(--amber);border-radius:8px;background:var(--panel)}
+.fo-tbl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.fo-tbl th{text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);padding:5px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+.fo-tbl td{padding:5px 10px;border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent);vertical-align:middle}
+.fo-tbl tr:nth-child(2) td{border-top:0}
+.fo-tbl td.m b{font-weight:600} .fo-tbl td.m .fo-per{display:block;color:var(--amber);font-size:10.5px}
+.fo-tbl td.v{font-weight:600;white-space:nowrap} .fo-tbl td.v .txt{font-weight:500;white-space:normal}
+.fo-tbl td.a{white-space:nowrap}
+.fo-tbl .sm{display:block;font-size:10.5px;font-weight:400;color:var(--muted);white-space:normal;max-width:260px}
+.fo-tbl td.b,.fo-tbl th.b{width:22%;min-width:120px}
+.fo-tbl th.b .k{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 0;vertical-align:-1px} .fo-tbl th.b .k.gd{margin-left:8px}
+.fo-tbl .k.act,.fo-bars i.act{background:var(--accent);opacity:.85} .fo-tbl .k.gd,.fo-bars i.gd{background:var(--amber)}
+.fo-tbl .dash{color:var(--muted)}
+.fo-tag{display:inline-block;margin-top:2px;font-weight:500;font-size:10px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:0 6px;white-space:nowrap}
+.fo-bars{display:grid;gap:3px}
+.fo-bars .t{position:relative;display:block;height:7px;border-radius:2px;background:color-mix(in srgb, var(--muted) 10%, transparent)}
+.fo-bars .t i{position:absolute;top:0;bottom:0;left:0;border-radius:2px}
+.fo-bars .t i.rg{background:repeating-linear-gradient(135deg,var(--amber) 0 3px,color-mix(in srgb, var(--amber) 35%, transparent) 3px 6px);border-radius:0 2px 2px 0}
+.fo-note{margin:6px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45} .fo-note b{color:var(--text);font-weight:600}
+@media (max-width:600px){                     /* phone: each guided item becomes a two-column block instead of a sideways-scrolling row */
+ .fo-tw{overflow:visible} .fo-tbl,.fo-tbl tbody,.fo-tbl td{display:block} .fo-tbl tr:first-child{display:none}
+ .fo-tbl tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 12px;padding:7px 10px;border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent)}
+ .fo-tbl tr:nth-child(2){border-top:0} .fo-tbl td{padding:0;border:0} .fo-tbl td.m,.fo-tbl td.b,.fo-tbl td.c{grid-column:1/-1}
+ .fo-tbl td.v{white-space:normal} .fo-tbl td.v::before{content:"Guided";display:block;font-size:10px;font-weight:400;color:var(--muted)}
+ .fo-tbl td.a::before{content:"Comparable";display:block;font-size:10px;color:var(--muted)}
+ .fo-tbl td.b:empty,.fo-tbl td.c:empty{display:none} .fo-tbl td.b{width:auto;min-width:0}
+}
+
+/* ── 2026-10-20 charts: one axis — growth / margin as a row of figures under the bars; colours from the validated palette ── */
+#cv-fin{--fin-s2:#eb6834;--fin-s3:#1baf7a}
+:root[data-theme="dark"] #cv-fin{--fin-s2:#d95926;--fin-s3:#199e70}
+.fin-svg .ax.x.last{font-weight:700;opacity:1}
+.fin-svg .stbg{fill:color-mix(in srgb, var(--muted) 9%, transparent)}
+.fin-svg .st{font-size:10.5px;font-weight:600;text-anchor:middle;fill:var(--text)}
+.fin-svg .st.pos{fill:var(--bull)} .fin-svg .st.neg{fill:var(--bear)} .fin-svg .st.last{font-weight:800}
+.fin-svg .st-n{font-size:10px}
+.fin-svg .lab.end{text-anchor:start;font-weight:600;opacity:1}
+.fin-leg i.st{width:auto;height:auto;background:none;font-style:normal;font-weight:700;font-size:10px;color:var(--text);margin-right:5px;vertical-align:0}
+/* ── statements as arithmetic: steps signed, results "=", each column says what it holds ── */
+.fin-stmt table.fin-br{margin-top:8px}
+.fin-br thead th{font-size:11px;color:var(--text);padding:2px 6px 0;border-bottom:0}
+.fin-br thead tr.bh2 th{font-weight:400;font-size:10px;color:var(--muted);padding:0 6px 4px;border-bottom:1px solid var(--border)}
+.fin-stmt .fin-br td{padding:3px 6px;border-bottom:1px solid color-mix(in srgb, var(--border) 55%, transparent)}
+.fin-stmt .fin-br td.op{width:12px;padding:3px 0 3px 2px;text-align:center;color:var(--muted);font-weight:700}
+.fin-stmt .fin-br td.n{text-align:left;white-space:normal;color:var(--text)}
+.fin-br td.p{font-size:10.5px;color:var(--muted)}
+.fin-br td.c{padding-left:0} .fin-stmt .fin-br td .yoy{margin-left:0}
+.fin-br tr.k-step td.n{padding-left:18px;color:var(--muted)}
+.fin-br tr.k-memo td.n{padding-left:30px;font-style:italic;color:var(--muted);font-size:11px} .fin-br tr.k-memo td.a{color:var(--muted);font-size:11px}
+.fin-br tr.k-top td.n,.fin-br tr.k-top td.a{font-weight:600}
+.fin-br tr.k-sub td{font-weight:600;border-top:1px solid var(--border)}
+.fin-br tr.k-end td{font-weight:700;border-top:1px solid color-mix(in srgb, var(--text) 45%, transparent)}
+.fin-br tr.k-sub td.p,.fin-br tr.k-end td.p{font-weight:600}
+.fin-stmt .fin-br tr.sec td{padding:9px 2px 3px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--border)}
+.fin-br tbody tr.sec:first-child td{padding-top:4px}
+.fin-br td .f{display:block;font-size:10px;color:var(--muted);font-weight:400}
+.fin-br td .tag{margin-left:5px;font-size:10px;font-weight:600;color:var(--bull)}
+.fin-br tr.bh1.w2,.fin-br tr.bh1.w1{display:none}
+@container (max-width:560px){.fin-br th.c,.fin-br td.c{display:none} .fin-br tr.bh1.w3{display:none} .fin-br tr.bh1.w2{display:table-row}}
+@container (max-width:380px){.fin-br th.p,.fin-br td.p{display:none} .fin-br tr.bh1.w2{display:none} .fin-br tr.bh1.w1{display:table-row} .fin-br td .tag{display:block;margin-left:0} .fin-stmt .fin-br td{padding:3px 4px}}
+
+/* ── 2026-10-23: the statement table is gone; its Street / guidance columns are the amber slot at the right of each chart ── */
+.fin-svg .pjbg{fill:color-mix(in srgb, var(--amber) 8%, transparent)}
+.fin-svg .pjsep{stroke:color-mix(in srgb, var(--amber) 70%, transparent);stroke-width:1.5;stroke-dasharray:4 3}
+.fin-svg .bar.pj{stroke:var(--amber);stroke-width:1.4;stroke-dasharray:3 2;opacity:1}
+.fin-svg .rng{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-linecap:round}
+.fin-svg .lab.pj{fill:var(--amber);opacity:1;font-weight:700}
+.fin-svg .st.pj{font-style:italic}
+.fin-svg .ax.x.pj{fill:var(--amber);opacity:1;font-weight:700}
+.fin-svg .ax.x.sub.pj{font-weight:500}
+.fin-svg .ln.pj{stroke-dasharray:4 3;stroke-width:1.6}
+.fin-svg .dot.pj{stroke-width:1.8}
+.fin-svg .lab.end{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.fin-leg i.pj{background:color-mix(in srgb, var(--accent) 30%, transparent);border:1.4px dashed var(--amber);box-sizing:border-box}
+.fin-leg i.pj.dt{border-radius:50%;background:var(--panel);border-style:solid}
+.fin-leg i.gr{width:3px;height:11px;background:var(--amber);border-radius:1px}
+.fin-olwrap .fin-ol{margin-top:4px}
+.fo-on{display:inline-block;margin-left:6px;font-size:10px;font-weight:600;color:var(--amber);white-space:nowrap}
+/* ── 2026-10-23: share price after the last report, inside the "Last quarter vs the Street" card ── */
+.fo-rxh{margin-top:7px;padding-top:6px;border-top:1px dashed var(--border);font-size:11px;font-weight:600;color:var(--muted)}
+.fo-sr b.good{color:var(--bull)} .fo-sr b.bad{color:var(--bear)}
+.fo-rx:empty{display:none}
+.fo-rxcard:has(> .fo-rx:empty){display:none}
+/* ── 2026-10-23: waterfall period + comparison switches; the comparison period is a shaded thin bar under each bar ── */
+.fin-flow-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.fin-flow-top h4{margin:0;flex:1 1 320px;min-width:0}
+.fin-flow-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:11px;color:var(--muted);margin:6px 0 0}
+.fin-flow-key i{display:inline-block;width:16px;border-radius:2px;margin-right:5px;vertical-align:1px;background:var(--accent)}
+.fin-flow-key i.k1{height:9px} .fin-flow-key i.k2{height:5px;opacity:.4}
+.fin-flow-key b{color:var(--text);font-size:10px;margin-right:4px}
+.fin-flow-r.cmp{grid-template-columns:minmax(0,190px) minmax(60px,1fr) 118px 50px}
+.fin-flow-r.cmp .t{height:19px}
+.fin-flow-r.cmp .t i{top:1px;bottom:auto;height:10px}
+.fin-flow-r.cmp .t i.gh{top:13px;height:5px;opacity:.4}
+.fin-flow-r .c{font-variant-numeric:tabular-nums;text-align:right;font-size:11px;font-weight:600;white-space:nowrap}
+.fin-flow-r .c.good{color:var(--bull)} .fin-flow-r .c.bad{color:var(--bear)} .fin-flow-r .c.nt{color:var(--text);font-weight:500;opacity:.8} .fin-flow-r .c.na{color:var(--muted);font-weight:400}
+@media (max-width:640px){.fin-flow-r.cmp{grid-template-columns:minmax(0,100px) minmax(36px,1fr) 96px 42px}}
+.fin-flow-note{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.fin-flow-note .cv-more{margin:0} .fin-flow-note .cv-more[open]{flex-basis:100%}
+.fin-flow-note .cv-more-b p{margin:3px 0}
+/* 2026-10-26 EBITDA for reference: an outline bar beside the revenue → profit chain, never a step (depreciation sits in cost of sales for some companies, running costs for others) */
+.fin-flow-r.memo .l{font-style:italic}
+.fin-flow-r .t i.tot.memo{background:transparent;border:1.5px dashed var(--accent);box-sizing:border-box}
+.fin-flow-r .t i.gh.tot.memo{background:var(--accent);border:0}
+.fin-flow-r.memo .n b{color:var(--muted);font-weight:600}
+.fin-wf-memo{display:block;margin-bottom:4px;color:var(--muted);font-style:italic} .fin-wf-memo b{color:var(--text);font-style:normal;font-weight:600}
+
+/* ═════ 2026-11-28 revamp: ONE Financials tab (Financials + Earnings) — verdict line + 8 cards, one chip line, views ═════ */
+#cv-fin .fin-top{margin:0 0 6px}
+#cv-fin .fin-top h3.fin-h3{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cv-fin .fin-verdict{padding:8px 12px 10px}
+.fin-vline{display:flex;align-items:baseline;gap:12px;min-width:0}
+.fin-vline .fin-hl{flex:1 1 auto;min-width:0;margin:0;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-vline .fin-basis{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.fin-kpis8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:8px}
+.fin-kpi.fin-kc{padding:6px 9px 6px;border-radius:8px}
+.fin-kpi.fin-kc .k{font-size:10.5px;margin-bottom:0}
+.fin-kpi.fin-kc .v{font-size:19px;line-height:1.26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-kpi.fin-kc .v.txt{font-size:15px;line-height:1.6}
+.fin-kpi.fin-kc .v.warn{color:var(--amber)}
+.fin-kpi.fin-kc .s{font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-kpi.fin-kc.go{cursor:pointer}
+.fin-kpi.fin-kc.go:hover,.fin-kpi.fin-kc.go:focus-visible{border-color:var(--accent);outline:none}
+@media (max-width:1279px){.fin-kpis8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.fin-kpis8{grid-template-columns:repeat(2,minmax(0,1fr))} .fin-vline{flex-wrap:wrap;gap:2px 10px} .fin-vline .fin-hl{white-space:normal}}
+/* the chip line: views on the left (market-wide ones last), the period toggle on the right */
+.fin-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0}
+.cmp-seg.fin-tabs{display:flex;flex-wrap:wrap;max-width:100%;border-radius:8px}
+.cmp-seg.fin-tabs button{font-size:12px;font-weight:600;padding:5px 12px;white-space:nowrap;border-right:1px solid var(--border)}
+.cmp-seg.fin-tabs button:last-child{border-right:0}
+.cmp-seg.fin-tabs button:not(.on):hover{color:var(--text)}
+.cmp-seg.fin-tabs button .n{margin-left:6px;font-size:10.5px;font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+.cmp-seg.fin-tabs button:not(.on) .n.r,.cmp-seg.fin-tabs button:not(.on) .n.bad{color:var(--bear);opacity:1;font-weight:700}
+.cmp-seg.fin-tabs button:not(.on) .n.a,.cmp-seg.fin-tabs button:not(.on) .n.warn{color:var(--amber);opacity:1;font-weight:700}
+.cmp-seg.fin-tabs button:not(.on) .n.good{color:var(--bull);opacity:1}
+.cmp-seg.fin-tabs .fin-sep{display:inline-flex;align-items:center;padding:0 8px 0 10px;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-left:2px solid var(--border);border-right:1px solid var(--border);background:color-mix(in srgb,var(--border) 22%,transparent)}
+@media (max-width:640px){.cmp-seg.fin-tabs button{padding:5px 9px;font-size:11.5px} .cmp-seg.fin-tabs .fin-sep{display:none}}
+#cv-fin .fin-wrap{margin-top:12px}
+/* Summary: six charts three across (two on mid widths), the rank among peers, then three small cards */
+.fin-grid.fin-g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:1099px){.fin-grid.fin-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.fin-grid.fin-g3{grid-template-columns:minmax(0,1fr)}}
+.fin-g3 .fin-panel{padding:8px 10px 6px}
+.fin-g3 .fin-panel h4{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-g3 .fin-leg{font-size:10.5px;gap:2px 10px}
+.fin-peerline{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;margin:10px 0 0;padding:6px 10px;border:1px solid var(--border);border-radius:8px;border-top:1px solid var(--border);background:var(--panel);font-size:12px;line-height:1.5}
+.fin-peerline .pl-set{font-size:11px;margin-left:-10px}
+.fin-peerline .pi{white-space:nowrap}
+.fin-peerline .pi .muted{margin-left:4px;font-variant-numeric:tabular-nums}
+.fin-peerline .rk{margin:0 0 0 4px}
+.fin-sumrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:10px;margin-top:10px;align-items:start}
+.fin-sumrow>div:empty{display:none}
+.fin-mini{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:8px 10px;min-width:0}
+.fin-mini h4{display:flex;align-items:baseline;gap:6px;margin:0 0 6px;font-size:12.5px;font-weight:600;line-height:1.3;min-width:0}
+.fin-mini h4 .muted{flex:1 1 auto;min-width:0;font-weight:400;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-go{flex:none;margin-left:auto;font-size:11px;font-weight:600;color:var(--accent);text-decoration:none;cursor:pointer;white-space:nowrap}
+.fin-go:hover{text-decoration:underline}
+.fo-tbl.fo-mini{font-size:11.5px}
+.fo-tbl.fo-mini td{padding:4px 6px}
+.fo-tbl.fo-mini tr:first-child td{border-top:0}
+.fo-tbl.fo-mini td.m{max-width:180px}
+.fo-tbl.fo-mini td.m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo-tbl.fo-mini td.v{white-space:normal}
+.fo-tbl.fo-mini td.c{text-align:right}
+.fo-tbl.fo-mini .sm{max-width:200px}
+@media (max-width:600px){.fo-tbl.fo-mini tr:first-child{display:grid}}
+.fin-none{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.fin-qv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 4px;font-size:11.5px}
+.fin-fl{list-style:none;margin:0;padding:0}
+.fin-fl li{display:grid;grid-template-columns:10px auto minmax(0,1fr);align-items:baseline;gap:6px;padding:3px 0;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent);font-size:11.5px;line-height:1.35}
+.fin-fl li:first-child{border-top:0}
+.fin-fl li b{font-weight:600;white-space:nowrap}
+.fin-fl li .nt{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-fl i.d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.fin-fl i.d.r{background:var(--bear)} .fin-fl i.d.a{background:var(--amber)}
+.fin-flm{margin:4px 0 0;font-size:11px;color:var(--muted)}
+.fin-ok{margin:2px 0 0;font-size:12px;color:var(--bull)}
+.fin-dd{margin:0 0 6px;font-size:11.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-dd .chip{margin-right:6px;text-transform:capitalize}
+.fin-lmini .fo-sr{margin-top:3px}
+.fin-lmini .fo-rx:empty{display:none}
+.fin-rxl{margin:5px 0 0;font-size:11px;color:var(--muted);line-height:1.4}
+/* Statements: shareholder returns on one line above revenue → cash */
+.fin-retline{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);font-size:12px;line-height:1.45;color:var(--muted)}
+.fin-retline>b{flex:none;color:var(--text);font-weight:600}
+.fin-retline b{color:var(--text);font-weight:600}
+.fin-retline>span:last-child{min-width:0}
+.fin-retspk{flex:none;display:inline-block;width:64px}
+.fin-retspk .spark{display:block;width:64px;height:18px}
+.fin-retspk .spark .bar{fill:var(--accent);opacity:.5} .fin-retspk .spark .bar.last{opacity:1}
+.fin-v-stm .fin-flow{margin:0 0 12px}
+.fin-v-guide .fin-ol{margin-top:0}
+/* Statements: rows on one line (label, formula and meaning on hover), the read sentences and notes one line each */
+.fin-v-stm .fin-stmt .fin-br td.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0;width:38%}
+.fin-v-stm .fin-br td .f{display:inline;margin-left:6px}
+.fin-v-stm .fin-stmt .read,.fin-v-stm .fin-stmt>.fin-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* one footer for the tab, after whichever view is showing */
+.fin-foot{margin:8px 2px 2px}
+.fin-foot .cv-more-b p{margin:0 0 6px}
+.fin-foot a{color:var(--accent)}
+/* ═════ 2026-11-28 short statements (owner: "shorten them") — Statements shows ONE statement at a time: a small chip row
+   Income · Balance sheet · Cash flow (default Income, remembered). Income sets the revenue → cash waterfall beside its
+   table; the balance sheet runs in two columns (what it owns + how it is funded | debt → net debt + ratios), each block
+   still adding up; cash flow keeps the shareholder-returns line above it. A card alone in its view (cash flow; a bank's
+   income, which has no waterfall) puts its read and graphic beside its table. Tokens only. ═════ */
+.fin-snav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0}
+.cmp-seg.fin-stabs{display:flex;flex-wrap:wrap;max-width:100%;border-radius:8px}
+.cmp-seg.fin-stabs button{font-size:11.5px;font-weight:600;padding:4px 11px;white-space:nowrap;border-right:1px solid var(--border)}
+.cmp-seg.fin-stabs button:last-child{border-right:0}
+.cmp-seg.fin-stabs button:not(.on):hover{color:var(--text)}
+.fin-sv{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 12px;align-items:start;min-width:0}
+.fin-sv>.fin-retline{margin:0}
+.fin-sv>.fin-panel.fin-flow{grid-column:auto;margin:0}
+.fin-st-l,.fin-st-r{min-width:0}
+.fin-br2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));column-gap:18px;align-items:start}
+.fin-stmt .fin-br2 .fin-br td .tag{display:block;margin-left:0;line-height:1.15}   /* "net cash" under its amount: that column stays narrow, both headers wrap alike and the two tables' rows line up */
+.fin-sv-inc.fin-two .fin-flow-top h4{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-sv-inc.fin-two .fin-flow-top .fin-hint{display:none}
+@media (min-width:1150px){
+ .fin-sv-inc.fin-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .fin-sv-cf>.fin-stmt.fin-lr,.fin-sv-inc:not(.fin-two)>.fin-stmt.fin-lr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start}
+ .fin-sv-cf>.fin-stmt.fin-lr>h4,.fin-sv-cf>.fin-stmt.fin-lr>.fin-note,.fin-sv-inc:not(.fin-two)>.fin-stmt.fin-lr>h4,.fin-sv-inc:not(.fin-two)>.fin-stmt.fin-lr>.fin-note{grid-column:1/-1}
+}

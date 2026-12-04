@@ -1,0 +1,19 @@
+{
+ "note": "Validator-imposed overlays on M-026's shipped output. Each has a reason, evidence, size, direction, approver and expiry; m026_score.py applies only rows with status=active whose expiry has not passed, and records the overlay id on every output row (move_basis) and in the JSON header.",
+ "overlays": [
+  {
+   "id": "OV-1",
+   "status": "active",
+   "set": "2026-10-19",
+   "expires": "2027-01-31",
+   "applies_to": ["exp_move_model_pct", "band_q25", "band_q75"],
+   "what": "Ship the stage-A champion A3 (gradient-boosting quantile on name history, no IV input) instead of the registered IV stack S1. S1 is still computed and logged in forward/issued.parquet as the challenger.",
+   "why": "Validation findings V-1/V-2 (VALIDATION.md): S1 adds nothing over its own stage-A input (2025-26 MAE -0.8% vs A3, p 0.17; pinball 0.0%); it inherits the sqrt(calendar days) weekend inflation of the brief's IV formula (126 Monday reactions: S1/A3 = 1.39, MAE 3.79 vs 3.31); in a fixed-fit lead-time test S1's MAE was only 1.0% below k x B1 (p 0.19) while A3's was 2.8% below it. A3 carries the same FORECAST evidence inside the registered BH family (beats B1, B1k, B1x on MAE and pinball; beats B2 and B3).",
+   "evidence": ["artifacts/results_tables.md (registered family)", "artifacts/checks.json C2, C4, C5"],
+   "size": "median |S1 - A3| = 0.62 pp on 3,914 IV-era events; A3 is lower on average (S1/A3 median 1.14)",
+   "direction": "lowers the shipped median about 12% where IV exists; no change where IV is missing (S1 fell back to A3 there already)",
+   "approver": "owner (pending) - the output is shadow information only",
+   "remove_when": "S1 v2 (trading-day IV term) is re-validated, or the forward scoreboard shows S1 MAE below A3 MAE with week-clustered p < 0.05 over >= 300 matured events"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+/* mrm_hub_views.css — MODEL HUB v5, VIEWS lane (2026-09-25). Styles only the .mrmh-view-*
+   markup written by mrm_hub_views.js: the Policy controls + trigger tables and tail, the
+   Decisions cards / suggestions / recent changes, and the entry page's facts line.
+   Shared primitives (.mrmh-verdict, .mrmh-dot*, .mrmh-na, .mrmh-muted, .mrmh-*-text) are
+   CORE's (mrm_hub.css). Contract: SPEC_v5.md §10.6 — every selector under .mrm, theme
+   tokens only (no literal colours), no filled cells or rows, tables scroll inside their
+   card so the page never scrolls sideways at 375 px. */
+
+/* ---- shared bits ---- */
+.mrm .mrmh-view-h { font-size: 13px; font-weight: 700; color: var(--text); margin: 14px 0 6px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.mrm .mrmh-view-hsub { font-weight: 400; color: var(--muted); font-size: 12px; }
+.mrm .hc-head .mrmh-view-hsub { margin-left: -2px; }
+.mrm .mrmh-view-sub { color: var(--muted); font-size: 11.5px; line-height: 1.4; margin-top: 2px; white-space: normal; }
+.mrm .mrmh-view-id { margin: 1px 0; }
+.mrm .mrmh-view-more { color: var(--muted); font-size: 11.5px; cursor: help; border-bottom: 1px dotted var(--muted); }
+.mrm .mrmh-view-tw { overflow-x: auto; max-width: 100%; }
+.mrm .mrmh-view-tw table.scanner td { vertical-align: top; }
+.mrm .mrmh-view-tw table.scanner td.num { white-space: nowrap; }
+
+/* ---- Policy A: controls checklist ---- */
+.mrm .mrmh-view-pol { margin-bottom: 4px; }
+.mrm .mrmh-view-ctl, .mrm .mrmh-view-trig { overflow-x: visible; }
+.mrm .mrmh-view-cid { font-variant-numeric: tabular-nums; color: var(--muted); }
+.mrm .mrmh-view-cname { font-weight: 600; color: var(--text); }
+.mrm .mrmh-view-ctl-t td.mrm-wrap { min-width: 150px; max-width: 320px; }
+.mrm .mrmh-view-ctl-t td:nth-child(2) { min-width: 200px; }
+.mrm .mrmh-view-ev { font-size: 11px; color: var(--muted); background: none; white-space: normal; }
+.mrm .mrmh-view-fail { white-space: normal; min-width: 90px; max-width: 260px; }
+.mrm .mrmh-view-st { white-space: nowrap; }
+.mrm .mrmh-view-st .mrmh-dot { margin-right: 5px; }
+.mrm .mrmh-view-st-met { color: var(--muted); }
+.mrm .mrmh-view-st-notmet b { color: var(--text); }
+.mrm .mrmh-view-st-na { color: var(--muted); font-style: italic; }
+.mrm .mrmh-view-unlock { font-style: normal; }
+
+/* ---- Policy B: what fires an alert ---- */
+.mrm .mrmh-view-tname { font-weight: 600; color: var(--text); }
+.mrm .mrmh-view-trig-t td.mrm-wrap { min-width: 170px; max-width: 300px; }
+.mrm .mrmh-view-trig-t td.mrmh-view-rule { min-width: 220px; color: var(--muted); }
+.mrm .mrmh-view-trig-t td.mrmh-view-act { min-width: 200px; }
+.mrm .mrmh-view-trig-t .mrmh-dot { margin-right: 5px; }
+.mrm .mrmh-view-lvl { cursor: help; border-bottom: 1px dotted var(--muted); }
+.mrm .mrmh-view-firing { white-space: nowrap; }
+.mrm .mrmh-view-nm { white-space: nowrap; color: var(--muted); cursor: help; }
+.mrm .mrmh-view-nm b { color: var(--text); font-weight: 600; }
+.mrm .mrmh-view-orig { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* ---- Policy C: change log + PSI bands (collapsed) ---- */
+.mrm details.mrmh-view-poltail { margin: 12px 0 4px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+.mrm details.mrmh-view-poltail > summary { cursor: pointer; font-weight: 600; font-size: 12.5px; color: var(--text); }
+.mrm details.mrmh-view-poltail > summary:hover { color: var(--accent); }
+.mrm .mrmh-view-poltail-b { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 8px; }
+.mrm .mrmh-view-poltail-c { min-width: 0; overflow-x: auto; }
+.mrm .mrmh-view-log { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.45; }
+.mrm .mrmh-view-log li { margin: 2px 0; }
+.mrm .mrmh-view-psi td.mrm-wrap { min-width: 200px; }
+
+/* ---- Decisions A: ranked cards ---- */
+.mrm .mrmh-view-decs-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+.mrm .mrmh-view-dec { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); padding: 8px 10px; min-width: 0; }
+.mrm .mrmh-view-dec-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; }
+.mrm .mrmh-view-dec-id { color: var(--text); font-variant-numeric: tabular-nums; }
+.mrm .mrmh-view-dec-tier { color: var(--muted); }
+.mrm .mrmh-view-dec-age { color: var(--muted); margin-left: auto; white-space: nowrap; cursor: help; }
+.mrm .mrmh-view-dec-title { font-weight: 600; color: var(--text); margin: 5px 0 4px; line-height: 1.35; }
+.mrm .mrmh-view-dec-rec { line-height: 1.4; margin-bottom: 4px; }
+.mrm .mrmh-view-dec-rec b { color: var(--text); }
+.mrm .mrmh-view-dec-lbl { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; margin-right: 2px; }
+.mrm .mrmh-view-dec-q {
+  color: var(--muted); font-size: 12px; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.mrm details.mrmh-view-dec-opts { margin-top: 5px; font-size: 12px; }
+.mrm details.mrmh-view-dec-opts > summary { cursor: pointer; color: var(--muted); }
+.mrm details.mrmh-view-dec-opts > summary:hover { color: var(--accent); }
+.mrm details.mrmh-view-dec-opts ol { margin: 4px 0 0; padding-left: 18px; line-height: 1.4; }
+
+/* ---- Decisions B: suggested by the hub ---- */
+.mrm .mrmh-view-sugg-l { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--row-border); }
+.mrm .mrmh-view-sugg-i { padding: 6px 0; border-bottom: 1px solid var(--row-border); }
+.mrm .mrmh-view-sugg-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.mrm .mrmh-view-sugg-t { color: var(--text); font-weight: 600; flex: 1 1 220px; min-width: 0; }
+.mrm .mrmh-view-basis { font-style: italic; }
+.mrm .mrmh-view-copy {
+  font: inherit; font-size: 11px; padding: 1px 7px; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--border); border-radius: 4px; background: transparent; color: var(--muted);
+}
+.mrm .mrmh-view-copy:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---- Decisions C: recent changes (collapsed) · D: all fields ---- */
+.mrm details.mrmh-view-chg, .mrm details.mrmh-view-all { margin: 12px 0 4px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; min-width: 0; }
+.mrm details.mrmh-view-chg > summary, .mrm details.mrmh-view-all > summary { cursor: pointer; font-weight: 600; font-size: 12.5px; color: var(--text); }
+.mrm details.mrmh-view-chg > summary:hover, .mrm details.mrmh-view-all > summary:hover { color: var(--accent); }
+.mrm details.mrmh-view-all[open] > summary { margin-bottom: 4px; }
+.mrm .mrmh-view-chg-b { margin-top: 6px; }
+.mrm .mrmh-view-chg-wk { margin-bottom: 8px; }
+.mrm .mrmh-view-chg-wkh { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.mrm .mrmh-view-chg-wk ul { list-style: none; margin: 0; padding: 0; }
+.mrm .mrmh-view-chg-wk li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding: 2px 0; font-size: 12px; line-height: 1.4; border-bottom: 1px solid var(--row-border); }
+.mrm .mrmh-view-chg-d { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 38px; }
+.mrm .mrmh-view-chg-k { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.mrm .mrmh-view-chg-t { flex: 1 1 260px; min-width: 0; color: var(--text); }
+
+/* ---- entry page: the facts line under the verdict strip ---- */
+.mrm .mrmh-view-facts {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 0;
+  margin: -6px 0 10px; padding: 0 10px; font-size: 12px; line-height: 1.5; color: var(--muted);
+}
+.mrm .mrmh-view-fact { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; }
+.mrm .mrmh-view-fact > span[title] { cursor: help; }
+.mrm .mrmh-view-fact-warn { color: var(--text); }
+.mrm .mrmh-view-sep { color: var(--border); margin: 0 8px; }

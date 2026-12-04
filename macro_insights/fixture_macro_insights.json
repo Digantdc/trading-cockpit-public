@@ -1,0 +1,401 @@
+{
+ "schema": 1,
+ "built_at_utc": "2026-09-25T00:21:00Z",
+ "_fixture": "Illustrative numbers for renderer/assembler tests, NOT measurements.",
+ "backdrop": [
+  {
+   "face": "gauges",
+   "label": "CALM, BUT NARROW",
+   "tone": "neutral",
+   "line": "1 of 6 risk flags on."
+  },
+  {
+   "face": "fx",
+   "label": null,
+   "tone": "neutral",
+   "line": "SGD/INR +7.4% YTD."
+  },
+  {
+   "face": "commodities",
+   "label": null,
+   "tone": "amber",
+   "line": "Stale: last good block 2026-09-23."
+  },
+  {
+   "face": "crypto",
+   "label": null,
+   "tone": "neutral",
+   "line": "State line only."
+  }
+ ],
+ "faces": {
+  "fx": {
+   "face": "fx",
+   "as_of": "2026-09-24",
+   "built_at_utc": "2026-09-25T00:20:00Z",
+   "status": "ok",
+   "verdict": {
+    "label": null,
+    "tone": "neutral",
+    "text": "Dollar index 101.2 (48th percentile since 2003); SGD/INR 75.0, +7.4% this year.",
+    "equity_line": "For your equities: a Nifty move of -11.7% in rupees was -17.6% in Singapore dollars this year.",
+    "terms": [
+     {
+      "id": "fx_nifty_sgd_ytd",
+      "name": "Nifty in SGD, YTD",
+      "value": -0.176,
+      "state": "fact",
+      "input": "NSE:NIFTY, FX_IDC:SGDINR"
+     }
+    ]
+   },
+   "findings": [
+    {
+     "id": "f1",
+     "title": "Currency translation cost on India",
+     "plain": "Translation = turning a rupee return into Singapore dollars. Worked example: 0.883 x 70.0 / 74.99 - 1 = -17.6%.",
+     "implication": "Size India positions in S$ terms, not rupee terms.",
+     "evidence_id": "fx_nifty_sgd_ytd",
+     "live": true,
+     "today": "SGD/INR 74.99"
+    }
+   ],
+   "recs": [
+    {
+     "rank": 1,
+     "text": "Watchlist India names: judge them on the S$ return.",
+     "finding_ids": [
+      "f1"
+     ],
+     "applies_to": [
+      "WL_15"
+     ],
+     "private": true
+    }
+   ],
+   "tables": [],
+   "chips": [
+    {
+     "id": "dxy",
+     "label": "Dollar index",
+     "value": 101.25,
+     "pctl": 48.0,
+     "hist_from": "2003-09-01",
+     "hi1y": 104.1,
+     "lo1y": 96.4
+    }
+   ],
+   "tested_null": [],
+   "evidence": {
+    "fx_nifty_sgd_ytd": {
+     "rule": "Nifty YTD return translated to SGD",
+     "rule_hash": "e6ef254cb9e570512d8416a83d2d29a2aeb4b182",
+     "target": null,
+     "horizon": null,
+     "n": null,
+     "n_eff": null,
+     "n_episodes": null,
+     "hit": null,
+     "median": null,
+     "mean": null,
+     "base": null,
+     "diff": -0.176,
+     "ci": null,
+     "ci_level": null,
+     "method": "arithmetic",
+     "split_half": null,
+     "q_bh": null,
+     "span": null,
+     "label": "FACT",
+     "measured_at": "2026-09-21T22:30:00Z",
+     "sigma_target": null,
+     "material": null,
+     "inputs": {
+      "local_ret": -0.117,
+      "fx_start": 70.0,
+      "fx_end": 74.99,
+      "quote": "INR per SGD"
+     }
+    }
+   },
+   "freshness": [
+    {
+     "input": "FX_IDC:SGDINR",
+     "as_of": "2026-09-24",
+     "expected_lag": 2,
+     "age": 1,
+     "ok": true
+    }
+   ],
+   "stale": []
+  },
+  "gauges": {
+   "face": "gauges",
+   "as_of": "2026-09-24",
+   "built_at_utc": "2026-09-25T00:20:00Z",
+   "status": "ok",
+   "verdict": {
+    "label": "CALM, BUT NARROW",
+    "tone": "neutral",
+    "text": "1 of 6 risk flags is on (S5TH, the share of S&P 500 stocks above their 200-day average, is 45%).",
+    "equity_line": "For your equities: with 0-1 flags on, the S&P 500 fell 5% or more within 21 sessions 11.7% of the time, vs 14.9% on days with the same trailing volatility. Example: on a $10,000 US position, a 5% dip is $500.",
+    "terms": [
+     {
+      "id": "g_flags_dip21",
+      "name": "Risk flags on",
+      "value": 1,
+      "state": "low",
+      "input": "INDEX:S5TH"
+     }
+    ]
+   },
+   "findings": [
+    {
+     "id": "g1",
+     "title": "Few flags, fewer dips",
+     "plain": "When 0-1 of the six risk flags are on, a 5% S&P 500 dip within a month has been less common than on a day with the same recent volatility (volatility = how much prices swung over the past 21 sessions).",
+     "implication": "No reason to tighten stops beyond your usual ATR stop (ATR = average true range, the typical daily move).",
+     "evidence_id": "g_flags_dip21",
+     "live": true,
+     "today": "1 flag on"
+    },
+    {
+     "id": "g2",
+     "title": "Credit spread flag does not time the Nifty",
+     "plain": "High-yield spreads above their 80th percentile did not change Nifty 21-session returns.",
+     "implication": "Context only.",
+     "evidence_id": "g_hy_nifty21",
+     "live": false,
+     "today": "HY OAS 38th pct"
+    }
+   ],
+   "recs": [
+    {
+     "rank": 1,
+     "text": "Keep normal position sizes on new US swing entries; your ATR stop already prices today's volatility.",
+     "finding_ids": [
+      "g1"
+     ],
+     "applies_to": [
+      "US"
+     ],
+     "private": false
+    }
+   ],
+   "tables": [
+    {
+     "id": "flag_ladder",
+     "title": "Risk flag ladder",
+     "columns": [
+      {
+       "key": "flag",
+       "label": "Flag",
+       "fmt": "text",
+       "tip": "The gauge being checked"
+      },
+      {
+       "key": "value",
+       "label": "Now",
+       "fmt": "num1",
+       "tip": "Latest close"
+      },
+      {
+       "key": "trigger",
+       "label": "Trigger",
+       "fmt": "num1",
+       "tip": "Level that turns the flag on"
+      },
+      {
+       "key": "on",
+       "label": "On?",
+       "fmt": "bool",
+       "tip": "Whether the flag is on today"
+      }
+     ],
+     "rows": [
+      {
+       "flag": "MOVE (bond volatility)",
+       "value": 104.6,
+       "trigger": 109.3,
+       "on": false
+      },
+      {
+       "flag": "S5TH (breadth)",
+       "value": 45.0,
+       "trigger": 50.0,
+       "on": true
+      }
+     ],
+     "note": "Triggers are pre-registered percentiles of each gauge's own history.",
+     "private": false
+    }
+   ],
+   "chips": [
+    {
+     "id": "vix",
+     "label": "VIX",
+     "value": 15.67,
+     "pctl": 41.2,
+     "hist_from": "1990-01-02",
+     "hi1y": 38.2,
+     "lo1y": 12.1
+    }
+   ],
+   "tested_null": [
+    "g_hy_nifty21"
+   ],
+   "evidence": {
+    "g_flags_dip21": {
+     "rule": "0-1 of 6 risk flags on -> SPX closes >=5% below today's close within 21 sessions (vs vol-matched day)",
+     "rule_hash": "56a8aa6a30a955fb82ca0f9079653c01510216a0",
+     "target": "SP:SPX dip>=5% in 21 sessions",
+     "horizon": 21,
+     "n": 3120,
+     "n_eff": 96,
+     "n_episodes": 41,
+     "hit": 0.117,
+     "median": 0.0,
+     "mean": 0.117,
+     "base": 0.149,
+     "diff": -0.032,
+     "ci": [
+      -0.055,
+      -0.011
+     ],
+     "ci_level": 95,
+     "method": "moving-block bootstrap (circular, block 21, 2000 draws, seed 20260925)",
+     "split_half": [
+      -0.029,
+      -0.036
+     ],
+     "q_bh": 0.041,
+     "span": [
+      "1998-01-02",
+      "2026-08-25"
+     ],
+     "label": "VALIDATED",
+     "measured_at": "2026-09-21T22:30:00Z",
+     "sigma_target": 0.356,
+     "material": false,
+     "base_raw": 0.18,
+     "metric": "rate_diff"
+    },
+    "g_hy_nifty21": {
+     "rule": "HY OAS above its 80th percentile (lagged 1 session) -> Nifty 21-session return",
+     "rule_hash": "1cc05a40f04378dc8373b724b07ff5c0a4bd0a1f",
+     "target": "NSE:NIFTY fwd 21-session return",
+     "horizon": 21,
+     "n": 1450,
+     "n_eff": 38,
+     "n_episodes": 14,
+     "hit": 0.55,
+     "median": 0.009,
+     "mean": 0.008,
+     "base": 0.011,
+     "diff": -0.003,
+     "ci": [
+      -0.014,
+      0.009
+     ],
+     "ci_level": 95,
+     "method": "moving-block bootstrap (circular, block 21, 2000 draws, seed 20260925)",
+     "split_half": [
+      0.002,
+      -0.006
+     ],
+     "q_bh": 0.71,
+     "span": [
+      "2000-01-03",
+      "2026-08-25"
+     ],
+     "label": "NULL",
+     "measured_at": "2026-09-21T22:30:00Z",
+     "sigma_target": 0.061,
+     "material": false
+    }
+   },
+   "freshness": [
+    {
+     "input": "INDEX:S5TH",
+     "as_of": "2026-09-24",
+     "expected_lag": 2,
+     "age": 1,
+     "ok": true
+    },
+    {
+     "input": "TVC:MOVE",
+     "as_of": "2026-09-24",
+     "expected_lag": 2,
+     "age": 1,
+     "ok": true
+    }
+   ],
+   "stale": []
+  },
+  "commodities": {
+   "face": "commodities",
+   "as_of": "2026-09-23",
+   "built_at_utc": "2026-09-24T00:20:00Z",
+   "status": "stale",
+   "verdict": {
+    "label": null,
+    "tone": "neutral",
+    "text": "State line only: no VALIDATED term.",
+    "equity_line": "For your equities: context only today.",
+    "terms": []
+   },
+   "findings": [],
+   "recs": [],
+   "tables": [],
+   "chips": [],
+   "tested_null": [],
+   "evidence": {},
+   "freshness": [
+    {
+     "input": "NYMEX:CL1!",
+     "as_of": "2026-09-23",
+     "expected_lag": 2,
+     "age": 2,
+     "ok": true
+    }
+   ],
+   "stale": [
+    "NYMEX:CL1!"
+   ]
+  },
+  "crypto": {
+   "face": "crypto",
+   "as_of": "2026-09-23",
+   "built_at_utc": "2026-09-24T00:20:00Z",
+   "status": "ok",
+   "verdict": {
+    "label": null,
+    "tone": "neutral",
+    "text": "State line only: no VALIDATED term.",
+    "equity_line": "For your equities: context only today.",
+    "terms": []
+   },
+   "findings": [],
+   "recs": [],
+   "tables": [],
+   "chips": [],
+   "tested_null": [],
+   "evidence": {},
+   "freshness": [],
+   "stale": []
+  }
+ },
+ "changed": {
+  "gauges": [
+   {
+    "what": "flags on",
+    "from": 2,
+    "to": 1,
+    "since": "2026-09-23"
+   }
+  ],
+  "fx": [],
+  "commodities": [],
+  "crypto": []
+ }
+}

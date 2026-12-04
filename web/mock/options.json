@@ -1,0 +1,87 @@
+{
+  "as_of": "2026-07-01",
+  "method": "MOCK DATA for frontend development. Options snapshot from yfinance chains (nearest ~30d and ~60-90d expiries) plus OHLCV. iv30 = ATM implied vol; vrp = iv30 - rv20 (variance risk premium); rv_pctile is RV20 vs its own past year — an honest proxy for IV rank until enough daily IV snapshots accrue in data/options_history/. term_slope = IV(60-90d) - IV(30d); skew = IV(~5% OTM put) - IV(~5% OTM call), same expiry. exp_move = ATM straddle / spot for the near expiry; emp_move = median absolute move over the same horizon in the past 3 years; straddle_edge = emp_move / exp_move (>1 = options historically underpriced the move). Strategy tags are rule-based, not recommendations.",
+  "rows": [
+    {
+      "symbol": "NVDA", "name": "NVIDIA Corp", "sector": "Information Technology",
+      "close": 171.44, "avg_vol20": 188420000, "avg_val20": 32304000000,
+      "iv30": 48.2, "rv20": 42.1, "rv60": 45.3, "vrp": 6.1, "rv_pctile": 38,
+      "term_slope": -2.4, "skew": 3.1, "exp_move": 6.8, "emp_move": 7.4,
+      "straddle_edge": 1.09, "atm_spread_pct": 0.8,
+      "oi_total": 2450000, "opt_vol": 385000, "pc_ratio": 0.82,
+      "days_to_earnings": 55, "earnings_inside": false, "strategy": "long_premium"
+    },
+    {
+      "symbol": "AMD", "name": "Advanced Micro Devices Inc", "sector": "Information Technology",
+      "close": 162.75, "avg_vol20": 41380000, "avg_val20": 6734600000,
+      "iv30": 44.6, "rv20": 47.9, "rv60": 44.2, "vrp": -3.3, "rv_pctile": 66,
+      "term_slope": 1.2, "skew": 2.4, "exp_move": 6.3, "emp_move": 7.9,
+      "straddle_edge": 1.25, "atm_spread_pct": 1.1,
+      "oi_total": 1830000, "opt_vol": 261000, "pc_ratio": 0.74,
+      "days_to_earnings": null, "earnings_inside": false, "strategy": "long_premium"
+    },
+    {
+      "symbol": "TSLA", "name": "Tesla Inc", "sector": "Consumer Discretionary",
+      "close": 341.06, "avg_vol20": 92140000, "avg_val20": 31425000000,
+      "iv30": 58.4, "rv20": 41.3, "rv60": 49.8, "vrp": 17.1, "rv_pctile": 22,
+      "term_slope": 3.6, "skew": -1.8, "exp_move": 8.2, "emp_move": 6.9,
+      "straddle_edge": 0.84, "atm_spread_pct": 0.6,
+      "oi_total": 3910000, "opt_vol": 742000, "pc_ratio": 1.14,
+      "days_to_earnings": 41, "earnings_inside": false, "strategy": "sell_premium"
+    },
+    {
+      "symbol": "ORCL", "name": "Oracle Corp", "sector": "Information Technology",
+      "close": 224.90, "avg_vol20": 10420000, "avg_val20": 2343400000,
+      "iv30": 41.7, "rv20": 28.4, "rv60": 33.6, "vrp": 13.3, "rv_pctile": 31,
+      "term_slope": -6.8, "skew": 1.2, "exp_move": 5.9, "emp_move": 4.6,
+      "straddle_edge": 0.78, "atm_spread_pct": 1.4,
+      "oi_total": 618000, "opt_vol": 97400, "pc_ratio": 0.91,
+      "days_to_earnings": 9, "earnings_inside": true, "strategy": "pre_earnings_iv"
+    },
+    {
+      "symbol": "PFE", "name": "Pfizer Inc", "sector": "Health Care",
+      "close": 23.41, "avg_vol20": 42350000, "avg_val20": 991400000,
+      "iv30": 31.9, "rv20": 22.6, "rv60": 24.8, "vrp": 9.3, "rv_pctile": 47,
+      "term_slope": -1.1, "skew": 2.7, "exp_move": 4.5, "emp_move": 3.4,
+      "straddle_edge": 0.76, "atm_spread_pct": 2.1,
+      "oi_total": 894000, "opt_vol": 68200, "pc_ratio": 1.32,
+      "days_to_earnings": 27, "earnings_inside": true, "strategy": "sell_premium"
+    },
+    {
+      "symbol": "AAPL", "name": "Apple Inc", "sector": "Information Technology",
+      "close": 228.63, "avg_vol20": 54210000, "avg_val20": 12395000000,
+      "iv30": 26.8, "rv20": 24.9, "rv60": 26.1, "vrp": 1.9, "rv_pctile": 41,
+      "term_slope": -0.6, "skew": 1.9, "exp_move": 3.9, "emp_move": 3.8,
+      "straddle_edge": 0.97, "atm_spread_pct": 0.7,
+      "oi_total": 2210000, "opt_vol": 318000, "pc_ratio": 0.88,
+      "days_to_earnings": 28, "earnings_inside": true, "strategy": "neutral"
+    },
+    {
+      "symbol": "T", "name": "AT&T Inc", "sector": "Communication Services",
+      "close": 27.84, "avg_vol20": 34120000, "avg_val20": 949900000,
+      "iv30": 22.4, "rv20": 19.8, "rv60": 21.5, "vrp": 2.6, "rv_pctile": 35,
+      "term_slope": 0.4, "skew": 1.1, "exp_move": 3.2, "emp_move": 3.0,
+      "straddle_edge": 0.94, "atm_spread_pct": 1.8,
+      "oi_total": 512000, "opt_vol": 41300, "pc_ratio": 0.96,
+      "days_to_earnings": null, "earnings_inside": false, "strategy": "neutral"
+    },
+    {
+      "symbol": "ROL", "name": "Rollins Inc", "sector": "Industrials",
+      "close": 57.32, "avg_vol20": 1210000, "avg_val20": 69400000,
+      "iv30": 24.1, "rv20": 18.7, "rv60": 20.2, "vrp": 5.4, "rv_pctile": 44,
+      "term_slope": 0.9, "skew": 0.8, "exp_move": 3.6, "emp_move": 2.9,
+      "straddle_edge": 0.81, "atm_spread_pct": 8.6,
+      "oi_total": 6400, "opt_vol": 310, "pc_ratio": 0.61,
+      "days_to_earnings": 22, "earnings_inside": true, "strategy": "avoid_illiquid"
+    },
+    {
+      "symbol": "ERIE", "name": "Erie Indemnity Co", "sector": "Financials",
+      "close": 344.85, "avg_vol20": 148000, "avg_val20": 51000000,
+      "iv30": null, "rv20": 21.4, "rv60": 23.9, "vrp": null, "rv_pctile": 52,
+      "term_slope": null, "skew": null, "exp_move": null, "emp_move": 3.3,
+      "straddle_edge": null, "atm_spread_pct": null,
+      "oi_total": null, "opt_vol": null, "pc_ratio": null,
+      "days_to_earnings": 29, "earnings_inside": false, "strategy": "avoid_illiquid"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+ "id": "M-004",
+ "name": "Options strategy tags (US + NSE)",
+ "slug": "options-strategy-tags",
+ "category": "Options · volatility rule signal",
+ "asset_class": "US + India single-stock options",
+ "summary": {
+  "region": [
+   "US",
+   "IN"
+  ],
+  "scope": "multi-country",
+  "problem": "Is this name's implied volatility rich, cheap, event-distorted or untradeable right now — the one-word vol stance the options tab and the structure selector read before any trade is shaped?",
+  "method": "Precedence rule over measured vol fields: avoid_illiquid > pre_earnings_iv > sell_premium > long_premium > neutral; thresholds set and retired on a bootstrap audit.",
+  "inputs": "vrp, rv_pctile, straddle_edge, ATM spread, sampled OI, days to earnings",
+  "output": "One tag per name per session (5 values) beside the vol fields it reads",
+  "method_name": "Rule cascade on vol regime",
+  "inputs_short": "vrp, rv_pctile, straddle_edge, OI, DTE",
+  "features": [
+   "VRP (implied − realised vol)",
+   "Realised-vol percentile",
+   "Straddle edge",
+   "ATM spread & open interest",
+   "Days to earnings"
+  ],
+  "output_short": "One of 5 vol tags per name/session",
+  "horizon": "~21 sessions (the near-expiry vol window the audit scores)",
+  "universe": "US options panel ~4,000 rows, 614 with a live chain; NSE F&O 208 rows",
+  "used_for": [
+   "Options tab Setup/Vol chips + watchlist columns",
+   "5% options sleeve",
+   "Shares its audited thresholds with M-005"
+  ],
+  "perf": [
+   [
+    "sell_premium VRP>8 leg",
+    "+1.28 vol pts"
+   ],
+   [
+    "its 95% CI",
+    "[+0.54, +1.98]"
+   ],
+   [
+    "retired RV%ile>60 leg",
+    "-0.00"
+   ]
+  ],
+  "surface": {
+   "tab": "Options",
+   "face": "Setup / Vol / Skew columns"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-14",
+ "version": "v2",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-01",
+   "summary": "Four asserted tags: sell_premium required VRP>8 AND RV%ile>60; long_premium VRP<2 + straddle_edge>1.05 + trend; avoid_illiquid OI<5,000 or spread>12%; pre_earnings_iv 5-21d. No measurement behind any threshold.",
+   "metrics": {}
+  },
+  {
+   "v": "v2",
+   "date": "2026-08-14",
+   "summary": "engine_options_audit.py measured the vol legs on 2y of IBKR IV history. RV-percentile leg retired (TH_SP_RVPCT=None) because it has no standalone edge; straddle_edge switched to the MEAN |move| so long_premium can fire at all. US only — the NSE fork kept the v1 thresholds.",
+   "metrics": {
+    "vrp_gt8_edge_vol_pts": 1.27,
+    "rvpct_leg_edge_vol_pts": 0.01,
+    "baseline_vol_pnl": 1.33
+   }
+  }
+ ],
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "Reads on the 5% options sleeve and feeds the structure selector's vol regime, so it moves premium-buying vs premium-selling decisions on leveraged positions; every trade is still hand-placed and the tag sizes nothing."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "A five-branch precedence rule — no fitted model — but its inputs are estimated vol quantities from two different chain pipelines, its thresholds were tuned on a bootstrap audit, and the same rule is forked across two markets with different data availability."
+ },
+ "cadence": {
+  "last_retrain": "2026-08-14",
+  "last_validation": "2026-08-14"
+ },
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0 not simple arithmetic (branching rule on estimated vol quantities); T1 the tag asserts implied vs FUTURE realised vol; T2/T3 thresholds were tuned and retired on the audit and they steer premium decisions.",
+  "feeds": [
+   "M-005"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "descriptive",
+ "horizon_sessions": 21,
+ "benchmark": "matched vol-regime control",
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "US: run_options.sh phase-gated ladder 21:35-05:05 SGT (engine_options_ibkr.py). NSE: run_india_morning.sh 12:00 SGT (engine_options_india.py, post-15:30 IST settled).",
+  "data_refresh": "daily",
+  "retrain": "semi-annual",
+  "retrain_note": "No fitted parameters beyond the thresholds themselves; \"retrain\" = re-run engine_options_audit.py on extended IV history and re-tune/retire legs (last done 2026-08-14).",
+  "revalidation": "12m",
+  "monitoring": "monthly tag-mix + coverage check; re-run engine_options_audit.py when IV history extends past one vol regime. Last check 2026-10-26 (D-005), monitoring only with no re-tune: T-006 re-run on IV history through 2026-10-23 -> as_of 2026-09-24 (175,722 symbol-days, 667 names, baseline +1.65). Every tag leg keeps its sign: VRP>8 +1.28 [+0.54, +1.98], VRP<2 +0.55 [+0.10, +0.92], IV%ile<=10 +1.91 [+0.16, +4.03]; the retired RV%ile>60 leg is still null at -0.00 [-0.53, +0.78]. Previous check 2026-09-24 (as_of 2026-08-24, 161,932 symbol-days; models/T-006/VALIDATION.md)."
+ },
+ "development": {
+  "summary": {
+   "verdict": "Only the sell_premium VRP leg has a measured forward edge (+1.28 vol pts over always-selling, audit as_of 2026-09-24). Its RV-percentile leg was retired at +0.01; long_premium is half-testable and avoid_illiquid is untestable at all.",
+   "evidence": [
+    {
+     "label": "sell_premium VRP>8 leg",
+     "value": "+1.28 vol pts",
+     "vs": "+1.65 always-sell baseline",
+     "note": "175,722 symbol-days / 667 names (audit as_of 2026-09-24, inputs through 2026-10-23); 21-day block bootstrap clustered by date; CI [+0.54, +1.98]"
+    },
+    {
+     "label": "RV %ile>60 leg (retired)",
+     "value": "-0.00",
+     "vs": "same baseline",
+     "note": "CI [-0.53, +0.78] (as_of 2026-09-24); no standalone edge in any run — one line (TH_SP_RVPCT=60.0) reverts it"
+    },
+    {
+     "label": "shipped two-leg tag, pre-retirement",
+     "value": "+2.45",
+     "vs": "same baseline",
+     "note": "CI [+0.29, +4.64] on 8,290 rows (as_of 2026-09-24) — clears zero only narrowly, with no multiplicity correction across the audit's 8 tests"
+    },
+    {
+     "label": "long_premium vol leg (VRP<2)",
+     "value": "+0.55",
+     "vs": "same baseline",
+     "note": "CI [+0.10, +0.92] (as_of 2026-09-24); PARTIAL — the straddle_edge>1.05 and trend legs are not reconstructible"
+    },
+    {
+     "label": "avoid_illiquid",
+     "value": "not testable",
+     "vs": "no historical chains",
+     "note": "per-strike OI/bid/ask are banked only since 2026-08-31 and bid/ask is zero since 10-13, so the tag stays an untested heuristic; D-003 (2026-10-26): its OI leg alone sets it on 53 of 485 rows"
+    }
+   ],
+   "caveats": [
+    "The audit is ~11 months of IV history, one vol regime, no train/test split and no multiple-testing correction — PROVISIONAL by its own statement.",
+    "NSE runs a FORK of the pre-audit rule (RV%ile leg still live, spread gate 8%) on a market the audit never covered: no NSE validation exists."
+   ]
+  },
+  "purpose": "Give every optionable name a one-word volatility stance each session so the reader (and the structure selector) starts from whether premium is worth buying or selling, not from a price target.",
+  "use": "Read on the Options tab and in watchlist columns; consumed indirectly by M-005, which re-implements the same audited thresholds as its vol regime. Not a sizing input, not a direction call, not an entry trigger.",
+  "business_need": "The 5% options sleeve trades near-the-money spreads and multi-leg structures out to 8-9 months. Premium richness dominates that P&L, and before the audit the tab shipped four thresholds that had been asserted and never measured — the least-evidenced tab on the dashboard.",
+  "data_inputs": "US: engine_options_ibkr.py (T-005) chains, quotes and IV from IB Gateway; iv_pctile/iv_rank from data/iv_history.parquet (T-007). NSE: engine_options_india.py TradingView optionsInfo + options/scan2 (no OI, no contract volume, no LTP). Underlying OHLCV from the dashboard panel. All fields are as-of the session's snapshot; IBKR OI is exchange end-of-day, so intraday reads carry the prior session's positioning.",
+  "methodology": "strategy_tag(row) evaluates in precedence order: (1) avoid_illiquid if sampled oi_total < TH_ILLIQ_OI=5,000 or atm_spread_pct > TH_ILLIQ_SPREAD=12.0; (2) pre_earnings_iv if days_to_earnings in [TH_EARN_LO=5, TH_EARN_HI=21]; (3) sell_premium if vrp > TH_SP_VRP=8.0, the retired RV gate passes (TH_SP_RVPCT=None) and earnings are not inside the near expiry; (4) long_premium if vrp < TH_LP_VRP=2.0, straddle_edge > TH_LP_EDGE=1.05 and close > SMA50 > SMA200; (5) neutral. vrp = iv30 - rv20 in vol points; straddle_edge = emp_move_mean / exp_move, where emp_move_mean is the MEAN |close-to-close move| over the same number of sessions across EMP_LOOKBACK=756 bars.",
+  "how_built": "pipeline/engine_options.py holds the thresholds and the pure Phase-1 math (realized_vol_series, emp_move_mean_pct, atm_iv_pct, straddle_stats, strategy_tag, METHOD). engine_options_ibkr.py imports that math unchanged and applies the tag to the IBKR rows (web/data/options.json). engine_options_india.py re-implements the same precedence with its OWN constants (TH_SP_RVPCT=60.0, TH_ILLIQ_SPREAD=8.0) and writes web/data/options_india.json, merged onto the same grid by web/app.js.",
+  "assumptions": [
+   "iv30 (a 30-day constant-maturity model IV on the underlying) is a fair stand-in for the premium actually quoted on a contract — no strike, expiry, spread or roll is modelled.",
+   "rv20 (20-session close-to-close) is a fair proxy for delivered vol over the same window the seller is short.",
+   "Sampled open interest is representative of full-chain liquidity (the IBKR engine samples strikes near spot plus round numbers).",
+   "The 5-21 day earnings window is where the IV run-up lives; the window itself has never been measured on this panel.",
+   "A missing vol field means 'no signal' rather than 'no data' — the current code returns neutral either way."
+  ],
+  "limitations": [
+   "3,407 of 4,021 US rows carry no IV at all and are tagged neutral; the tag cannot distinguish 'assessed as neutral' from 'no chain'.",
+   "82 of 91 pre_earnings_iv tags sit on rows with no IV — the branch needs only an earnings date, so it names an IV condition it never observed.",
+   "oi_total is populated on 126 rows, so the OI half of avoid_illiquid effectively never fires; most avoid_illiquid tags come from the spread leg.",
+   "NSE rows have oi_total null by design, keep the retired RV%ile leg and use a tighter 8% spread gate — a different rule under the same name, with zero evidence behind it.",
+   "The audit cannot see exp_move, straddle_edge, atm_spread_pct or oi_total historically, so two of the four tags are untested or half-tested.",
+   "One vol regime, ~11 months, overlapping 21-session windows, survivorship-filtered IV history: the measured edges are provisional."
+  ],
+  "testing": "engine_options_audit.py (T-006) scores each tag leg as conditional mean vol_pnl minus the unconditional baseline, vol_pnl = iv30(t) - realised vol(t+1..t+21), with 21-day moving-block bootstrap CIs clustered by date. Published run (web/data/options_audit.json, as_of 2026-07-31): 141,296 symbol-days, 604 names, baseline +1.33. A later full-universe run quoted in engine_options.py (2026-08-14, 134,604 symbol-days, 602 names, baseline +1.09) gives VRP>8 +1.18 [+0.45,+1.98], RV%ile>60 -0.08 [-0.63,+0.71], both legs +2.31 [+0.07,+4.80]. The independent lens panel (valuation-models/OPTION_LENSES_VALIDATION.md, 297,173 symbol-days) reproduces the same signs on a wider panel: VRP>8 sell +1.91 full / +1.50 test-half, tier edge. Refreshed 2026-10-26 (D-005): the scheduled T-006 run, re-run and reproduced byte-for-byte on IV history through 2026-10-23 (as_of 2026-09-24 = the last date with a complete 21-session outcome), 175,722 symbol-days, 667 names, always-sell baseline +1.65: VRP>8 +1.28 [+0.54,+1.98], RV%ile>60 -0.00 [-0.53,+0.78], both legs +2.45 [+0.29,+4.64], VRP<2 +0.55 [+0.10,+0.92] — same signs as every earlier run.",
+  "period": {
+   "train": "2025-08→2026-07",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "sell_premium VRP>8 leg (audit as_of 2026-09-24)",
+     "+1.28 vol pts, CI [+0.54, +1.98]"
+    ],
+    [
+     "same leg, wider lens panel test half",
+     "+1.50 vol pts, CI [+0.83, +2.40]"
+    ],
+    [
+     "retired RV%ile>60 leg",
+     "-0.00 vol pts, CI [-0.53, +0.78]"
+    ],
+    [
+     "tags on live rows (2026-10-23)",
+     "66 sell_premium / 0 long_premium / 53 avoid_illiquid / 216 pre_earnings_iv of 485 (423 with IV)"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "coverage_pct",
+     "value": 87.2,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": "423 of 485 rows carry IV (2026-10-23)",
+     "source": "web/data/options.json as_of 2026-10-23 (T-005 review, D-003)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "edge_pp",
+     "value": 1.28,
+     "unit": "vol pts",
+     "ci": [
+      0.54,
+      1.98
+     ],
+     "vs": "always-sell +1.65",
+     "window": "audit 2025-08→2026-09",
+     "source": "web/data/options_audit.json (T-006 run as_of 2026-09-24; VRP>8 sell leg)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 175722,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "symbol-days · 667 names",
+     "source": "web/data/options_audit.json (as_of 2026-09-24)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "cells_tested",
+     "value": 8,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "audit legs (R0)",
+     "source": "models/M-004/MODEL_CARD.json validation.sections.backtesting (8 tests)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "cells_surviving",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-004/VALIDATION.md M-3 (no split, no multiplicity correction)",
+     "measurable": false,
+     "reason": "no multiplicity correction"
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR LIMITED USE on US names: the sell_premium branch and the vol fields may be relied on to rank premium richness. long_premium is half-tested, avoid_illiquid untested, and the NSE fork is NOT VALIDATED.",
+   "may_use": [
+    "sell_premium as a premium-richness flag on US names that carry a live IV (614 of 4,021 rows).",
+    "The underlying vol fields (vrp, iv_pctile, iv_rank) as the ranking inputs the audit and the lens panel both measured.",
+    "avoid_illiquid as a hard exclusion — a conservative filter is safe even untested."
+   ],
+   "must_not": [
+    "Read neutral as an assessment: 3,407 US rows and every NSE name without vol fields fall through to it.",
+    "Trade NSE tags as if the US evidence applied — different thresholds, no OI, no measurement.",
+    "Treat pre_earnings_iv as a statement about IV; the branch fires off the earnings date alone.",
+    "Use long_premium as a standalone entry: only its VRP<2 leg is measured, and it fires on 4 names."
+   ],
+   "top_findings": [
+    "H-1 NSE tags are a fork of the retired pre-audit rule with no validation and no OI input.",
+    "M-1 neutral conflates 'no data' with 'no signal' on 85% of US rows.",
+    "M-2 pre_earnings_iv fires on 82 rows that carry no IV at all."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (desk lane O1) — evidence review, code read and live-feed replication; the audit itself was not re-run.",
+  "rating": "FIT FOR LIMITED USE — US vol branches only; NOT VALIDATED on NSE",
+  "reliance": "Relies on engine_options_audit.py's own bootstrap output (web/data/options_audit.json) and on valuation-models/OPTION_LENSES_VALIDATION.md for the wider-panel replication; neither was independently recomputed. Live tag counts and threshold values were verified against the code and the current feed.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Split the tag from the data state: emit no_data (or null) where the vol fields are absent instead of neutral.",
+    "status": "open"
+   },
+   {
+    "id": "C2",
+    "text": "Either align engine_options_india.py with the audited US thresholds or rename the NSE tags so the fork is visible on the grid.",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "Gate pre_earnings_iv on the presence of an IV, or rename it to an earnings-window flag.",
+    "status": "open"
+   },
+   {
+    "id": "C4",
+    "text": "Re-run the audit once the IV history spans a second vol regime and apply a BH correction across the grid before any threshold is changed again.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The precedence order is right for the use: liquidity is a veto, an event distorts every vol read, and richness/cheapness is the decision. Scoring the tag against vol_pnl rather than stock direction is the correct outcome for a premium decision. The weak link is conceptual honesty at the edges — two branches name conditions the engine cannot observe on most rows.",
+   "data_quality": "IV coverage is the binding constraint: 614 of 4,021 US rows have iv30, 126 have oi_total. The IV history behind iv_pctile is survivorship-filtered (621 names in today's universe, none backfilled for delistings) — exactly the bias that flatters short-vol rules. NSE has no OI, no contract volume and no LTP by design.",
+   "implementation": "Thresholds live in one place for the US path (engine_options.py) and are imported unchanged by engine_options_ibkr.py — good. The India engine keeps its own copies and has drifted: TH_SP_RVPCT=60.0 (retired on US 2026-08-14) and TH_ILLIQ_SPREAD=8.0 vs 12.0. That is a silent behavioural fork behind identical tag names.",
+   "replication": "Threshold values, precedence order and branch conditions were read against the live feed: the current US snapshot returns 46 sell_premium, 4 long_premium, 80 avoid_illiquid, 9 pre_earnings_iv among IV-bearing rows, and NSE returns 25 long_premium, 6 avoid_illiquid, 0 sell_premium — consistent with the forked thresholds. The bootstrap itself was not recomputed.",
+   "backtesting": "One outcome window (21 sessions), one regime, ~11 months in the published run. The wider 24-month lens panel agrees in sign and keeps the VRP branch on the test half (+1.50 [+0.83, +2.40]), which is the strongest support the tag family has. The audit's own combined-leg result (+2.31 [+0.07, +4.80]) would not survive a BH correction across its 8 tests.",
+   "benchmarking": "The right benchmark — always sell premium — is built into the estimator, and the tag has to beat it rather than merely be positive. The lens work adds a second benchmark: a HAR-forecast hurdle ranks vol richness better than the raw VRP (IC 0.1259 vs 0.1026), so the VRP threshold is not the best available ranker even where it is the measured one.",
+   "sensitivity": "Threshold sensitivity is documented in the code rather than tested: reverting TH_SP_RVPCT to 60.0 restores the old tag in one line, and the two CIs overlap so heavily ([+0.07,+4.80] vs [+0.45,+1.98]) that neither variant is demonstrably better. No sensitivity run exists for the 5-21 day earnings window, the 12% spread gate or the 5,000 OI floor.",
+   "monitoring": "None beyond the pipeline's own coverage prints. Minimum viable: tag mix and IV coverage per run, alert when IV coverage falls below the last 20-session median, and a scheduled re-audit trigger.",
+   "governance": "Single owner/developer/validator; thresholds and their retirement are documented in-code with the reasoning and the revert path, which is better than most of the dashboard. The NSE fork is the governance gap: same tag names, different rule, no card of its own until now."
+  },
+  "counts": {
+   "High": 1,
+   "Medium": 3,
+   "Low": 3
+  }
+ },
+ "outputs": null,
+ "outputs_note": "No ranked list: the model emits one categorical tag per name (verdict chips and grid columns), not an ordered shortlist. The ranked options list on the platform is M-005.",
+ "links": {
+  "code": "pipeline/engine_options.py",
+  "dev_doc_md": "data/mrm_docs/M-004/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-004/VALIDATION.md",
+  "evidence": [
+   "OPTIONS_ASSESSMENT.md",
+   "OPTIONS_METRICS_GUIDE.md",
+   "web/data/options_audit.json",
+   "valuation-models/OPTION_LENSES_VALIDATION.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-004"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "IB Gateway option chains, quotes and IV (US)",
+   "use": "iv30, term slope, skew, straddle price, sampled OI for the tag's inputs",
+   "pit": true,
+   "caveat": "OI is exchange end-of-day and sampled; live vs 15-min delayed depends on entitlement"
+  },
+  {
+   "name": "IBKR 30-day IV history (data/iv_history.parquet)",
+   "use": "iv_rank / iv_pctile and the audit panel",
+   "pit": true,
+   "caveat": "621 names in today's universe only — survivorship-filtered, starts 2024-08-14"
+  },
+  {
+   "name": "TradingView NSE options surface (optionsInfo + options/scan2)",
+   "use": "NSE bid/ask, IV, greeks for the India rows",
+   "pit": true,
+   "caveat": "no OI, no contract volume, no LTP; 15-min delayed entitlement"
+  },
+  {
+   "name": "Dashboard OHLCV panel",
+   "use": "rv20, rv_pctile, empirical move, trend legs",
+   "pit": true,
+   "caveat": "today's listings only"
+  }
+ ],
+ "monitoring": {
+  "psi_max": 0.8508,
+  "status": "breach",
+  "as_of": "2026-11-27",
+  "source": "web/data/model_monitor.json"
+ }
+}

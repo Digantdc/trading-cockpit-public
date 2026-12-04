@@ -1,0 +1,179 @@
+{
+ "_fixture_note": "SYNTHETIC — shapes from the live NSE reply of 2026-10-13, numbers from india_gmp.md (Orient Cables close); NII/retail figures invented",
+ "companyName": "ORIENTCAB",
+ "metaInfo": {},
+ "bidDetails": [
+  {
+   "category": "Qualified Institutional Buyers(QIBs)",
+   "noOfSharesOffered": "4059270",
+   "noOfTime": "115.71",
+   "noOfsharesBid": "469697830",
+   "srNo": "1"
+  },
+  {
+   "category": "Foreign Institutional Investors(FIIs)",
+   "noOfSharesOffered": "",
+   "noOfTime": "",
+   "noOfsharesBid": "200000000",
+   "srNo": "1(a)"
+  },
+  {
+   "category": "Non Institutional Investors",
+   "noOfSharesOffered": "3044452",
+   "noOfTime": "58.12",
+   "noOfsharesBid": "176943550",
+   "srNo": "2"
+  },
+  {
+   "category": "Non Institutional Investors(Bid amount of more than Ten Lakh Rupees)",
+   "noOfSharesOffered": "2029635",
+   "noOfTime": "60.10",
+   "noOfsharesBid": "121981060",
+   "srNo": "2.1"
+  },
+  {
+   "category": "Retail Individual Investors(RIIs)",
+   "noOfSharesOffered": "7103722",
+   "noOfTime": "32.40",
+   "noOfsharesBid": "230160593",
+   "srNo": "3"
+  },
+  {
+   "category": "Total",
+   "noOfSharesOffered": "14207444",
+   "noOfTime": "61.86",
+   "noOfsharesBid": "878801973",
+   "srNo": null
+  }
+ ],
+ "issueInfo": {
+  "dataList": [
+   {
+    "title": "Orient Cables (India) Limited",
+    "value": ""
+   },
+   {
+    "title": "Symbol",
+    "value": "ORIENTCAB"
+   },
+   {
+    "title": "Issue Period",
+    "value": "25-Sep-2026 to 29-Sep-2026"
+   },
+   {
+    "title": "Issue Size",
+    "value": "\"Initial Public offer comprising of Fresh Issue of up to 7,352,941 Equity Shares aggregating up to Rs. 200 crore and Offer for Sale of up to 12,941,176 Equity Shares aggregating up to Rs. 352 crore\""
+   },
+   {
+    "title": "Issue Type",
+    "value": "Book Building"
+   },
+   {
+    "title": "Price Range",
+    "value": "Rs. 258 to Rs. 272 per Equity Share"
+   },
+   {
+    "title": "Face Value",
+    "value": "Rs. 10 per Equity Share"
+   },
+   {
+    "title": "Bid Lot",
+    "value": "55 Equity Shares and in multiples thereof"
+   },
+   {
+    "title": "Minimum Order Quantity",
+    "value": "55 Equity Shares"
+   },
+   {
+    "title": "Maximum Subscription Amount for Retail Investor",
+    "value": "\"Rs. 2,00,000\""
+   },
+   {
+    "title": "Book Running Lead Managers",
+    "value": "\"JM Financial Limited and Nuvama Wealth Management Limited\""
+   },
+   {
+    "title": "Name of the Registrar",
+    "value": "MUFG Intime India Private Limited"
+   },
+   {
+    "title": "Red Herring Prospectus",
+    "value": "https://nsearchives.nseindia.com/content/ipo/RHP_ORIENTCAB.zip"
+   }
+  ]
+ },
+ "activeCat": {
+  "dataList": [
+   {
+    "category": "Category",
+    "noOfShareOffered": "No.of shares offered/reserved",
+    "noOfSharesBid": "No. of shares bid for",
+    "noOfTotalMeant": "No. of times of total meant for the category",
+    "srNo": "Sr.No."
+   },
+   {
+    "category": "Qualified Institutional Buyers(QIBs)",
+    "noOfShareOffered": "4059270",
+    "noOfSharesBid": "741872735",
+    "noOfTotalMeant": "182.76",
+    "srNo": "1"
+   },
+   {
+    "category": "Foreign Institutional Investors(FIIs)",
+    "noOfShareOffered": "",
+    "noOfSharesBid": "350000000",
+    "noOfTotalMeant": "",
+    "srNo": "1(a)"
+   },
+   {
+    "category": "Mutual funds",
+    "noOfShareOffered": "",
+    "noOfSharesBid": "120000000",
+    "noOfTotalMeant": "",
+    "srNo": "1(c)"
+   },
+   {
+    "category": "Non Institutional Investors",
+    "noOfShareOffered": "3044452",
+    "noOfSharesBid": "283395000",
+    "noOfTotalMeant": "93.08",
+    "srNo": "2"
+   },
+   {
+    "category": "Non Institutional Investors(Bid amount of more than Ten Lakh Rupees)",
+    "noOfShareOffered": "2029635",
+    "noOfSharesBid": "199000000",
+    "noOfTotalMeant": "98.05",
+    "srNo": "2.1"
+   },
+   {
+    "category": "Non Institutional Investors(more than Two Lakh Rupees upto Ten Lakh Rupees)",
+    "noOfShareOffered": "1014817",
+    "noOfSharesBid": "84395000",
+    "noOfTotalMeant": "83.16",
+    "srNo": "2.2"
+   },
+   {
+    "category": "Retail Individual Investors(RIIs)",
+    "noOfShareOffered": "7103722",
+    "noOfSharesBid": "285654000",
+    "noOfTotalMeant": "40.21",
+    "srNo": "3"
+   },
+   {
+    "category": "Total",
+    "noOfShareOffered": "14207444",
+    "noOfSharesBid": "1310921735",
+    "noOfTotalMeant": "92.27",
+    "srNo": null
+   }
+  ],
+  "heading": "Category-wise consolidated bid details",
+  "symbol": "ORIENTCAB",
+  "updateTime": "Updated as on 29-Sep-2026 19:00:00"
+ },
+ "demandGraph": {},
+ "demandDataNSE": [],
+ "demandDataBSE": [],
+ "demandGraphALL": {}
+}

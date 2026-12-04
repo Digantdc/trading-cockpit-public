@@ -1,0 +1,18 @@
+{
+  "file": "gdp.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:51+00:00",
+  "shape": "bespoke",
+  "required_keys": [
+    "as_of",
+    "indicators",
+    "markets",
+    "method"
+  ],
+  "columns": {
+    "as_of": "str",
+    "indicators": "dict",
+    "markets": "dict",
+    "method": "str"
+  }
+}

@@ -1,0 +1,258 @@
+{
+ "id": "M-018",
+ "name": "Volume Climax Base Rates",
+ "slug": "volume-climax-base-rates",
+ "category": "Equity technical · record-volume event base rates (empirical-Bayes, context)",
+ "asset_class": "US + India + watchlist equities (panel universe)",
+ "summary": {
+  "region": [
+   "US",
+   "India"
+  ],
+  "scope": "multi-market (panel universe)",
+  "problem": "When a daily bar prints a fresh quarter/year/all-time record of volume (HVQ/HVY/HVE), what did similar events historically do over the next 20 sessions, and is that base rate different by region?",
+  "method": "Deterministic record-volume tiering (rolling 63d/252d/expanding max, current bar excluded) + hierarchical empirical-Bayes pooling of forward outcomes by tier x bar-type x trend, region-aware",
+  "inputs": "Daily volume vs its own rolling 63/252-session and expanding all-time maxima; price location within the bar (accum/distrib/neutral); nearest MA within 1 ATR",
+  "output": "Per-event tier (HVQ/HVY/HVE), bar type, MA context, and EB-pooled forward base rates (e.g. Base Up20) by region",
+  "method_name": "Record-volume tier + EB pooling",
+  "inputs_short": "Daily volume vs 63/252d & all-time max, MA",
+  "features": [
+   "Volume vs 63-day max (HVQ)",
+   "Volume vs 252-day max (HVY)",
+   "All-time volume record (HVE)",
+   "Close location (accum/distrib)",
+   "Nearest MA within 1 ATR"
+  ],
+  "output_short": "Volume tier + EB-pooled forward base rates",
+  "horizon": "20 sessions forward from the event",
+  "universe": "~1,700-name panel (S&P 500 + Nifty + Digant's own watchlists); events from the trailing 252 sessions",
+  "used_for": [
+   "Volume Climax tab — record-volume base-rate context",
+   "Context for both sleeves (breakout/distribution read); not itself a screening input for either"
+  ],
+  "perf": [
+   [
+    "Forward base-rate estimator",
+    "empirical-Bayes, pooled over trailing 252-session sample (cap 200,000 events)"
+   ],
+   [
+    "Region effect",
+    "material — e.g. Korean climaxes resolve far more bearishly than US/Taiwanese ones"
+   ],
+   [
+    "Status",
+    "production-context — computed daily, not a screen input"
+   ]
+  ],
+  "surface": {
+   "tab": "Volume Climax",
+   "face": "Base rates"
+  }
+ },
+ "status": "production-context",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0-T3 pass: EB-pooled forward base rates (e.g. Base Up20) per tier x type x trend estimate continuation odds after a record-volume bar and are shown as decision context; production-context, not a screen input.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "descriptive",
+ "horizon_sessions": 20,
+ "benchmark": null,
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT (+ close refresh, India morning)",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "Pooled EB base rates recompute automatically from the trailing 252-session window (POOL_SAMPLE cap 200,000 events) every run; no persisted, versioned coefficients to refresh on a calendar.",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Context on the Volume Climax tab only; not wired into any screen, not auto-sized. No decision currently depends solely on it."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "Deterministic quarter/year/all-time record definitions with EB pooling over a capped trailing sample and region-aware base rates; no supervised ML fit beyond the EB pooling itself, one data source."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "outputs": null,
+ "outputs_note": "Per-symbol record-volume events (tier, bar type, MA context) with EB-pooled forward base rates; not a ranked cross-sectional list.",
+ "links": {
+  "code": "pipeline/engine_volume.py",
+  "dev_doc_md": "data/mrm_docs/M-018/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-018/VALIDATION.md",
+  "evidence": [
+   "pipeline/VOLUME_SPEC.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-018"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "Local OHLCV panel (data/ohlcv.parquet)",
+   "use": "daily volume vs rolling/expanding maxima, price location, nearest MA",
+   "pit": false,
+   "caveat": "Symbols need >=300 bars (>=400 for an HVE all-time call); same ~1,700-name panel as the other technical engines."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "A clean, no-lookahead record-volume definition (current bar always excluded from its own comparison window) with EB-pooled, region-aware forward base rates — a well-built descriptive layer, correctly kept as context rather than a screen.",
+   "evidence": [
+    {
+     "label": "Event definition",
+     "value": "volume >= prior-quarter max (qmax), tiered HVQ/HVY/HVE",
+     "vs": "current bar excluded from every prior window (.shift(1))",
+     "note": "no lookahead by construction"
+    },
+    {
+     "label": "Region effect on Base Up20",
+     "value": "material",
+     "vs": "a single global pooled rate",
+     "note": "Korean climaxes resolve far more bearishly than US or Taiwanese ones (Volume Climax tab copy)"
+    },
+    {
+     "label": "Pooling sample cap",
+     "value": "200,000 events (POOL_SAMPLE)",
+     "vs": "full history when smaller",
+     "note": "same capping pattern as engine_highlow.py"
+    }
+   ],
+   "caveats": [
+    "No held-out/train-test evaluation of the EB base rates themselves is in the reviewed evidence — VOLUME_SPEC.md is a build contract (field schema), not a validation study.",
+    "HVE requires >=400 bars; a true all-time record on a thin-history name is demoted to HVY rather than mis-flagged."
+   ]
+  },
+  "purpose": "Flag record-volume bars (quarter/year/all-time) and attach an EB-pooled, region-aware forward base rate for what similar events did next, so 'the biggest volume bar in months' gets a measured continuation/reversal context instead of an assumed one.",
+  "use": "Volume Climax tab context only. Not a screen, not sized, not fed to any other model.",
+  "business_need": "Record volume is a widely-watched but ambiguous signal (breakout confirmation vs distribution/climax top); pooling by tier x bar-type x trend x region gives a base rate to weigh it against instead of a single intuitive read.",
+  "data_inputs": "Daily volume per symbol vs `qmax` (prior 63-session max), `ymax` (prior 252-session max), `emax` (prior expanding max) — all computed with the current bar excluded (`.shift(1)`). Bar type from close location within the day's range (`_bar_type`: accum >=0.6 close-location on an up day, distrib <=0.4 on a down day). Nearest MA within 1 ATR (`_near_ma`, `MA_SPECS` = EMA8/21/50, SMA100/200).",
+  "methodology": "Tier (highest reached): HVE if volume>=emax and >=400 bars (`HVE_MIN_BARS`); else HVY if volume>=ymax; else HVQ. One row per event within the trailing `ACTIVE_WIN=252` sessions of `as_of`. Forward base rates pooled hierarchically (own symbol -> region -> global, same structure as `engine_highlow.py`), region layer requires `REGION_EXP_MIN=30` events before trusting a region-specific median move.",
+  "how_built": "pipeline/engine_volume.py: `scan()` computes rolling/expanding volume maxima and bar type per symbol, tiers each qualifying bar, attaches MA/ATR context via `_near_ma`, and pools forward outcomes over a capped (`POOL_SAMPLE=200,000`) event sample, region-aware. Frozen field-schema contract: `pipeline/VOLUME_SPEC.md`.",
+  "assumptions": [
+   "Quarter/year/all-time volume records (rather than e.g. a z-score of volume) are the right event definition.",
+   "Region is the right conditioning variable for the pooled base rate beyond tier x bar-type x trend — evidenced qualitatively (Korea vs US/Taiwan) but not quantified in reviewed materials.",
+   "The 200,000-event pooling cap does not materially bias the base rate versus using full history."
+  ],
+  "limitations": [
+   "No held-out/train-test evaluation of the pooled base rates themselves is in the reviewed evidence; VOLUME_SPEC.md documents the build contract, not a backtest.",
+   "Region-conditioned rates fall back to global below 30 events (`REGION_EXP_MIN`), with no explicit thin-region flag noted on the row schema reviewed.",
+   "HVE is gated at >=400 bars specifically to avoid a spurious 'all-time record' call on a short-history name — a real but coarse fix (a 401-bar name still has a short 'all-time')."
+  ],
+  "testing": "No dedicated backtest document was found beyond VOLUME_SPEC.md's build contract (field schema, frontend/engine join). Base rates are pooled empirically at run time; no independent replication of the pooled figures was performed in this review.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Event definition",
+     "no-lookahead (current bar excluded from its own comparison window)"
+    ],
+    [
+     "Pooling structure",
+     "own -> region (>=30 events) -> global, same as M-012"
+    ],
+    [
+     "Held-out evaluation",
+     "none found in reviewed evidence"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "coverage_pct",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-018/DEVELOPMENT.md §3",
+     "measurable": false,
+     "reason": "not recorded"
+    },
+    {
+     "key": "edge_pp",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-018/VALIDATION.md M-1 (no held-out test found)",
+     "measurable": false,
+     "reason": "no held-out test"
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT VALIDATED as a predictive base rate — the event definition is sound and lookahead-free, but no held-out test of the pooled forward base rates themselves was found; treat Base Up20 etc. as a descriptive statistic pending that test.",
+   "may_use": [
+    "The tier (HVQ/HVY/HVE) and bar-type/MA context as a purely descriptive flag of what happened.",
+    "The pooled base rate as a rough, region-aware reference point for discussion, not as a validated forecast."
+   ],
+   "must_not": [
+    "Screen, rank or size on the pooled base rate — no held-out evaluation of it exists in reviewed evidence.",
+    "Assume the region effect (e.g. Korea vs US/Taiwan) is stable without a dated, quantified study behind it."
+   ],
+   "top_findings": [
+    "M-1 no held-out/train-test evaluation of the pooled forward base rates was found; VOLUME_SPEC.md is a build contract, not a validation study.",
+    "L-1 region-conditioned rates fall back to global below 30 events with no flag surfaced on the row."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (lane S) — read of pipeline/engine_volume.py and pipeline/VOLUME_SPEC.md; no backtest document for the pooled base rates was located, so none was independently recomputed.",
+  "rating": "NOT VALIDATED",
+  "reliance": "No reliance for decisions; descriptive display only. The absence of a backtest is itself the finding, not an assumption of failure — the base rates may well hold, but this review found no evidence document testing them.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Run and document a held-out test of the pooled forward base rates (e.g. Base Up20 by tier x type x trend x region) analogous to engine_highlow.py's holdout, before any decision use.",
+    "status": "open"
+   },
+   {
+    "id": "C2",
+    "text": "Surface a thin-region flag when a row's base rate falls back to global (<30 events).",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Sound event definition (no lookahead) and a sensible pooling hierarchy mirroring engine_highlow.py's approach; the gap is evidentiary, not conceptual.",
+   "data_quality": "Same ~1,700-name panel as the other technical engines; HVE's 400-bar floor is a reasonable, if coarse, guard against spurious all-time calls on short-history names.",
+   "backtesting": "None found for this component specifically; VOLUME_SPEC.md is a schema/build contract, not a performance study.",
+   "governance": "Correctly labelled 'production-context' rather than presented as a screen — appropriate given no backtest evidence was located."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 1,
+   "Low": 1
+  }
+ }
+}

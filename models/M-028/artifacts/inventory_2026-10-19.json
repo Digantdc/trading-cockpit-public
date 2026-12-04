@@ -1,0 +1,5318 @@
+{
+ "as_of": "2026-10-16",
+ "rows": [
+  {
+   "market": "US",
+   "ccy": "USD",
+   "idx": "TVC:SPX",
+   "idx_stats": {
+    "first": "1990-12-26",
+    "last": "2026-10-16",
+    "n": 9016,
+    "years": 35.8,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1990-12-26",
+      "last": "2026-10-16",
+      "n": 9016,
+      "start": "cap",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": null,
+   "fx_stats": null,
+   "etf": "AMEX:SPY",
+   "etf_stats": {
+    "first": "1993-01-29",
+    "last": "2026-10-16",
+    "n": 8487,
+    "years": 33.7,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1993-01-29",
+      "last": "2026-10-16",
+      "n": 8487,
+      "start": "vendor",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "etf_bridge": "AMEX:SPY",
+   "span_start": "1990-12-26",
+   "span_end": "2026-10-16",
+   "span_years": 35.8,
+   "etf_years": 33.7,
+   "y2": "TVC:US02Y",
+   "y2_stats": {
+    "first": "1998-12-22",
+    "last": "2026-10-16",
+    "n": 6476,
+    "years": 27.8,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-10",
+      "last": "2026-10-16",
+      "n": 2629,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1998-12-22",
+      "last": "2026-10-16",
+      "n": 6476,
+      "start": "vendor",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "y10": "TVC:US10Y",
+   "y10_stats": {
+    "first": "1996-11-20",
+    "last": "2026-10-16",
+    "n": 6788,
+    "years": 29.9,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-24",
+      "last": "2026-10-16",
+      "n": 2629,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1996-11-20",
+      "last": "2026-10-16",
+      "n": 6788,
+      "start": "vendor",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "y3m": "TVC:US03MY",
+   "y3m_stats": {
+    "first": "1998-10-14",
+    "last": "2026-10-16",
+    "n": 7015,
+    "years": 28.0,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1998-10-14",
+      "last": "2026-10-16",
+      "n": 7015,
+      "start": "cap",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "cpi": "ECONOMICS:USIRYY",
+   "cpi_stats": {
+    "first": "1914-12-31",
+    "last": "2026-07-31",
+    "n": 1339,
+    "years": 111.6,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1914-12-31",
+      "last": "2026-07-31",
+      "n": 1339,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:USINTR",
+   "pol_stats": {
+    "first": "1971-08-04",
+    "last": "2026-08-31",
+    "n": 869,
+    "years": 55.1,
+    "gap_threshold_days": 70,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1971-08-04",
+      "last": "2026-08-31",
+      "n": 869,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:USTOT",
+   "tot_stats": {
+    "first": "1967-03-31",
+    "last": "2026-06-30",
+    "n": 238,
+    "years": 59.2,
+    "gap_threshold_days": 227,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 108,
+    "stores": {
+     "macro": {
+      "first": "1967-03-31",
+      "last": "2026-06-30",
+      "n": 238,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "India",
+   "ccy": "INR",
+   "idx": "NSE:NIFTY",
+   "idx_stats": {
+    "first": "1998-07-03",
+    "last": "2026-10-16",
+    "n": 7014,
+    "years": 28.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-03-30",
+      "last": "2026-10-16",
+      "n": 2614,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1998-07-03",
+      "last": "2026-10-16",
+      "n": 7014,
+      "start": "cap",
+      "first_source": "probe:gauges/eq_targets.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:USDINR",
+   "fx_stats": {
+    "first": "1999-11-15",
+    "last": "2026-10-16",
+    "n": 7015,
+    "years": 26.9,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1999-11-15",
+      "last": "2026-10-16",
+      "n": 7015,
+      "start": "cap",
+      "first_source": "probe:gauges/eq_targets.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": "AMEX:INDA",
+   "etf_stats": {
+    "first": "2012-02-03",
+    "last": "2026-10-16",
+    "n": 3671,
+    "years": 14.7,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2012-02-03",
+      "last": "2026-10-16",
+      "n": 3671,
+      "start": "vendor",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "etf_bridge": "AMEX:INDA",
+   "span_start": "1999-11-15",
+   "span_end": "2026-10-16",
+   "span_years": 26.9,
+   "etf_years": 14.7,
+   "y2": "TVC:IN02Y",
+   "y2_stats": {
+    "first": "2016-02-05",
+    "last": "2026-10-16",
+    "n": 2629,
+    "years": 10.7,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-02-05",
+      "last": "2026-10-16",
+      "n": 2629,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:IN10Y",
+   "y10_stats": {
+    "first": "1998-02-02",
+    "last": "2026-10-16",
+    "n": 6984,
+    "years": 28.7,
+    "gap_threshold_days": 10,
+    "n_gaps": 2,
+    "max_gap": {
+     "from": "2004-01-01",
+     "to": "2004-02-03",
+     "days": 33
+    },
+    "gaps": [
+     {
+      "from": "1998-02-26",
+      "to": "1998-03-27",
+      "days": 29
+     },
+     {
+      "from": "2004-01-01",
+      "to": "2004-02-03",
+      "days": 33
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-02-05",
+      "last": "2026-10-16",
+      "n": 2629,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1998-02-02",
+      "last": "2026-10-16",
+      "n": 6984,
+      "start": "vendor",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "y3m": "TVC:IN03MY",
+   "y3m_stats": {
+    "first": "2002-01-09",
+    "last": "2026-10-16",
+    "n": 6014,
+    "years": 24.8,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2002-01-09",
+      "last": "2026-10-16",
+      "n": 6014,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "cpi": "ECONOMICS:INCPI",
+   "cpi_stats": {
+    "first": "2011-01-31",
+    "last": "2026-09-30",
+    "n": 189,
+    "years": 15.7,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 16,
+    "stores": {
+     "xasset": {
+      "first": "2011-01-31",
+      "last": "2026-09-30",
+      "n": 189,
+      "start": "vendor",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:ININTR",
+   "pol_stats": {
+    "first": "2000-07-10",
+    "last": "2026-08-05",
+    "n": 350,
+    "years": 26.1,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 72,
+    "stores": {
+     "macro": {
+      "first": "2000-07-10",
+      "last": "2026-08-05",
+      "n": 350,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:INTOT",
+   "tot_stats": {
+    "first": "2000-12-31",
+    "last": "2025-12-31",
+    "n": 26,
+    "years": 25.0,
+    "gap_threshold_days": 912,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 289,
+    "stores": {
+     "macro": {
+      "first": "2000-12-31",
+      "last": "2025-12-31",
+      "n": 26,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Japan",
+   "ccy": "JPY",
+   "idx": "TVC:NI225",
+   "idx_stats": {
+    "first": "1998-03-09",
+    "last": "2026-10-16",
+    "n": 7014,
+    "years": 28.6,
+    "gap_threshold_days": 10,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2019-04-26",
+     "to": "2019-05-07",
+     "days": 11
+    },
+    "gaps": [
+     {
+      "from": "2019-04-26",
+      "to": "2019-05-07",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-02-02",
+      "last": "2026-10-16",
+      "n": 2614,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1998-03-09",
+      "last": "2026-10-16",
+      "n": 7014,
+      "start": "cap",
+      "first_source": "probe:gauges/eq_targets.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:USDJPY",
+   "fx_stats": {
+    "first": "2003-09-26",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-26",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWJ",
+   "span_start": "2003-09-26",
+   "span_end": "2026-10-16",
+   "span_years": 23.1,
+   "etf_years": 0.0,
+   "y2": "TVC:JP02Y",
+   "y2_stats": {
+    "first": "2016-07-22",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.2,
+    "gap_threshold_days": 10,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2019-04-26",
+     "to": "2019-05-07",
+     "days": 11
+    },
+    "gaps": [
+     {
+      "from": "2019-04-26",
+      "to": "2019-05-07",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-22",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:JP10Y",
+   "y10_stats": {
+    "first": "2006-02-08",
+    "last": "2026-10-16",
+    "n": 5217,
+    "years": 20.7,
+    "gap_threshold_days": 10,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2019-04-26",
+     "to": "2019-05-07",
+     "days": 11
+    },
+    "gaps": [
+     {
+      "from": "2019-04-26",
+      "to": "2019-05-07",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-29",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "2006-02-08",
+      "last": "2026-10-16",
+      "n": 5217,
+      "start": "vendor",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "y3m": "TVC:JP03MY",
+   "y3m_stats": {
+    "first": "2011-06-16",
+    "last": "2026-10-16",
+    "n": 3889,
+    "years": 15.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2019-04-26",
+     "to": "2019-05-07",
+     "days": 11
+    },
+    "gaps": [
+     {
+      "from": "2019-04-26",
+      "to": "2019-05-07",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2011-06-16",
+      "last": "2026-10-16",
+      "n": 3889,
+      "start": "vendor",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "cpi": "ECONOMICS:JPIRYY",
+   "cpi_stats": {
+    "first": "1958-01-31",
+    "last": "2026-07-31",
+    "n": 823,
+    "years": 68.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1958-01-31",
+      "last": "2026-07-31",
+      "n": 823,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:JPINTR",
+   "pol_stats": {
+    "first": "1972-10-02",
+    "last": "2026-07-31",
+    "n": 693,
+    "years": 53.8,
+    "gap_threshold_days": 70,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1972-10-02",
+      "last": "2026-07-31",
+      "n": 693,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:JPTOT",
+   "tot_stats": {
+    "first": "1960-01-31",
+    "last": "2026-07-31",
+    "n": 799,
+    "years": 66.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1960-01-31",
+      "last": "2026-07-31",
+      "n": 799,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Korea",
+   "ccy": "KRW",
+   "idx": "TVC:KOSPI",
+   "idx_stats": {
+    "first": "1998-06-17",
+    "last": "2026-10-16",
+    "n": 7013,
+    "years": 28.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2017-09-29",
+     "to": "2017-10-10",
+     "days": 11
+    },
+    "gaps": [
+     {
+      "from": "2017-09-29",
+      "to": "2017-10-10",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1998-06-17",
+      "last": "2026-10-16",
+      "n": 7013,
+      "start": "cap",
+      "first_source": "probe:gauges/eq_targets.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:USDKRW",
+   "fx_stats": {
+    "first": "1991-09-18",
+    "last": "2026-10-16",
+    "n": 9015,
+    "years": 35.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "1998-02-13",
+     "to": "1998-02-25",
+     "days": 12
+    },
+    "gaps": [
+     {
+      "from": "1998-02-13",
+      "to": "1998-02-25",
+      "days": 12
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1991-09-18",
+      "last": "2026-10-16",
+      "n": 9015,
+      "start": "cap",
+      "first_source": "probe:commodities/design/eq_targets2.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWY",
+   "span_start": "1998-06-17",
+   "span_end": "2026-10-16",
+   "span_years": 28.3,
+   "etf_years": 0.0,
+   "y2": "TVC:KR02Y",
+   "y2_stats": {
+    "first": "2016-07-07",
+    "last": "2026-10-16",
+    "n": 2627,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-07",
+      "last": "2026-10-16",
+      "n": 2627,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:KR10Y",
+   "y10_stats": {
+    "first": "2000-10-25",
+    "last": "2026-10-16",
+    "n": 6113,
+    "years": 26.0,
+    "gap_threshold_days": 10,
+    "n_gaps": 15,
+    "max_gap": {
+     "from": "2003-02-05",
+     "to": "2003-03-11",
+     "days": 34
+    },
+    "gaps": [
+     {
+      "from": "2000-11-16",
+      "to": "2000-11-28",
+      "days": 12
+     },
+     {
+      "from": "2001-01-19",
+      "to": "2001-01-31",
+      "days": 12
+     },
+     {
+      "from": "2001-05-31",
+      "to": "2001-06-11",
+      "days": 11
+     },
+     {
+      "from": "2001-12-11",
+      "to": "2001-12-24",
+      "days": 13
+     },
+     {
+      "from": "2002-01-03",
+      "to": "2002-01-21",
+      "days": 18
+     },
+     {
+      "from": "2002-02-06",
+      "to": "2002-02-19",
+      "days": 13
+     },
+     {
+      "from": "2002-02-21",
+      "to": "2002-03-04",
+      "days": 11
+     },
+     {
+      "from": "2002-05-24",
+      "to": "2002-06-19",
+      "days": 26
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-07",
+      "last": "2026-10-16",
+      "n": 2627,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "2000-10-25",
+      "last": "2026-10-16",
+      "n": 6113,
+      "start": "vendor",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:KRIRYY",
+   "cpi_stats": {
+    "first": "1966-01-31",
+    "last": "2026-08-31",
+    "n": 728,
+    "years": 60.6,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1966-01-31",
+      "last": "2026-08-31",
+      "n": 728,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:KRINTR",
+   "pol_stats": {
+    "first": "1999-05-06",
+    "last": "2026-08-27",
+    "n": 325,
+    "years": 27.3,
+    "gap_threshold_days": 77,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2003-07-10",
+     "to": "2003-09-30",
+     "days": 82
+    },
+    "gaps": [
+     {
+      "from": "2003-07-10",
+      "to": "2003-09-30",
+      "days": 82
+     }
+    ],
+    "stale": false,
+    "days_since_last": 50,
+    "stores": {
+     "macro": {
+      "first": "1999-05-06",
+      "last": "2026-08-27",
+      "n": 325,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:KRTOT",
+   "tot_stats": {
+    "first": "1990-01-31",
+    "last": "2026-07-31",
+    "n": 439,
+    "years": 36.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1990-01-31",
+      "last": "2026-07-31",
+      "n": 439,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Hong Kong",
+   "ccy": "HKD",
+   "idx": "HSI:HSI",
+   "idx_stats": {
+    "first": "2002-06-12",
+    "last": "2026-10-16",
+    "n": 6014,
+    "years": 24.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-03-03",
+      "last": "2026-10-16",
+      "n": 2614,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "2002-06-12",
+      "last": "2026-10-16",
+      "n": 6014,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:USDHKD",
+   "fx_stats": {
+    "first": "1980-04-08",
+    "last": "2026-10-16",
+    "n": 12015,
+    "years": 46.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1980-04-08",
+      "last": "2026-10-16",
+      "n": 12015,
+      "start": "cap",
+      "first_source": "tv_ws"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWH",
+   "span_start": "2002-06-12",
+   "span_end": "2026-10-16",
+   "span_years": 24.3,
+   "etf_years": 0.0,
+   "y2": "TVC:HK02Y",
+   "y2_stats": {
+    "first": "2016-08-31",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-08-31",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:HK10Y",
+   "y10_stats": {
+    "first": "2016-09-13",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-09-13",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:HKIRYY",
+   "cpi_stats": {
+    "first": "1981-10-31",
+    "last": "2026-07-31",
+    "n": 538,
+    "years": 44.7,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1981-10-31",
+      "last": "2026-07-31",
+      "n": 538,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:HKINTR",
+   "pol_stats": {
+    "first": "1998-09-07",
+    "last": "2026-07-30",
+    "n": 387,
+    "years": 27.9,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 78,
+    "stores": {
+     "macro": {
+      "first": "1998-09-07",
+      "last": "2026-07-30",
+      "n": 387,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:HKTOT",
+   "tot_stats": {
+    "first": "1982-01-31",
+    "last": "2026-06-30",
+    "n": 534,
+    "years": 44.4,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 108,
+    "stores": {
+     "macro": {
+      "first": "1982-01-31",
+      "last": "2026-06-30",
+      "n": 534,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Taiwan",
+   "ccy": "TWD",
+   "idx": "TWSE:TAIEX",
+   "idx_stats": {
+    "first": "1986-05-20",
+    "last": "2026-10-16",
+    "n": 9863,
+    "years": 40.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 21,
+    "max_gap": {
+     "from": "2023-01-17",
+     "to": "2023-01-30",
+     "days": 13
+    },
+    "gaps": [
+     {
+      "from": "1998-01-22",
+      "to": "1998-02-02",
+      "days": 11
+     },
+     {
+      "from": "1999-02-10",
+      "to": "1999-02-22",
+      "days": 12
+     },
+     {
+      "from": "2001-01-18",
+      "to": "2001-01-29",
+      "days": 11
+     },
+     {
+      "from": "2002-02-06",
+      "to": "2002-02-18",
+      "days": 12
+     },
+     {
+      "from": "2004-01-16",
+      "to": "2004-01-27",
+      "days": 11
+     },
+     {
+      "from": "2005-02-03",
+      "to": "2005-02-14",
+      "days": 11
+     },
+     {
+      "from": "2007-02-14",
+      "to": "2007-02-26",
+      "days": 12
+     },
+     {
+      "from": "2008-02-01",
+      "to": "2008-02-12",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-01-12",
+      "last": "2026-10-16",
+      "n": 2613,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1986-05-20",
+      "last": "2026-10-16",
+      "n": 9863,
+      "start": "vendor",
+      "first_source": "tv_ws"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:USDTWD",
+   "fx_stats": {
+    "first": "2003-09-23",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-23",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWT",
+   "span_start": "2003-09-23",
+   "span_end": "2026-10-16",
+   "span_years": 23.1,
+   "etf_years": 0.0,
+   "y2": "TVC:TW02Y",
+   "y2_stats": {
+    "first": "2016-08-03",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.2,
+    "gap_threshold_days": 10,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2019-01-30",
+     "to": "2019-02-11",
+     "days": 12
+    },
+    "gaps": [
+     {
+      "from": "2019-01-30",
+      "to": "2019-02-11",
+      "days": 12
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-08-03",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:TW10Y",
+   "y10_stats": {
+    "first": "2016-07-29",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.2,
+    "gap_threshold_days": 10,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2019-01-30",
+     "to": "2019-02-11",
+     "days": 12
+    },
+    "gaps": [
+     {
+      "from": "2019-01-30",
+      "to": "2019-02-11",
+      "days": 12
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-29",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:TWIRYY",
+   "cpi_stats": {
+    "first": "1960-01-31",
+    "last": "2026-07-31",
+    "n": 799,
+    "years": 66.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1960-01-31",
+      "last": "2026-07-31",
+      "n": 799,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:TWINTR",
+   "pol_stats": {
+    "first": "2000-12-29",
+    "last": "2026-08-31",
+    "n": 251,
+    "years": 25.7,
+    "gap_threshold_days": 77,
+    "n_gaps": 19,
+    "max_gap": {
+     "from": "2003-06-27",
+     "to": "2004-10-01",
+     "days": 462
+    },
+    "gaps": [
+     {
+      "from": "2001-12-28",
+      "to": "2002-06-28",
+      "days": 182
+     },
+     {
+      "from": "2002-06-28",
+      "to": "2002-11-12",
+      "days": 137
+     },
+     {
+      "from": "2002-11-12",
+      "to": "2003-06-27",
+      "days": 227
+     },
+     {
+      "from": "2003-06-27",
+      "to": "2004-10-01",
+      "days": 462
+     },
+     {
+      "from": "2004-10-01",
+      "to": "2004-12-31",
+      "days": 91
+     },
+     {
+      "from": "2004-12-31",
+      "to": "2005-03-25",
+      "days": 84
+     },
+     {
+      "from": "2005-03-25",
+      "to": "2005-07-01",
+      "days": 98
+     },
+     {
+      "from": "2005-09-16",
+      "to": "2005-12-23",
+      "days": 98
+     }
+    ],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "2000-12-29",
+      "last": "2026-08-31",
+      "n": 251,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:TWTOT",
+   "tot_stats": {
+    "first": "1981-01-31",
+    "last": "2026-07-31",
+    "n": 547,
+    "years": 45.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1981-01-31",
+      "last": "2026-07-31",
+      "n": 547,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Canada",
+   "ccy": "CAD",
+   "idx": "TSX:TSX",
+   "idx_stats": {
+    "first": "2016-05-16",
+    "last": "2026-10-16",
+    "n": 2615,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-16",
+      "last": "2026-10-16",
+      "n": 2615,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FXS:CAD",
+   "fx_stats": {
+    "first": "2019-06-17",
+    "last": "2026-10-16",
+    "n": 1915,
+    "years": 7.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "fx_series": {
+      "first": "2019-06-17",
+      "last": "2026-10-16",
+      "n": 1915,
+      "start": "engine_fx window",
+      "first_source": null
+     }
+    },
+    "deepest_store": "fx_series",
+    "start_kind": "engine_fx window"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWC",
+   "span_start": "2019-06-17",
+   "span_end": "2026-10-16",
+   "span_years": 7.3,
+   "etf_years": 0.0,
+   "y2": "TVC:CA02Y",
+   "y2_stats": {
+    "first": "2016-03-31",
+    "last": "2026-10-16",
+    "n": 2629,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-03-31",
+      "last": "2026-10-16",
+      "n": 2629,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:CA10Y",
+   "y10_stats": {
+    "first": "2016-03-29",
+    "last": "2026-10-16",
+    "n": 2629,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-03-29",
+      "last": "2026-10-16",
+      "n": 2629,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:CAIRYY",
+   "cpi_stats": {
+    "first": "1915-01-31",
+    "last": "2026-07-31",
+    "n": 1339,
+    "years": 111.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1915-01-31",
+      "last": "2026-07-31",
+      "n": 1339,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:CAINTR",
+   "pol_stats": {
+    "first": "1990-02-07",
+    "last": "2026-09-02",
+    "n": 2325,
+    "years": 36.6,
+    "gap_threshold_days": 62,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 44,
+    "stores": {
+     "macro": {
+      "first": "1990-02-07",
+      "last": "2026-09-02",
+      "n": 2325,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:CATOT",
+   "tot_stats": {
+    "first": "1986-01-31",
+    "last": "2026-06-30",
+    "n": 486,
+    "years": 40.4,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 108,
+    "stores": {
+     "macro": {
+      "first": "1986-01-31",
+      "last": "2026-06-30",
+      "n": 486,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Singapore",
+   "ccy": "SGD",
+   "idx": "TVC:STI",
+   "idx_stats": {
+    "first": "1998-12-28",
+    "last": "2026-10-16",
+    "n": 7015,
+    "years": 27.8,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-20",
+      "last": "2026-10-16",
+      "n": 2615,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1998-12-28",
+      "last": "2026-10-16",
+      "n": 7015,
+      "start": "cap",
+      "first_source": "probe:gauges/eq_targets.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:USDSGD",
+   "fx_stats": {
+    "first": "1999-11-24",
+    "last": "2026-10-16",
+    "n": 7015,
+    "years": 26.9,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1999-11-24",
+      "last": "2026-10-16",
+      "n": 7015,
+      "start": "cap",
+      "first_source": "probe:gauges/eq_targets.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": "AMEX:EWS",
+   "etf_stats": {
+    "first": "1998-11-24",
+    "last": "2026-10-16",
+    "n": 7016,
+    "years": 27.9,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1998-11-24",
+      "last": "2026-10-16",
+      "n": 7016,
+      "start": "cap",
+      "first_source": "probe:gauges/eq_targets.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf_bridge": "AMEX:EWS",
+   "span_start": "1999-11-24",
+   "span_end": "2026-10-16",
+   "span_years": 26.9,
+   "etf_years": 27.9,
+   "y2": "TVC:SG02Y",
+   "y2_stats": {
+    "first": "2016-06-17",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-17",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:SG10Y",
+   "y10_stats": {
+    "first": "1999-01-29",
+    "last": "2026-10-16",
+    "n": 7015,
+    "years": 27.7,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-23",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1999-01-29",
+      "last": "2026-10-16",
+      "n": 7015,
+      "start": "cap",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "y3m": "TVC:SG03MY",
+   "y3m_stats": {
+    "first": "2000-03-17",
+    "last": "2026-10-16",
+    "n": 6014,
+    "years": 26.6,
+    "gap_threshold_days": 10,
+    "n_gaps": 8,
+    "max_gap": {
+     "from": "2009-07-09",
+     "to": "2009-12-29",
+     "days": 173
+    },
+    "gaps": [
+     {
+      "from": "2003-07-02",
+      "to": "2003-07-14",
+      "days": 12
+     },
+     {
+      "from": "2003-09-25",
+      "to": "2003-10-07",
+      "days": 12
+     },
+     {
+      "from": "2003-10-09",
+      "to": "2003-11-04",
+      "days": 26
+     },
+     {
+      "from": "2003-12-18",
+      "to": "2004-01-02",
+      "days": 15
+     },
+     {
+      "from": "2009-07-09",
+      "to": "2009-12-29",
+      "days": 173
+     },
+     {
+      "from": "2015-03-23",
+      "to": "2015-04-06",
+      "days": 14
+     },
+     {
+      "from": "2015-05-19",
+      "to": "2015-06-10",
+      "days": 22
+     },
+     {
+      "from": "2015-06-18",
+      "to": "2015-07-01",
+      "days": 13
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2000-03-17",
+      "last": "2026-10-16",
+      "n": 6014,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "cpi": "ECONOMICS:SGIRYY",
+   "cpi_stats": {
+    "first": "1976-11-30",
+    "last": "2026-07-31",
+    "n": 597,
+    "years": 49.7,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1976-11-30",
+      "last": "2026-07-31",
+      "n": 597,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:SGINTR",
+   "pol_stats": {
+    "first": "2016-07-06",
+    "last": "2026-09-02",
+    "n": 2600,
+    "years": 10.2,
+    "gap_threshold_days": 62,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 44,
+    "stores": {
+     "macro": {
+      "first": "2016-07-06",
+      "last": "2026-09-02",
+      "n": 2600,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "tot": "ECONOMICS:SGTOT",
+   "tot_stats": {
+    "first": "1978-01-31",
+    "last": "2026-07-31",
+    "n": 583,
+    "years": 48.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1978-01-31",
+      "last": "2026-07-31",
+      "n": 583,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "UK",
+   "ccy": "GBP",
+   "idx": "FTSE:UKX",
+   "idx_stats": {
+    "first": "2016-06-13",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-13",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "TVC:BXY",
+   "fx_stats": {
+    "first": "2007-01-23",
+    "last": "2026-10-16",
+    "n": 4966,
+    "years": 19.7,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2007-01-23",
+      "last": "2026-10-16",
+      "n": 4966,
+      "start": "vendor",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWU",
+   "span_start": "2016-06-13",
+   "span_end": "2026-10-16",
+   "span_years": 10.3,
+   "etf_years": 0.0,
+   "y2": "TVC:GB02Y",
+   "y2_stats": {
+    "first": "2016-05-13",
+    "last": "2026-10-16",
+    "n": 2632,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-13",
+      "last": "2026-10-16",
+      "n": 2632,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:GB10Y",
+   "y10_stats": {
+    "first": "2016-05-12",
+    "last": "2026-10-16",
+    "n": 2632,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-12",
+      "last": "2026-10-16",
+      "n": 2632,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:GBIRYY",
+   "cpi_stats": {
+    "first": "1989-01-31",
+    "last": "2026-07-31",
+    "n": 451,
+    "years": 37.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1989-01-31",
+      "last": "2026-07-31",
+      "n": 451,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:GBINTR",
+   "pol_stats": {
+    "first": "1971-09-20",
+    "last": "2026-07-30",
+    "n": 876,
+    "years": 54.9,
+    "gap_threshold_days": 70,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 78,
+    "stores": {
+     "macro": {
+      "first": "1971-09-20",
+      "last": "2026-07-30",
+      "n": 876,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:GBTOT",
+   "tot_stats": {
+    "first": "1970-01-31",
+    "last": "2018-04-30",
+    "n": 580,
+    "years": 48.2,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 3091,
+    "stores": {
+     "macro": {
+      "first": "1970-01-31",
+      "last": "2018-04-30",
+      "n": 580,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Germany",
+   "ccy": "EUR",
+   "idx": "XETR:DAX",
+   "idx_stats": {
+    "first": "2016-06-29",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-29",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": true,
+   "fx": "FX_IDC:EURUSD",
+   "fx_stats": {
+    "first": "2003-09-26",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-26",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWG",
+   "span_start": "2016-06-29",
+   "span_end": "2026-10-16",
+   "span_years": 10.3,
+   "etf_years": 0.0,
+   "y2": "TVC:DE02Y",
+   "y2_stats": {
+    "first": "2016-06-02",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-02",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:DE10Y",
+   "y10_stats": {
+    "first": "1997-11-21",
+    "last": "2026-10-16",
+    "n": 7016,
+    "years": 28.9,
+    "gap_threshold_days": 10,
+    "n_gaps": 4,
+    "max_gap": {
+     "from": "1998-12-30",
+     "to": "2000-01-03",
+     "days": 369
+    },
+    "gaps": [
+     {
+      "from": "1998-12-30",
+      "to": "2000-01-03",
+      "days": 369
+     },
+     {
+      "from": "2013-05-31",
+      "to": "2013-06-18",
+      "days": 18
+     },
+     {
+      "from": "2014-05-05",
+      "to": "2014-07-22",
+      "days": 78
+     },
+     {
+      "from": "2015-12-16",
+      "to": "2016-01-04",
+      "days": 19
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-03",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "1997-11-21",
+      "last": "2026-10-16",
+      "n": 7016,
+      "start": "cap",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:DEIRYY",
+   "cpi_stats": {
+    "first": "1950-01-31",
+    "last": "2026-08-31",
+    "n": 920,
+    "years": 76.6,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1950-01-31",
+      "last": "2026-08-31",
+      "n": 920,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:DEINTR",
+   "pol_stats": {
+    "first": "1998-12-18",
+    "last": "2025-09-11",
+    "n": 353,
+    "years": 26.7,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 400,
+    "stores": {
+     "macro": {
+      "first": "1998-12-18",
+      "last": "2025-09-11",
+      "n": 353,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:DETOT",
+   "tot_stats": {
+    "first": "1962-01-31",
+    "last": "2026-07-31",
+    "n": 775,
+    "years": 64.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1962-01-31",
+      "last": "2026-07-31",
+      "n": 775,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "France",
+   "ccy": "EUR",
+   "idx": "EURONEXT:PX1",
+   "idx_stats": {
+    "first": "2016-07-29",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.2,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-29",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:EURUSD",
+   "fx_stats": {
+    "first": "2003-09-26",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-26",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWQ",
+   "span_start": "2016-07-29",
+   "span_end": "2026-10-16",
+   "span_years": 10.2,
+   "etf_years": 0.0,
+   "y2": "TVC:FR02Y",
+   "y2_stats": {
+    "first": "2016-07-01",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-01",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:FR10Y",
+   "y10_stats": {
+    "first": "2016-06-30",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-30",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:FRIRYY",
+   "cpi_stats": {
+    "first": "1958-02-28",
+    "last": "2026-08-31",
+    "n": 823,
+    "years": 68.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1958-02-28",
+      "last": "2026-08-31",
+      "n": 823,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:FRINTR",
+   "pol_stats": {
+    "first": "1998-12-18",
+    "last": "2025-09-11",
+    "n": 353,
+    "years": 26.7,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 400,
+    "stores": {
+     "macro": {
+      "first": "1998-12-18",
+      "last": "2025-09-11",
+      "n": 353,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:FRTOT",
+   "tot_stats": {
+    "first": "1999-01-31",
+    "last": "2022-05-31",
+    "n": 281,
+    "years": 23.3,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 1599,
+    "stores": {
+     "macro": {
+      "first": "1999-01-31",
+      "last": "2022-05-31",
+      "n": 281,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Switzerland",
+   "ccy": "CHF",
+   "idx": "SIX:SMI",
+   "idx_stats": {
+    "first": "2016-05-24",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-24",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "TVC:SXY",
+   "fx_stats": {
+    "first": "2007-05-07",
+    "last": "2026-10-16",
+    "n": 4894,
+    "years": 19.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2007-05-07",
+      "last": "2026-10-16",
+      "n": 4894,
+      "start": "vendor",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWL",
+   "span_start": "2016-05-24",
+   "span_end": "2026-10-16",
+   "span_years": 10.4,
+   "etf_years": 0.0,
+   "y2": "TVC:CH02Y",
+   "y2_stats": {
+    "first": "2016-04-22",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-22",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:CH10Y",
+   "y10_stats": {
+    "first": "2016-04-21",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-21",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:CHIRYY",
+   "cpi_stats": {
+    "first": "1956-01-31",
+    "last": "2026-08-31",
+    "n": 848,
+    "years": 70.6,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1956-01-31",
+      "last": "2026-08-31",
+      "n": 848,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:CHINTR",
+   "pol_stats": {
+    "first": "2000-01-03",
+    "last": "2026-08-31",
+    "n": 346,
+    "years": 26.7,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "2000-01-03",
+      "last": "2026-08-31",
+      "n": 346,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:CHTOT",
+   "tot_stats": {
+    "first": "1973-01-31",
+    "last": "2026-07-31",
+    "n": 640,
+    "years": 53.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2024-02-29",
+     "to": "2024-06-30",
+     "days": 122
+    },
+    "gaps": [
+     {
+      "from": "2024-02-29",
+      "to": "2024-06-30",
+      "days": 122
+     }
+    ],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1973-01-31",
+      "last": "2026-07-31",
+      "n": 640,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Netherlands",
+   "ccy": "EUR",
+   "idx": "EURONEXT:AEX",
+   "idx_stats": {
+    "first": "2016-07-29",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.2,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-29",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:EURUSD",
+   "fx_stats": {
+    "first": "2003-09-26",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-26",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWN",
+   "span_start": "2016-07-29",
+   "span_end": "2026-10-16",
+   "span_years": 10.2,
+   "etf_years": 0.0,
+   "y2": "TVC:NL02Y",
+   "y2_stats": {
+    "first": "2016-06-22",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-22",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:NL10Y",
+   "y10_stats": {
+    "first": "2016-07-01",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-01",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:NLIRYY",
+   "cpi_stats": {
+    "first": "1971-01-31",
+    "last": "2026-08-31",
+    "n": 668,
+    "years": 55.6,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1971-01-31",
+      "last": "2026-08-31",
+      "n": 668,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:NLINTR",
+   "pol_stats": {
+    "first": "1998-12-18",
+    "last": "2025-09-11",
+    "n": 353,
+    "years": 26.7,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 400,
+    "stores": {
+     "macro": {
+      "first": "1998-12-18",
+      "last": "2025-09-11",
+      "n": 353,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:NLTOT",
+   "tot_stats": {
+    "first": "1990-01-31",
+    "last": "2026-06-30",
+    "n": 437,
+    "years": 36.4,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 108,
+    "stores": {
+     "macro": {
+      "first": "1990-01-31",
+      "last": "2026-06-30",
+      "n": 437,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Italy",
+   "ccy": "EUR",
+   "idx": "INDEX:FTSEMIB",
+   "idx_stats": {
+    "first": "2016-06-30",
+    "last": "2026-10-15",
+    "n": 2615,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 1,
+    "stores": {
+     "macro": {
+      "first": "2016-06-30",
+      "last": "2026-10-15",
+      "n": 2615,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:EURUSD",
+   "fx_stats": {
+    "first": "2003-09-26",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-26",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWI",
+   "span_start": "2016-06-30",
+   "span_end": "2026-10-15",
+   "span_years": 10.3,
+   "etf_years": 0.0,
+   "y2": "TVC:IT02Y",
+   "y2_stats": {
+    "first": "2016-06-06",
+    "last": "2026-10-16",
+    "n": 2632,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-06",
+      "last": "2026-10-16",
+      "n": 2632,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:IT10Y",
+   "y10_stats": {
+    "first": "2016-05-31",
+    "last": "2026-10-16",
+    "n": 2632,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-31",
+      "last": "2026-10-16",
+      "n": 2632,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:ITIRYY",
+   "cpi_stats": {
+    "first": "1958-01-31",
+    "last": "2026-08-31",
+    "n": 824,
+    "years": 68.6,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1958-01-31",
+      "last": "2026-08-31",
+      "n": 824,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:ITINTR",
+   "pol_stats": {
+    "first": "1998-12-18",
+    "last": "2025-09-11",
+    "n": 353,
+    "years": 26.7,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 400,
+    "stores": {
+     "macro": {
+      "first": "1998-12-18",
+      "last": "2025-09-11",
+      "n": 353,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:ITTOT",
+   "tot_stats": {
+    "first": "1988-01-31",
+    "last": "2026-06-30",
+    "n": 461,
+    "years": 38.4,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 108,
+    "stores": {
+     "macro": {
+      "first": "1988-01-31",
+      "last": "2026-06-30",
+      "n": 461,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Spain",
+   "ccy": "EUR",
+   "idx": "BME:IBC",
+   "idx_stats": {
+    "first": "2016-07-26",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.2,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-07-26",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:EURUSD",
+   "fx_stats": {
+    "first": "2003-09-26",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-26",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWP",
+   "span_start": "2016-07-26",
+   "span_end": "2026-10-16",
+   "span_years": 10.2,
+   "etf_years": 0.0,
+   "y2": "TVC:ES02Y",
+   "y2_stats": {
+    "first": "2016-06-24",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-24",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:ES10Y",
+   "y10_stats": {
+    "first": "2016-06-22",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-22",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:ESIRYY",
+   "cpi_stats": {
+    "first": "1955-03-31",
+    "last": "2026-08-31",
+    "n": 858,
+    "years": 71.4,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1955-03-31",
+      "last": "2026-08-31",
+      "n": 858,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:ESINTR",
+   "pol_stats": {
+    "first": "1998-12-18",
+    "last": "2025-09-11",
+    "n": 353,
+    "years": 26.7,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 400,
+    "stores": {
+     "macro": {
+      "first": "1998-12-18",
+      "last": "2025-09-11",
+      "n": 353,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:ESTOT",
+   "tot_stats": {
+    "first": "2005-01-31",
+    "last": "2026-07-31",
+    "n": 259,
+    "years": 21.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "2005-01-31",
+      "last": "2026-07-31",
+      "n": 259,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Sweden",
+   "ccy": "SEK",
+   "idx": "OMXSTO:OMXS30",
+   "idx_stats": {
+    "first": "2016-05-24",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-24",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FXS:SEK",
+   "fx_stats": {
+    "first": "2019-06-11",
+    "last": "2026-10-16",
+    "n": 1915,
+    "years": 7.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "fx_series": {
+      "first": "2019-06-11",
+      "last": "2026-10-16",
+      "n": 1915,
+      "start": "engine_fx window",
+      "first_source": null
+     }
+    },
+    "deepest_store": "fx_series",
+    "start_kind": "engine_fx window"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EWD",
+   "span_start": "2019-06-11",
+   "span_end": "2026-10-16",
+   "span_years": 7.3,
+   "etf_years": 0.0,
+   "y2": "TVC:SE02Y",
+   "y2_stats": {
+    "first": "2015-12-02",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.9,
+    "gap_threshold_days": 10,
+    "n_gaps": 4,
+    "max_gap": {
+     "from": "2022-10-14",
+     "to": "2023-03-17",
+     "days": 154
+    },
+    "gaps": [
+     {
+      "from": "2015-12-14",
+      "to": "2016-01-08",
+      "days": 25
+     },
+     {
+      "from": "2016-01-22",
+      "to": "2016-02-05",
+      "days": 14
+     },
+     {
+      "from": "2016-04-15",
+      "to": "2016-06-01",
+      "days": 47
+     },
+     {
+      "from": "2022-10-14",
+      "to": "2023-03-17",
+      "days": 154
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2015-12-02",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:SE10Y",
+   "y10_stats": {
+    "first": "2016-08-18",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.2,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-08-18",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:SEIRYY",
+   "cpi_stats": {
+    "first": "1980-01-31",
+    "last": "2026-07-31",
+    "n": 559,
+    "years": 46.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1980-01-31",
+      "last": "2026-07-31",
+      "n": 559,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:SEINTR",
+   "pol_stats": {
+    "first": "1994-05-26",
+    "last": "2026-08-20",
+    "n": 467,
+    "years": 32.2,
+    "gap_threshold_days": 72,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 57,
+    "stores": {
+     "macro": {
+      "first": "1994-05-26",
+      "last": "2026-08-20",
+      "n": 467,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:SETOT",
+   "tot_stats": {
+    "first": "1990-01-31",
+    "last": "2026-07-31",
+    "n": 439,
+    "years": 36.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1990-01-31",
+      "last": "2026-07-31",
+      "n": 439,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Denmark",
+   "ccy": "DKK",
+   "idx": "OMXCOP:OMXC25",
+   "idx_stats": {
+    "first": "2016-12-19",
+    "last": "2026-10-16",
+    "n": 2455,
+    "years": 9.8,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-12-19",
+      "last": "2026-10-16",
+      "n": 2455,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "idx_total_return": false,
+   "fx": "FXS:DKK",
+   "fx_stats": {
+    "first": "2019-06-17",
+    "last": "2026-10-16",
+    "n": 1915,
+    "years": 7.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "fx_series": {
+      "first": "2019-06-17",
+      "last": "2026-10-16",
+      "n": 1915,
+      "start": "engine_fx window",
+      "first_source": null
+     }
+    },
+    "deepest_store": "fx_series",
+    "start_kind": "engine_fx window"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "CBOE:EDEN",
+   "span_start": "2019-06-17",
+   "span_end": "2026-10-16",
+   "span_years": 7.3,
+   "etf_years": 0.0,
+   "y2": "TVC:DK02Y",
+   "y2_stats": {
+    "first": "2016-04-01",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-01",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:DK10Y",
+   "y10_stats": {
+    "first": "2016-03-31",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-03-31",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:DKIRYY",
+   "cpi_stats": {
+    "first": "1981-01-31",
+    "last": "2026-07-31",
+    "n": 547,
+    "years": 45.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1981-01-31",
+      "last": "2026-07-31",
+      "n": 547,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:DKINTR",
+   "pol_stats": {
+    "first": "1987-08-31",
+    "last": "2026-08-31",
+    "n": 471,
+    "years": 39.0,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1987-08-31",
+      "last": "2026-08-31",
+      "n": 471,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:DKTOT",
+   "tot_stats": {
+    "first": "1995-01-31",
+    "last": "2026-06-30",
+    "n": 378,
+    "years": 31.4,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 108,
+    "stores": {
+     "macro": {
+      "first": "1995-01-31",
+      "last": "2026-06-30",
+      "n": 378,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Norway",
+   "ccy": "NOK",
+   "idx": "OSL:OBX",
+   "idx_stats": {
+    "first": "2016-05-12",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-12",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": true,
+   "fx": "FXS:NOK",
+   "fx_stats": {
+    "first": "2019-06-12",
+    "last": "2026-10-16",
+    "n": 1915,
+    "years": 7.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "fx_series": {
+      "first": "2019-06-12",
+      "last": "2026-10-16",
+      "n": 1915,
+      "start": "engine_fx window",
+      "first_source": null
+     }
+    },
+    "deepest_store": "fx_series",
+    "start_kind": "engine_fx window"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "CBOE:ENOR",
+   "span_start": "2019-06-12",
+   "span_end": "2026-10-16",
+   "span_years": 7.3,
+   "etf_years": 0.0,
+   "y2": "TVC:NO01Y",
+   "y2_stats": {
+    "first": "2016-04-05",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-05",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:NO10Y",
+   "y10_stats": {
+    "first": "2016-04-26",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-26",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:NOIRYY",
+   "cpi_stats": {
+    "first": "1950-01-31",
+    "last": "2026-07-31",
+    "n": 919,
+    "years": 76.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1950-01-31",
+      "last": "2026-07-31",
+      "n": 919,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:NOINTR",
+   "pol_stats": {
+    "first": "1991-01-01",
+    "last": "2026-08-13",
+    "n": 506,
+    "years": 35.6,
+    "gap_threshold_days": 72,
+    "n_gaps": 1,
+    "max_gap": {
+     "from": "2024-08-15",
+     "to": "2024-10-31",
+     "days": 77
+    },
+    "gaps": [
+     {
+      "from": "2024-08-15",
+      "to": "2024-10-31",
+      "days": 77
+     }
+    ],
+    "stale": false,
+    "days_since_last": 64,
+    "stores": {
+     "macro": {
+      "first": "1991-01-01",
+      "last": "2026-08-13",
+      "n": 506,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:NOTOT",
+   "tot_stats": {
+    "first": "1980-03-31",
+    "last": "2026-06-30",
+    "n": 186,
+    "years": 46.2,
+    "gap_threshold_days": 227,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 108,
+    "stores": {
+     "macro": {
+      "first": "1980-03-31",
+      "last": "2026-06-30",
+      "n": 186,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Poland",
+   "ccy": "PLN",
+   "idx": "GPW:WIG20",
+   "idx_stats": {
+    "first": "2016-05-04",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-04",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FXS:PLN",
+   "fx_stats": {
+    "first": "2019-06-17",
+    "last": "2026-10-16",
+    "n": 1915,
+    "years": 7.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "fx_series": {
+      "first": "2019-06-17",
+      "last": "2026-10-16",
+      "n": 1915,
+      "start": "engine_fx window",
+      "first_source": null
+     }
+    },
+    "deepest_store": "fx_series",
+    "start_kind": "engine_fx window"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "AMEX:EPOL",
+   "span_start": "2019-06-17",
+   "span_end": "2026-10-16",
+   "span_years": 7.3,
+   "etf_years": 0.0,
+   "y2": "TVC:PL02Y",
+   "y2_stats": {
+    "first": "2016-04-11",
+    "last": "2026-10-16",
+    "n": 2618,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-11",
+      "last": "2026-10-16",
+      "n": 2618,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:PL10Y",
+   "y10_stats": {
+    "first": "2016-04-05",
+    "last": "2026-10-16",
+    "n": 2632,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-05",
+      "last": "2026-10-16",
+      "n": 2632,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:PLIRYY",
+   "cpi_stats": {
+    "first": "1992-01-31",
+    "last": "2026-08-31",
+    "n": 416,
+    "years": 34.6,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1992-01-31",
+      "last": "2026-08-31",
+      "n": 416,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:PLINTR",
+   "pol_stats": {
+    "first": "1998-02-26",
+    "last": "2026-08-31",
+    "n": 394,
+    "years": 28.5,
+    "gap_threshold_days": 70,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 46,
+    "stores": {
+     "macro": {
+      "first": "1998-02-26",
+      "last": "2026-08-31",
+      "n": 394,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:PLTOT",
+   "tot_stats": {
+    "first": "1997-01-31",
+    "last": "2026-05-31",
+    "n": 353,
+    "years": 29.3,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 138,
+    "stores": {
+     "macro": {
+      "first": "1997-01-31",
+      "last": "2026-05-31",
+      "n": 353,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Finland",
+   "ccy": "EUR",
+   "idx": "OMXHEX:OMXH25",
+   "idx_stats": {
+    "first": "2016-05-24",
+    "last": "2026-10-16",
+    "n": 2616,
+    "years": 10.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-05-24",
+      "last": "2026-10-16",
+      "n": 2616,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:EURUSD",
+   "fx_stats": {
+    "first": "2003-09-26",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-26",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "CBOE:EFNL",
+   "span_start": "2016-05-24",
+   "span_end": "2026-10-16",
+   "span_years": 10.4,
+   "etf_years": 0.0,
+   "y2": "TVC:FI02Y",
+   "y2_stats": {
+    "first": "2016-04-26",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-26",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:FI10Y",
+   "y10_stats": {
+    "first": "2016-04-26",
+    "last": "2026-10-16",
+    "n": 2631,
+    "years": 10.5,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-04-26",
+      "last": "2026-10-16",
+      "n": 2631,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:FIIRYY",
+   "cpi_stats": {
+    "first": "1961-01-31",
+    "last": "2026-07-31",
+    "n": 787,
+    "years": 65.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1961-01-31",
+      "last": "2026-07-31",
+      "n": 787,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:FIINTR",
+   "pol_stats": {
+    "first": "1998-12-18",
+    "last": "2025-09-11",
+    "n": 353,
+    "years": 26.7,
+    "gap_threshold_days": 75,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": true,
+    "days_since_last": 400,
+    "stores": {
+     "macro": {
+      "first": "1998-12-18",
+      "last": "2025-09-11",
+      "n": 353,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:FITOT",
+   "tot_stats": {
+    "first": "1995-01-31",
+    "last": "2026-07-31",
+    "n": 379,
+    "years": 31.5,
+    "gap_threshold_days": 77,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1995-01-31",
+      "last": "2026-07-31",
+      "n": 379,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "Australia",
+   "ccy": "AUD",
+   "idx": "ASX:XJO",
+   "idx_stats": {
+    "first": "2016-06-22",
+    "last": "2026-10-16",
+    "n": 2615,
+    "years": 10.3,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-06-22",
+      "last": "2026-10-16",
+      "n": 2615,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:AUDUSD",
+   "fx_stats": {
+    "first": "2003-09-29",
+    "last": "2026-10-16",
+    "n": 6015,
+    "years": 23.0,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "2003-09-29",
+      "last": "2026-10-16",
+      "n": 6015,
+      "start": "cap",
+      "first_source": "probe:fx/fx_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "cap"
+   },
+   "etf": "AMEX:EWA",
+   "etf_stats": {
+    "first": "1996-03-18",
+    "last": "2026-10-16",
+    "n": 7676,
+    "years": 30.6,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1996-03-18",
+      "last": "2026-10-16",
+      "n": 7676,
+      "start": "vendor",
+      "first_source": "probe:commodities/design/eq_targets2.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "etf_bridge": "AMEX:EWA",
+   "span_start": "2016-06-22",
+   "span_end": "2026-10-16",
+   "span_years": 10.3,
+   "etf_years": 30.6,
+   "y2": "TVC:AU02Y",
+   "y2_stats": {
+    "first": "2016-09-06",
+    "last": "2026-10-16",
+    "n": 2629,
+    "years": 10.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-09-06",
+      "last": "2026-10-16",
+      "n": 2629,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:AU10Y",
+   "y10_stats": {
+    "first": "2016-09-01",
+    "last": "2026-10-16",
+    "n": 2629,
+    "years": 10.1,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-09-01",
+      "last": "2026-10-16",
+      "n": 2629,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": "ECONOMICS:AUIRYY",
+   "cpi_stats": {
+    "first": "1951-03-31",
+    "last": "2026-07-31",
+    "n": 309,
+    "years": 75.3,
+    "gap_threshold_days": 227,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 77,
+    "stores": {
+     "macro": {
+      "first": "1951-03-31",
+      "last": "2026-07-31",
+      "n": 309,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "pol": "ECONOMICS:AUINTR",
+   "pol_stats": {
+    "first": "1990-01-22",
+    "last": "2026-08-11",
+    "n": 331,
+    "years": 36.6,
+    "gap_threshold_days": 70,
+    "n_gaps": 15,
+    "max_gap": {
+     "from": "1994-12-13",
+     "to": "1996-07-30",
+     "days": 595
+    },
+    "gaps": [
+     {
+      "from": "1990-04-03",
+      "to": "1990-08-01",
+      "days": 120
+     },
+     {
+      "from": "1990-08-01",
+      "to": "1990-12-17",
+      "days": 138
+     },
+     {
+      "from": "1990-12-17",
+      "to": "1991-04-03",
+      "days": 107
+     },
+     {
+      "from": "1991-05-15",
+      "to": "1991-09-02",
+      "days": 110
+     },
+     {
+      "from": "1992-01-07",
+      "to": "1992-05-05",
+      "days": 119
+     },
+     {
+      "from": "1992-07-07",
+      "to": "1993-03-22",
+      "days": 258
+     },
+     {
+      "from": "1993-03-22",
+      "to": "1993-07-29",
+      "days": 129
+     },
+     {
+      "from": "1993-07-29",
+      "to": "1994-08-16",
+      "days": 383
+     }
+    ],
+    "stale": false,
+    "days_since_last": 66,
+    "stores": {
+     "macro": {
+      "first": "1990-01-22",
+      "last": "2026-08-11",
+      "n": 331,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   },
+   "tot": "ECONOMICS:AUTOT",
+   "tot_stats": {
+    "first": "1981-09-30",
+    "last": "2026-06-30",
+    "n": 180,
+    "years": 44.7,
+    "gap_threshold_days": 227,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 108,
+    "stores": {
+     "macro": {
+      "first": "1981-09-30",
+      "last": "2026-06-30",
+      "n": 180,
+      "start": "vendor",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "vendor"
+   }
+  },
+  {
+   "market": "China",
+   "ccy": "CNY",
+   "idx": "SSE:000300",
+   "idx_stats": {
+    "first": "2005-08-19",
+    "last": "2026-10-16",
+    "n": 5095,
+    "years": 21.2,
+    "gap_threshold_days": 10,
+    "n_gaps": 6,
+    "max_gap": {
+     "from": "2006-01-24",
+     "to": "2006-02-06",
+     "days": 13
+    },
+    "gaps": [
+     {
+      "from": "2006-01-24",
+      "to": "2006-02-06",
+      "days": 13
+     },
+     {
+      "from": "2007-02-15",
+      "to": "2007-02-26",
+      "days": 11
+     },
+     {
+      "from": "2020-01-23",
+      "to": "2020-02-03",
+      "days": 11
+     },
+     {
+      "from": "2023-09-28",
+      "to": "2023-10-09",
+      "days": 11
+     },
+     {
+      "from": "2024-02-08",
+      "to": "2024-02-19",
+      "days": 11
+     },
+     {
+      "from": "2026-02-13",
+      "to": "2026-02-24",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-01-14",
+      "last": "2026-10-16",
+      "n": 2610,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "2005-08-19",
+      "last": "2026-10-16",
+      "n": 5095,
+      "start": "vendor",
+      "first_source": "tv_ws"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "idx_total_return": false,
+   "fx": "FX_IDC:USDCNY",
+   "fx_stats": {
+    "first": "1981-01-02",
+    "last": "2026-10-16",
+    "n": 11595,
+    "years": 45.8,
+    "gap_threshold_days": 10,
+    "n_gaps": 0,
+    "max_gap": null,
+    "gaps": [],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "xasset": {
+      "first": "1981-01-02",
+      "last": "2026-10-16",
+      "n": 11595,
+      "start": "vendor",
+      "first_source": "tv_ws"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "etf": null,
+   "etf_stats": null,
+   "etf_bridge": "NASDAQ:MCHI",
+   "span_start": "2005-08-19",
+   "span_end": "2026-10-16",
+   "span_years": 21.2,
+   "etf_years": 0.0,
+   "y2": "TVC:CN02Y",
+   "y2_stats": {
+    "first": "2015-12-29",
+    "last": "2026-10-16",
+    "n": 2610,
+    "years": 10.8,
+    "gap_threshold_days": 10,
+    "n_gaps": 3,
+    "max_gap": {
+     "from": "2023-09-28",
+     "to": "2023-10-09",
+     "days": 11
+    },
+    "gaps": [
+     {
+      "from": "2023-09-28",
+      "to": "2023-10-09",
+      "days": 11
+     },
+     {
+      "from": "2024-02-08",
+      "to": "2024-02-19",
+      "days": 11
+     },
+     {
+      "from": "2026-02-13",
+      "to": "2026-02-24",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2015-12-29",
+      "last": "2026-10-16",
+      "n": 2610,
+      "start": "cap",
+      "first_source": null
+     }
+    },
+    "deepest_store": "macro",
+    "start_kind": "cap"
+   },
+   "y10": "TVC:CN10Y",
+   "y10_stats": {
+    "first": "2002-06-03",
+    "last": "2026-10-16",
+    "n": 5905,
+    "years": 24.4,
+    "gap_threshold_days": 10,
+    "n_gaps": 4,
+    "max_gap": {
+     "from": "2003-09-26",
+     "to": "2003-10-10",
+     "days": 14
+    },
+    "gaps": [
+     {
+      "from": "2003-09-26",
+      "to": "2003-10-10",
+      "days": 14
+     },
+     {
+      "from": "2023-09-28",
+      "to": "2023-10-09",
+      "days": 11
+     },
+     {
+      "from": "2024-02-08",
+      "to": "2024-02-19",
+      "days": 11
+     },
+     {
+      "from": "2026-02-13",
+      "to": "2026-02-24",
+      "days": 11
+     }
+    ],
+    "stale": false,
+    "days_since_last": 0,
+    "stores": {
+     "macro": {
+      "first": "2016-01-07",
+      "last": "2026-10-16",
+      "n": 2610,
+      "start": "cap",
+      "first_source": null
+     },
+     "xasset": {
+      "first": "2002-06-03",
+      "last": "2026-10-16",
+      "n": 5905,
+      "start": "vendor",
+      "first_source": "probe:gauges/gauge_hist_all.parquet"
+     }
+    },
+    "deepest_store": "xasset",
+    "start_kind": "vendor"
+   },
+   "y3m": null,
+   "y3m_stats": null,
+   "cpi": null,
+   "cpi_stats": null,
+   "pol": null,
+   "pol_stats": null,
+   "tot": null,
+   "tot_stats": null
+  }
+ ],
+ "gate": {
+  "verdict": "STOP",
+  "min_years": 15.0,
+  "max_short": 11,
+  "n_markets": 22,
+  "n_short_strict": 14,
+  "n_short_with_etf_proxy": 13,
+  "short_strict": [
+   "Canada",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland",
+   "Australia"
+  ],
+  "short_with_etf_proxy": [
+   "Canada",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ]
+ },
+ "commodities": {
+  "NYMEX:CL1!": {
+   "first": "1983-03-30",
+   "last": "2026-10-16",
+   "n": 10948,
+   "n_gaps": 0,
+   "max_gap": null
+  },
+  "ICEEUR:BRN1!": {
+   "first": "1989-03-01",
+   "last": "2026-10-16",
+   "n": 9623,
+   "n_gaps": 0,
+   "max_gap": null
+  },
+  "NYMEX:NG1!": {
+   "first": "1990-04-03",
+   "last": "2026-10-16",
+   "n": 9184,
+   "n_gaps": 0,
+   "max_gap": null
+  },
+  "COMEX:HG1!": {
+   "first": "1988-07-29",
+   "last": "2026-10-16",
+   "n": 9611,
+   "n_gaps": 0,
+   "max_gap": null
+  },
+  "COMEX:GC1!": {
+   "first": "1979-01-18",
+   "last": "2026-10-16",
+   "n": 12015,
+   "n_gaps": 0,
+   "max_gap": null
+  },
+  "CBOT:ZS1!": {
+   "first": "1979-02-14",
+   "last": "2026-10-16",
+   "n": 12015,
+   "n_gaps": 0,
+   "max_gap": null
+  },
+  "CBOT:ZW1!": {
+   "first": "1979-02-21",
+   "last": "2026-10-16",
+   "n": 12015,
+   "n_gaps": 0,
+   "max_gap": null
+  },
+  "CBOT:ZC1!": {
+   "first": "1979-01-10",
+   "last": "2026-10-16",
+   "n": 12015,
+   "n_gaps": 0,
+   "max_gap": null
+  },
+  "BCOM": {
+   "first": "1991-01-02",
+   "last": "2026-10-16",
+   "n": 8976,
+   "n_gaps": 0,
+   "max_gap": null
+  }
+ },
+ "store_overlap": {
+  "CBOE:VIX": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2616,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "HSI:HSI": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2614,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "KRX:KOSPI": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2613,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "NASDAQ:NDX": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2616,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "NSE:INDIAVIX": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2614,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "NSE:NIFTY": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2614,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "SP:SPX": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2588,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "SSE:000300": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2610,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:CN10Y": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2610,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:DE10Y": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2631,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:DXY": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2615,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:IN10Y": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2629,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:JP10Y": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2631,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:KR10Y": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2627,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:NI225": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2614,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:SG10Y": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2631,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:STI": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2615,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:US02Y": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2629,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TVC:US10Y": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2629,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "TWSE:TAIEX": {
+   "stores": [
+    "macro",
+    "xasset"
+   ],
+   "n_shared": 2613,
+   "median_rel_diff": 0.0,
+   "max_rel_diff": 0.0
+  }
+ },
+ "fx_leg_check": {
+  "FX_IDC:USDINR": {
+   "vs": "FXS:INR",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "FX_IDC:USDJPY": {
+   "vs": "FXS:JPY",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "TVC:JXY": {
+   "vs": "FXS:JPY",
+   "days": 1845,
+   "ratio_spread_p1_p99": 0.0022,
+   "monthly_ret_corr_clean": 0.9997,
+   "n_bad_days": 2,
+   "bad_days": [
+    {
+     "date": "2019-09-06",
+     "dev": 0.0059
+    },
+    {
+     "date": "2025-04-22",
+     "dev": 0.0076
+    }
+   ],
+   "ok": true
+  },
+  "FX_IDC:USDKRW": {
+   "vs": "FXS:KRW",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "FX_IDC:USDHKD": {
+   "vs": "FXS:HKD",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "FX_IDC:USDTWD": {
+   "vs": "FXS:TWD",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "FX_IDC:USDSGD": {
+   "vs": "FXS:SGD",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "TVC:BXY": {
+   "vs": "FXS:GBP",
+   "days": 1845,
+   "ratio_spread_p1_p99": 0.002,
+   "monthly_ret_corr_clean": 0.9993,
+   "n_bad_days": 2,
+   "bad_days": [
+    {
+     "date": "2019-12-12",
+     "dev": 0.0231
+    },
+    {
+     "date": "2022-09-30",
+     "dev": 0.0862
+    }
+   ],
+   "ok": true
+  },
+  "FX_IDC:EURUSD": {
+   "vs": "FXS:EUR",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "TVC:EXY": {
+   "vs": "FXS:EUR",
+   "days": 1845,
+   "ratio_spread_p1_p99": 0.0034,
+   "monthly_ret_corr_clean": 0.9995,
+   "n_bad_days": 6,
+   "bad_days": [
+    {
+     "date": "2019-08-09",
+     "dev": 0.0051
+    },
+    {
+     "date": "2020-03-20",
+     "dev": 0.0052
+    },
+    {
+     "date": "2022-09-09",
+     "dev": 0.0053
+    },
+    {
+     "date": "2023-04-28",
+     "dev": 0.0053
+    },
+    {
+     "date": "2023-05-05",
+     "dev": 0.0054
+    },
+    {
+     "date": "2025-04-22",
+     "dev": 0.0056
+    }
+   ],
+   "ok": true
+  },
+  "TVC:SXY": {
+   "vs": "FXS:CHF",
+   "days": 1845,
+   "ratio_spread_p1_p99": 0.0029,
+   "monthly_ret_corr_clean": 0.9987,
+   "n_bad_days": 5,
+   "bad_days": [
+    {
+     "date": "2022-07-22",
+     "dev": 0.0084
+    },
+    {
+     "date": "2024-11-05",
+     "dev": 0.005
+    },
+    {
+     "date": "2025-04-22",
+     "dev": 0.0064
+    },
+    {
+     "date": "2026-03-13",
+     "dev": 0.0052
+    },
+    {
+     "date": "2026-06-17",
+     "dev": 0.0084
+    }
+   ],
+   "ok": true
+  },
+  "FX_IDC:AUDUSD": {
+   "vs": "FXS:AUD",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "TVC:AXY": {
+   "vs": "FXS:AUD",
+   "days": 1845,
+   "ratio_spread_p1_p99": 0.0035,
+   "monthly_ret_corr_clean": 0.9994,
+   "n_bad_days": 2,
+   "bad_days": [
+    {
+     "date": "2020-03-12",
+     "dev": 0.0091
+    },
+    {
+     "date": "2020-04-16",
+     "dev": 0.0055
+    }
+   ],
+   "ok": true
+  },
+  "FX_IDC:USDCNY": {
+   "vs": "FXS:CNY",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0,
+   "monthly_ret_corr_clean": 1.0,
+   "n_bad_days": 0,
+   "bad_days": [],
+   "ok": true
+  },
+  "FX_IDC:USDCNH": {
+   "vs": "FXS:CNY",
+   "days": 1915,
+   "ratio_spread_p1_p99": 0.0122,
+   "monthly_ret_corr_clean": 0.9839,
+   "n_bad_days": 68,
+   "bad_days": [
+    {
+     "date": "2019-08-01",
+     "dev": 0.0081
+    },
+    {
+     "date": "2019-08-05",
+     "dev": 0.0079
+    },
+    {
+     "date": "2019-08-07",
+     "dev": 0.0077
+    },
+    {
+     "date": "2019-08-08",
+     "dev": 0.005
+    },
+    {
+     "date": "2019-08-12",
+     "dev": 0.0059
+    },
+    {
+     "date": "2019-10-04",
+     "dev": 0.0058
+    }
+   ],
+   "ok": false
+  }
+ },
+ "constituents": {
+  "Norway": {
+   "n": 117,
+   "p10_first": "2016-04-12",
+   "median_first": "2016-04-13"
+  },
+  "Denmark": {
+   "n": 59,
+   "p10_first": "2016-03-08",
+   "median_first": "2016-04-05"
+  },
+  "India": {
+   "n": 1135,
+   "p10_first": "2016-01-18",
+   "median_first": "2016-03-01"
+  },
+  "Germany": {
+   "n": 214,
+   "p10_first": "2016-05-25",
+   "median_first": "2016-06-02"
+  },
+  "Hong Kong": {
+   "n": 1011,
+   "p10_first": "2015-10-16",
+   "median_first": "2016-10-28"
+  },
+  "Italy": {
+   "n": 135,
+   "p10_first": "2016-06-06",
+   "median_first": "2016-06-06"
+  },
+  "Finland": {
+   "n": 72,
+   "p10_first": "2016-04-25",
+   "median_first": "2016-04-26"
+  },
+  "Poland": {
+   "n": 90,
+   "p10_first": "2016-04-06",
+   "median_first": "2016-04-06"
+  },
+  "Australia": {
+   "n": 354,
+   "p10_first": "2015-06-17",
+   "median_first": "2016-05-27"
+  },
+  "Taiwan": {
+   "n": 800,
+   "p10_first": "2015-11-03",
+   "median_first": "2015-11-16"
+  },
+  "UK": {
+   "n": 384,
+   "p10_first": "2016-05-16",
+   "median_first": "2016-05-17"
+  },
+  "Switzerland": {
+   "n": 160,
+   "p10_first": "2016-04-03",
+   "median_first": "2016-04-25"
+  },
+  "China": {
+   "n": 5066,
+   "p10_first": "2015-06-11",
+   "median_first": "2016-01-24"
+  },
+  "Korea": {
+   "n": 604,
+   "p10_first": "2015-12-16",
+   "median_first": "2016-07-06"
+  },
+  "Sweden": {
+   "n": 232,
+   "p10_first": "2016-04-25",
+   "median_first": "2016-04-26"
+  },
+  "Singapore": {
+   "n": 203,
+   "p10_first": "2013-08-04",
+   "median_first": "2016-04-06"
+  },
+  "Canada": {
+   "n": 517,
+   "p10_first": "2014-01-27",
+   "median_first": "2016-03-23"
+  },
+  "France": {
+   "n": 219,
+   "p10_first": "2016-06-19",
+   "median_first": "2016-07-04"
+  },
+  "Europe": {
+   "n": 2,
+   "p10_first": "2016-07-06",
+   "median_first": "2016-07-06"
+  },
+  "Japan": {
+   "n": 1470,
+   "p10_first": "2015-12-08",
+   "median_first": "2015-12-08"
+  },
+  "US": {
+   "n": 3714,
+   "p10_first": "2016-03-30",
+   "median_first": "2016-07-06"
+  },
+  "Netherlands": {
+   "n": 64,
+   "p10_first": "2016-07-01",
+   "median_first": "2016-07-04"
+  },
+  "Spain": {
+   "n": 102,
+   "p10_first": "2016-06-30",
+   "median_first": "2016-06-30"
+  }
+ },
+ "valuation": {
+  "first": "2026-08-22",
+  "last": "2026-10-16",
+  "n_dates": 43
+ }
+}

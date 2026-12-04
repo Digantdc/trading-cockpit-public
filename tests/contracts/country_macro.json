@@ -1,0 +1,22 @@
+{
+  "file": "country_macro.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:50+00:00",
+  "shape": "bespoke",
+  "required_keys": [
+    "as_of",
+    "horizons",
+    "markets",
+    "method",
+    "series_meta",
+    "verdicts"
+  ],
+  "columns": {
+    "as_of": "str",
+    "horizons": "list",
+    "markets": "dict",
+    "method": "str",
+    "series_meta": "dict",
+    "verdicts": "dict"
+  }
+}

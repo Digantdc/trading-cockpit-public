@@ -1,0 +1,15 @@
+{
+ "n": 4278,
+ "brier_repl": 0.15703,
+ "auc_repl": 0.7118,
+ "brier_harness": 0.15705,
+ "auc_harness": 0.7118,
+ "d_brier": -2e-05,
+ "d_auc": 0.0,
+ "tolerance": {
+  "brier": 0.002,
+  "auc": 0.01
+ },
+ "pass": true,
+ "differences_by_design": "statsmodels unpenalised Logit vs sklearn L2 C=1; scaler s.d. ddof=0 in both"
+}

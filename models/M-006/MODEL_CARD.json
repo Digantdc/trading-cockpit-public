@@ -1,0 +1,462 @@
+{
+ "id": "M-006",
+ "name": "Option Lens Suite V/E/S/T/F/X",
+ "slug": "option-lenses",
+ "category": "Options · volatility forecast + lens suite",
+ "asset_class": "US single-stock options",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "For one optionable name: is the option charging more volatility, event move, tail risk or term premium than the underlying is forecast to deliver — expressed as one comparable hurdle per lens?",
+  "method": "Six lenses, each implied minus delivered = hurdle, ranked as h_pct; delivered side of V is a pooled HAR-RV OLS forecast, of T a per-name AR(1) on own IV.",
+  "inputs": "iv30, chain quotes, wings, 252-session IV history, OHLCV",
+  "output": "6 hurdles + h_pct + a one-word Read per name; heat only on measured cells",
+  "method_name": "HAR-RV + AR(1) lenses",
+  "inputs_short": "IBKR chain, IV history, wings",
+  "features": [
+   "30-day implied vol (iv30)",
+   "HAR-RV delivered-vol forecast",
+   "IV mean reversion, AR(1)",
+   "IV percentile (252 sessions)",
+   "Option wings / skew"
+  ],
+  "output_short": "Per-lens hurdle + one-word read",
+  "horizon": "21 sessions (the window the V hurdle forecasts and the audit scores)",
+  "universe": "614 US names carrying an iv30; E 139, S/F 122, T 611, X 605",
+  "used_for": [
+   "Option Pricer lens dropdown, ol_* columns and chips",
+   "5% options sleeve",
+   "Delivered side of the vol read that M-004 and M-005 shortcut with raw VRP"
+  ],
+  "perf": [
+   [
+    "HAR hurdle rank IC vs vol_pnl",
+    "0.1259 (t 9.5)"
+   ],
+   [
+    "raw VRP rank IC, same panel",
+    "0.1026 (t 7.58)"
+   ],
+   [
+    "Cells keeping test-half edge",
+    "4 of 6"
+   ]
+  ],
+  "surface": {
+   "tab": "Option Pricer",
+   "face": "Lens dropdown"
+  }
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 21,
+ "benchmark": "raw VRP rank",
+ "target_return": null,
+ "status": "production (4 of 6 registered cells hold on the test half; E/S/F untested)",
+ "owner": "Digant",
+ "created": "2026-09-02",
+ "version": "v1.2",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-02",
+   "summary": "Rebuilt the Option Pricer's five scattered faces (Pricer/Smile/Event/Density/Edge) into six lenses on one row, all inverted into implied - delivered = hurdle. Two genuinely new models: pooled HAR-RV forecast replacing past rv20 on the Vol lens, and a demeaned AR(1) on each name's own IV for the Term lens. Heat restricted to cells with a measured forward edge; no theoretical-price-vs-market column anywhere.",
+   "metrics": {
+    "panel_symbol_days": 297173,
+    "panel_names": 614,
+    "hurdle_ic": 0.1259,
+    "vrp_ic": 0.1026,
+    "cells_edge_test_half": 4
+   }
+  },
+  {
+   "v": "v1.1",
+   "date": "2026-09-24",
+   "summary": "H-1 mitigation. The validated HAR vector (frozen 2021-08-14..2024-08-14, close-to-close regressors) is pinned in the engine as FROZEN_HAR. Every run fits the rolling Yang-Zhang refit on the first two thirds of the window's dates (21-session purge), scores refit / frozen / EWMA(0.94) / naive RV20 on the last third, and deploys the refit only if its holdout RMSE <= the frozen set's, else the frozen coefficients. Source, holdout table, deployed vector and version stamp land in option_lenses.json meta.har and one line per run in models/M-006/coef_history.jsonl. First run: refit deployed (RMSE 18.11 vs frozen 19.66).",
+   "metrics": {
+    "holdout_n": 85186,
+    "rmse_refit": 18.107,
+    "rmse_frozen": 19.655,
+    "rmse_ewma94": 18.809,
+    "rmse_naive_rv20": 20.533
+   }
+  },
+  {
+   "v": "v1.2",
+   "date": "2026-10-26",
+   "summary": "Decision D-004 (owner-approved 2026-10-26): the nightly run ships the VALIDATED frozen HAR set (FROZEN_HAR, pooled OLS 2021-08-14..2024-08-14, const 10.132 / rv1 0.033 / rv5 0.094 / rv22 0.589, close-to-close regressors) unconditionally. The v1.1 per-run Yang-Zhang refit and its RMSE deploy rule are off the nightly path; the refit survives only as har_refit_experiment() behind `engine_option_lenses.py --har-refit-experiment`, which never writes option_lenses.json. New per-run champion monitor (meta.har.oos_monitor): frozen vs EWMA(0.94) vs naive RV20 on matured rows after the fit window, no fitting. Switch measured on the 2026-10-23 data (423 names, identical inputs): rv_fcst median change -2.3 vol pts (mean -3.1; 5-95% -12.4..+4.4; 142 names move >5 pts; Spearman old/new 0.937); V read flips on 65 names, headline Read on 54 (Fair->Vol rich 30, Vol cheap->Fair 13, Fair->Vol cheap 6, Vol rich->Fair 4, Vol cheap->Vol rich 1); Vol rich 240->267, Vol cheap 36->28; E/S/T/F/X and lens_auto unchanged.",
+   "metrics": {
+    "names": 423,
+    "rv_fcst_median_change": -2.29,
+    "rv_fcst_mean_change": -3.08,
+    "names_moved_gt5pts": 142,
+    "v_read_flips": 65,
+    "headline_read_flips": 54,
+    "oos_since_fit_rmse_frozen": 20.632,
+    "oos_since_fit_rmse_ewma94": 20.579,
+    "oos_since_fit_rmse_naive_rv20": 22.329,
+    "oos_since_fit_qlike_frozen": 0.36791,
+    "oos_since_fit_qlike_naive_rv20": 0.50916,
+    "oos_since_fit_bias_frozen": -3.242,
+    "oos_last252_bias_frozen": -4.1
+   },
+   "decision": "D-004"
+  }
+ ],
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "Sets the buy-premium / sell-premium read for the 5% options sleeve and is the delivered-vol benchmark the tab's other options models are judged against; it never sizes, never names a strike and every trade is hand-placed."
+ },
+ "complexity": {
+  "rating": "High",
+  "rationale": "A fitted pooled OLS forecaster and a per-name AR(1) inside a six-lens suite, each lens with its own implied and delivered estimator, four upstream feeds, three lenses gated on chain-book coverage below 25%, and a heat rule driven by an external pre-registered validation file."
+ },
+ "cadence": {
+  "last_retrain": "2026-09-02",
+  "last_validation": "2026-09-02"
+ },
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "complex": true,
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0-T3 all pass: a pooled HAR-RV OLS and a per-name AR(1) are fitted on data to FORECAST unobserved future realised vol and future IV, and the resulting hurdle decides whether premium is bought or sold.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_options.sh phase-gated ladder 21:35-05:05 SGT, after engine_options_ibkr.py and engine_option_models.py; no network call of its own — every input is on disk.",
+  "data_refresh": "daily",
+  "retrain": "annual",
+  "retrain_note": "FROZEN since v1.2 (decision D-004, 2026-10-26). The nightly run applies FROZEN_HAR — the validated pooled fit on 2021-08-14..2024-08-14 (const +10.132, RV_1d +0.033, RV_5d +0.094, RV_22d +0.589, close-to-close regressors) — and estimates nothing. The v1.1 rolling Yang-Zhang refit (deployed whenever it beat the frozen set on an in-run holdout) is off the nightly path and runs only as the registered experiment (development.next_experiment). A new coefficient set ships only as a new FROZEN_HAR version after its own chronological validation: at the annual re-validation, or when that experiment passes.",
+  "revalidation": "12m",
+  "monitoring": "Per run (option_lenses.json meta.har.oos_monitor, one line per run in models/M-006/coef_history.jsonl): the frozen set against EWMA(0.94) and naive RV20 — RMSE, MAE, bias, R2, QLIKE, n — on every matured row after the fit window (2024-08-14 on) and on the latest 252 matured sessions; no coefficient is estimated for it. Read it for level drift: on 2026-10-23 the frozen set ran -3.24 vol pts low since the fit end and -4.10 over the last 252 sessions (QLIKE 0.368 vs naive 0.509 since the fit end; 0.297 vs EWMA 0.268 and naive 0.351 over the last 252). Still to add: an alert when the last-252 frozen QLIKE exceeds EWMA's for 20 straight runs, and per-lens coverage alerting series."
+ },
+ "components": [
+  {
+   "name": "V — Vol",
+   "subtype": "ml",
+   "evidence": "vol_hurdle = iv30 - HAR-RV forecast of the next 21 sessions. Rank IC vs vol_pnl 0.1259 (t 9.5, positive on 90% of 492 dates) vs 0.1026 (t 7.58) for the raw VRP. Test-half edge cells: vrp_gt8_sell +1.50 [+0.83,+2.40], hurdle_gt8_sell +1.65 [+0.61,+2.43], ivpct_ge90_sell +1.74 [+0.12,+2.83].",
+   "note": "The only lens with a measured forward edge on the test half; the HAR hurdle is the better RANKER in both halves but is indistinguishable from raw VRP at the 8-point threshold. ivpct_le10_buy sign-flips (train -0.21 / test +3.18) and is tiered none."
+  },
+  {
+   "name": "E — Event",
+   "subtype": "structural",
+   "evidence": "None. event_hurdle = earnings-day IV implied by the two-expiry decomposition minus the empirical mean earnings-day move. Coverage 139 of 614 names (22.6%).",
+   "note": "Untested: needs a full banked earnings season before a forward test can run (~Nov 2026). Null means no event inside the window, never a zero."
+  },
+  {
+   "name": "S — Skew & tails",
+   "subtype": "structural",
+   "evidence": "None from this suite. Breeden-Litzenberger risk-neutral P(+/-10%) vs the realised frequency, on 122 of 614 names (19.9%). The wing_edge field it displays carries M-007's own measured touch odds on 126 names.",
+   "note": "Untested: the per-contract book has persisted three sessions; 3-12 months are needed before a forward test is possible."
+  },
+  {
+   "name": "T — Term & reversion",
+   "subtype": "ml",
+   "evidence": "reversion_hurdle = iv30 - AR(1)-expected IV in 21 sessions, demeaned AR(1) on 252 sessions of the name's own IV. rev_pred vs the ACTUAL 21-session IV change: rank IC -0.4406 (t -12.33, 365 dates, negative on 99% of dates); MZ slope 0.69, intercept +1.12, R2 0.2461. Cell rev_ge5_sell +1.56 [+0.12,+2.46] test half.",
+   "note": "The cleanest relationship in the whole suite, but it over-promises size by ~31% — the raw AR(1) change should be shrunk by 0.69 before it is shown in vol points. rev_le5_buy sign-flips (train -1.30 / test +2.36) and is tiered none."
+  },
+  {
+   "name": "F — Surface",
+   "subtype": "structural",
+   "evidence": "None. surface_hurdle = the richest/cheapest contract's residual off a quadratic smile fitted to the name's own strikes. Coverage 122 of 614 (19.9%).",
+   "note": "Untested and, on three sessions of books, a measurement rather than a signal by the engine's own statement."
+  },
+  {
+   "name": "X — Exercise & carry",
+   "subtype": "calculator",
+   "evidence": "Not applicable — context only. American early-exercise premium, dividend carry, theta/vega ratio on 605 of 614 names (98.5%).",
+   "note": "A ruler by design: the Read is always 'Ruler' and the lens never returns a verdict, so nothing here is testable as a signal."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "The HAR forecast is a better-calibrated, better-ranking delivered-vol benchmark than the raw VRP the tab ships, and AR(1) reversion predicts the next IV change cleanly. 4 of 6 cells hold on the test half; 3 lenses have no data to test.",
+   "evidence": [
+    {
+     "label": "HAR hurdle rank IC vs vol_pnl",
+     "value": "0.1259 (t 9.5)",
+     "vs": "0.1026 (t 7.58) raw VRP",
+     "note": "492 dates, Spearman within date, Newey-West lag 21; HAR wins in BOTH halves (train 0.1306 / test 0.1207)"
+    },
+    {
+     "label": "rev_pred vs actual 21-session IV change",
+     "value": "IC -0.4406 (t -12.33)",
+     "vs": "no benchmark — nothing else predicts IV change",
+     "note": "365 dates, IC negative on 99% of them; MZ slope 0.69 R2 0.2461 — the AR(1) over-promises by ~31%"
+    },
+    {
+     "label": "Forecaster race, held-out year",
+     "value": "HAR QLIKE 8.3429, MZ slope 1.167",
+     "vs": "naive rv20 QLIKE 8.4933, slope 0.759",
+     "note": "EWMA(0.94) beats HAR on RMSE (16.34 vs 16.91, DM t 9.62 vs 2.42) but is worse calibrated; the hurdle cares about calibration"
+    },
+    {
+     "label": "Cells keeping test-half edge",
+     "value": "4 of 6",
+     "vs": "baseline vol_pnl +0.38 on the panel",
+     "note": "V:vrp_gt8_sell, V:hurdle_gt8_sell, V:ivpct_ge90_sell, T:rev_ge5_sell; the two buy cells sign-flip between halves"
+    },
+    {
+     "label": "Panel",
+     "value": "297,173 symbol-days / 614 names",
+     "vs": "141,296 in the house audit (T-006)",
+     "note": "2024-08-14 to 2026-08-03; the house panel drops every row without a strict-252 IV percentile and loses its first year"
+    }
+   ],
+   "caveats": [
+    "24 months, one regime: the train half holds the only genuine vol explosion (2025-03 baseline -18.83 vol pts) and the test half does not, so 'keeps edge on the test half' means 'keeps edge in a year with no vol shock'.",
+    "The shipped HAR is the frozen validated fit (v1.2, D-004); it runs 3-4 vol pts low out of sample (bias -3.24 since 2024-08, -4.10 over the last 252 sessions), so a Vol-rich read at hurdle >= 8 is partly that bias."
+   ]
+  },
+  "purpose": "Give every optionable US name one comparable hurdle per question the option market can be asked — vol, event, tails, term, surface, carry — so the reader sees what the option CHARGES against what the underlying is forecast to DELIVER, instead of five scattered faces of pricing output.",
+  "use": "Read on the Option Pricer lens dropdown and as ol_* columns and chips on the options grid. The V and T hurdles are ranking inputs for the 5% options sleeve; E, S and F are displayed with no heat and no verdict; X is explicitly a ruler.",
+  "business_need": "The shipped VRP compares implied vol with PAST realised vol, which under-reacts so badly (naive rv20 MZ slope 0.759, intercept +10.49) that it is a biased hurdle by construction. The sleeve needed a delivered-vol benchmark aligned to the same 21 sessions the seller is actually short, and a way to see when a name's own IV is simply mean-reverting rather than mispriced.",
+  "data_inputs": "All on disk, no network call and no billed request: web/data/models.json (M-009 pricer greeks, smile fits, density), web/data/options.json (T-005/M-004 iv30, vrp, iv_pctile, spread, OI), web/data/options_wings.json (M-007 wing_edge, touch odds), data/iv_history.parquet (T-007: 312,967 daily rows, 621 names, 2024-08-14 to 2026-09-01) and the dashboard OHLCV panel for realised vol. Point-in-time caveat: iv_history holds only names in TODAY's options universe — nothing delisted since 2024-08 was backfilled.",
+  "methodology": "Every lens is inverted into one shape: IMPLIED (what the option price charges) minus DELIVERED (what the underlying has done or is forecast to do) = HURDLE, positive meaning the option charges more, then ranked as h_pct inside the row's own auto lens and turned into a one-word Read. V: vol_hurdle = iv30 - rv_fcst, rv_fcst = pooled HAR-RV OLS, fwd21 RV ~ a + b1*RV_1d + b5*RV_5d + b22*RV_22d over Yang-Zhang vol, EWMA(0.94) where the regressors cannot be built. E: earnings-day IV from a two-expiry decomposition minus the empirical mean earnings-day move. S: Breeden-Litzenberger risk-neutral P(+/-10%) minus the realised frequency. T: demeaned AR(1) per name on 252 sessions of its own IV, phi clipped, iv_exp_21d = m + (iv - m)*phi^21, reversion_hurdle = iv30 - iv_exp_21d. F: residual of each listed contract off a quadratic smile fitted to the name's strikes. X: American early-exercise premium, dividend carry and theta/vega — a ruler, never a verdict. A liquidity gate (spread <= 8%, sampled OI >= 2,000, contract volume >= 200) is checked BEFORE any lens and overrides every Read; a missing spread is 'unknown', never 'failed'.",
+  "how_built": "pipeline/engine_option_lenses.py: har_forecast() (pooled OLS, HAR_LAGS (1,5,22), HAR_YEARS 3, RV_CLIP (1,300), FCST_CLIP (1,200), EWMA_LAMBDA 0.94; FROZEN_HAR = the validated vector and, since v1.2 (D-004), the only one the nightly run uses; _frozen_oos_monitor() scores it against EWMA(0.94) and naive RV20 on matured rows after the fit window; one line per run to models/M-006/coef_history.jsonl; the v1.1 rolling refit is har_refit_experiment(), reachable only via --har-refit-experiment), iv_reversion() (AR_WINDOW 252, AR_MIN_OBS 120, PHI_CLIP (0.5,0.999)), build_gate() (GATE_SPREAD_MAX 8.0, GATE_OI_MIN 2000, GATE_VOL_MIN 200), read_vol/read_event/read_skew/read_term/read_surface, lens_meta() and _rev_shrink() -> web/data/option_lenses.json, merged onto models.json rows with an ol_ prefix. FWD = 21 throughout. Heat is not a code constant: lens_meta reads valuation-models/option_lenses_validation.json and web/data/options_audit.json and shades ONLY the cells whose tier is 'edge', currently five.",
+  "assumptions": [
+   "Pooling one HAR regression across every name is a fair approximation of per-name vol dynamics (a single set of coefficients is applied to a 614-name cross-section).",
+   "The HAR forecast of close-to-close realised vol is comparable, in vol points, with a 30-day constant-maturity model IV on the underlying — no strike, expiry, spread or roll is modelled on either side.",
+   "Each name's IV is a stationary mean-reverting AR(1) over 252 sessions, with phi bounded to (0.5, 0.999); the mean is the trailing window mean.",
+   "The past 24 months of IV are informative about the next 21 sessions, i.e. the regime does not change under the forecast.",
+   "A cell that keeps its edge on a chronological test half within one regime is more trustworthy than one that does not — the tier rule tests stability, not generality."
+  ],
+  "limitations": [
+   "E, S and F have NO measurement of any kind and, on 20-23% coverage, cannot be tested until the chain books and an earnings season have accrued (~Nov 2026 for E; 3-12 months for S and F).",
+   "The frozen HAR forecast runs -1.34 vol pts against the realised outcome on the validation panel (naive rv20 -0.37), so a 'hurdle > 8' line is really about 6.7 points of true richness — the threshold is NOT comparable with the VRP's 8 without that adjustment.",
+   "Since v1.2 (2026-10-26, D-004) the frozen validated fit ships unconditionally, so the shipped hurdle is the one the ranking evidence (rank IC 0.1259, the threshold cells) was measured on. The price: on the single in-window screening split (train 2023-10..2025-09, test 2025-10..2026-09, n 101,266) the v1.1 refit scored RMSE 17.48 / QLIKE 0.236 / bias -1.48 against the frozen set's 18.83 / 0.292 / -3.88, and EWMA(0.94) also beat the frozen set on QLIKE there (0.264). Whether the refit procedure earns its place is the registered next experiment.",
+   "The AR(1) reversion hurdle over-promises size by ~31% (MZ slope 0.69) and is displayed unshrunk.",
+   "iv30 is IBKR's model IV on the UNDERLYING, not a tradeable contract mid, so every vol-point number is an upper bound on a real delta-hedged position.",
+   "Survivorship: the IV history holds only names in today's options universe; short-vol edges are exactly the kind a survivorship filter flatters.",
+   "One vol shock in 24 months (2025-03) and it sits entirely in the train half — an n of 1 on the event that determines a short-vol rule's risk."
+  ],
+  "testing": "valuation-models/option_lenses_validate.py, a PRE-REGISTERED grid (registered 2026-09-02 before any scoring, no candidate added afterwards) over 297,173 symbol-days / 614 names / 2024-08-14 to 2026-08-03. Three parts: (1) a forecaster race on a held-out year (naive rv20 vs EWMA(0.94) vs HAR, Mincer-Zarnowitz, QLIKE, Diebold-Mariano with Newey-West lag 21); (2) rank IC of each hurdle against vol_pnl = iv30(t) - realised vol(t+1..t+21), Spearman within date, NW lag-21 t across dates; (3) six threshold cells scored as conditional mean minus unconditional baseline (+0.38 on this panel) with a 21-day moving-block bootstrap over DATES, 2000 reps, sign-flipped for buy cells, split chronologically at 2025-08-23 and corrected with Benjamini-Hochberg q0.10. Tier = 'edge' only when the TEST-half CI excludes zero in the trade direction AND the train half agrees in sign. Results in option_lenses_validation.json; the engine reads its `tiers` map to decide heat.",
+  "period": {
+   "train": "2021-08→2024-08",
+   "test": "2024-08→2026-08",
+   "oos": "holdout",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "HAR hurdle rank IC vs vol_pnl",
+     "0.1259 (t 9.5, 90% of dates positive)"
+    ],
+    [
+     "Raw VRP rank IC, same panel",
+     "0.1026 (t 7.58, 89%)"
+    ],
+    [
+     "rev_pred vs actual 21-session IV change",
+     "IC -0.4406 (t -12.33), MZ slope 0.69"
+    ],
+    [
+     "Registered cells keeping test-half edge",
+     "4 of 6 (V:vrp_gt8_sell, V:hurdle_gt8_sell, V:ivpct_ge90_sell, T:rev_ge5_sell)"
+    ],
+    [
+     "Live coverage",
+     "V 614 / T 611 / X 605 / E 139 / S 122 / F 122 of 614 names"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "rank_ic",
+     "value": 0.1259,
+     "unit": "",
+     "ci": null,
+     "vs": "raw VRP rank 0.1026",
+     "window": "OOS panel 2024-08→26-08",
+     "source": "models/M-006/DEVELOPMENT.md §8 (2); valuation-models/OPTION_LENSES_VALIDATION.md",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "excess_h",
+     "value": 1.65,
+     "unit": "vol pts",
+     "ci": [
+      0.61,
+      2.43
+     ],
+     "vs": "raw VRP cell +1.50",
+     "window": "test half to 2026-08 · hurdle>8 sell",
+     "source": "models/M-006/DEVELOPMENT.md §8 (3) (V:hurdle_gt8_sell vs V:vrp_gt8_sell)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 492,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "OOS panel 2024-08→26-08 · dates",
+     "source": "valuation-models/OPTION_LENSES_VALIDATION.md (rank IC table, 492 dates)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "hit_h",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-006/DEVELOPMENT.md §8",
+     "measurable": false,
+     "reason": "pick-level hit rate not recorded"
+    },
+    {
+     "key": "precision_k",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-006/DEVELOPMENT.md §8",
+     "measurable": false,
+     "reason": "no hit label (vol P&L target)"
+    }
+   ]
+  },
+  "next_experiment": {
+   "id": "M-006-E1",
+   "title": "Rolling-refit validation on the chronological split",
+   "registered": "2026-10-26",
+   "decision": "D-004",
+   "status": "registered, not run",
+   "question": "Does re-fitting the pooled HAR on a rolling window (the v1.1 Yang-Zhang procedure, and a close-to-close variant) beat the frozen validated set out of time, and does the V hurdle it produces keep the ranking evidence?",
+   "design": "Walk-forward on the IV-history panel from 2024-08-14: re-fit every 63 sessions on the trailing 3 years with a 21-session purge before each test block, forecast the next 63 sessions, never refit inside a block. Race refit-YZ, refit-CC, FROZEN_HAR, EWMA(0.94) and naive RV20 on identical rows. Pre-register this grid before scoring; no candidate added afterwards.",
+   "metrics": "QLIKE (primary) and RMSE pooled over symbol-days; Diebold-Mariano on the date-clustered loss differential (Newey-West L=20, HLN correction); vol-hurdle rank IC vs vol_pnl (Spearman within date, NW lag-21 t); Mincer-Zarnowitz slope/intercept; the two measured heat cells re-scored with the refit hurdle.",
+   "pass": "ALL of: (1) refit QLIKE below frozen with one-sided DM p < 0.05 on the pooled out-of-time blocks; (2) refit no worse than frozen in at least 2/3 of blocks; (3) hurdle rank IC not below the frozen hurdle's by more than its 95% CI half-width; (4) neither measured heat cell loses its test-half tier. Pass -> M-006 v1.3 ships the refit procedure as the validated object (owner decision); fail -> the frozen set stays and is re-fitted only at the annual re-validation.",
+   "screen_command": "python3 pipeline/engine_option_lenses.py --har-refit-experiment",
+   "screen_note": "The flag runs the v1.1 single in-window split only (a screen, not the registered validation) and writes models/M-006/experiments/har_refit_<date>.json; it never touches option_lenses.json."
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR LIMITED USE for the V and T hurdles as RANKING inputs, on the strength of a pre-registered, chronologically split, date-clustered test. NOT VALIDATED for E, S and F, which have no data to test, and for the thresholds as levels.",
+   "may_use": [
+    "vol_hurdle and reversion_hurdle to RANK premium richness across names — the result the panel supports most strongly (HAR hurdle wins the rank IC in both halves).",
+    "The four cells tiered 'edge' on the test half as sell/rich flags: vrp>8, hurdle>8, iv_pctile>=90, rev_pred>=+5.",
+    "The liquidity gate as a hard exclusion, and lens X as a ruler for carry and early-exercise cost."
+   ],
+   "must_not": [
+    "Read E, S or F hurdles as signals — they are unmeasured and cover 20-23% of names.",
+    "Compare the HAR hurdle's 8-point line with the VRP's 8: the frozen forecast carries a -1.34 vol-pt bias, so hurdle>8 is really ~6.7 points of richness.",
+    "Show reversion_hurdle as vol points without the 0.69 shrink the MZ regression demands.",
+    "Trade the two buy cells (iv_pctile<=10, rev_pred<=-5) as measured — both sign-flip between halves and are tiered none.",
+    "Treat any vol-point figure as an attainable P&L: iv30 is a model IV on the underlying, with no bid-ask, strike, roll or hedging error."
+   ],
+   "top_findings": [
+    "H-1 The deployed HAR coefficients were re-fitted on every run, never tested in the form they ship. CLOSED 2026-10-26 (D-004, v1.2): the frozen validated set ships; the rolling refit is the registered next experiment M-006-E1.",
+    "M-1 Three of six lenses (E, S, F) carry no evidence at all and are blocked by data coverage, not by design.",
+    "M-2 The frozen HAR's -1.34 vol-pt bias makes the hurdle threshold non-comparable with the VRP threshold it is meant to replace; the displayed AR(1) hurdle over-promises by ~31%."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (desk lane O1) — read of the pre-registered validation, its machine-readable results and the engine code; the validation run itself was not recomputed.",
+  "rating": "FIT FOR LIMITED USE — V and T as rankers; NOT VALIDATED for E/S/F and for threshold levels",
+  "reliance": "Relies on valuation-models/option_lenses_validate.py and option_lenses_validation.json for every statistic and on web/data/options_audit.json (T-006) for the house cells; neither was independently recomputed. Constants, the heat rule, lens coverage and the deployed-vs-frozen coefficient gap were verified against the code and the live feed.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Freeze the deployed HAR coefficients to the validated set (or re-validate the rolling refit) so the shipped forecaster is the tested one; re-fit and re-validate annually.",
+    "status": "closed 2026-10-26 (D-004, v1.2): the validated frozen set ships unconditionally; the refit is an experiment only (M-006-E1)"
+   },
+   {
+    "id": "C2",
+    "text": "Apply the 0.69 MZ shrink to reversion_hurdle before it is shown in vol points, or label it as an upper bound.",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "State the frozen forecast's -1.34 vol-pt bias next to the hurdle threshold so hurdle>8 is not read as VRP>8.",
+    "status": "open — more pressing since v1.2: measured frozen OOS bias is now -3.24 vol pts since 2024-08-14 and -4.10 over the last 252 sessions (meta.har.oos_monitor), against the -1.34 in the validation"
+   },
+   {
+    "id": "C4",
+    "text": "Keep E, S and F unshaded and verdict-free until the chain books and an earnings season have accrued; re-register a grid then rather than fishing on the current panel.",
+    "status": "standing"
+   },
+   {
+    "id": "C5",
+    "text": "Re-run the pre-registered grid after the next genuine vol shock — the whole panel currently contains one, and it sits in the train half.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The central idea is right and is the best-argued piece of options work on the dashboard: the shipped VRP measures implied against PAST realised vol, and the honest comparison is against a FORECAST of the same 21 sessions the seller is short. The evidence supports it — naive rv20's MZ slope of 0.759 with a +10.49 intercept means the raw VRP is a biased hurdle by construction, and HAR's slope of 1.167 fixes the calibration. Refusing to print a theoretical price against a market price, and making lens X explicitly a ruler, are both correct. The weak point is that the suite's six-lens symmetry implies six comparable readings when only two carry evidence.",
+   "data_quality": "Coverage is the binding constraint and the engine says so: V 100%, T 99.5%, X 98.5%, but E 22.6% and S/F 19.9%, because the per-contract book has persisted three sessions. Nulls are correctly 'not measured on this name', never zeros. The IV history (T-007) is survivorship-filtered to today's 621 names, which flatters short-vol results. Percentile and AR(1) cells only exist from ~2025-02 under min_periods 126, so their train half is about six months; the strict-252 versions cannot be split at all.",
+   "implementation": "Clean, self-contained and network-free; every constant is declared at the top of the file and matches the validation's definitions. Heat is data-driven rather than hard-coded — lens_meta() reads the tier map out of option_lenses_validation.json, so a cell cannot be shaded without a banked result, which is the strongest governance control in the options stack. The one real defect is the refit: har_forecast() fits the pooled OLS on a rolling 3-year window every run (latest const 7.4764 / rv1 0.1208 / rv5 0.1248 / rv22 0.5432) while the validation deliberately froze a 2021-08..2024-08 fit (const 10.132 / 0.033 / 0.094 / 0.589) so that every panel row was out-of-sample. The two are far apart on the short-lag coefficients. Addendum 2026-09-24: H-1 mitigated — FROZEN_HAR is pinned, the refit ships only if it beats it on a held-out third (RMSE), and every deployed vector is versioned and logged (VALIDATION.md section 8). The two vectors use different regressors (Yang-Zhang vs close-to-close), so the coefficient gap above was largely definitional; a like-for-like refit moves the short-lag slope only 0.033 -> 0.035.",
+   "replication": "Not recomputed. Constants, lens definitions, gate values, coverage counts (614/139/122/611/122/605), the five heat cells and the tier map were read against the live feed and the validation JSON and agree. The validation file's own house-reproduction table is the useful internal check: same estimator against web/data/options_audit.json gives the same sign and overlapping CIs on all four shared cells (VRP>8 +1.91 [+0.69,+3.33] here vs +1.27 [+0.54,+2.07] published), with the difference explained by the house panel dropping every row without a strict-252 percentile.",
+   "backtesting": "The grid was pre-registered before scoring, split chronologically, bootstrapped in 21-day blocks clustered by date and corrected with Benjamini-Hochberg — the most careful design in the options stack. It still tests stability inside a single regime: 24 months, both halves sharing one macro backdrop, and the only vol explosion (2025-03, baseline -18.83 vol pts) sitting entirely in the train half. The two cells that fail are precisely the two whose train and test halves disagree, which is the tier rule working as intended.",
+   "benchmarking": "Properly benchmarked on the forecast side: three forecasters raced on a held-out year with MZ, QLIKE and Diebold-Mariano. The honest reading is that EWMA(0.94) beats HAR on squared error (RMSE 16.34 vs 16.91, DM t 9.62 vs 2.42) and HAR wins only QLIKE and calibration — which is the right criterion for a hurdle, but the spec's description of EWMA as a mere 'fallback' understates it. On the trade side the benchmark is always-sell (+0.38 on this panel), which every cell must beat rather than merely be positive.",
+   "sensitivity": "Thin. No sensitivity run exists for the lens thresholds (8 vol pts, +/-5 rev_pred, the 10th/90th percentiles), for the phi clip, for the pooling choice (one HAR for 614 names) or for the 21-session horizon. The validation itself names the one incremental test that matters and refuses to run it post hoc: whether hurdle>8 AND vrp<=8 finds rich vol the raw VRP misses, or merely re-selects the same rows.",
+   "monitoring": "Better than most: the feed already carries the per-run forecaster race and per-lens coverage. Missing is drift monitoring on the re-fitted coefficients against the frozen set, an alert when V or T coverage falls, and a scheduled re-run of the pre-registered grid rather than an ad-hoc one. Addendum 2026-09-24: the per-run holdout table, coef_source and models/M-006/coef_history.jsonl now provide coefficient drift monitoring; an alert on coef_source flips is still missing. Addendum 2026-10-26 (v1.2): with the refit off the nightly path, monitoring is the frozen set's own out-of-sample table (meta.har.oos_monitor) against EWMA(0.94) and naive RV20.",
+   "governance": "Single owner, developer and validator, but the pre-registration and the machine-readable tier map are real controls — the face cannot shade a cell the validation has not banked. The gap is that the pre-registration governs the TEST while the production code re-fits the model under it. Closed 2026-10-26 by decision D-004: production now runs the pre-registered, validated coefficients."
+  },
+  "counts": {
+   "High": 1,
+   "Medium": 2,
+   "Low": 3
+  }
+ },
+ "outputs": null,
+ "outputs_note": "No ranked list: the suite publishes six per-row hurdles, a percentile and a one-word Read that are merged onto the Option Pricer grid as ol_* columns. It is read per name against its own lens, not as an ordered shortlist; the ranked options list on the platform is M-005.",
+ "links": {
+  "code": "pipeline/engine_option_lenses.py",
+  "dev_doc_md": "data/mrm_docs/M-006/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-006/VALIDATION.md",
+  "evidence": [
+   "valuation-models/OPTION_LENSES_VALIDATION.md",
+   "valuation-models/option_lenses_validation.json",
+   "valuation-models/OPTION_MODELS_ASSESSMENT.md",
+   "valuation-models/OPTION_LENS_SPEC.md",
+   "web/data/options_audit.json",
+   "models/M-006/coef_history.jsonl"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-006",
+  "change_memo": "models/M-006/CHG_2026-10-26_D-004.md",
+  "experiments_dir": "models/M-006/experiments/"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "data/iv_history.parquet (T-007)",
+   "use": "AR(1) reversion, iv_pctile and the whole validation panel",
+   "pit": true,
+   "caveat": "312,967 rows / 621 names / 2024-08-14 onward; only names in today's options universe — no delisted backfill"
+  },
+  {
+   "name": "Dashboard OHLCV panel",
+   "use": "Yang-Zhang realised vol for the HAR regressors and the forward outcome",
+   "pit": true,
+   "caveat": "survivorship-biased: today's listings only"
+  },
+  {
+   "name": "web/data/options.json + oi.json (T-005)",
+   "use": "iv30, vrp, iv_pctile, ATM spread, sampled OI and contract volume for the gate",
+   "pit": true,
+   "caveat": "IV on 614 of 4,021 rows; OI sampled and end-of-day"
+  },
+  {
+   "name": "web/data/models.json (M-009) + options_wings.json (M-007)",
+   "use": "greeks, smile fits and density for lenses S, F and X; wing_edge for lens S",
+   "pit": true,
+   "caveat": "per-contract books have persisted three sessions — S and F cover 122 names"
+  }
+ ]
+}

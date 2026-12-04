@@ -1,0 +1,28 @@
+{
+  "file": "world_cap.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:52+00:00",
+  "shape": "bespoke",
+  "required_keys": [
+    "as_of",
+    "by_domicile",
+    "by_exchange",
+    "fetched_at",
+    "floor_usd",
+    "method",
+    "n_companies",
+    "n_lines",
+    "total_usd"
+  ],
+  "columns": {
+    "as_of": "str",
+    "by_domicile": "dict",
+    "by_exchange": "dict",
+    "fetched_at": "str",
+    "floor_usd": "float",
+    "method": "str",
+    "n_companies": "int",
+    "n_lines": "int",
+    "total_usd": "float"
+  }
+}

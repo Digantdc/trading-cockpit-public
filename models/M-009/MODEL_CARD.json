@@ -1,0 +1,379 @@
+{
+ "id": "M-009",
+ "name": "Option pricing models — Option Pricer",
+ "slug": "option-pricing-models",
+ "category": "Options · pricing, surface and risk arithmetic",
+ "asset_class": "US single-name equity options",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Every option needs a price converted to a comparable implied vol, American exercise and real dividends priced correctly, and the smile's shape read separately from its level — without any of that claiming to forecast volatility.",
+  "method": "Five pure-function faces per symbol: BSM/Bjerksund-Stensland pricer, log-moneyness smile fit, Breeden-Litzenberger density, two-expiry earnings-jump split, Yang-Zhang realised-vol read",
+  "inputs": "IBKR per-contract chain + TradingView rate/dividend/OHLCV panels",
+  "output": "Per-symbol pricing/greeks, smile fit, implied density, event split — a reference face, no ranked list",
+  "method_name": "BSM / Bjerksund-Stensland",
+  "inputs_short": "IBKR chain + TV rate/dividend/OHLCV",
+  "features": [
+   "IBKR per-contract option chain",
+   "13-week T-bill risk-free rate",
+   "Declared ex-dividend schedule",
+   "Yang-Zhang realised vol",
+   "Log-moneyness smile fit"
+  ],
+  "output_short": "Pricing, greeks, smile, density — no rank",
+  "horizon": "the priced contract's own expiry (near-dated chain only)",
+  "universe": "US names with both a sampled IBKR chain and an options.json row (~620-name options universe; Smile/Density fill on ~20%, Event on ~23%)",
+  "used_for": [
+   "5% options sleeve — reference/ruler only, read before choosing a structure elsewhere",
+   "Option Pricer tab (Pricer / Smile / Event / Density / Edge faces)",
+   "Feeds Option Pricer lens X (Exercise & carry) inside the Option Lens Suite (M-006)"
+  ],
+  "perf": [
+   [
+    "Self-test suite",
+    "BSM vs textbook, put-call parity, IV round-trip, LR-vs-BjS all pass"
+   ],
+   [
+    "Dividend ex-date projection error",
+    "median 1 day, p90 8 days (n=178)"
+   ],
+   [
+    "Forward edge claimed",
+    "none — pricing/risk arithmetic only"
+   ]
+  ],
+  "surface": {
+   "tab": "Option Pricer",
+   "face": "Pricer / Smile / Event / Density / Edge"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-30",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-30",
+   "summary": "Discrete dividends made real (dividend_ex_date_recent/upcoming, dividends_per_share_fq from the TradingView scanner) in place of a continuous yield; per-contract IV inversion fixed (probe_live_options() no longer gates a whole run to delayed data off one symbol).",
+   "metrics": {
+    "div_date_projection_median_err_days": 1,
+    "div_date_projection_p90_err_days": 8,
+    "div_schedule_declared_of_607": 424,
+    "div_schedule_upcoming_of_607": 178
+   }
+  }
+ ],
+ "components": [
+  {
+   "name": "Pricer",
+   "subtype": "structural",
+   "evidence": "optmodels.bs_price / american_price / black_approx_call",
+   "note": "BSM European vs Bjerksund-Stensland (2002) American approximation vs Black's discrete-dividend approximation on the real ex-div schedule. The ruler every other face is quoted in."
+  },
+  {
+   "name": "Smile",
+   "subtype": "structural",
+   "evidence": "optmodels.fit_smile",
+   "note": "Weighted quadratic in log-moneyness, OTM strikes only, weights sqrt(OI), flat wings beyond the observed strikes. Populates on ~20% of names — the per-contract book is thin."
+  },
+  {
+   "name": "Density",
+   "subtype": "structural",
+   "evidence": "optmodels.rn_density",
+   "note": "Breeden-Litzenberger second derivative of the fitted smile on a [0.3x, 3.0x] grid. Depends on Smile, so shares its ~20% coverage."
+  },
+  {
+   "name": "Event",
+   "subtype": "structural",
+   "evidence": "optmodels.earnings_jump",
+   "note": "Scheduled-date jump decomposition across the two expiries straddling earnings; null unless their earnings counts differ. Populates on ~23% of names."
+  },
+  {
+   "name": "Edge",
+   "subtype": "structural",
+   "evidence": "optmodels.rv_yang_zhang / empirical_tails",
+   "note": "Yang-Zhang realised vol vs close-to-close, and empirical +/-10% touch frequency vs the risk-neutral probability. A measurement, not a claimed edge — the engine's own words: 'nothing here has a measured forward base rate'."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "structural",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0 smile regression is far beyond arithmetic; T1 the smile fit and dividend projection estimate unobserved quantities; T2 Black-Scholes/American-approximation theory; T3 a trader reads Smile/Density/Event before a trade.",
+  "feeds": [
+   "M-006"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "pricing",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_options.sh US-session ladder, after engine_options_ibkr writes options.json and data/options_raw/*.json",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "no persisted coefficients — the smile fit and the dividend-date projection are re-estimated fresh from each day's chain and scanner data on every run",
+  "revalidation": "24m",
+  "monitoring": "coverage of the Smile/Density/Event faces (currently ~20%/20%/23% of names) is the practical health signal, since the binding constraint is data capture, not model choice; the self-test suite (python3 optmodels.py) runs independently of live data"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Every face takes volatility as an input and produces no ranked list, screen or size; it is a reference a human reads before trading elsewhere. Options Picks (M-005) and the Strategy Board (M-008) do not import it — their own pricing math is independent."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "Five closed-form or pure-function faces — an American approximation on a real discrete-dividend schedule, a constrained smile regression, a Breeden-Litzenberger density, a jump decomposition, a Yang-Zhang vol estimator — each self-tested, but no ML, no calibration layer, and coverage capped by a thin per-contract book."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-08-30"
+ },
+ "links": {
+  "code": "pipeline/engine_option_models.py",
+  "dev_doc_md": "data/mrm_docs/M-009/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-009/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_option_models.py",
+   "pipeline/optmodels.py",
+   "OPTIONS_PRICING_MODELS.md",
+   "valuation-models/OPTION_MODELS_ASSESSMENT.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-009"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "IBKR per-contract option chain (data/options_raw/*.json)",
+   "use": "strike, bid/ask, per-contract IV and open interest for the pricer, smile, density and event faces",
+   "pit": false,
+   "caveat": "a live daily snapshot, not point-in-time; the per-contract book is 3 sessions old at first capture and covers a minority of names (20-23%)"
+  },
+  {
+   "name": "TradingView macro.json (US13W bill)",
+   "use": "risk-free rate for every pricer call",
+   "pit": false,
+   "caveat": "falls back to US02Y, then to 0.0 with r_free_src='none (r=0)' stated on the output, never silently"
+  },
+  {
+   "name": "TradingView scanner dividend fields (dividend_ex_date_recent/upcoming, dividends_per_share_fq)",
+   "use": "the real discrete ex-dividend schedule for Black's approximation and the American pricer",
+   "pit": false,
+   "caveat": "declared for 424 of 607 names; the rest are projected one quarter on from the most recent ex-date (median error 1 day, p90 8 days, n=178 with both)"
+  },
+  {
+   "name": "TradingView OHLCV panel (data/ohlcv.parquet)",
+   "use": "Yang-Zhang realised vol and the empirical +/-10% touch frequency behind the Edge face",
+   "pit": true,
+   "caveat": "survivorship-biased, today's listings only"
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Every number here is a ruler or a risk calculator, never a forecast. The self-test suite passes and dividend-date projection is accurate to a median 1 day, but Smile/Density/Event populate on only 20-23% of names — the book is thin.",
+   "evidence": [
+    {
+     "label": "Self-test: BSM vs textbook",
+     "value": "call 10.4506, put 5.5735 (tol 1e-3)",
+     "vs": "S=100,K=100,T=1,sigma=0.20,r=0.05",
+     "note": "python3 optmodels.py; also checks put-call parity to 1e-6 and IV round-trip to 1e-4"
+    },
+    {
+     "label": "Leisen-Reimer binomial vs Bjerksund-Stensland",
+     "value": "agree within 0.05 (a few cents)",
+     "vs": "independent pricing methods on the same American contract",
+     "note": "the binomial tree (inventory shorthand 'CRR') is a self-test cross-check only — it is not called in the production pipeline"
+    },
+    {
+     "label": "Dividend ex-date projection error",
+     "value": "median 1 day, p90 8 days",
+     "vs": "the declared ex-date",
+     "note": "measured on the 178 names carrying both a declared and a would-have-been-projected date"
+    },
+    {
+     "label": "Smile / Density / Event coverage",
+     "value": "~20% / ~20% / ~23% of names",
+     "vs": "100% for the Pricer face",
+     "note": "the per-contract book only began persisting 2026-08-29; coverage, not model choice, is the binding constraint (OPTION_MODELS_ASSESSMENT.md)"
+    },
+    {
+     "label": "Pre-fix raw coverage (2026-08-14 file)",
+     "value": "term_slope 1%, skew 2%, skew_25d 0%, call_wing 0%",
+     "vs": "iv30 25% (100% of IV-bearing rows)",
+     "note": "of 567 IV-bearing rows, 512 were a single 30-day model IV with no strike dimension and only 55 were chain-derived; the capture fix landed 2026-08-29"
+    }
+   ],
+   "caveats": [
+    "No face here has a measured forward base rate — self-test agreement and coverage are the only evidence, never a return.",
+    "Smile/Density/Event are read on a minority of names; the Pricer/Edge faces are the only ones near full coverage."
+   ]
+  },
+  "purpose": "Convert an option's dollar price into comparable numbers — implied vol, greeks, a fitted smile, an implied density, an earnings-jump split, a realised-vol read — for every US single name with a sampled chain, so a trader can judge whether a specific contract looks rich or cheap before choosing a structure elsewhere.",
+  "use": "A reference face on the Option Pricer tab. Read, never screened or ranked: Options Picks (M-005) and the Strategy Board (M-008) each carry their own independent pricing math and do not import this engine's output. The Option Lens Suite (M-006) reads models.json for lens X (Exercise & carry).",
+  "business_need": "A pricing model is a ruler and a risk calculator, not a forecaster: it converts a dollar price into an implied vol so two contracts become comparable, and it says what a position is exposed to. Without it, every options number on the dashboard would be quoted in incompatible units and American-exercise, dividend-paying names would be priced with the wrong (European, continuous-yield) formula.",
+  "data_inputs": "Per symbol per day: the IBKR per-contract chain (data/options_raw/*.json — strike, bid/ask, IV, OI), the TradingView 13-week bill for the risk-free rate (falls back to the 2-year, then to 0.0, always stated), the TradingView scanner's real ex-dividend schedule, and ~2,500 daily closes for the Yang-Zhang estimator and empirical tails.",
+  "methodology": "PRICER: Bjerksund-Stensland (2002) American value vs Black-Scholes European, at the real risk-free rate; calls use the real discrete ex-dividend schedule via Black's approximation, because a continuous yield prints 0% early-exercise value for every dividend payer; an undeclared next ex-date is projected one quarter on from the most recent one. SMILE: weighted quadratic in log-moneyness fitted to OTM strikes only, weights sqrt(open interest), wings held flat beyond the observed strikes. DENSITY: the Breeden-Litzenberger second derivative of the fitted call curve, on a [0.3x, 3.0x] grid (a narrower grid truncates the tail and understates skew). EVENT: scheduled-date jump decomposition across the two expiries straddling an earnings date, null unless their earnings counts differ. EDGE: Yang-Zhang realised vol against close-to-close, and empirical +/-10% frequency at each name's own near-expiry horizon against the risk-neutral probability. The engine's own words: 'NOTHING HERE HAS A MEASURED FORWARD BASE RATE — these are better measurements, not proven edges.'",
+  "how_built": "pipeline/optmodels.py holds every pure pricing/statistics function and its own self-test (`python3 optmodels.py`, no project imports). pipeline/engine_option_models.py (`build_row()`) joins the chain, the risk-free rate, the dividend schedule and the OHLCV panel per symbol and writes web/data/models.json. Constants: QUARTER_DAYS 91.31 (average calendar days between earnings reports); risk-free lookup order US13W then US02Y then 0.0.",
+  "assumptions": [
+   "Bjerksund-Stensland (2002) is an accurate closed-form approximation to true American exercise; validated in-file only against Leisen-Reimer binomial agreement (<5 cents), not against a market price.",
+   "An undeclared ex-dividend date one quarter on from the most recent one is a good proxy for the true next date (measured: median error 1 day, p90 8 days, n=178).",
+   "The smile's wings are flat beyond the observed strikes rather than extrapolated — conservative, but wrong if the true smile keeps sloping.",
+   "Greeks and the American premium are priced off the same implied vol the smile/density faces use; no separate calibration layer reconciles them.",
+   "Dividends default to zero when no yield or schedule is available."
+  ],
+  "limitations": [
+   "Smile, Density and Event populate on only 20-23% of names — the per-contract book has persisted for a few sessions and coverage, not the maths, is the binding constraint.",
+   "No forward test of any face against realised P&L or realised volatility exists; agreement is checked against textbook values and against a second pricing method, not against outcomes.",
+   "The binomial (Leisen-Reimer) cross-check exists only in the self-test; production users see Bjerksund-Stensland only.",
+   "r=0 fallback silently understates every American premium and every discount factor when the macro board is unavailable (stated on the output as r_free_src, but easy to miss downstream).",
+   "Smile fit uses OTM strikes only and can be noisy on names with very few listed strikes in the sampled chain."
+  ],
+  "testing": "Self-test suite (`python3 optmodels.py`): Black-Scholes vs a textbook value (call 10.4506, put 5.5735, tol 1e-3); put-call parity (tol 1e-6); IV-inversion round-trip (tol 1e-4); American >= European and strictly greater for a dividend-paying call; American put > European put; Leisen-Reimer binomial vs Bjerksund-Stensland agreement (tol 0.05); smile fit recovers a known synthetic quadratic (atm/skew/rmse all within tolerance); Breeden-Litzenberger on a flat smile returns the lognormal density. Dividend-date projection checked against 178 names carrying both a declared and a projectable date. No forward P&L or realised-outcome test exists.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-08-30"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Self-test suite",
+     "all checks pass (BSM, parity, IV round-trip, LR-vs-BjS, smile recovery)"
+    ],
+    [
+     "Dividend-date projection error",
+     "median 1 day, p90 8 days (n=178)"
+    ],
+    [
+     "Smile / Density coverage",
+     "~20% of names"
+    ],
+    [
+     "Event coverage",
+     "~23% of names"
+    ],
+    [
+     "Forward edge claimed",
+     "none"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "repl_err_median",
+     "value": 1,
+     "unit": "days",
+     "ci": null,
+     "vs": "declared ex-date",
+     "window": "ex-div dates · 178 names",
+     "source": "models/M-009/DEVELOPMENT.md §8–9",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "repl_err_p90",
+     "value": 8,
+     "unit": "days",
+     "ci": null,
+     "vs": "declared ex-date",
+     "window": "ex-div dates · 178 names",
+     "source": "models/M-009/DEVELOPMENT.md §8–9",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "roundtrip_err",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-009/DEVELOPMENT.md §8 (IV round-trip passes at tol 1e-4)",
+     "measurable": false,
+     "reason": "passes tol 1e-4; not logged"
+    },
+    {
+     "key": "n_obs",
+     "value": 178,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "names with both dates",
+     "source": "models/M-009/DEVELOPMENT.md §8–9",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR PURPOSE as a pricing and risk calculator: the self-test suite passes and the dividend-date projection is measured accurate. Coverage of Smile/Density/Event is thin (20-23%), and no face here should ever be read as a forecast.",
+   "may_use": [
+    "Reading a specific contract's price, implied vol and greeks against the fitted smile before choosing a structure elsewhere.",
+    "The dividend-adjusted American premium as a better reference point than a European/continuous-yield price for a dividend payer.",
+    "The Event face's earnings-jump split where it populates (23% of names), as a decomposition of an already-observed price gap."
+   ],
+   "must_not": [
+    "Reading any face as a forecast of future volatility, direction, or an expected return — the engine's own header says so explicitly.",
+    "Relying on Smile, Density or Event for a name outside the ~20-23% that currently populate — the face should read 'no book', not print a stale or extrapolated number.",
+    "Treating r=0 (the macro-board-unavailable fallback) as a deliberate rate assumption rather than a data-outage signal.",
+    "Assuming the binomial cross-check runs in production — it exists only in the offline self-test."
+   ],
+   "top_findings": [
+    "Coverage, not model choice, is the binding constraint: Smile/Density/Event populate on a minority of the option universe.",
+    "No face has ever been checked against a realised outcome — only against textbook values and a second pricing method.",
+    "The r=0 risk-free fallback is stated on the output but not surfaced anywhere a reader would notice it without checking r_free_src."
+   ]
+  },
+  "date": "2026-08-30",
+  "validator": "In-engine self-test review (Digant) — textbook/parity/round-trip/cross-method checks; no independent replication and no forward test",
+  "rating": "FIT FOR PURPOSE",
+  "reliance": "CAN rely on the pricing, greeks and dividend-schedule logic as correctly implemented arithmetic, and on the self-test suite as evidence it stays correct. CANNOT rely on any face as a forecast, on Smile/Density/Event for the 77-80% of names where they do not populate, or on r=0 as anything but a data-outage flag.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Widen the per-contract book capture so Smile/Density/Event coverage rises materially above 20-23% before either face is promoted beyond a reference read.",
+    "status": "open"
+   },
+   {
+    "id": "C2",
+    "text": "Surface r_free_src (or a visible flag) wherever a pricer output is shown, so a r=0 fallback is not mistaken for a rate assumption.",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "Keep the self-test suite (python3 optmodels.py) green on every change to optmodels.py; treat a failure as a release blocker.",
+    "status": "done (standing practice)"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Correct division of labour: rulers (Pricer) are kept separate from surface descriptors (Smile/Density) and from the one genuinely forward-looking pair (Edge's realised-vol read). The engine's own documentation is unusually explicit that none of this is a forecast, which is the right conceptual stance for a pricing library.",
+   "data_quality": "IBKR chain data is real but a live snapshot, not point-in-time; coverage is the dominant data-quality issue (20-23% for three of five faces). The dividend schedule is a genuine TradingView field, not a proxy, for the 424 of 607 names where it is declared.",
+   "implementation": "optmodels.py is dependency-free and self-tested by design, which is good practice; engine_option_models.py's join logic (chain x options.json x oi.json x dividend schedule x realised vol) is straightforward and fails soft per-symbol (a bad row is skipped and logged, not fatal).",
+   "replication": "The self-test suite is itself a replication harness and passes on inspection of the code (textbook BSM, parity, IV round-trip, LR-vs-BjS, smile recovery, flat-smile density). Not independently re-run outside the project by a second party.",
+   "backtesting": "None, and none is claimed. There is no forecast in this model to backtest; the closest analogue (the Edge face's realised-vol read) is a description of the past, not a prediction.",
+   "benchmarking": "Leisen-Reimer binomial serves as the internal benchmark for the production Bjerksund-Stensland approximation and agrees to within a few cents. No external market-price benchmark was run (e.g., comparing model IV against a vendor's).",
+   "sensitivity": "No formal sensitivity analysis on QUARTER_DAYS, the smile's OTM-only strike filter, or the [0.3x, 3.0x] density grid has been run.",
+   "monitoring": "Coverage of the three thin faces (Smile/Density/Event) is the practical signal to watch; there is no stored history of that coverage series yet.",
+   "governance": "Solo owner/developer. optmodels.py's self-contained self-test is a strong governance practice for a pure-function library; the engine header is candid about the 2026-08-14 capture failure and its 2026-08-29 fix rather than presenting current coverage as if it were always this good."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 2,
+   "Low": 3
+  }
+ },
+ "outputs": null,
+ "outputs_note": "Reference faces (Pricer/Smile/Event/Density/Edge) over one row per symbol, read per-name in the Option Pricer — not a ranked or screened list."
+}

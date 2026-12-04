@@ -1,0 +1,456 @@
+[
+{"sym": "MPWR", "name": "Monolithic Power Systems", "as_of": "2026-11-18",
+ "window": {"label": "1M", "from": "2026-10-19", "to": "2026-11-18", "move_pct": 4.98},
+ "direction": "up",
+ "headline": "Monolithic Power rose 5% in a month when US chip stocks fell 13%, because a record quarter and a fourth-quarter guide about 10% above consensus gave it a numbers-backed reason to hold up while the AI hardware group was de-grossed.",
+ "summary": [
+  "Our numbers: +5.0% over 1M against US semiconductors −13.0% and the US market −3.7%; the attribution puts −15.3 points on market, sector and industry and +20.3 points on the company itself.",
+  "The cause is earnings: Q3 revenue was a record $1,202M (+63% year on year) and the Q4 guide of $1,315–1,385M sits well above the roughly $1.23B analysts expected; Enterprise Data (AI power) revenue rose 165%.",
+  "The month was still violent: −9.0% on Oct 22 and −10.3% on Nov 5 with the AI sell-off, then +16.6% on Nov 9 in the chip short-covering bounce, with no company news on either big day.",
+  "The past week (−11.4%) is mostly market and industry beta (beta 2.3 to the US market): Nvidia's CEO ouster and new export curbs hit the whole group.",
+  "Valuation did not run away: trailing P/E fell from 76 to 72 and EV/sales from 18.3 to 16.8 as earnings grew; both sit near the stock's own 3-year medians, but at a premium to peers (forward P/E 31 vs 25)."
+ ],
+ "verdict": {
+  "reaction": "fair",
+  "reaction_why": "The stock gained 5% while its group fell 13%, and the gap is backed by a beat-and-raise: the Q4 revenue guide is about 10% above the consensus that stood before the report. Multiples compressed slightly rather than expanded, so the out-performance is earned by numbers, not sentiment.",
+  "thesis": "improved",
+  "stance": "wait",
+  "conviction": "medium",
+  "horizon": "6–12 months",
+  "why": [
+   "Fundamentals improved in the window: record revenue, a Q4 guide above consensus and a higher 2026 Enterprise Data growth floor (150% from 130%).",
+   "But the valuation already reflects it: about 31x forward earnings and 17x EV/sales, a premium to semiconductor peers (25x, 13.5x), with a 1% free-cash-flow yield.",
+   "The stock carries a 2.3 market beta into a risk-off tape (Fed hiking, 10-year above 5%, Nvidia turmoil), so the next leg depends on the group, not the company.",
+   "Base rate: US stocks in this bucket (1M excess within ±10%, earnings in window) had a median next-month return of −1.5% with a 41.5% hit rate."
+  ],
+  "trigger": "A pullback that takes forward P/E back toward the peer level (~25x) with the Q4 guide intact, or the Feb 2027 Q4 report confirming the $1.35B quarter plus a 2027 Enterprise Data outlook.",
+  "kill": "Evidence of lost sockets at Nvidia or a hyperscaler (for example in 800V or vertical power), or a Q4 print / Q1 guide below the current run-rate."
+ },
+ "drivers": [
+  {"id": "d1", "type": "earnings", "level": "company", "title": "Record Q3 and a Q4 guide well above consensus", "detail": "Q3 revenue was $1,202M (+22.6% quarter on quarter, +63.1% year on year), above the company's own $1,140–1,160M guide; non-GAAP EPS $8.19 vs about $7.79 expected. The Q4 guide of $1,315–1,385M compares with roughly $1.23B consensus.", "date": "2026-10-29", "share": 55, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s1", "s3"]},
+  {"id": "d2", "type": "product", "level": "sub_sector", "title": "AI power demand: Enterprise Data +165%", "detail": "Enterprise Data revenue was $506.7M, up 164.6% year on year, and Communications rose 134.7%. Management raised its 2026 Enterprise Data growth floor to 150% from 130%, the clearest sign that AI accelerator power content is still growing.", "date": "2026-10-29", "share": 20, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s1", "s3"]},
+  {"id": "d3", "type": "macro", "level": "macro", "title": "Risk-off AI tape (see backdrop)", "detail": "The Fed's hiking bias, a 10-year above 5%, the Nov 5 election sell-off (chip index −12.3%), Nvidia's CEO ouster and new export curbs took about 15 points off the stock through beta; MPWR fell 10.3% on Nov 5 with no company news.", "date": "2026-10-22/2026-11-18", "share": 15, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s4", "s5"]},
+  {"id": "d4", "type": "flows", "level": "flows", "title": "De-grossing, then short-covering", "detail": "Hedge funds cut tech exposure at a near-record pace in the week to Nov 6, then bought back hedges on Nov 9 (chip index +6.9%); MPWR rose 16.6% that day with no filing or release, the biggest one-day move in the window.", "date": "2026-11-05/2026-11-09", "share": 7, "impact": "pos", "new_info": false, "durability": "one_off", "src": ["s2", "s6"]},
+  {"id": "d5", "type": "financing", "level": "company", "title": "Buybacks: $453M bought in Q3, $500M more authorised", "detail": "The company repurchased $453.4M of stock in Q3 and the board added $500M of authorisation in October, leaving about $1B available, which supports the shares on down days.", "date": "2026-10-29", "share": 3, "impact": "pos", "new_info": true, "durability": "cyclical", "src": ["s1"]}
+ ],
+ "timeline": [
+  {"d": "2026-10-22", "event": "Stock −9.0% in an AI-hardware sell-off ahead of results.", "kind": "sector", "rx": null, "src": ["s9"]},
+  {"d": "2026-10-23", "event": "Oppenheimer cuts its target to $1,500 from $1,700 before results, keeping Outperform (aggregator data).", "kind": "analyst", "rx": null, "src": ["s7"]},
+  {"d": "2026-10-29", "event": "Q3 results after the close: record $1,202M revenue, Q4 guide $1,315–1,385M, Enterprise Data +165%, extra $500M buyback.", "kind": "company", "rx": null, "src": ["s1"]},
+  {"d": "2026-10-30", "event": "Muted reaction (−1.0%) despite the beat, in a weak tape after the Fed's hawkish hold.", "kind": "company", "rx": null, "src": ["s1"]},
+  {"d": "2026-11-03", "event": "US midterms: Democratic sweep puts data-centre building at political risk.", "kind": "macro", "rx": null, "src": ["s5"]},
+  {"d": "2026-11-05", "event": "Election/AI sell-off, chip index −12.3%; MPWR −10.3% with no company news.", "kind": "macro", "rx": null, "src": ["s5", "s2"]},
+  {"d": "2026-11-09", "event": "Short-covering bounce: chip index +6.9%; MPWR +16.6%, more than any peer, no filing or release.", "kind": "flows", "rx": null, "src": ["s2", "s6"]},
+  {"d": "2026-11-12", "event": "Nvidia's board ousts Jensen Huang; AI hardware sold.", "kind": "peer", "rx": null, "src": ["s4"]},
+  {"d": "2026-11-17", "event": "Nvidia Q3 FY27: revenue $115.8B, Q4 guide $130B — accelerator demand (and their power stages) still rising.", "kind": "peer", "rx": null, "src": ["s8"]}
+ ],
+ "concerns": [
+  {"id": "c1", "concern": "AI concentration: a few accelerator customers drive the growth", "detail": "Enterprise Data is now 42% of revenue and grew 165%; a design loss or order pause at one large customer would show quickly.", "bull_view": "Communications (+135%) and Automotive (+19%) are also growing, and Nvidia's $130B Q4 guide says the accelerator ramp continues.", "evidence": "Q3 segment split: Enterprise Data $506.7M of $1,202M; Nvidia guided its Q4 higher on Nov 17.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Enterprise Data growth and the Q1 guide in the Feb 2027 report", "by": "2027-02-11", "src": ["s1", "s8"]},
+  {"id": "c2", "concern": "Competition and the move to 800V / vertical power delivery", "detail": "Rivals (Analog Devices, Infineon, Renesas, Vicor) are pushing new architectures for next-generation racks, and some analysts note MPWR's 800V revenue is not expected until late 2027–2028.", "bull_view": "The share data so far point the other way: Enterprise Data growth accelerated and the growth floor was raised.", "evidence": "Floor raised to 150% from 130% (as reported from the Q3 call); no customer loss disclosed in the window.", "validity": "unproven", "priced_in": "partly", "sev": "m", "watch": "Design-win commentary for Nvidia's next platforms; rival share claims", "by": "2027-Q1", "src": ["s3", "s9"]},
+  {"id": "c3", "concern": "Valuation leaves no room in a hiking-Fed market", "detail": "At 72x trailing and 31x forward earnings with a ~1% FCF yield, the stock needs roughly 98% implied growth (our measure) and has a 2.3 market beta.", "bull_view": "Multiples fell over the month while earnings rose; P/E is at the 53rd and EV/sales at the 44th percentile of its own 3-year history.", "evidence": "Our valuation series: P/E 76.4→72.4, EV/S 18.3→16.8 over 1M; peer forward P/E 24.8.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Rates (Dec 9 FOMC) and forward P/E vs peers", "by": "2026-12-09", "src": ["s5"]},
+  {"id": "c4", "concern": "Accounting reliability after the February 2026 restatement", "detail": "In February the company said prior 2024 and 2025 quarterly statements should not be relied on because of a non-cash deferred-tax error.", "bull_view": "The error was non-cash and tax-related; revenue and cash flow were not affected, and later quarters were reported cleanly.", "evidence": "No new restatement or control issue disclosed in the Q3 release.", "validity": "overblown", "priced_in": "fully", "sev": "l", "watch": "FY2026 10-K internal-control opinion", "by": "2027-02", "src": ["s9", "s1"]}
+ ],
+ "bull": [
+  {"point": "Beat and raise in a falling market", "evidence": "Q4 guide $1,315–1,385M vs about $1.23B consensus; Q3 above the company's own range.", "src": ["s1", "s3"]},
+  {"point": "AI power content is growing faster than accelerator units", "evidence": "Enterprise Data +164.6% year on year; 2026 growth floor raised to 150%.", "src": ["s1", "s3"]},
+  {"point": "Capital return supports the shares", "evidence": "$453M bought back in Q3; about $1B authorisation remaining after October's $500M top-up.", "src": ["s1"]},
+  {"point": "Margins held through the ramp", "evidence": "Non-GAAP gross margin 55.7% in Q3, guided 55.5–56.1% for Q4.", "src": ["s1"]}
+ ],
+ "bear": [
+  {"point": "Premium valuation in a hiking-Fed market", "evidence": "Forward P/E 31 vs peer 25; FCF yield about 1% (our data).", "src": ["s5"]},
+  {"point": "High beta to a group being de-grossed", "evidence": "Beta 2.3; −10.3% on Nov 5 and −11.4% over the last week with no company news.", "src": ["s2", "s6"]},
+  {"point": "Even bulls trimmed targets before the print", "evidence": "Oppenheimer cut to $1,500 from $1,700 (Oct 23) and Wells Fargo to $1,550 from $1,800, both keeping positive ratings (aggregator data).", "src": ["s7"]},
+  {"point": "Growth is concentrated in one end market", "evidence": "Storage & Computing rose only 3% year on year; Enterprise Data is 42% of revenue.", "src": ["s1"]}
+ ],
+ "fundamentals_vs_price": {
+  "price_chg": 4.98,
+  "est_chg": "The Q4 revenue guide midpoint ($1.35B) is about 10% above the ~$1.23B consensus before the report; next-year consensus history was not available free. Our forward-EPS series implies roughly flat forward EPS (forward P/E 29.7→31.1 as price rose 5%), which may lag the guide.",
+  "est_chg_pct": null,
+  "guide_chg": "raised — Q4 guided above consensus and the 2026 Enterprise Data growth floor lifted to 150% from 130%",
+  "read": "Price +5% vs a group −13% and a guide ~10% above consensus: the out-performance is earned; the stock did not re-rate (trailing P/E and EV/sales fell)."
+ },
+ "flows": {
+  "text": "Short interest is low and stable (3.3% of float, 1.4 days to cover). Implied volatility rose from 62% to 71% (IV rank 60) with a put/call of 0.49, so options are not hedge-heavy. Price is 1.6% above its 50-day and 1.4% below its 200-day average, 23% below its 52-week high; RSI 51 (our data). The Nov 9 +16.6% day matches the sector's short-covering bounce (see backdrop).",
+  "insider": "Not checked in this pass (no Form 4 review); none reported in the sources read.",
+  "analyst_actions": [
+   {"d": "2026-10-23", "firm": "Oppenheimer", "action": "pt_cut", "note": "Target to $1,500 from $1,700, Outperform kept (aggregator data)", "src": ["s7"]}
+  ]
+ },
+ "readacross": [
+  {"sym": "NVDA", "name": "Nvidia", "link": "customer", "effect": "Nvidia's $130B Q4 guide supports MPWR's Enterprise Data run-rate; Nvidia's CEO turmoil is MPWR's main beta risk."},
+  {"sym": "ADI", "name": "Analog Devices", "link": "competitor", "effect": "Competes in AI power modules; −3.8% over 1M while MPWR rose."},
+  {"sym": "VICR", "name": "Vicor", "link": "competitor", "effect": "Rival in high-current power, −28.7% over 1M: the power group did not move together, so MPWR's gain is company-specific."},
+  {"sym": "TXN", "name": "Texas Instruments", "link": "peer", "effect": "Analog peer +5.3% over 1M; the lower-beta, lower-AI analog exposure."}
+ ],
+ "pm_questions": [
+  {"q": "Is the out-performance about the company or the group?", "a": "The company: attribution puts +20 points on MPWR itself against −15 points of market, sector and industry. The one dated company event is the Oct 29 beat-and-raise.", "src": ["s1"]},
+  {"q": "Was the information genuinely new?", "a": "Yes. The Q4 guide was about 10% above consensus and the Enterprise Data growth floor was raised; neither was in the price before Oct 29.", "src": ["s1", "s3"]},
+  {"q": "Did the stock re-rate or did earnings carry it?", "a": "Earnings carried it. Trailing P/E fell from 76 to 72 and EV/sales from 18.3 to 16.8 over the month while the price rose 5% (our data).", "src": ["s1"]},
+  {"q": "What does the price imply?", "a": "About 98% implied growth on our required-growth measure and 31x forward earnings; the company is delivering 63% revenue growth and guided another ~12% sequential step in Q4. Rich, but no longer ahead of delivery the way it was at the June high.", "src": ["s1"]},
+  {"q": "What happened after similar moves?", "a": "US stocks with 1M excess within ±10% and earnings in the window had a median −1.5% next month (41.5% up) and −4.4% over 3M (37.3% up) in our sample since 2016 — a weak base rate.", "src": []},
+  {"q": "What would make you wrong?", "a": "A lost socket at Nvidia or a hyperscaler in the 800V transition, or a Q1 2027 guide that shows the Enterprise Data ramp plateauing.", "src": ["s9"]},
+  {"q": "Is there a cleaner way to own AI power?", "a": "TXN and ADI give lower-beta analog exposure with far less AI content; MPWR remains the most direct listed play on accelerator power stages.", "src": []}
+ ],
+ "catalysts": [
+  {"d": "2026-12-09", "event": "FOMC decision and projections", "why": "Sets the rate path that drives high-multiple semis' beta."},
+  {"d": "2027-02-11", "event": "Q4 2026 results and Q1 2027 guide", "why": "Confirms or breaks the $1.35B quarter and the Enterprise Data run-rate."},
+  {"d": "2027-Q1", "event": "Nvidia next-platform power-architecture disclosures", "why": "Settles the 800V / vertical-power share question."}
+ ],
+ "sources": [
+  {"id": "s1", "title": "Monolithic Power Systems Reports Third Quarter Results (Form 8-K, Ex. 99.1)", "pub": "Monolithic Power Systems / SEC", "date": "2026-10-29", "url": "https://www.sec.gov/Archives/edgar/data/0001280452/000162828026068202/mpwr-20260930xexx991.htm", "tier": "primary", "checked": "fetched"},
+  {"id": "s2", "title": "Why Is Monolithic Power Systems Stock Going Up?", "pub": "Trefis", "date": "2026-11-10", "url": "https://www.trefis.com/stock/mpwr/articles/624083/why-is-monolithic-power-systems-stock-going-up/2026-11-10", "tier": "tier2", "checked": "fetched"},
+  {"id": "s3", "title": "MPWR Q3 earnings beat on AI infrastructure and communications demand", "pub": "Zacks", "date": "2026-10-30", "url": "https://zacks.com/stock/news/3021485/mpwr-q3-earnings-beat-on-ai-infrastructure-and-communications-demand", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s4", "title": "Nvidia's Huang ousted by board in move that roils AI industry", "pub": "Bloomberg via News Tribune / TNS", "date": "2026-11-13", "url": "https://www.newstribune.com/news/2026/nov/13/nvidias-huang-ousted-by-board-in-move-that-roils/", "tier": "tier1", "checked": "backdrop"},
+  {"id": "s5", "title": "Stocks plunge as election outcome and AI worries crush tech shares", "pub": "NBC News", "date": "2026-11-05", "url": "https://www.nbcnews.com/business/markets/tech-stocks-plunge-ai-midterms-rcna607650", "tier": "tier1", "checked": "backdrop"},
+  {"id": "s6", "title": "Hedge funds cut tech exposure at near-record pace as Nasdaq drops 6.4%", "pub": "Investing.com via Yahoo Finance", "date": "2026-11-10", "url": "https://finance.yahoo.com/markets/stocks/articles/hedge-funds-cut-tech-exposure-161540678.html", "tier": "tier2", "checked": "backdrop"},
+  {"id": "s7", "title": "Monolithic Power Systems analyst price targets", "pub": "Benzinga", "date": "2026-11-18", "url": "https://www.benzinga.com/quote/MPWR/price-targets", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s8", "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027", "pub": "NVIDIA", "date": "2026-11-17", "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx", "tier": "primary", "checked": "backdrop"},
+  {"id": "s9", "title": "Monolithic Power Systems stock fell 9% in a single day: where the stock could go in 2026", "pub": "TIKR", "date": "2026-10", "url": "https://www.tikr.com/blog/monolithic-power-systems-stock-fell-9-in-a-single-day-heres-where-the-stock-could-go-in-2026", "tier": "tier2", "checked": "search_summary"}
+ ]
+},
+{"sym": "CORZ", "name": "Core Scientific, Inc.", "as_of": "2026-11-18",
+ "window": {"label": "3M", "from": "2026-08-18", "to": "2026-11-18", "move_pct": -23.6},
+ "direction": "down",
+ "headline": "Core Scientific fell 24% in three months as 5% Treasury yields, wider data-centre credit spreads and the election's threat to data-centre building de-rated debt-funded AI hosts, even though its colocation revenue nearly doubled and Q3 beat estimates.",
+ "summary": [
+  "Our numbers: −23.6% over 3M (about −11 points its own, −12 points market and sector); the last month is flat (+1.9%) after a ~24% October slide and a partial November rebound.",
+  "The business kept delivering: Q3 colocation revenue was $215.4M (+58% quarter on quarter), billing reached 485 MW and adjusted EBITDA margin rose to 57%; revenue of $232.9M beat estimates.",
+  "The worry is the cost and availability of money: Q3 capex was $985M, liquidity fell to $1.74B from $2.60B, long-term debt is $4.3B (including $3.3B of 7.75% secured notes) and the AMD sites still need project financing.",
+  "It is one-customer dependent: colocation revenue is concentrated with CoreWeave, so CoreWeave's credit and share-price swings move CORZ (+11% on Nov 11 when CoreWeave raised its forecast).",
+  "Shares fell 10.8% on results day (Nov 5) — the election sell-off day — so the reaction says more about the tape than the quarter."
+ ],
+ "verdict": {
+  "reaction": "fair",
+  "reaction_why": "Operating numbers improved, but for a highly levered developer the equity is mostly a claim on future spreads over a cost of capital that rose in the window (10-year above 5%, wider data-centre credit spreads). EV/sales fell 37% to 13.4x while forward EPS in our series was roughly flat, a de-rating consistent with higher funding risk rather than a misread of the quarter.",
+  "thesis": "intact",
+  "stance": "wait",
+  "conviction": "medium",
+  "horizon": "6–12 months",
+  "why": [
+   "Contracted revenue is real and growing: 485 MW billing (> $700M annualised colocation revenue) and 15-year AMD leases (~530 MW, >$14B potential base revenue) starting in 2027.",
+   "But two high-severity, valid concerns are unresolved: AMD-site project financing at an acceptable cost, and dependence on CoreWeave's credit.",
+   "Free cash flow is deeply negative (FCF yield −29% on our data) and stockholders' equity is a $1.1B deficit, so the equity is levered to rates.",
+   "Base rate is weak: US names in this bucket had a median −1.5% next month and −4.4% over 3M."
+  ],
+  "trigger": "Closing project financing for the AMD sites at a spread that keeps the 15-year leases accretive, together with a stable CoreWeave credit (no draw-down or renegotiation), would move it to attractive.",
+  "kill": "A broken or delayed AMD build/financing, a CoreWeave payment or contract renegotiation, or Texas/Georgia moratorium rules that stop new capacity would turn this into avoid."
+ },
+ "drivers": [
+  {"id": "d1", "type": "rates", "level": "macro", "title": "5% yields and data-centre credit spreads de-rated levered AI hosts (see backdrop)", "detail": "The Fed kept a hiking bias and the 10-year stayed above 5%; Fed staff flagged wider high-yield spreads on data-centre debt and circular financing. Neocloud and AI-host peers fell 23–47% over 1M; CORZ's sector beta of 1.7 maps that into the stock.", "date": "2026-10-12/2026-11-18", "share": 35, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s6", "s7", "s8"]},
+  {"id": "d2", "type": "financing", "level": "company", "title": "Heavy build spend, falling liquidity, project financing still needed", "detail": "Q3 capex was $985M and liquidity fell to $1.74B from $2.60B; long-term debt rose to $4.3B from $1.06B at end-2025. Management says AMD's initial equity contribution is invested but 'project financing remains necessary'.", "date": "2026-11-05", "share": 25, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s1", "s2", "s3"]},
+  {"id": "d3", "type": "customer", "level": "company", "title": "CoreWeave concentration", "detail": "Colocation revenue is concentrated with one customer, CoreWeave. CoreWeave's swings drive CORZ: its forecast raise and debt-cover comments lifted CORZ 11% on Nov 11, while credit worries about the tenant weighed in October.", "date": "2026-10/2026-11-12", "share": 20, "impact": "neg", "new_info": false, "durability": "structural", "src": ["s2", "s3"]},
+  {"id": "d4", "type": "regulation", "level": "sector", "title": "Midterm result puts data-centre construction at political risk", "detail": "Democrats swept Congress on Nov 3 with many pledging to slow data-centre building; UBS estimated nearly 30% of planned 2028 US capacity additions could be at risk. Four of Core's 11 sites are in Texas, whose governor-elect backs a stricter moratorium.", "date": "2026-11-03/2026-11-05", "share": 15, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s6", "s3", "s1"]},
+  {"id": "d5", "type": "earnings", "level": "company", "title": "Q3 beat: colocation +58% q/q, 57% EBITDA margin", "detail": "Revenue $232.9M beat estimates (about $198–210M); colocation $215.4M; adjusted EBITDA $133.6M. The positive news was swamped on the day by the Nov 5 crash but supported the November rebound.", "date": "2026-11-05", "share": 5, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s1", "s5"]}
+ ],
+ "timeline": [
+  {"d": "2026-10-12", "event": "Broadcom's and Intel's CEOs warn financing may be the AI build-out's biggest headwind.", "kind": "sector", "rx": null, "src": ["s7"]},
+  {"d": "2026-10-14", "event": "Hot inflation data revive Fed-hike fears; CORZ −12.4%.", "kind": "macro", "rx": null, "src": ["s7"]},
+  {"d": "2026-10-22", "event": "CORZ −7.4% as AI-host stocks slide; down ~18% month to date by Oct 22 (aggregator data).", "kind": "sector", "rx": null, "src": ["s10"]},
+  {"d": "2026-11-03", "event": "CORZ +13.9% on election day ahead of results, no company news found.", "kind": "flows", "rx": null, "src": ["s9"]},
+  {"d": "2026-11-04", "event": "Post-election sell-off of data-centre names begins; CORZ −10.4%.", "kind": "macro", "rx": null, "src": ["s6"]},
+  {"d": "2026-11-05", "event": "Q3 results: revenue $232.9M, colocation $215.4M, 485 MW billing, capex $985M, liquidity $1.74B; stock −10.8% on the market's worst day since April 2025.", "kind": "company", "rx": null, "src": ["s1", "s6"]},
+  {"d": "2026-11-09", "event": "B. Riley keeps Buy but cuts its target to $27 from $31; chip short-covering bounce, CORZ +8.2%.", "kind": "analyst", "rx": null, "src": ["s3"]},
+  {"d": "2026-11-11", "event": "CoreWeave raises its revenue forecast and says contract cash flows cover its debt; CORZ +11.0%.", "kind": "peer", "rx": null, "src": ["s3", "s5"]},
+  {"d": "2026-11-12", "event": "Nvidia's CEO ouster hits its closest customers, including CoreWeave (−9.1%).", "kind": "peer", "rx": null, "src": ["s3"]},
+  {"d": "2026-11-18", "event": "CORZ +4.0% to $14.05.", "kind": "company", "rx": null, "src": ["s5"]}
+ ],
+ "concerns": [
+  {"id": "c1", "concern": "Can it fund the AMD build at an acceptable cost?", "detail": "The AMD leases start in phases from 2027; liquidity fell $860M in the quarter and project financing is still needed while data-centre credit spreads widen.", "bull_view": "AMD contributed equity up front, the leases are 15-year with a strong counterparty, and Core already placed $3.3B of secured notes in May.", "evidence": "Q3 liquidity $1.74B vs $2.60B; LTD $4.3B; 7.75% 2031 secured notes; management: 'project financing remains necessary'.", "validity": "valid", "priced_in": "partly", "sev": "h", "watch": "Announcement of AMD-site project financing and its coupon", "by": "2027-Q1", "src": ["s1", "s2", "s3", "s4"]},
+  {"id": "c2", "concern": "One tenant: CoreWeave's credit is Core's credit", "detail": "Colocation revenue is concentrated with CoreWeave, itself a highly levered neocloud whose shares fell 47% over 3M.", "bull_view": "CoreWeave raised its forecast on Nov 11 and said existing contract cash flows cover its debt service; AMD diversifies from 2027.", "evidence": "10-Q: colocation revenue 'concentrated with a single customer'; CRWV +27% on Nov 11 then −9.1% on Nov 12.", "validity": "valid", "priced_in": "partly", "sev": "h", "watch": "CoreWeave's Q4 results and any lease renegotiation", "by": "2027-Q1", "src": ["s2", "s3"]},
+  {"id": "c3", "concern": "Politics could stop new capacity", "detail": "Post-election pledges and a stricter Texas moratorium proposal threaten future sites; four of Core's 11 facilities are in Texas.", "bull_view": "Nothing has been enacted; Core's contracted MW are at existing, powered sites, which a moratorium on new builds would protect rather than hurt.", "evidence": "UBS: ~30% of anticipated 2028 additions at risk (as reported); no law passed by Nov 18.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Texas legislature session from January 2027", "by": "2027-Q2", "src": ["s3", "s6"]},
+  {"id": "c4", "concern": "Dilution from converts and warrants", "detail": "The $460M 3.00% 2029 converts convert at about $11, below today's $14 price; AMD holds warrants on up to 30M shares at $23.47; share count rose to 322M.", "bull_view": "AMD's warrants are far out of the money and only 6.5M vested; the 0% 2031 converts convert at about $22.49.", "evidence": "10-Q convert terms; 322.2M shares at Nov 2 vs 314.2M at end-2025.", "validity": "partly_valid", "priced_in": "fully", "sev": "l", "watch": "Share count and any new equity or convert issue", "by": "2027-Q1", "src": ["s2", "s4"]}
+ ],
+ "bull": [
+  {"point": "Contracted, long-dated revenue is ramping", "evidence": "485 MW billing, over $700M average annualised colocation revenue; colocation +58% q/q.", "src": ["s1"]},
+  {"point": "A second anchor tenant from 2027", "evidence": "AMD 15-year leases for ~530 MW (>$14B potential base revenue), with options for up to 1.9 GW more through 2028.", "src": ["s4"]},
+  {"point": "High-margin model once built", "evidence": "Colocation gross margin 60%; adjusted EBITDA margin 57% in Q3.", "src": ["s1"]},
+  {"point": "Shorts are crowded", "evidence": "Short interest about 23% of float with 4.2 days to cover (our data), which fuels squeezes like Nov 3 and Nov 11.", "src": ["s3"]}
+ ],
+ "bear": [
+  {"point": "Funding gap in a rising-rate market", "evidence": "Capex $985M in one quarter vs liquidity $1.74B; LTD $4.3B; stockholders' deficit $1.09B.", "src": ["s1", "s2"]},
+  {"point": "Single-tenant risk", "evidence": "Revenue concentrated with CoreWeave until AMD sites start in 2027.", "src": ["s2"]},
+  {"point": "Deeply negative free cash flow", "evidence": "FCF yield −29% on our data; build spend rising.", "src": ["s1"]},
+  {"point": "Analysts trimming targets", "evidence": "B. Riley cut its target to $27 from $31 on Nov 9 while keeping Buy.", "src": ["s3"]}
+ ],
+ "fundamentals_vs_price": {
+  "price_chg": -23.6,
+  "est_chg": "No free consensus history found; Q3 revenue beat consensus and management guided double-digit sequential growth in Q4 (as reported). Our forward-EPS series is roughly flat over 3M (forward P/E 61.5→47.0 as price fell 24%).",
+  "est_chg_pct": null,
+  "guide_chg": "held — no formal guidance; double-digit sequential Q4 growth expected (as reported)",
+  "read": "Price −24% vs estimates roughly flat and a Q3 beat: the fall is multiple compression (EV/sales 21.2→13.4) from a higher cost of capital and tenant/financing risk, not weaker operations."
+ },
+ "flows": {
+  "text": "Short interest is high at 22.7% of float (down 4.7% from the prior report) with 4.2 days to cover; implied volatility 93% (IV rank 59), put/call 0.65, skew 13 (our data). Price is 7% below its 50-day and 27% below its 200-day average, 54% below the 52-week high. Hedge-fund de-grossing in the week to Nov 6 hit AI hosts hardest (see backdrop); the sharp up-days (Nov 3, Nov 11) look like short-covering.",
+  "insider": "Not checked in this pass (no Form 4 review).",
+  "analyst_actions": [
+   {"d": "2026-11-09", "firm": "B. Riley", "action": "pt_cut", "note": "Buy kept; target $27 from $31, citing faster CoreWeave execution and lower costs", "src": ["s3"]}
+  ]
+ },
+ "readacross": [
+  {"sym": "CRWV", "name": "CoreWeave", "link": "customer", "effect": "Main tenant; its credit and results drive CORZ day to day."},
+  {"sym": "AMD", "name": "Advanced Micro Devices", "link": "customer", "effect": "Second anchor tenant from 2027; AMD held up in the sell-off, which supports the lease's credit."},
+  {"sym": "IREN", "name": "IREN", "link": "peer", "effect": "Ex-miner AI host, −43% over 1M vs CORZ +2%: CORZ's contracted, delivering MW held up better."},
+  {"sym": "APLD", "name": "Applied Digital", "link": "peer", "effect": "Similar developer model, −25% over 1M on the same financing worries."}
+ ],
+ "pm_questions": [
+  {"q": "Is the fall about the company or its group?", "a": "Mostly the group and rates: about half the 3M fall is market and sector, and peer neoclouds fell far more (CRWV −47%, peer median −47% over 3M). The company-specific half is the financing need and CoreWeave dependence.", "src": ["s1", "s3"]},
+  {"q": "Did the numbers change as much as the price?", "a": "No. Q3 beat and colocation grew 58% q/q; forward EPS in our series is flat. The change is in the discount rate and perceived funding risk.", "src": ["s1"]},
+  {"q": "Does the drop hurt the business itself?", "a": "Potentially yes: a lower share price and wider spreads raise the cost of the AMD project financing still to be arranged, and converts/warrants become the marginal funding tool.", "src": ["s2", "s3"]},
+  {"q": "Who was selling and is it done?", "a": "Funds de-grossing AI exposure (near-record in the week to Nov 6); short interest is still ~23% of float, so the shorts have not covered and rallies are squeeze-prone.", "src": ["s3"]},
+  {"q": "What happened after similar moves?", "a": "US stocks in this bucket (1M excess within ±10%, earnings in window) had a median −1.5% next month and −4.4% over 3M since 2016.", "src": []},
+  {"q": "What would make you wrong?", "a": "Project financing closing cheaply and CoreWeave stabilising would make the wait stance too cautious; a failed financing or tenant renegotiation would make it too generous.", "src": ["s3"]}
+ ],
+ "catalysts": [
+  {"d": "2026-12-09", "event": "FOMC decision", "why": "Rates drive the cost of capital that set this de-rating."},
+  {"d": "2027-01", "event": "Texas legislature convenes; moratorium bills", "why": "Settles whether new data-centre capacity is politically blocked."},
+  {"d": "2027-Q1", "event": "AMD-site project financing announcement", "why": "Resolves the main funding concern."},
+  {"d": "2027-03-30", "event": "Q4 2026 results", "why": "First full quarter near full CoreWeave delivery; 2027 build and funding plan."}
+ ],
+ "sources": [
+  {"id": "s1", "title": "Core Scientific Q3 2026 results (Form 8-K, earnings release)", "pub": "Core Scientific / SEC", "date": "2026-11-05", "url": "https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000028/q32026corescientificinc-ea.htm", "tier": "primary", "checked": "fetched"},
+  {"id": "s2", "title": "Core Scientific Form 10-Q for the quarter ended Sept 30, 2026", "pub": "Core Scientific / SEC", "date": "2026-11-05", "url": "https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000030/core-20260930.htm", "tier": "primary", "checked": "fetched"},
+  {"id": "s3", "title": "Core Scientific (CORZ): Can CoreWeave (CRWV) revenue growth offset expansion risks?", "pub": "Insider Monkey via Yahoo Finance", "date": "2026-11-15", "url": "https://finance.yahoo.com/technology/ai/articles/core-scientific-corz-coreweave-crwv-192400622.html", "tier": "tier2", "checked": "fetched"},
+  {"id": "s4", "title": "Core Scientific ties its AI pivot to AMD in multi-gigawatt infrastructure deal", "pub": "The Block", "date": "2026-07-28", "url": "https://www.theblock.co/news/deals/2026-07-28-core-scientific-ties-ai-pivot-amd-multi-gigawatt-infrastructure-deal-409887", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s5", "title": "Core Scientific Inc (CORZ) shares surge 11.1%", "pub": "GuruFocus", "date": "2026-11-11", "url": "https://www.gurufocus.com/news/9193812/core-scientific-inc-corz-shares-surge-111-what-gf-score-of-33-tells-investors", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s6", "title": "Stocks plunge as election outcome and AI worries crush tech shares", "pub": "NBC News", "date": "2026-11-05", "url": "https://www.nbcnews.com/business/markets/tech-stocks-plunge-ai-midterms-rcna607650", "tier": "tier1", "checked": "backdrop"},
+  {"id": "s7", "title": "AI stocks tumble in global tech rout on AI funding worries", "pub": "CNBC", "date": "2026-10-15", "url": "https://www.cnbc.com/2026/10/15/sk-hynix-samsung-softbank-stocks-asia-tech-rout-ai-funding-worries.html", "tier": "tier1", "checked": "backdrop"},
+  {"id": "s8", "title": "Minutes of the Federal Open Market Committee, October 27–28, 2026", "pub": "Federal Reserve Board", "date": "2026-11-18", "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm", "tier": "primary", "checked": "backdrop"},
+  {"id": "s9", "title": "Core Scientific (NASDAQ:CORZ) stock jumps 10.8%", "pub": "MarketBeat", "date": "2026-11-03", "url": "https://www.marketbeat.com/instant-alerts/price-core-scientific-nasdaq-corz-stock-jumps-108-should-you-buy-2026-11-03/", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s10", "title": "Why Core Scientific, Inc.'s (CORZ) stock is down 7.14%", "pub": "AAII", "date": "2026-10-22", "url": "https://www.aaii.com/investingideas/article/553223-why-core-scientific-inc8217s-corz-stock-is-down-714", "tier": "tier2", "checked": "search_summary"}
+ ]
+},
+{"sym": "COHR", "name": "Coherent Corp.", "as_of": "2026-11-18",
+ "window": {"label": "3M", "from": "2026-08-18", "to": "2026-11-18", "move_pct": -26.61},
+ "direction": "down",
+ "headline": "Coherent fell 27% in three months almost entirely with the AI-optics group — election risk to data-centre building, de-grossing and Lumentum's sale to Marvell — while its own numbers improved: a beat, a guide above the prior run-rate, a higher margin target and calendar 2027 'basically booked out'.",
+ "summary": [
+  "Our numbers: −26.6% over 3M, of which market, sector and industry explain about −28 points and the company itself +1.9; over 1M it fell 8% while its group would imply −25%.",
+  "Fiscal Q1 (reported Nov 4) beat: revenue $2.37B (+50% year on year, top of the $2.2–2.4B guide), non-GAAP EPS $2.09; Q2 guide $2.55–2.75B; full-year pro forma growth above 60%; long-term gross-margin target raised to above 45%.",
+  "The stock still fell 13% on Nov 5 (the election-crash day), then rebounded 13.6% on Nov 6 (Citi raised its target) and 16.8% on Nov 9 (short-covering).",
+  "Policy is a two-way swing factor: a US move to block new Chinese optical transceivers would help Coherent; Microsoft, Amazon, Google and Meta are lobbying against it.",
+  "Multiples reset hard: trailing P/E 70.5→44, forward P/E 24.8→18.2, the lowest P/E in its own 12-quarter history, while forward EPS in our series held roughly flat."
+ ],
+ "verdict": {
+  "reaction": "overreaction",
+  "reaction_why": "Price fell 27% while forward EPS in our series held flat and the company beat, guided higher and raised its margin target. The cause is group-wide (political and financing risk to US data-centre capex, de-grossing), not Coherent's numbers.",
+  "thesis": "improved",
+  "stance": "attractive",
+  "conviction": "medium",
+  "horizon": "6–12 months",
+  "why": [
+   "Fundamentals improved in the window: beat, Q2 guide ~12% above Q1 at the midpoint, margin target raised to above 45%, calendar 2027 'basically booked out' with customers booking 2028.",
+   "Valuation reset: forward P/E 18 vs 25 three months ago and vs a semis-peer 21; trailing P/E at the bottom of its own history.",
+   "The biggest risks are sector-wide (capex durability, politics), and long-term agreements with upfront customer payments cushion them.",
+   "Optionality: any US block on new Chinese transceivers would shift share to Coherent.",
+   "Risk: beta 2.9 and a weak base rate (median −1.5% next month) mean timing could be painful; size accordingly."
+  ],
+  "trigger": "Confirmation already in hand; adds on hyperscaler 2027 capex guides (late Jan–Feb 2027) holding up and on the fiscal Q2 report (Feb 10, 2027) landing in the $2.55–2.75B range.",
+  "kill": "Hyperscalers cutting 2027 capex, a Q2 miss or order push-outs, or evidence of InP laser oversupply / price cuts in 800G-1.6T would make this wrong."
+ },
+ "drivers": [
+  {"id": "d1", "type": "sub_sector", "level": "sub_sector", "title": "AI-optics group de-rating (see backdrop)", "detail": "Optics peers fell 22–47% over 1M (Lumentum −33%, Ciena −22%, Innolight −39%, Eoptolink −47%) and US electronic components −23% over 3M. Coherent's 3M fall is almost all industry and sector beta.", "date": "2026-08-18/2026-11-18", "share": 40, "impact": "neg", "new_info": false, "durability": "cyclical", "src": ["s6", "s9"]},
+  {"id": "d2", "type": "macro", "level": "macro", "title": "Election and rates threaten US data-centre capex", "detail": "The Nov 3 Democratic sweep and a Fed still hiking (10-year above 5%) raised doubts about the pace and funding of US data-centre construction; Coherent fell 13% on Nov 5, the market's worst day since April 2025.", "date": "2026-11-03/2026-11-05", "share": 25, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s7", "s6"]},
+  {"id": "d3", "type": "flows", "level": "flows", "title": "Hedge-fund de-grossing of crowded AI winners", "detail": "Funds sold tech at a near-record pace in the week to Nov 6; the stock was up 53% over 1 year, so it was a funding source. Short interest rose 10.8% to 5.1% of float and put/call is 2.3 (our data).", "date": "2026-10-22/2026-11-06", "share": 15, "impact": "neg", "new_info": false, "durability": "one_off", "src": ["s10"]},
+  {"id": "d4", "type": "competition", "level": "sub_sector", "title": "Marvell–Lumentum deal reshapes the competitive field", "detail": "Marvell agreed on Nov 2 to buy Lumentum in an all-stock deal, creating a vertically integrated rival; on the call Coherent positioned itself as the independent optical supplier.", "date": "2026-11-02", "share": 5, "impact": "neg", "new_info": true, "durability": "structural", "src": ["s8", "s1"]},
+  {"id": "d5", "type": "earnings", "level": "company", "title": "Beat, higher guide and a raised margin target", "detail": "Q1 FY27 revenue $2.37B (+50% y/y), non-GAAP EPS $2.09 (+80%); Q2 guide $2.55–2.75B; FY pro forma growth >60%; gross-margin target raised to >45% before end-2028; calendar 2027 'basically booked out'. Citi raised its target the next day and the stock rose 13.6%.", "date": "2026-11-04/2026-11-06", "share": 10, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s1", "s2", "s4"]},
+  {"id": "d6", "type": "regulation", "level": "sub_sector", "title": "US curbs on Chinese optical transceivers", "detail": "Reports since August of an FCC move to block new Chinese transceiver models lift Coherent; on Nov 17 Reuters reported the administration will press ahead despite Big Tech lobbying (Coherent +3% to +8%).", "date": "2026-08/2026-11-17", "share": 5, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s3", "s11"]}
+ ],
+ "timeline": [
+  {"d": "2026-08", "event": "Reports of a potential US ban on new Chinese optical transceivers; Coherent jumps (+14% on the headline day, as reported). Consensus target peaks at $416 on Aug 19.", "kind": "sector", "rx": null, "src": ["s3", "s4"]},
+  {"d": "2026-10-15", "event": "Asian chip rout on AI-funding worries.", "kind": "sector", "rx": null, "src": ["s12"]},
+  {"d": "2026-10-22", "event": "Coherent −12.5% in an AI-hardware sell-off.", "kind": "sector", "rx": null, "src": ["s12"]},
+  {"d": "2026-11-02", "event": "Marvell agrees to buy Lumentum in an all-stock deal.", "kind": "peer", "rx": null, "src": ["s8"]},
+  {"d": "2026-11-04", "event": "Fiscal Q1 results: $2.37B revenue, Q2 guide $2.55–2.75B, margin target >45%.", "kind": "company", "rx": null, "src": ["s1", "s2"]},
+  {"d": "2026-11-05", "event": "Election-led crash: Coherent −13% despite the strong outlook, Lumentum −13%.", "kind": "macro", "rx": null, "src": ["s6", "s7"]},
+  {"d": "2026-11-06", "event": "Citi raises its target to $440 from $420; stock +13.6%.", "kind": "analyst", "rx": null, "src": ["s4"]},
+  {"d": "2026-11-09", "event": "Chip short-covering bounce; Coherent +16.8%. Bernstein reiterates Outperform, $350 target (Nov 10).", "kind": "flows", "rx": null, "src": ["s10", "s5"]},
+  {"d": "2026-11-12", "event": "Microsoft pushes back on the ban on Chinese optical parts; Lumentum and AAOI fall, Coherent holds steady.", "kind": "sector", "rx": null, "src": ["s9"]},
+  {"d": "2026-11-17", "event": "Reuters: the administration will press ahead with blocking new Chinese transceiver models; Coherent rises.", "kind": "sector", "rx": null, "src": ["s3", "s11"]}
+ ],
+ "concerns": [
+  {"id": "c1", "concern": "US data-centre capex could slow (politics, financing, rates)", "detail": "Post-election pledges to slow data-centre building and costlier financing could cut 2027–28 optics demand.", "bull_view": "Customers have booked out calendar 2027 and are booking 2028; nearly every long-term agreement includes an upfront prepayment or NRE fee.", "evidence": "Q1 call: 'calendar '27 is basically booked out'; no demand attenuation seen; Nvidia guided Q4 to $130B on Nov 17.", "validity": "partly_valid", "priced_in": "partly", "sev": "h", "watch": "Hyperscaler 2027 capex guides", "by": "2027-02", "src": ["s1", "s7"]},
+  {"id": "c2", "concern": "Indium-phosphide laser oversupply by 2028", "detail": "Coherent and rivals are doubling InP capacity; analysts asked whether EMLs go into glut.", "bull_view": "Management sees no significant oversupply through 2028 and InP has been the binding constraint for 1.5 years.", "evidence": "Q1 call Q&A; internal InP output doubled y/y, to double again by end-2027.", "validity": "unproven", "priced_in": "partly", "sev": "m", "watch": "Laser and transceiver pricing in 2027 contracts", "by": "2027-H2", "src": ["s1"]},
+  {"id": "c3", "concern": "Negative free cash flow from a capex surge", "detail": "Q1 capex was $776M (up from $556M) and rising again; FCF yield is −4.4% on our data and cash fell to $2.34B.", "bull_view": "Customer prepayments fund part of the build and leverage is only 1.1x.", "evidence": "Q1: cash $2.34B vs $2.59B, leverage 1.1x, capex to rise in Q2.", "validity": "valid", "priced_in": "partly", "sev": "m", "watch": "Capex and prepayment inflows in fiscal Q2", "by": "2027-02-10", "src": ["s1"]},
+  {"id": "c4", "concern": "Marvell–Lumentum creates a stronger integrated rival", "detail": "A combined Marvell–Lumentum could bundle DSPs and lasers.", "bull_view": "Customers may prefer an independent supplier; Coherent sees only one competitor in ultra-high-power CW lasers.", "evidence": "Deal announced Nov 2, all-stock, not closed; Q1 call positioning.", "validity": "unproven", "priced_in": "partly", "sev": "l", "watch": "Deal close and any share shifts at 1.6T", "by": "2027-H2", "src": ["s8", "s1"]},
+  {"id": "c5", "concern": "The Chinese-transceiver ban may be watered down", "detail": "Part of the bull case is share gains if new Chinese models are blocked; Big Tech is lobbying against it.", "bull_view": "The administration reportedly plans to press ahead; Coherent's guide does not depend on it.", "evidence": "Nov 17 report; Amazon, Google, Meta, CoreWeave and Cisco joined Microsoft's pushback.", "validity": "partly_valid", "priced_in": "partly", "sev": "l", "watch": "FCC final rule text and timing", "by": "2027-H1", "src": ["s3"]}
+ ],
+ "bull": [
+  {"point": "Demand visibility into 2028", "evidence": "'Calendar '27 is basically booked out and the customers are booking out calendar '28 now'; most LTAs run to the end of the decade.", "src": ["s1"]},
+  {"point": "Margins rising", "evidence": "Gross-margin target raised to above 45% before end-2028, 300 bp above the prior goal; Q2 guide 40–42%.", "src": ["s1"]},
+  {"point": "Valuation reset", "evidence": "Forward P/E 18.2 vs 24.8 three months ago; trailing P/E at the 0th percentile of its own history (our data).", "src": ["s1"]},
+  {"point": "Policy optionality", "evidence": "China holds about two-thirds of the transceiver market (Counterpoint); a block on new models would shift share to US suppliers.", "src": ["s3"]}
+ ],
+ "bear": [
+  {"point": "Very high beta to a fragile theme", "evidence": "Beta 2.9 and annualised volatility 91% (our data); −13% on Nov 5 despite the beat.", "src": ["s6"]},
+  {"point": "Cash burn to build capacity", "evidence": "Capex $776M in Q1 and rising; FCF yield −4.4%.", "src": ["s1"]},
+  {"point": "Hedging is heavy", "evidence": "Put/call 2.3 and short interest up 10.8% (our data).", "src": ["s1"]},
+  {"point": "Target trend has turned down from the peak", "evidence": "Consensus target $372 vs $416 peak on Aug 19 (as reported).", "src": ["s4"]}
+ ],
+ "fundamentals_vs_price": {
+  "price_chg": -26.61,
+  "est_chg": "Our forward-EPS series is roughly flat over 3M (forward P/E 24.8→18.2 as price fell 27%); the Q2 guide midpoint ($2.65B) is ~12% above Q1 and management guided fiscal-2027 pro forma growth above 60%. Consensus history not available free.",
+  "est_chg_pct": null,
+  "guide_chg": "raised — Q2 revenue guide stepped up, fiscal 2027 growth >60%, long-term gross-margin target raised to >45%",
+  "read": "Price −27% vs estimates flat-to-up: almost all multiple compression from a group de-rating, not a change in Coherent's numbers."
+ },
+ "flows": {
+  "text": "A crowded AI winner (+53% over 1 year) sold in the near-record tech de-grossing of early November (see backdrop). Short interest rose 10.8% to 5.1% of float (1.0 day to cover); put/call 2.27; implied volatility 94% (IV rank 66). Price is 18% below its 50-day and 28% below its 200-day average, 52% below the 52-week high; RSI 45 (our data).",
+  "insider": "Not checked in this pass (no Form 4 review).",
+  "analyst_actions": [
+   {"d": "2026-11-06", "firm": "Citi", "action": "pt_raise", "note": "Target $440 from $420 after the Q1 beat", "src": ["s4"]},
+   {"d": "2026-11-10", "firm": "Bernstein", "action": "reiterate", "note": "Outperform, $350 target; says the sell-off went too far", "src": ["s5"]}
+  ]
+ },
+ "readacross": [
+  {"sym": "LITE", "name": "Lumentum", "link": "competitor", "effect": "Now trades with Marvell's shares via the all-stock deal; −33% over 1M."},
+  {"sym": "300308.SZ", "name": "Innolight", "link": "competitor", "effect": "Chinese transceiver leader, −39% over 1M; most exposed to a US block on new Chinese models."},
+  {"sym": "300502.SZ", "name": "Eoptolink", "link": "competitor", "effect": "−47% over 1M on a Q3 profit drop plus ban risk; Coherent is the US beneficiary of the same ban."},
+  {"sym": "NVDA", "name": "Nvidia", "link": "customer", "effect": "Nvidia's $130B Q4 guide underpins 800G/1.6T demand."}
+ ],
+ "pm_questions": [
+  {"q": "Is the move about Coherent or its group?", "a": "The group: attribution leaves only +1.9 points of the 3M move to the company, and over 1M it held up 17 points better than its betas imply.", "src": ["s1"]},
+  {"q": "Did estimates move as much as the price?", "a": "No. Forward EPS in our series is flat while the price fell 27%; the company beat, guided up and raised its margin target.", "src": ["s1", "s2"]},
+  {"q": "Is the long-term thesis broken or only the timing?", "a": "Timing. Bookings through 2027, LTAs to the end of the decade and prepayments argue the demand thesis is intact; the risk is that politics or financing slows 2028 builds.", "src": ["s1"]},
+  {"q": "Who was selling and is it done?", "a": "Funds de-grossing crowded AI winners; leverage fell the most since March 2020 in the week to Nov 6. Rising short interest and a 2.3 put/call suggest hedges are still on, which can fuel squeezes but also signals continued caution.", "src": ["s10"]},
+  {"q": "What does the price imply?", "a": "About 18x forward earnings for >60% revenue growth and rising margins, below a semis-peer forward P/E of 21 and its own history.", "src": ["s1"]},
+  {"q": "What happened after similar moves?", "a": "US stocks in this bucket (1M excess within ±10%, earnings in window) had a median −1.5% next month (41.5% up) and −4.4% over 3M since 2016 — so a good story has not guaranteed near-term gains.", "src": []},
+  {"q": "Is there a cleaner way to own the theme?", "a": "Coherent is the cleanest independent US laser-and-transceiver supplier now that Lumentum trades as Marvell paper; Arista (+7% over 1M) is the lower-beta networking alternative.", "src": ["s8"]}
+ ],
+ "catalysts": [
+  {"d": "2026-12-09", "event": "FOMC decision", "why": "Rates drive high-beta AI hardware multiples."},
+  {"d": "2027-02", "event": "Hyperscaler Q4 results and 2027 capex guides", "why": "Settles whether 2027 optics demand holds up."},
+  {"d": "2027-02-10", "event": "Coherent fiscal Q2 results", "why": "Tests the $2.55–2.75B guide and the margin path."},
+  {"d": "2027-H1", "event": "FCC final rule on Chinese optical transceivers", "why": "Decides the share-shift optionality."}
+ ],
+ "sources": [
+  {"id": "s1", "title": "Coherent (COHR) Q1 FY2027 earnings call: AI optics drive record revenue", "pub": "TradingKey", "date": "2026-11-04", "url": "https://www.tradingkey.com/news/transcripts/262279490-", "tier": "tier2", "checked": "fetched"},
+  {"id": "s2", "title": "Coherent Corp. Reports First Quarter Fiscal 2027 Results", "pub": "Coherent (press release via Nasdaq)", "date": "2026-11-04", "url": "https://www.nasdaq.com/press-release/coherent-corp-reports-first-quarter-fiscal-2027-results-2026-11-04", "tier": "primary", "checked": "search_summary"},
+  {"id": "s3", "title": "Coherent rises 3% as Trump presses ahead with Chinese optics ban despite Big Tech lobbying", "pub": "24/7 Wall St. via Yahoo Finance", "date": "2026-11-17", "url": "https://finance.yahoo.com/markets/stocks/articles/coherent-rises-3-trump-presses-145228500.html", "tier": "tier2", "checked": "fetched"},
+  {"id": "s4", "title": "Coherent soars 13% as Citi lifts target to $440, Lumentum up 3% in AI optics rebound", "pub": "TIKR", "date": "2026-11-06", "url": "https://www.tikr.com/blog/coherent-soars-13-as-citi-lifts-target-to-440-lumentum-up-3-in-ai-optics-rebound", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s5", "title": "Bernstein's $350 target says Coherent's selloff went too far", "pub": "TIKR", "date": "2026-11-10", "url": "https://www.tikr.com/blog/bernsteins-350-target-says-coherents-selloff-went-too-far", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s6", "title": "Applied Optoelectronics sinks 16%, Coherent tumbles 14% despite strong outlook, Lumentum plunges 13%", "pub": "24/7 Wall St.", "date": "2026-11-05", "url": "https://247wallst.com/investing/2026/11/05/applied-optoelectronics-sinks-16-coherent-tumbles-14-despite-strong-outlook-lumentum-plunges-13-as-ai-optical-stocks-slide/", "tier": "tier2", "checked": "backdrop"},
+  {"id": "s7", "title": "Stocks plunge as election outcome and AI worries crush tech shares", "pub": "NBC News", "date": "2026-11-05", "url": "https://www.nbcnews.com/business/markets/tech-stocks-plunge-ai-midterms-rcna607650", "tier": "tier1", "checked": "backdrop"},
+  {"id": "s8", "title": "Marvell strikes $115B deal for Lumentum", "pub": "Light Reading", "date": "2026-11-02", "url": "https://lightreading.com/ai-machine-learning/marvell-strikes-115b-deal-for-lumentum", "tier": "tier2", "checked": "backdrop"},
+  {"id": "s9", "title": "Lumentum and Applied Optoelectronics fall 4% as Microsoft pushes back on ban on Chinese optical parts", "pub": "24/7 Wall St.", "date": "2026-11-12", "url": "https://247wallst.com/investing/2026/11/12/lumentum-and-applied-optoelectronics-fall-4-as-microsoft-pushes-back-on-ban-on-chinese-optical-parts-coherent-holds-steady/", "tier": "tier2", "checked": "backdrop"},
+  {"id": "s10", "title": "Hedge funds cut tech exposure at near-record pace as Nasdaq drops 6.4%", "pub": "Investing.com via Yahoo Finance", "date": "2026-11-10", "url": "https://finance.yahoo.com/markets/stocks/articles/hedge-funds-cut-tech-exposure-161540678.html", "tier": "tier2", "checked": "backdrop"},
+  {"id": "s11", "title": "Coherent jumps 8%, Applied Optoelectronics climbs 7% as U.S. pushes ahead with curbs on Chinese optical gear", "pub": "24/7 Wall St.", "date": "2026-11-17", "url": "https://247wallst.com/investing/2026/11/17/coherent-jumps-8-applied-optoelectronics-climbs-7-as-u-s-pushes-ahead-with-curbs-on-chinese-optical-gear-lumentum-gains-4/", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s12", "title": "AI stocks tumble in global tech rout on AI funding worries", "pub": "CNBC", "date": "2026-10-15", "url": "https://www.cnbc.com/2026/10/15/sk-hynix-samsung-softbank-stocks-asia-tech-rout-ai-funding-worries.html", "tier": "tier1", "checked": "backdrop"}
+ ]
+},
+{"sym": "300502.SZ", "name": "Eoptolink Technology Inc., Ltd. Class A", "as_of": "2026-11-18",
+ "window": {"label": "1M", "from": "2026-10-19", "to": "2026-11-18", "move_pct": -46.94},
+ "direction": "down",
+ "headline": "Eoptolink nearly halved in a month: a Q3 profit that fell 19% from Q2 (blamed on Thailand flood shipment delays) with inventory up 141% and weak cash flow broke the growth story, and a US push to block new Chinese optical transceivers plus Nvidia's turmoil kept selling going into mid-November.",
+ "summary": [
+  "Our numbers: −46.9% over 1M, about −12 points market and −38 points its own; −63% over 3M and 74% below the 52-week high. A 2.1σ month, larger than 92% of its 1-month moves since 2021.",
+  "The break was the Oct 29 Q3 report: revenue ¥10.94B (+80% y/y) but net profit ¥3.84B, down 19% from Q2's ¥4.75B; inventory was up 141% from the start of the year and nine-month operating cash flow fell 68%. Shares fell 14% the next day.",
+  "Citi kept Buy but cut its target by about 41% (to ¥412 from ¥701), blaming late-September Thailand floods that pushed shipments into Q4.",
+  "Policy hangs over it: the FCC plan (first reported Aug 5) to block new Chinese 800G/1.6T transceiver models gained momentum on Nov 17 despite Big Tech lobbying; Nvidia's CEO ouster (Nov 12) and new US chip-export curbs (Nov 16) hit its main end market.",
+  "A five-day, 26% slide to Nov 18 ended with a company statement that orders are ample, there are no order cuts, and 1.6T is in volume ramp; it has bought back ¥799M of stock."
+ ],
+ "verdict": {
+  "reaction": "unclear",
+  "reaction_why": "The price fell 47% while forward EPS in our series is roughly flat (forward P/E 22.0→11.7), which on its face is an over-reaction. But the Q3 quality signals (profit down q/q, inventory +141%, cash flow −68%) and an unresolved US import block on new Chinese models could still cut 2027 estimates, so the evidence is mixed.",
+  "thesis": "dented",
+  "stance": "wait",
+  "conviction": "low",
+  "horizon": "3–9 months",
+  "why": [
+   "Valuation now discounts a lot: P/E 16.6 is below the lowest level in its 3-year history (21.7) and forward P/E is 11.7.",
+   "But the Q3 numbers raised a real earnings-quality question that only Q4 deliveries can answer (inventory build, weak operating cash flow).",
+   "The US block on new Chinese transceiver models is a valid, high-severity, unresolved risk to its biggest customers' next-generation (1.6T) orders.",
+   "Base rate: Asian stocks with a 1M excess fall of 30% or more and earnings in the window had a median −5.2% next month and −8.0% over 3M (hit rate 34–36%)."
+  ],
+  "trigger": "Evidence that the Q3 shortfall was timing: the full-year results preview (expected by late January 2027) showing a strong Q4 with inventory converting to cash, plus an FCC rule that grandfathers authorised models or exempts non-China (Thailand) production.",
+  "kill": "A Q4 that does not recover the flood-delayed shipments, further inventory build, or an FCC rule that blocks Chinese-owned suppliers' new models regardless of plant location."
+ },
+ "drivers": [
+  {"id": "d1", "type": "earnings", "level": "company", "title": "Q3 profit fell 19% from Q2; inventory and cash flow raised quality doubts", "detail": "Q3 revenue ¥10.94B (+80% y/y) but net profit ¥3.84B vs ¥4.75B in Q2; inventory up 141% from the start of the year; nine-month operating cash flow −68%; FX losses turned finance costs positive. Shares fell 14% on Oct 30.", "date": "2026-10-29/2026-10-30", "share": 40, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s1", "s2", "s4"]},
+  {"id": "d2", "type": "regulation", "level": "sub_sector", "title": "US move to block new Chinese optical transceivers", "detail": "The FCC plan first reported Aug 5 (Eoptolink opened −10.7% that day) targets new 800G/1.6T models; Reuters reported on Nov 17 that the administration will press ahead despite Microsoft, Amazon, Google and Meta lobbying. Already-authorised models could still be sold.", "date": "2026-08-05/2026-11-17", "share": 20, "impact": "neg", "new_info": true, "durability": "structural", "src": ["s9", "s10"]},
+  {"id": "d3", "type": "macro", "level": "macro", "title": "China and global AI risk-off (see backdrop)", "detail": "The China market fell 5.6% over 1M and Eoptolink's 2.05 beta turned that into about −12 points; the Nov 5 US election crash and hedge-fund de-grossing hit AI optics worldwide.", "date": "2026-10-19/2026-11-18", "share": 15, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s11", "s12"]},
+  {"id": "d4", "type": "customer", "level": "company", "title": "Nvidia turmoil and export curbs hit its key end market", "detail": "Nvidia is a major buyer of 800G/1.6T modules; its CEO ouster on Nov 12 and new US AI-chip export curbs on Nov 16 (the stock −11% that day) fed a five-day, 26% slide to Nov 18.", "date": "2026-11-12/2026-11-18", "share": 15, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s13", "s8"]},
+  {"id": "d5", "type": "analyst", "level": "company", "title": "Target cuts and a forced de-rating of a crowded holding", "detail": "Citi cut its target ~41% while keeping Buy; mutual funds holding the stock (Yongying, Morgan, Dacheng and others) sat on large losses after the five-day slide, a sign of crowded domestic ownership.", "date": "2026-10-30/2026-11-18", "share": 10, "impact": "neg", "new_info": false, "durability": "one_off", "src": ["s3", "s8"]}
+ ],
+ "timeline": [
+  {"d": "2026-08-05", "event": "Reports that the FCC will block imports of new Chinese optical transceiver models; Eoptolink opens −10.7%; company says no FCC rule has been issued.", "kind": "sector", "rx": null, "src": ["s9"]},
+  {"d": "2026-10-15", "event": "Asian chip rout on AI-funding worries.", "kind": "sector", "rx": null, "src": ["s12"]},
+  {"d": "2026-10-22", "event": "Stock −12.3% in an AI-hardware sell-off.", "kind": "sector", "rx": null, "src": ["s12"]},
+  {"d": "2026-10-29", "event": "Q3 report: revenue ¥10.94B (+80% y/y), net profit ¥3.84B (−19% q/q), inventory +141% YTD.", "kind": "company", "rx": null, "src": ["s1"]},
+  {"d": "2026-10-30", "event": "Shares fall about 14–15%, 68% below the year's high; company says Q4 capacity and output will jump; Citi cuts target to ¥412 from ¥701, keeps Buy.", "kind": "company", "rx": null, "src": ["s2", "s5", "s3"]},
+  {"d": "2026-11-04", "event": "Stock +13.4% in a rebound day.", "kind": "flows", "rx": null, "src": ["s8"]},
+  {"d": "2026-11-11", "event": "Stock +17.0% as global chip stocks bounce on short-covering.", "kind": "flows", "rx": null, "src": ["s12"]},
+  {"d": "2026-11-12", "event": "Nvidia's board ousts Jensen Huang.", "kind": "peer", "rx": null, "src": ["s13"]},
+  {"d": "2026-11-16", "event": "New US AI-chip export curbs; Eoptolink −11.1%.", "kind": "macro", "rx": null, "src": ["s11"]},
+  {"d": "2026-11-17", "event": "Reuters: US to press ahead with blocking new Chinese transceiver models.", "kind": "sector", "rx": null, "src": ["s10"]},
+  {"d": "2026-11-18", "event": "Fifth straight down day (−26.4% over five days); evening statement: orders ample, no order cuts, 1.6T in volume ramp; buyback total ¥799M.", "kind": "company", "rx": null, "src": ["s8", "s6", "s7"]}
+ ],
+ "concerns": [
+  {"id": "c1", "concern": "US block on new Chinese transceiver models", "detail": "Its growth depends on US hyperscalers and Nvidia moving to 1.6T; new models could not be imported if the FCC rule passes as reported.", "bull_view": "Authorised models stay sellable, Big Tech says replacing Chinese suppliers would take up to a decade, and the Thailand plant may give a route around a China-made test.", "evidence": "Aug 5 reports and Nov 17 Reuters report; Microsoft-led pushback on Nov 12; no final rule yet.", "validity": "valid", "priced_in": "partly", "sev": "h", "watch": "FCC rule text: scope (new models only?), origin test (ownership vs plant)", "by": "2027-H1", "src": ["s9", "s10"]},
+  {"id": "c2", "concern": "Q3 was the peak: growth decelerating", "detail": "Net profit fell 19% q/q and year-on-year profit growth slowed to 61% from much higher rates.", "bull_view": "The company and Citi blame flood-delayed shipments that move revenue into Q4, and the company expects Q4 output to 'jump noticeably'.", "evidence": "Q3 report; company Oct 30 comments; Citi note (as reported).", "validity": "unproven", "priced_in": "fully", "sev": "m", "watch": "Full-year results preview", "by": "2027-01-31", "src": ["s1", "s3", "s5"]},
+  {"id": "c3", "concern": "Earnings quality: inventory and cash flow", "detail": "Inventory up 141% YTD and nine-month operating cash flow down 68% while profits rose.", "bull_view": "Management says it stocked raw materials and semi-finished goods for a back-loaded Q4 in a tight supply market, with no impairment.", "evidence": "Q3 balance sheet and cash flow (as reported); company explanation.", "validity": "partly_valid", "priced_in": "partly", "sev": "h", "watch": "Q4 inventory and operating cash flow in the annual report", "by": "2027-04-29", "src": ["s4", "s5"]},
+  {"id": "c4", "concern": "Order cuts at Nvidia or hyperscalers", "detail": "The company felt it had to deny order cuts on Nov 18 after Nvidia's leadership crisis and export curbs.", "bull_view": "Nvidia guided Q4 revenue to $130B and the company says it has no downward revisions or cancellations.", "evidence": "Company statement Nov 18; Nvidia Q3 FY27 results Nov 17.", "validity": "unproven", "priced_in": "partly", "sev": "m", "watch": "Customer commentary and Q4 shipments", "by": "2027-Q1", "src": ["s6", "s13"]}
+ ],
+ "bull": [
+  {"point": "Very cheap against its own history", "evidence": "P/E 16.6 vs a 3-year low of 21.7 and median 54; forward P/E 11.7 (our data).", "src": ["s1"]},
+  {"point": "Demand still described as strong", "evidence": "Company: orders ample, no cuts, 1.6T in large-scale ramp; Nvidia guides Q4 to $130B.", "src": ["s6", "s13"]},
+  {"point": "Q3 miss may be timing", "evidence": "Citi and the company tie the shortfall to Thailand flood shipment delays pushed into Q4.", "src": ["s3", "s5"]},
+  {"point": "Company is buying back stock", "evidence": "4.22M shares repurchased for ¥799M by Nov 18.", "src": ["s7"]}
+ ],
+ "bear": [
+  {"point": "Regulatory exclusion risk from its biggest market", "evidence": "US plan to block new Chinese transceiver models is moving ahead (Nov 17).", "src": ["s10"]},
+  {"point": "Earnings quality warning signs", "evidence": "Inventory +141% YTD; operating cash flow −68% over nine months.", "src": ["s4"]},
+  {"point": "Momentum and crowding", "evidence": "Five straight down days to Nov 18 (−26%); RSI 29, 49.5% below its 50-day average (our data); large fund holders under water.", "src": ["s8"]},
+  {"point": "Analysts cutting hard even when bullish", "evidence": "Citi target cut ~41% to ¥412 while keeping Buy.", "src": ["s3"]}
+ ],
+ "fundamentals_vs_price": {
+  "price_chg": -46.94,
+  "est_chg": "No free consensus history; Citi's target cut (~41%) implies lower estimates and/or multiple. Our forward-EPS series is roughly flat over 1M (forward P/E 22.0→11.7 as the price fell 47%), which may lag post-Q3 cuts.",
+  "est_chg_pct": null,
+  "guide_chg": "none in window — company says Q4 capacity and output will rise noticeably from Q3 (no numeric guide)",
+  "read": "Price −47% vs forward EPS roughly flat in our data: mostly multiple compression, but the regulatory and earnings-quality questions mean estimates may still fall."
+ },
+ "flows": {
+  "text": "No short-interest or options data (China A-share). RSI 29, 49.5% below its 50-day and 58.8% below its 200-day average, at the bottom of its 52-week range (our data). Domestic funds (Yongying, Morgan Fund, Dacheng, Morgan Stanley Fund and others) held large positions and took big losses in the five-day slide; heavy turnover (¥12.8B, 6.4% turnover on Nov 18).",
+  "insider": "None found in the sources read; the company itself has repurchased ¥799M of shares.",
+  "analyst_actions": [
+   {"d": "2026-10-30", "firm": "Citi", "action": "pt_cut", "note": "Target ¥412 from ¥701, Buy kept; Q3 below forecast on flood-delayed shipments", "src": ["s3"]}
+  ]
+ },
+ "readacross": [
+  {"sym": "300308.SZ", "name": "Innolight (Zhongji Xuchuang)", "link": "competitor", "effect": "Same ban exposure, −39% over 1M; announced a ¥2–4B buyback on Nov 18 and rose 0.8% that day."},
+  {"sym": "300394.SZ", "name": "Tianfu Communication", "link": "supplier", "effect": "Optical component supplier to module makers; rose 4.6% on Nov 18 as Eoptolink fell."},
+  {"sym": "COHR", "name": "Coherent", "link": "competitor", "effect": "The main US beneficiary if new Chinese models are blocked; −8% over 1M vs Eoptolink −47%."},
+  {"sym": "NVDA", "name": "Nvidia", "link": "customer", "effect": "Key buyer of 800G/1.6T modules; its leadership crisis and China-free guide weigh on suppliers."}
+ ],
+ "pm_questions": [
+  {"q": "Is the move about this company or its group?", "a": "Mostly the company: about −38 of −47 points are its own. Innolight, the closest peer, fell 39%, so part of the 'own' share is a China-optics factor (ban risk) our industry map misses because the stock is classed as industrial machinery.", "src": ["s1", "s10"]},
+  {"q": "Was the information genuinely new?", "a": "Yes: the Q3 profit drop, inventory build and weak cash flow were new on Oct 29, and the Nov 17 report advanced the ban story.", "src": ["s1", "s10"]},
+  {"q": "Did estimates move as much as the price?", "a": "Not yet in our forward-EPS series (flat), but Citi's 41% target cut suggests the street is cutting; we could not see consensus history.", "src": ["s3"]},
+  {"q": "Is the thesis broken or only the timing?", "a": "Dented. If Q4 recovers the flood-delayed shipments it was timing; the US ban is the part that could break access to new-generation US orders.", "src": ["s5", "s9"]},
+  {"q": "Who was selling and is it done?", "a": "Crowded domestic funds and quant/momentum money; the five-day slide ended on a company statement and buybacks across the group, but there is no sign yet of a reversal.", "src": ["s8", "s6"]},
+  {"q": "What happened after similar moves?", "a": "Asian stocks with a 1M excess fall of 30% or more and earnings in the window had a median −5.2% next month and −8.0% over 3M (34–36% up) since 2016: big falls tended to keep going.", "src": []},
+  {"q": "Is there a cleaner way to own the theme?", "a": "For ex-China exposure to the same 1.6T ramp, Coherent avoids the ban risk; Innolight offers the same theme with its own buyback.", "src": ["s10"]}
+ ],
+ "catalysts": [
+  {"d": "2027-01-31", "event": "2026 full-year results preview (expected by late January)", "why": "Shows whether Q4 recovered the flood-delayed shipments."},
+  {"d": "2027-H1", "event": "FCC final rule on Chinese optical transceivers", "why": "Settles access to new-generation US orders."},
+  {"d": "2027-02", "event": "Hyperscaler 2027 capex guides and Nvidia's Q4 FY27 results", "why": "Sets 2027 module demand."},
+  {"d": "2027-04-29", "event": "Annual report and Q1 2027 results", "why": "Inventory and cash-flow test of earnings quality."}
+ ],
+ "sources": [
+  {"id": "s1", "title": "新易盛三季度净利润同比增长61.15%、环比下降19%，存货大增141%", "pub": "Tencent News", "date": "2026-10-29", "url": "https://news.qq.com/rain/a/20261029A0BJNV00", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s2", "title": "A股异动丨业绩暴雷！新易盛暴跌15%，较年内高点回撤68%", "pub": "Gelonghui via Sina Finance", "date": "2026-10-30", "url": "https://k.sina.cn/article_5115326071_130e5ae77020033q56.html", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s3", "title": "花旗仍看好新易盛，目标价却砍了一大截", "pub": "Tencent News", "date": "2026-11-03", "url": "https://news.qq.com/rain/a/20261103A0DZX000", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s4", "title": "新易盛三季度净利润38.43亿元，环比下降19%，存货大增141%", "pub": "CFi.CN", "date": "2026-10-29", "url": "https://www.cfi.net.cn/p20261029002847.html", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s5", "title": "Eoptolink's first three quarters profit surges nearly 80%, company says Q4 capacity and output to grow substantially", "pub": "BigGo Finance", "date": "2026-10-30", "url": "https://finance.biggo.com/news/d7753cbb-41b0-467a-8e38-1aa35335b268", "tier": "tier2", "checked": "fetched"},
+  {"id": "s6", "title": "新易盛、天孚通信公告近期经营情况 光模块需求强劲产能扩张", "pub": "China.com", "date": "2026-11-19", "url": "https://news.china.com/socialgd/10000169/20261119/49886496.html", "tier": "tier2", "checked": "fetched"},
+  {"id": "s7", "title": "新易盛：披露生产经营情况，已回购近8亿元股份", "pub": "Huxiu", "date": "2026-11-18", "url": "https://m.huxiu.com/moment/1297931.html", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s8", "title": "新易盛股价连续5天下跌累计跌幅26.41%", "pub": "Sina Finance", "date": "2026-11-18", "url": "https://finance.sina.com.cn/money/fund/aiassistant/zcgyd/2026-11-18/doc-inizcvuz1065035.shtml", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s9", "title": "中际旭创、新易盛、天孚通信回应“美光模块禁令”传闻", "pub": "China News Weekly (jwview)", "date": "2026-08-05", "url": "https://www.jwview.com/jingwei/html/m/08-05/682281.shtml", "tier": "tier2", "checked": "search_summary"},
+  {"id": "s10", "title": "Coherent rises 3% as Trump presses ahead with Chinese optics ban despite Big Tech lobbying", "pub": "24/7 Wall St. via Yahoo Finance", "date": "2026-11-17", "url": "https://finance.yahoo.com/markets/stocks/articles/coherent-rises-3-trump-presses-145228500.html", "tier": "tier2", "checked": "fetched"},
+  {"id": "s11", "title": "Stock Market Today, Nov. 16: Tech selloff deepens as AI leadership crisis rattles Nasdaq", "pub": "The Motley Fool", "date": "2026-11-16", "url": "https://www.fool.com/coverage/stock-market-today/2026/11/16/stock-market-today-nov-16-tech-selloff-deepens-as-ai-leadership-crisis-rattles-nasdaq/", "tier": "tier2", "checked": "backdrop"},
+  {"id": "s12", "title": "AI stocks tumble in global tech rout on AI funding worries", "pub": "CNBC", "date": "2026-10-15", "url": "https://www.cnbc.com/2026/10/15/sk-hynix-samsung-softbank-stocks-asia-tech-rout-ai-funding-worries.html", "tier": "tier1", "checked": "backdrop"},
+  {"id": "s13", "title": "Nvidia's Huang ousted by board in move that roils AI industry", "pub": "Bloomberg via News Tribune / TNS", "date": "2026-11-13", "url": "https://www.newstribune.com/news/2026/nov/13/nvidias-huang-ousted-by-board-in-move-that-roils/", "tier": "tier1", "checked": "backdrop"}
+ ]
+}
+]

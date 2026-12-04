@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site usage</title>
+<meta name="description" content="People, engaged minutes and tabs used on markets.digantdc.com, from the privacy-safe beacon.">
+<style>
+:root { --bg:#fafafa; --fg:#1a1a1a; --muted:#6b6b6b; --line:#e4e4e4; --card:#fff; --bar:#3b6fd4; --bar2:#d9e3f7; --ok:#1f7a3a; --warn:#b4541c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121417; --fg:#e8e8e8; --muted:#9a9a9a; --line:#2a2e34; --card:#1a1d22; --bar:#6a95e8; --bar2:#273553; } }
+:root[data-theme="dark"] { --bg:#121417; --fg:#e8e8e8; --muted:#9a9a9a; --line:#2a2e34; --card:#1a1d22; --bar:#6a95e8; --bar2:#273553; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding:16px; }
+h1 { font-size:18px; margin:0 0 2px; }
+.sub { color:var(--muted); font-size:12px; margin-bottom:12px; }
+.sub a { color:inherit; }
+.verdict { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:15px; }
+.err { color:var(--warn); font-size:12px; margin-top:4px; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px,1fr)); gap:8px; margin-bottom:14px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+.kpi .k { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+.kpi .v { font-size:22px; font-weight:600; line-height:1.2; }
+.kpi .d { color:var(--muted); font-size:12px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); gap:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; min-width:0; }
+.card h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th, td { text-align:right; padding:3px 6px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; max-width:220px; overflow:hidden; text-overflow:ellipsis; }
+th { color:var(--muted); font-weight:500; font-size:11px; }
+td.bar { width:120px; padding-left:8px; }
+td.bar div { height:9px; background:var(--bar2); border-radius:3px; position:relative; }
+td.bar div b { display:block; height:100%; background:var(--bar); border-radius:3px; }
+tr.zero td { color:var(--muted); }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; margin-left:6px; vertical-align:middle; }
+.seg a { padding:1px 8px; text-decoration:none; }
+.seg a.on { background:var(--bar); color:#fff; }
+.bots { color:var(--warn); }
+details { margin-top:14px; color:var(--muted); font-size:12px; }
+summary { cursor:pointer; }
+@media (max-width:480px) { td.bar { display:none; } body { padding:12px 16px; } }
+</style>
+</head>
+<body>
+<h1>Site usage · markets.digantdc.com</h1>
+<div class="sub" id="sub">loading…</div>
+<div class="verdict" id="verdict">…</div>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+  <div class="card"><h2>Where sessions came from</h2><div id="sources"></div></div>
+  <div class="card"><h2>Where sessions landed</h2><div id="landing"></div></div>
+  <div class="card"><h2>Tabs, last 7 days</h2><div id="routes7"></div></div>
+  <div class="card"><h2 id="dailyH">By day</h2><div id="daily"></div></div>
+  <div class="card"><h2 id="routesNH">Tabs, whole window</h2><div id="routesN"></div></div>
+  <div class="card"><h2>Entry pages</h2><div id="entries"></div></div>
+  <div class="card"><h2>Referrers</h2><div id="refs"></div></div>
+  <div class="card"><h2>Countries</h2><div id="countries"></div></div>
+  <div class="card"><h2>Devices</h2><div id="devices"></div></div>
+</div>
+<details><summary>How to read</summary>
+<p><b>People</b> = distinct random browser ids (no cookie, no IP). One person on two browsers counts twice. <b>New</b> = the id was created that day.
+<b>Session</b> = one page load. <b>Views</b> = tabs opened. <b>Minutes</b> are engaged minutes: the tab was visible and the person touched it within the last minute, so a tab left open overnight counts nothing.
+<b>Humans view</b> (default) drops suspected bots: JS-running crawlers that pose as Chrome and get past the user-agent filter. A session is a suspected bot when <span id="rule">all hold: one view or none, ≤10 s engaged, no referrer, desktop, landed on an SEO page</span>. A real visitor who opens a search page and leaves within 10 s is dropped too. <b>All traffic</b> shows everything the beacon logged. <b>Came from</b>: the referrer site, or utm:&lt;tag&gt; when an AI app or campaign link sent no referrer but tagged the URL (counted from 2026-12-04). AI assistant = ChatGPT, Perplexity, Claude, Gemini, Copilot, Grok, Meta AI and similar; Direct / unknown includes apps that send nothing. <b>Landed</b>: cockpit = opened the site at /, search page = arrived on an SEO page; 2+ tabs and 1 min+ show who went further.
+Days are Singapore dates. Self-declared crawlers are dropped by user agent; a browser opted out with <code>?nocount=1</code> never reports. Localhost never reports.
+Data: D1 "cockpit-usage" via <code>bin/cockpit usage</code>; the page reuses a pull for 10 minutes.</p>
+</details>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var view = q.get('view') === 'all' ? 'all' : 'humans';
+  var url = '/api/usage-stats' + (q.get('refresh') === '1' ? '?refresh=1' : '') + (q.get('days') ? (q.get('refresh') === '1' ? '&' : '?') + 'days=' + q.get('days') : '');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function table(rows, cols, barKey) {
+    if (!rows || !rows.length) return '<div class="sub">nothing yet</div>';
+    var max = Math.max.apply(null, rows.map(function (r) { return +r[barKey] || 0; })) || 1;
+    var h = '<table><tr>' + cols.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + (barKey ? '<th></th>' : '') + '</tr>';
+    rows.forEach(function (r) {
+      var zero = cols.slice(1).every(function (c) { return !(+r[c[0]]); });
+      h += '<tr' + (zero ? ' class="zero"' : '') + '>' + cols.map(function (c) { return '<td title="' + esc(r[c[0]]) + '">' + esc(r[c[0]]) + '</td>'; }).join('');
+      if (barKey) h += '<td class="bar"><div><b style="width:' + Math.round(100 * (+r[barKey] || 0) / max) + '%"></b></div></td>';
+      h += '</tr>';
+    });
+    return h + '</table>';
+  }
+  function kpi(k, v) {
+    return '<div class="kpi"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v.people) + ' <span class="d">' + (view === 'all' ? 'people' : 'likely people') + ' · ' + esc(v.new_people) + ' new</span></div>' +
+      (view !== 'all' && v.bots != null ? '<div class="d bots">' + esc(v.bots) + ' suspected bots filtered of ' + esc(v.all_people) + '</div>' : '') +
+      '<div class="d">' + esc(v.sessions) + ' sessions · ' + esc(v.views) + ' views · ' + esc(v.min_per_person) + ' min/person · median session ' + esc(v.median_session_min) + ' min</div></div>';
+  }
+  function link(v) { var u = new URLSearchParams(location.search); if (v === 'all') u.set('view', 'all'); else u.delete('view'); u.delete('refresh'); var t = u.toString(); return '?' + t; }
+  fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (top) {
+    var s = top;
+    if (view === 'all' && top.all) { s = Object.assign({}, top, top.all); }
+    var n = s.days || 30;
+    document.getElementById('sub').innerHTML = 'as of ' + esc(s.as_of) + ' · all time ' + esc((s.totals || {}).people_all_time) + ' people since ' + esc((s.totals || {}).first_day || '—') +
+      ' · <a href="?refresh=1">refresh now</a> · <a href="?days=90">90 days</a>' +
+      '<span class="seg"><a href="' + link('humans') + '"' + (view !== 'all' ? ' class="on"' : '') + '>Humans</a><a href="' + link('all') + '"' + (view === 'all' ? ' class="on"' : '') + '>All traffic</a></span>';
+    if (top.bot_rule) document.getElementById('rule').textContent = 'all hold: ' + top.bot_rule;
+    document.getElementById('verdict').innerHTML = esc(s.verdict || 'No data yet — the beacon starts counting with the next public deploy.') + (s.error ? '<div class="err">last pull failed: ' + esc(s.error) + ' (showing the cached numbers)</div>' : '');
+    var w = s.windows || {}, kh = '';
+    Object.keys(w).forEach(function (k) { kh += kpi(k, w[k]); });
+    document.getElementById('kpis').innerHTML = kh;
+    var rc = [['route', 'tab'], ['people', 'people'], ['views', 'views'], ['minutes', 'min'], ['min_per_session', 'min/session']];
+    document.getElementById('routes7').innerHTML = table(s.routes_7d, rc, 'minutes');
+    document.getElementById('routesNH').textContent = 'Tabs, last ' + n + ' days';
+    document.getElementById('routesN').innerHTML = table(s['routes_' + n + 'd'], rc, 'minutes');
+    document.getElementById('dailyH').textContent = 'By day, last ' + n + ' days';
+    document.getElementById('sources').innerHTML = table(s.sources, [['group', 'source'], ['sessions', 'sessions'], ['minutes', 'min'], ['sites', 'sites']], 'sessions');
+    document.getElementById('landing').innerHTML = table(s.landing, [['kind', 'landed on'], ['sessions', 'sessions'], ['people', 'people'], ['multi_tab', '2+ tabs'], ['stayed_1m', '1 min+'], ['minutes', 'min']], 'sessions');
+    document.getElementById('daily').innerHTML = table(s.daily, [['day', 'day'], ['people', 'people']].concat(view !== 'all' && s.daily && s.daily.length && s.daily[0].bots != null ? [['bots', 'bots']] : []).concat([['new_people', 'new'], ['sessions', 'sessions'], ['views', 'views'], ['min_per_person', 'min/person']]), 'people');
+    document.getElementById('entries').innerHTML = table(s.entries, [['entry', 'path'], ['sessions', 'sessions'], ['people', 'people']], 'sessions');
+    document.getElementById('refs').innerHTML = table(s.referrers, [['ref', 'site'], ['sessions', 'sessions'], ['people', 'people']], 'sessions');
+    document.getElementById('countries').innerHTML = table(s.countries, [['country', 'country'], ['people', 'people'], ['sessions', 'sessions'], ['minutes', 'min']], 'people');
+    document.getElementById('devices').innerHTML = table(s.devices, [['device', 'device'], ['people', 'people'], ['sessions', 'sessions'], ['minutes', 'min']], 'people');
+  }).catch(function (e) { document.getElementById('verdict').textContent = 'Could not load /api/usage-stats: ' + e; });
+})();
+</script>
+</body>
+</html>

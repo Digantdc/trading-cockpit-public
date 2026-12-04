@@ -1,0 +1,281 @@
+{
+ "id": "T-005",
+ "name": "Options chain / IV / OI pipeline (IBKR + NSE)",
+ "slug": "options-chain-pipeline",
+ "category": "Options · data pipeline",
+ "asset_class": "US + India single-stock options",
+ "perf_class": "tool",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US",
+   "IN"
+  ],
+  "scope": "multi-country",
+  "problem": "Every options model on the dashboard needs the same session snapshot: a chain, a quote, an implied vol, a term slope, a skew and whatever open interest can be got. Nothing else fetches it.",
+  "method": "Walk each name's chain from IB Gateway (US) or TradingView's anonymous NSE surface (India), then apply one shared set of pure Phase-1 formulas to build a single row per name.",
+  "inputs": "IB Gateway 127.0.0.1:4001 chains/quotes/IV/OI; TradingView NSE optionsInfo + options/scan2",
+  "output": "options.json (485 rows, 423 with iv30, 424 with a sampled oi_total, 2026-10-23), oi.json (4,120 OI-book rows over 423 names), options_india.json (213)",
+  "method_name": "Chain walk + Phase-1 formulas",
+  "inputs_short": "IBKR Gateway chains + TV NSE options feed",
+  "features": [
+   "IBKR option chains (US)",
+   "Option quotes and implied vol",
+   "Open interest (US, end-of-day)",
+   "TradingView NSE options (India)",
+   "Price history for realised vol"
+  ],
+  "output_short": "Shared options/OI snapshot, US + India",
+  "horizon": "one session",
+  "universe": "~430 US optionable names walked for a live chain (423 carry an iv30 on 2026-10-23) plus a handful of foreign listings; 213 NSE F&O names",
+  "used_for": [
+   "Options tab, OI tab and the options watchlist columns",
+   "5% options sleeve",
+   "The single upstream snapshot for M-004, M-005, M-006, M-007, M-009 and M-010"
+  ],
+  "perf": [
+   [
+    "US rows with an iv30 (2026-10-23)",
+    "423 of 485"
+   ],
+   [
+    "Rows with a sampled oi_total",
+    "424 of 485"
+   ],
+   [
+    "Rows with an atm_spread_pct",
+    "0 of 485 (null on every IBKR run since 2026-10-13)"
+   ],
+   [
+    "NSE rows (no OI by design)",
+    "213"
+   ]
+  ],
+  "surface": {
+   "tab": "Options",
+   "face": "Chain / IV / OI"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-14",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-14",
+   "summary": "IBKR replaced the retired yfinance engine as the US source, keeping the identical output schema and importing the same pure Phase-1 math so both paths stay in lockstep; the India engine emits the same schema off TradingView so app.js can merge the two grids.",
+   "metrics": {}
+  }
+ ],
+ "materiality": {
+  "rating": "Medium",
+  "human_reviewed": false,
+  "rationale": "Re-read 2026-10-26 because review_as_model = true (D-003). The earlier Low ('publishes measurements, not decisions') no longer holds: its oi_total decides whether a name is tagged avoid_illiquid (M-004) or can be picked at all (M-005), on ~11% of names. Rated at the level of the models it gates — M-004 and M-005 are Medium on the 5% options sleeve with every trade hand-placed. A literal reading of policy §1 ('feeds other models', options) would return High and Tier 1; the D-001 structural discount cannot apply because the positions it informs are options (human_reviewed = false). That High-vs-Medium reading is left to the owner (lane report dec-options)."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "Two independent fetch paths against very different vendors, a phase-gated resumable walk with checkpoints, batching, live-vs-delayed market data types, a sampling scheme for open interest and a shared block of derived vol maths applied to both."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-10-26"
+ },
+ "classification": {
+  "class": "tool",
+  "subtype": "data",
+  "tests": {
+   "complex": true,
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T1 fails: every field is a market-observed quantity or a deterministic formula over one. review_as_model = true (D-003, 2026-10-26): its sampled oi_total is a binding hard gate in M-004/M-005.",
+  "feeds": [
+   "M-004",
+   "M-005",
+   "M-006",
+   "M-007",
+   "M-009",
+   "M-010"
+  ],
+  "review_as_model": true,
+  "override": null,
+  "fitted_parameters": "none"
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "US: run_options.sh, launchd ladder 21:35/22:05/22:35/23:35/00:35/01:35/02:35/03:35/04:35/05:05 SGT behind an NY-clock phase gate and a lock. India: run_india_morning.sh 12:00 SGT, pulled after the 15:30 IST close so the NSE_DLY 15-min delay resolves to settled EOD.",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "revalidation": "24m",
+  "monitoring": "per-run coverage prints (names walked, rows with IV, rows with OI) and the dashboard freshness banner; the Gateway wedge alert is the operational control."
+ },
+ "development": {
+  "summary": {
+   "verdict": "Correct for what it publishes, with two structural limits it states in its own `method` string: US open interest is SAMPLED, not a full-chain total, and NSE has no open interest, contract volume or last-traded price at all.",
+   "evidence": [
+    {
+     "label": "US rows carrying an iv30",
+     "value": "423 of 485",
+     "vs": "~430 US names walked (2026-10-23)",
+     "note": "the universe was cut to optionable names in September; a null is 'not measured', never a zero"
+    },
+    {
+     "label": "Rows carrying a sampled oi_total",
+     "value": "424 of 485",
+     "vs": "127 of 4,021 on 2026-08-31",
+     "note": "since the 2026-10-13 full walks OI is on every row with an IV, so the downstream OI gates now bind (D-003: 10.9% of tags, 11.1% of pick candidates)"
+    },
+    {
+     "label": "Rows carrying an atm_spread_pct",
+     "value": "0 of 485",
+     "vs": "85 of 440 on 2026-09-15",
+     "note": "every walk since 2026-10-13 finished after the US close (07:28-12:34 SGT); IBKR returns no live bid/ask then, so every banked contract has bid = ask = 0 and the spread legs of the liquidity gates are inert"
+    },
+    {
+     "label": "NSE rows",
+     "value": "213",
+     "vs": "0 with OI / volume / LTP",
+     "note": "frozen finding: TradingView's anonymous surface serves none of the three for NSE"
+    },
+    {
+     "label": "Schema lockstep",
+     "value": "shared Phase-1 math",
+     "vs": "two independent fetch paths",
+     "note": "engine_options_ibkr.py imports atm_iv_pct, straddle_stats, skew_pct, gamma_profile, strategy_tag and the DTE constants from engine_options.py unchanged"
+    }
+   ],
+   "caveats": [
+    "oi_total, opt_vol and pc_ratio are sums over SAMPLED strikes and undercount full-chain totals; atm_spread_pct is null on every row since 2026-10-13 (off-session walks), so a null spread means 'not measured', never 'tight'.",
+    "The dealer-gamma fields (gex_1pct_musd, gex_regime, gamma_flip, gamma_peak_strike) are computed in this file but are governed as M-010 — their sign assumption is not this tool's claim."
+   ]
+  },
+  "purpose": "Produce one options row per name per session — chain-derived IV, term slope, skew, straddle economics, empirical move and whatever liquidity can be observed — as the single upstream snapshot every options model on the dashboard reads.",
+  "use": "Read directly on the Options and OI tabs and in watchlist columns; consumed by the strategy tags (M-004), the structure selector (M-005), the lens suite (M-006), wings (M-007), the pricer (M-009) and the dealer-gamma diagnostic (M-010).",
+  "data_inputs": "US: IB Gateway 127.0.0.1:4001 via ib_async, clientId 12 (workers 20+i), market data type 1 (live OPRA when entitled) else 3 (15-min delayed); underlying spot from the delayed stock snapshot; IBKR open interest is exchange end-of-day. India: two anonymous TradingView channels — the symbol page's embedded optionsInfo block (expiries, lot size, exercise style) and scanner options/scan2 (bid/ask, IV, bid_iv/ask_iv, greeks, theoPrice), 15-min-delayed NSE_DLY entitlement pulled after the 15:30 IST close. Underlying OHLCV from the dashboard panel (EMP_LOOKBACK 756 sessions).",
+  "methodology": "Per name: choose a near expiry (NEAR_MIN_DTE 21, India NEAR_TARGET_DTE 30 with MIN_NEAR_DTE 7) and a far expiry (FAR_MIN_DTE 55, India FAR_TARGET_DTE 75 / FAR_MIN_DTE 50), read the ATM strikes, and compute atm_iv_pct, term slope (India clipped at |TERM_SLOPE_MAX| 15 to drop stale far-month artifacts), skew_pct and skew_delta_pct, call_wing_pct, straddle_stats, gamma_profile and the empirical move over EMP_LOOKBACK 756 sessions. IV is accepted only inside IV_LO/IV_HI 3-300 (India additionally requires the bid_iv/ask_iv mid within IV_QUOTE_MAX_SPREAD 0.20 and within IV_QUOTE_MAX_DEV 0.10 of TradingView's own iv, ATM read inside ATM_BAND +/-15% of spot). OI books are built over OI_MAX_DTE 365 / OI_NEAR_DTE 90. Sampling (US): per expiry, the strikes nearest spot plus round-number strikes in a band around spot, because IBKR has no bulk-chain endpoint.",
+  "how_built": "pipeline/engine_options.py holds the pure Phase-1 math and the DTE/IV constants; pipeline/engine_options_ibkr.py imports them unchanged and drives the Gateway walk (BATCH 75 concurrent market-data lines, CKPT_EVERY 10, FULL/LEAN/FAST strike budgets, LEAN_AFTER_MIN 85 projected minutes triggers lean mode, SECDEF_TIMEOUT 8s x SECDEF_TRIES 2 with SECDEF_ABORT_STREAK 25 aborting a dead Gateway, DEAD_ERRORS ignored per contract, oi_snapshot.json carrying the last full run's OI) -> web/data/options.json + web/data/oi.json, resumable from data/options_ibkr_checkpoint.json. pipeline/engine_options_india.py caches F&O metadata (META_MAX_AGE_DAYS 6, META_MAX_DTE 120, STRIKE_BAND 0.30) and pulls chains in SCAN_CHUNK 25 underlyings per POST with SCAN_PAUSE 0.30s -> web/data/options_india.json, banking raw chains in data/india_options_chains/ and a daily IV snapshot in data/options_history_india/ for IV-rank accrual.",
+  "assumptions": [
+   "Sampled strikes (nearest-spot plus round numbers) are representative of where open interest actually sits.",
+   "A 30-day constant-maturity model IV on the underlying is an acceptable stand-in for the chain's own ATM IV where the per-contract book is thin.",
+   "NSE data pulled after 15:30 IST is settled end-of-day despite the 15-minute delayed entitlement.",
+   "The last full run's OI snapshot is a fair carry-forward when a rerun cannot re-walk the book."
+  ],
+  "limitations": [
+   "Open interest is sampled, so oi_total, opt_vol and pc_ratio undercount full-chain totals; on FAST runs they are carried forward from the last full walk (oi_snapshot.json).",
+   "NSE has no open interest, contract volume or LTP anywhere in TradingView's anonymous surface — null by design, not by failure.",
+   "IV is present on 423 of 485 rows (2026-10-23); every downstream model inherits that coverage ceiling.",
+   "Live vs 15-min-delayed quotes depend on entitlement and session: a walk that finishes after the US close gets no bid/ask, so atm_spread_pct is null (every run 2026-10-13 to 2026-10-23).",
+   "A wedged IB Gateway reports healthy while contract lookups hang; only a restart clears it, and the ladder exists to survive that.",
+   "Per-strike chains are banked only since 2026-08-31 (data/chain_history, 22 sessions to 2026-10-23), and their bid/ask is zero from 2026-10-13, so spreads cannot be reconstructed for those dates."
+  ],
+  "testing": "Correctness review only, appropriate for a data tool: schema lockstep between the two engines (the India engine emits the US schema so app.js merges them), live-feed row and coverage counts, and the engine's own `method` strings checked against the code. No predictive test — there is nothing here to predict. 2026-10-26 DQM review (D-003): coverage of every liquidity field measured on the seven stored options.json snapshots (2026-08-14 to 2026-10-23) and the 22 banked chain days, and the M-004 / M-005 OI gates replayed with and without the OI leg (scratch script oi_gate_measure.py, figures in validation.findings).",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-10-26"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Rows published (2026-10-23)",
+     "485 (423 with iv30, 424 with oi_total, 0 with atm_spread_pct)"
+    ],
+    [
+     "OI book rows",
+     "4,120 over 423 names"
+    ],
+    [
+     "NSE rows published",
+     "213 (0 with OI, volume or LTP)"
+    ],
+    [
+     "Snapshot date of the current feed",
+     "2026-10-23"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "reviewed",
+  "note": "tool with review_as_model = true (DQM, PRA SS1/23; owner decision D-003, 2026-10-26): reviewed for correctness AND rated, because its oi_total is a binding hard gate in M-004 and M-005. Not validated for predictive use — it predicts nothing.",
+  "date": "2026-10-26",
+  "validator": "Internal DQM review, lane dec-options: field coverage on seven stored options.json snapshots and 22 banked chain days; the M-004 tag rule and the M-005 screen replayed with and without the OI leg on every snapshot, and the full M-005 screen re-run on 2026-10-23 with the gate off.",
+  "rating": "FIT FOR PURPOSE — WITH CONDITIONS",
+  "reliance": "CAN rely on iv30, term slope, skew, exp_move and the realized-vol fields as the session snapshot, and on oi_total as a ranking-grade liquidity screen over sampled strikes. CANNOT rely on oi_total / opt_vol / pc_ratio as full-chain totals, on opt_vol on a FAST run being today's volume, or on a null atm_spread_pct meaning anything but 'not measured'.",
+  "conditions": [
+   "Restore a live quote book (a walk that finishes inside US hours, or an in-session ATM quote pass) before any gate is moved from OI to spread: today the spread input is null on 100% of rows.",
+   "Treat a null oi_total the same way in every consumer (M-004 passes it, M-005 fails it) — the owner's D-003 call decides which."
+  ],
+  "summary": {
+   "verdict": "FIT FOR PURPOSE WITH CONDITIONS. IV on 423 and sampled OI on 424 of 485 rows (2026-10-23); that OI now binds (10.9% of M-004 tags, 11.1% of M-005 candidates), while atm_spread_pct is null on every row since 10-13.",
+   "may_use": [
+    "iv30, term_slope, skew, exp_move, rv20/vrp as the one session snapshot every options model reads.",
+    "oi_total as a ranking-grade liquidity screen — the only liquidity input that is live today."
+   ],
+   "must_not": [
+    "Read oi_total, opt_vol or pc_ratio as full-chain totals: they sum sampled strikes.",
+    "Read a null atm_spread_pct as tight: since 2026-10-13 it is null on every row.",
+    "Read opt_vol on a FAST run as today's volume: it is carried from the last full walk."
+   ],
+   "top_findings": [
+    "HIGH — spread input missing: atm_spread_pct null on 485 of 485 rows; bid = ask = 0 on every banked contract 2026-10-13 to 10-23 (10 sessions; walks finished 07:28-12:34 SGT, after the close).",
+    "MEDIUM — the sampled-OI gate binds: 53 of 485 tags (10.9%) and 46 of 415 pick candidates (11.1%) on 2026-10-23; 8-14% on every snapshot since 10-13. D-003 waits on the owner.",
+    "MEDIUM — null-OI asymmetry between M-004 (passes) and M-005 (fails); on the 2026-10-12 TV-fallback snapshot 26 of 31 OI-blocked candidates were blocked for missing OI."
+   ]
+  },
+  "findings": [
+   "High — atm_spread_pct is null on every row of every IBKR run since 2026-10-13 (485 of 485 on 2026-10-23; 85 of 440 carried one on 2026-09-15). Cause: the walks now finish 07:28-12:34 SGT, after the US close, and every contract banked in data/chain_history for 2026-10-13 to 10-23 has bid = ask = 0. The spread legs of avoid_illiquid (M-004, > 12%), the picks screen (M-005, > 12%) and Options Desk liquidity are therefore inert; OI is the only live liquidity gate. When bid/ask did exist (9 banked days 2026-08-31 to 10-12) the near-expiry ATM call spread had a median of 10-21% and was > 12% on about half the names.",
+   "Medium — sampled open interest is a binding hard filter downstream (D-003 measurement, 2026-10-26). M-004: the < 5,000 leg alone changes the tag on 53 of 485 rows (10.9%; 12.5% of rows with an IV) — without it they would be 22 pre_earnings_iv, 11 sell_premium, 20 neutral. M-005: it alone blocks 46 of 415 names that pass every other screen gate (11.1%). Every snapshot since 2026-10-13: 8.2-12.4% (M-004), 8.1-12.8% (M-005); 2026-09-15: 5.7% / 6.0%; 2026-08-14 (OI on 150 of 2,181 rows): 1.0% / 13.7%. The six published picks on 2026-10-23 are the same with the gate off, and all 66 logged picks carried OI >= 5,070.",
+   "Medium — the two consumers treat a missing oi_total differently: M-004 lets a null pass, M-005 counts it as 0 and fails it. Not binding on 2026-10-23 (0 null among candidates), but on the 2026-10-12 TradingView-fallback snapshot 26 of the 31 OI-blocked candidates were blocked for missing data rather than low OI.",
+   "Medium (carried) — the India engine keeps its own copies of the strategy thresholds rather than importing them, and they have drifted from the audited US values (see M-004 H-1). Fetching and tagging should not share a file.",
+   "Low (carried) — the dealer-gamma fields are computed here but governed under M-010; the split is documented but a reader of options.json cannot see it.",
+   "Low (updated) — per-strike chains are now banked (data/chain_history, 22 sessions 2026-08-31 to 10-23, ~34k contracts a day), which removes the 'no history' root cause for OI and IV; spreads stay unreconstructible from 2026-10-13 because the banked bid/ask is zero.",
+   "Low (carried) — a wedged Gateway passes every health probe, so the operational control is the run ladder and the alert, not a check inside the engine."
+  ],
+  "open_high": 1,
+  "open_medium": 3,
+  "open_low": 3
+ },
+ "outputs": null,
+ "outputs_note": "No ranked list: this is the session snapshot every options model reads. It publishes one measurement row per name (options.json, oi.json, options_india.json), not an ordered shortlist.",
+ "links": {
+  "code": "pipeline/engine_options_ibkr.py",
+  "dev_doc_md": "data/mrm_docs/T-005/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-005/VALIDATION.md",
+  "evidence": [
+   "OPTIONS_ASSESSMENT.md",
+   "OPTIONS_METRICS_GUIDE.md",
+   "pipeline/engine_options.py",
+   "pipeline/engine_options_india.py"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-005"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "IB Gateway option chains, quotes, IV and OI (US)",
+   "use": "every US options field",
+   "pit": true,
+   "caveat": "OI sampled and exchange end-of-day; live vs 15-min delayed depends on entitlement; no bulk-chain endpoint"
+  },
+  {
+   "name": "TradingView anonymous NSE optionsInfo + options/scan2 (India)",
+   "use": "every NSE options field",
+   "pit": true,
+   "caveat": "no OI, contract volume or LTP anywhere; NSE_DLY 15-min delayed, pulled post-close"
+  },
+  {
+   "name": "Dashboard OHLCV panel",
+   "use": "realised vol, empirical move, liquidity",
+   "pit": true,
+   "caveat": "survivorship-biased: today's listings only"
+  }
+ ]
+}

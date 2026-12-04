@@ -1,0 +1,4016 @@
+{
+ "_meta": {
+  "version": 1,
+  "built": "2026-09-25",
+  "store": "data/xasset_history.parquet",
+  "fields": {
+   "faces": "Macro faces that read the series",
+   "kind": "asset class / series type",
+   "session_rule": "'utc' (24/7 crypto: UTC date of bar ts) | 'ts+6h' (evening-open futures/FX/TVC yields: UTC date of ts+6h) | 'exchange_local' (exchange-local trading date; report date for FRED/COT/ECONOMICS/AAII)",
+   "expected_lag_days": "freshness tolerance: age of the latest FINAL bar, in business days (Mon-Fri) or calendar days for session_rule 'utc'",
+   "publish_lag_sessions": "sessions after session_date before the value is public (FRED daily 1, COT 3, weekly NFCI 5); evidence joins apply it before mapping to the target calendar",
+   "session_hours": "hours from TV bar open ts to session close; a bar fetched earlier is stored final=False (0 = report-dated, final on arrival)",
+   "open_utc_hour": "typical TV bar ts hour UTC (probe 2026-09-25 / seed observations); informational",
+   "active": "false = never refreshed/never use (discontinued upstream)",
+   "fallback": "alternate store symbols for the same economic series, in preference order",
+   "adj_of": "@adj symbols: the unadjusted twin (roll-free return = diff(adj)/unadj.shift(1))"
+  }
+ },
+ "symbols": {
+  "AAII:BEARISH": {
+   "kind": "sentiment",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 6,
+   "publish_lag_sessions": 0,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AAII:BULLISH": {
+   "kind": "sentiment",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 6,
+   "publish_lag_sessions": 0,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AAII:NEUTRAL": {
+   "kind": "sentiment",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 6,
+   "publish_lag_sessions": 0,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:ARKK": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "AMEX:EEM": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:EWA": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "AMEX:EWS": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:EWZ": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "AMEX:GBTC": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "AMEX:GDX": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "AMEX:HYG": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:INDA": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:IWM": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto",
+    "gauges"
+   ]
+  },
+  "AMEX:KRE": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:LQD": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:RSP": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:SPY": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "crypto",
+    "fx",
+    "gauges"
+   ]
+  },
+  "AMEX:XLB": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "AMEX:XLE": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:XLF": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:XLI": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "AMEX:XLK": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:XLP": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:XLRE": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:XLU": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:XLY": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "AMEX:XME": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "BCOM": {
+   "kind": "commodity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 22,
+   "open_utc_hour": 2,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "BINANCE:BTCUSDT.P": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "BINANCE:BTCUSDT.P_IPRICE": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "BINANCE:BTCUSDT.P_OI": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "OKX:BTCUSDT.P_OI",
+    "BYBIT:BTCUSDT.P_OI"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "BINANCE:BTCUSDT.P_PREMIUM": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "BINANCE:ETHUSDT.P_OI": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "BINANCE:ETHUSDT.P_PREMIUM": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "BITSTAMP:BTCUSD": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "INDEX:BTCUSD",
+    "COINBASE:BTCUSD"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "BYBIT:BTCUSDT.P_OI": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CBOE:FBTC": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CBOE:GVZ": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "gauges"
+   ]
+  },
+  "CBOE:OVX": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "gauges"
+   ]
+  },
+  "CBOE:SKEW": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 13.5,
+   "open_utc_hour": 7.25,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "CBOE:VIX": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 13.5,
+   "open_utc_hour": 7.25,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "crypto",
+    "gauges"
+   ]
+  },
+  "CBOE:VIX3M": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 13.5,
+   "open_utc_hour": 7.25,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto",
+    "gauges"
+   ]
+  },
+  "CBOE:VIX9D": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 13.5,
+   "open_utc_hour": 7.25,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "CBOE:VVIX": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 13.5,
+   "open_utc_hour": 7.25,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "CBOE:VXN": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 13.5,
+   "open_utc_hour": 7.25,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "CBOE:VXSLV": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZC1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZC1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "CBOT:ZC1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZC2!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZL1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZM1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZS1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZS1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "CBOT:ZS1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZW1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CBOT:ZW1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 19,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "CBOT:ZW1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CME:6E1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "CME:BTC1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CME:BTC2!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CME:ETH1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CME:HE1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 5.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "CME:LE1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 5.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COINBASE:BTCUSD": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "INDEX:BTCUSD",
+    "BITSTAMP:BTCUSD"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COINBASE:ETHUSD": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "INDEX:ETHUSD"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COINBASE:SOLUSD": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COINMETRICS:BTC_MARKETCAPREAL": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COMEX:ALI1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COMEX:GC1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [
+    "TVC:GOLD"
+   ],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COMEX:GC1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "COMEX:GC1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COMEX:GC2!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COMEX:HG1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "gauges"
+   ]
+  },
+  "COMEX:HG1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "COMEX:HG1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COMEX:HG2!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COMEX:SI1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COMEX:SI1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "COMEX:SI1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:002602_F_MMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:023651_F_MMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:067651_F_MMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:067651_F_MMP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:067651_F_OI": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:085692_F_MMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:088691_F_MMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:088691_F_MMP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT2:088691_F_TMM_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT3:097741_F_LMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:097741_F_LMP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:097741_F_OI": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:099741_F_AMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:099741_F_LMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:099741_F_LMP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:099741_F_OI": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:133741_F_AMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COT3:133741_F_AMP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COT3:133741_F_LMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COT3:133741_F_LMP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COT3:13874A_F_AMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "COT3:232741_F_LMP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:232741_F_LMP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT3:232741_F_OI": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "COT:001602_F_OI": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "COT:088691_F_CP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT:088691_F_NCP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT:088691_F_OI": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "COT:133741_F_NCP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COT:133741_F_NCP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COT:133741_F_OI": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "COT:13874A_F_NCP_L": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "COT:13874A_F_NCP_S": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "COT:13874A_F_OI": {
+   "kind": "cot",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 8,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "CRYPTO:BTCUSD": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:BTC": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:BTC.D": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:ETH": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:ETH.D": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:OTHERS": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:OTHERS.D": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:STABLE.C": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:STABLE.C.D": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:TOTAL": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:TOTAL2": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:TOTAL2ES": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:TOTAL3": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:TOTAL3ESBTC": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:TOTALDEFI": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:TOTALES": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:USDC": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:USDC.D": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:USDT": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "CRYPTOCAP:USDT.D": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "DERIBIT:DVOL": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "VOLMEX:BVIV"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "DERIBIT:ETHDVOL": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "DJ:DJI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ],
+   "note": "anonymous TV serves only 2572 daily bars (2016-07+)"
+  },
+  "ECONOMICS:INCPI": {
+   "kind": "macro_monthly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 35,
+   "publish_lag_sessions": 15,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "ECONOMICS:SGCPI": {
+   "kind": "macro_monthly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 35,
+   "publish_lag_sessions": 15,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "ECONOMICS:USCOI": {
+   "kind": "macro_weekly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ECONOMICS:USCOSC": {
+   "kind": "macro_weekly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ECONOMICS:USGSCH": {
+   "kind": "macro_weekly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ECONOMICS:USNGSC": {
+   "kind": "macro_weekly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 3,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "FRED:ANFCI": {
+   "kind": "macro_weekly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 5,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:BAMLC0A0CM": {
+   "kind": "rate_spread",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 3,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:BAMLEMCBPIOAS": {
+   "kind": "rate_spread",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 3,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:BAMLH0A0HYM2": {
+   "kind": "rate_spread",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 3,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:DFII10": {
+   "kind": "rate_spread",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 3,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "FRED:DTWEXBGS": {
+   "kind": "fx_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 5,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx",
+    "gauges"
+   ]
+  },
+  "FRED:DTWEXEMEGS": {
+   "kind": "fx_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 5,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FRED:NFCI": {
+   "kind": "macro_weekly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 5,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:RBCNBIS": {
+   "kind": "macro_monthly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 70,
+   "publish_lag_sessions": 20,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FRED:RBUSBIS": {
+   "kind": "macro_monthly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 70,
+   "publish_lag_sessions": 20,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FRED:RRPONTSYD": {
+   "kind": "macro_daily",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 3,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:STLFSI4": {
+   "kind": "macro_weekly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 5,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:T10Y2Y": {
+   "kind": "rate_spread",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 3,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:T10Y3M": {
+   "kind": "rate_spread",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 3,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:T10YIE": {
+   "kind": "rate_spread",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 3,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FRED:WALCL": {
+   "kind": "macro_weekly",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 10,
+   "publish_lag_sessions": 1,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FX:AUDJPY": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "FX_IDC:AUDUSD": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:EURUSD": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:SGDINR": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:USDBRL": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:USDCNH": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:USDCNY": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [
+    "FX_IDC:USDCNH"
+   ],
+   "faces": [
+    "fx"
+   ],
+   "note": "onshore CNY translation leg (cone/chips use CNH)"
+  },
+  "FX_IDC:USDHKD": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ],
+   "note": "HKD translation leg (was fx_series 2019+)"
+  },
+  "FX_IDC:USDIDR": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "fx"
+   ]
+  },
+  "FX_IDC:USDINR": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "fx",
+    "gauges"
+   ]
+  },
+  "FX_IDC:USDJPY": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:USDKRW": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "fx"
+   ]
+  },
+  "FX_IDC:USDMXN": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:USDMYR": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:USDPHP": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:USDSGD": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "crypto",
+    "fx",
+    "gauges"
+   ]
+  },
+  "FX_IDC:USDTHB": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "FX_IDC:USDTWD": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "GLASSNODE:BTC_BTC_USSPOTETFFLOWSUSD": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "GLASSNODE:BTC_FBTC_USSPOTETFFLOWSUSD": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "GLASSNODE:BTC_IBIT_USSPOTETFFLOWSUSD": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "GLASSNODE:BTC_SOPR": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "GLASSNODE:BTC_SUPPLY": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "GLASSNODE:BTC_TOTAL_USSPOTETFFLOWSUSD": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "GLASSNODE:ETH_ETH_USSPOTETFFLOWSUSD": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "GLASSNODE:USDC_SUPPLY": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "GLASSNODE:USDT_SUPPLY": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "HSI:HSI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 1.5,
+   "active": true,
+   "fallback": [
+    "TVC:HSI"
+   ],
+   "faces": [
+    "fx"
+   ]
+  },
+  "ICEEUR:BRN1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [
+    "NYMEX:BZ1!"
+   ],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEEUR:BRN1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "ICEEUR:BRN1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEEUR:BRN2!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEEUR:BRN2!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "ICEEUR:BRN2!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEUS:CC1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 10,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEUS:CT1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 18,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEUS:CT1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 18,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "ICEUS:CT1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEUS:KC1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 10,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEUS:KC1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 10,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "ICEUS:KC1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEUS:SB1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 10,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "ICEUS:SB1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 10,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "ICEUS:SB1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "IDX:COMPOSITE": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 2,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "INDEX:BTCUSD": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "BITSTAMP:BTCUSD",
+    "COINBASE:BTCUSD"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "INDEX:ETHUSD": {
+   "kind": "crypto",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "COINBASE:ETHUSD"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "INDEX:HIGN": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:LOWN": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:MMFI": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:MMTH": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:NCTH": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:NDTH": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:S5FI": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:S5TH": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:S5TW": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INDEX:SKTH": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "INTOTHEBLOCK:BTC_FUTURESOPENINTEREST": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": false,
+   "fallback": [],
+   "note": "discontinued upstream (ends 2025-03/2025-08): never use",
+   "faces": [
+    "crypto"
+   ]
+  },
+  "INTOTHEBLOCK:BTC_MVRV": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": false,
+   "fallback": [],
+   "note": "discontinued upstream (ends 2025-03/2025-08): never use",
+   "faces": [
+    "crypto"
+   ]
+  },
+  "INTOTHEBLOCK:BTC_PERPETUALOPENINTEREST": {
+   "kind": "crypto_onchain",
+   "session_rule": "utc",
+   "expected_lag_days": 4,
+   "publish_lag_sessions": 2,
+   "session_hours": 0,
+   "open_utc_hour": 0,
+   "active": false,
+   "fallback": [],
+   "note": "discontinued upstream (ends 2025-03/2025-08): never use",
+   "faces": [
+    "crypto"
+   ]
+  },
+  "KRX:KOSPI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "TVC:KOSPI"
+   ],
+   "faces": [
+    "fx"
+   ]
+  },
+  "NASDAQ:APLD": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:BITF": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ],
+   "note": "Bitfarms (crypto miner); crypto.py reads data/xasset_probe_import/crypto/extra_symbols.parquet until seeded"
+  },
+  "NASDAQ:BTBT": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:BTDR": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:CIFR": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:CLSK": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:COIN": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:CORZ": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:CRWV": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:GLXY": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:HOOD": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:HUT": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:IBIT": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:IREN": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:MARA": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:MSTR": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:NBIS": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:NDX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [
+    "NASDAQ:QQQ"
+   ],
+   "faces": [
+    "crypto",
+    "gauges"
+   ]
+  },
+  "NASDAQ:QQQ": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto",
+    "gauges"
+   ]
+  },
+  "NASDAQ:RIOT": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:SMH": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "NASDAQ:SOFI": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NASDAQ:SOX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "NASDAQ:WULF": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NSE:BANKNIFTY": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx",
+    "gauges"
+   ]
+  },
+  "NSE:CNXAUTO": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NSE:CNXENERGY": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NSE:CNXFMCG": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NSE:CNXINFRA": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NSE:CNXIT": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "NSE:CNXMETAL": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NSE:CNXSMALLCAP": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "NSE:INDIAVIX": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "NSE:NIFTY": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": 3.75,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "crypto",
+    "fx",
+    "gauges"
+   ]
+  },
+  "NYMEX:BZ1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [
+    "ICEEUR:BRN1!"
+   ],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NYMEX:CL1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NYMEX:CL1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "NYMEX:CL1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NYMEX:CL2!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NYMEX:NG1!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NYMEX:NG1!@adj": {
+   "kind": "future_adj",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "adj_of": "NYMEX:NG1!",
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NYMEX:NG2!": {
+   "kind": "future",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "NYSE:CRCL": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "NYSE:XYZ": {
+   "kind": "equity",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "OKX:BTCUSDT.P_OI": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "SET:SET": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7,
+   "open_utc_hour": 2.9,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "SGX:BTFR": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "SGX:ETFR": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "SP:SPX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [
+    "TVC:SPX",
+    "AMEX:SPY"
+   ],
+   "faces": [
+    "fx",
+    "gauges"
+   ],
+   "note": "anonymous TV serves only 2572 daily bars (2016-07+); use TVC:SPX (1990+) for base rates"
+  },
+  "SSE:000001": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6,
+   "open_utc_hour": 1.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "SSE:000300": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6,
+   "open_utc_hour": 1.5,
+   "active": true,
+   "fallback": [
+    "SSE:000001"
+   ],
+   "faces": [
+    "fx"
+   ],
+   "note": "CSI 300; fx translation table uses SSE:000001 until this has history"
+  },
+  "TVC:AXY": {
+   "kind": "fx_index",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TVC:BXY": {
+   "kind": "fx_index",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TVC:CN10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:DE10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:DXY": {
+   "kind": "fx_index",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "crypto",
+    "fx",
+    "gauges"
+   ]
+  },
+  "TVC:EXY": {
+   "kind": "fx_index",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TVC:GOLD": {
+   "kind": "commodity_spot",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [
+    "COMEX:GC1!"
+   ],
+   "faces": [
+    "commodities"
+   ]
+  },
+  "TVC:HSI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 1.5,
+   "active": true,
+   "fallback": [
+    "HSI:HSI"
+   ],
+   "faces": [
+    "fx",
+    "gauges"
+   ]
+  },
+  "TVC:IN03MY": {
+   "kind": "rate",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 9,
+   "open_utc_hour": 3.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TVC:IN10Y": {
+   "kind": "rate",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 9,
+   "open_utc_hour": 3.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:JP03MY": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TVC:JP10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:JXY": {
+   "kind": "fx_index",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TVC:KOSPI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "KRX:KOSPI"
+   ],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:KR10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:MOVE": {
+   "kind": "vol_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:NI225": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx",
+    "gauges"
+   ]
+  },
+  "TVC:SG03MY": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TVC:SG10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:SPX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [
+    "SP:SPX",
+    "AMEX:SPY"
+   ],
+   "faces": [
+    "crypto",
+    "fx",
+    "gauges"
+   ]
+  },
+  "TVC:STI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": 1,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx",
+    "gauges"
+   ]
+  },
+  "TVC:SXY": {
+   "kind": "fx_index",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TVC:US02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "TVC:US03MY": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "fx",
+    "gauges"
+   ]
+  },
+  "TVC:US10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities",
+    "fx",
+    "gauges"
+   ]
+  },
+  "TWSE:IX0001": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 5,
+   "open_utc_hour": 1,
+   "active": true,
+   "fallback": [
+    "TWSE:TAIEX"
+   ],
+   "faces": [
+    "fx"
+   ]
+  },
+  "TWSE:TAIEX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 5,
+   "open_utc_hour": 1,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "commodities"
+   ],
+   "note": "commodities design: re-probe (TVC:TWII fails); same index as TWSE:IX0001"
+  },
+  "USI:ADD": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "USI:ADVN.NY": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "USI:DVOL": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "USI:PC": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "USI:PCC": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "USI:PCCE": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "USI:PCCI": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "USI:TRIN": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "USI:UVOL": {
+   "kind": "breadth",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "gauges"
+   ]
+  },
+  "VOLMEX:BFR": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "BINANCE:BTCUSDT.P_PREMIUM"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  },
+  "VOLMEX:BVIV": {
+   "kind": "crypto_deriv",
+   "session_rule": "utc",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": 0,
+   "active": true,
+   "fallback": [
+    "DERIBIT:DVOL"
+   ],
+   "faces": [
+    "crypto"
+   ]
+  }
+ },
+ "unavailable": {
+  "TVC:SKEW": "not served; use CBOE:SKEW",
+  "USI:NYHGH": "not served",
+  "ECONOMICS:USNFCI": "not served; use FRED:NFCI",
+  "TVC:DJI": "use DJ:DJI",
+  "TVC:TWII": "use TWSE:IX0001",
+  "CME:EUVL": "FX implied vol not on TV",
+  "CME:JPVL": "not on TV",
+  "CME:EUVL1!": "not on TV",
+  "CBOE:EVZ": "not on TV",
+  "FRED:NBSGBIS": "SGD/INR REER not on TV",
+  "FRED:RBSGBIS": "not on TV",
+  "FRED:NBINBIS": "not on TV",
+  "FRED:RBINBIS": "not on TV",
+  "BINANCE:BTCUSDT.P_FUNDING": "funding history not on TV: use BINANCE:BTCUSDT.P_PREMIUM (units %) or VOLMEX:BFR",
+  "BINANCE:BTCUSDT.P_OPENINTEREST": "use BINANCE:BTCUSDT.P_OI",
+  "NYMEX:RB1!": "does not resolve",
+  "NYMEX:HO1!": "does not resolve",
+  "NYMEX:CL7!": "does not resolve",
+  "NYMEX:CL12!": "does not resolve",
+  "FX_IDC:KRWUSD": "inverse symbols 0.2-0.5% off: triangulate from USD legs",
+  "TVC:HSI": "fails per FX lane; HSI:HSI primary"
+ }
+}

@@ -1,0 +1,37 @@
+# M-011 experiment log — append-only; each entry is written BEFORE its run.
+
+2026-10-26 14:45 SGT  EXP-RR-01  (lane picks-rr)  PRE-REGISTERED, written before measure_picks_rr.py first ran
+  Question: does a Reward/Risk ratio on Daily Picks carry information, and which stop/target rule to show.
+  Population: PIT replay of the screen's structural gates (pipeline/picks_replay.py, factored from
+    measure_si_veto.py), US panel, nights 2021-09-15..2026-10-23. Two populations: all candidates, and the
+    replayed picks (2 quality_dip + 1 momentum, one per sector, 10-session cooldown). Per track.
+  Trade: entry = close of the session after the signal night; window = the next 10 sessions' open/high/low/close.
+    Stop and target are % distances off the entry close. First touch: a day with low <= stop AND high >= target
+    counts as STOP. Stop fill = min(stop, that day's open) (gap-through slippage); target fill = target.
+    Neither inside 10 sessions -> exit at the 10th close. R = (exit - entry) / (entry - stop).
+  Grid (18 rules): stops k x ATR14% at the signal night, k in {1, 1.5, 2, 2.5, 3}, and SWING10 =
+    min(low over the 10 sessions to the signal night), risk floored at 0.5 x ATR; targets +10%, 2R, 3R.
+  Split: IN-SAMPLE nights 2021-09-15..2024-06-28 (selection), OUT-OF-SAMPLE 2024-07-01..2026-10-23 (report only).
+  Selection rule (fixed now): per track, on in-sample replay PICKS, the rule with the highest mean R. It replaces
+    the incumbent (1.5 x ATR stop, +10% target) only if its paired-by-pick mean-R improvement over the incumbent
+    has z >= 2.0 with clusters = 10-session blocks of nights (overlapping windows); otherwise the incumbent stays.
+    The OOS numbers of every rule are reported, never used to choose.
+  Calibration: ATR% quintile edges per track from in-sample picks; P(target first), P(stop first), mean R per
+    bucket. OOS check = in-sample table vs OOS outcomes (Brier, per-bucket gap). Production table = all nights.
+  Informativeness of naive R/R (= target% / risk%): pooled Spearman IC of rr vs realized R and vs realized %,
+    realized R by rr quintile, and P(target first) vs the driftless break-even 1/(1+rr).
+
+2026-10-26 15:10 SGT  EXP-RR-01  RESULT + DEVIATION  (state/picks_rr_measure.json)
+  Replay: 1,282 nights 2021-09-15..2026-10-23; picks quality_dip 1,321 IS / 1,152 OOS, momentum 259 IS / 487 OOS.
+    picks_replay.py reproduces measure_si_veto's base arm exactly (2,485 / 751 picks, W2 alpha, touch rate).
+  All 18 rules: mean R within noise of zero (10-session-block 95% CI spans 0) on picks, IS and OOS, both tracks.
+  Selection as pre-registered: quality_dip best IS atr1_t2R, z 0.54 vs incumbent -> incumbent kept.
+    momentum best IS swing10_t2R, z 2.53 vs incumbent -> would be ADOPTED under the pre-registered z >= 2.0 bar.
+  DEVIATION (made after the first run, whose IS and OOS grid had already printed — disclosed as such; the bar
+    depends only on the grid size, not on any result): the pre-registration omitted a multiple-testing
+    bar for 17 alternatives per track. One-sided Bonferroni at 5%: z >= 2.75. swing10_t2R does not clear it ->
+    incumbent kept on momentum too. Reported alongside, not used to choose: OOS it is -0.017R vs the incumbent
+    (z -0.43), and its 18-24% mean risk makes a 2R target a +36-48% move (P(target first) 5-7%) — not a usable
+    display rule. Both decisions are in selection.* of the measure file (adopted_under_prereg_bar vs adopted).
+  R/R informativeness: NOT informative (rank IC rr vs target-first -0.22 / -0.25 OOS picks; Q5-Q1 mean R z 1.08 /
+    0.65 OOS candidates, 0.35 / -0.06 IS). Lead metric -> p_target_first (OOS Brier skill +6.5% / +4.6%).

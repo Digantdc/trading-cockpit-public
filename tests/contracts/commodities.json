@@ -1,0 +1,36 @@
+{
+  "file": "commodities.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:50+00:00",
+  "shape": "row_list",
+  "required_keys": [
+    "as_of",
+    "cross_check",
+    "groups",
+    "method",
+    "rows",
+    "session_date",
+    "session_dates"
+  ],
+  "columns": {
+    "chg_1d": "float",
+    "chg_1m": "float",
+    "chg_1w": "float",
+    "chg_3m": "float",
+    "chg_6m": "float",
+    "chg_ytd": "float",
+    "contract": "str",
+    "currency": "str",
+    "delta_symbol": "str",
+    "exchange": "str",
+    "group": "str",
+    "label": "str",
+    "open_interest": "int",
+    "price": "float",
+    "price_src": "str",
+    "root": "str",
+    "session_date": "str",
+    "term": "dict",
+    "unit": "str"
+  }
+}

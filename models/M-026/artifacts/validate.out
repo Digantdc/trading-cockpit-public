@@ -1,0 +1,96 @@
+loaded: 138286 releases, 2869 symbols, bars for 2869, iv for 685 (2.7s)
+{
+ "built_at": "2026-10-19T02:10:26Z",
+ "runtime_s": 18.8,
+ "waterfall": {
+  "ledger_rows": 154936,
+  "primary_edgar_reported": 138286,
+  "after_dedupe_symbol_event_date": 138286,
+  "session_known": 122542,
+  "session_known_from_start": 82340,
+  "symbols_with_bars": 2869,
+  "measurable_rows (bars on R and T-1, NYSE session)": 82445,
+  "abs_ret_lt_1.5": 82442,
+  "volume_on_R_gt_0": 82442,
+  "R_from_2016-10-03": 80946,
+  "price_ge_5": 76552,
+  "adv63_ge_2M (= population)": 66493
+ },
+ "population": {
+  "rows": 66493,
+  "symbols": 2676,
+  "span": [
+   "2016-10-05",
+   "2026-10-16"
+  ],
+  "with_iv_target": 4519,
+  "with_B1x": 4467,
+  "by_year": {
+   "2016": 1200,
+   "2017": 5231,
+   "2018": 5540,
+   "2019": 5695,
+   "2020": 5911,
+   "2021": 6855,
+   "2022": 7032,
+   "2023": 6985,
+   "2024": 7457,
+   "2025": 7983,
+   "2026": 6604
+  }
+ },
+ "snapshot": {
+  "ledger_md5": "9b4621371eb95818fd00d51211f8309b",
+  "ledger_rows": 154936,
+  "bars_last_date": "2026-10-16",
+  "iv_last_date": "2026-10-16",
+  "universe_md5": "61f01d386d544419270538b2e5923c2d",
+  "code_md5": "b60d1829fc971d24a65545e5fc9855a5"
+ }
+}
+10:10:27 panel rows=66493 iv_era=4519 span 2016-10-05..2026-10-16
+10:10:32 tune 0 {'max_leaf_nodes': 15, 'min_samples_leaf': 200, 'max_iter': 300} pinball3=1.5146
+10:10:39 tune 1 {'max_leaf_nodes': 15, 'min_samples_leaf': 800, 'max_iter': 300} pinball3=1.5023
+10:10:49 tune 2 {'max_leaf_nodes': 31, 'min_samples_leaf': 200, 'max_iter': 300} pinball3=1.5127
+10:10:54 tune 3 {'max_leaf_nodes': 31, 'min_samples_leaf': 800, 'max_iter': 300} pinball3=1.5038
+10:11:01 tune 4 {'max_leaf_nodes': 15, 'min_samples_leaf': 400, 'max_iter': 600} pinball3=1.5175
+10:11:05 tune 5 {'max_leaf_nodes': 31, 'min_samples_leaf': 400, 'max_iter': 150} pinball3=1.4942
+10:11:13 pass1 2021-01-01 train=23576 test=1665 ivtrain=0 8s
+10:11:26 pass1 2021-04-01 train=25197 test=1706 ivtrain=0 13s
+10:11:36 pass1 2021-07-01 train=26927 test=1744 ivtrain=0 10s
+10:11:46 pass1 2021-10-01 train=28667 test=1740 ivtrain=0 9s
+10:11:59 pass1 2022-01-01 train=30430 test=1788 ivtrain=0 13s
+10:12:10 pass1 2022-04-01 train=32183 test=1767 ivtrain=0 11s
+10:12:20 pass1 2022-07-01 train=33966 test=1756 ivtrain=0 9s
+10:12:29 pass1 2022-10-01 train=35724 test=1721 ivtrain=0 9s
+10:12:38 pass1 2023-01-01 train=37463 test=1738 ivtrain=0 9s
+10:12:48 pass1 2023-04-01 train=39170 test=1749 ivtrain=0 10s
+10:12:58 pass1 2023-07-01 train=40930 test=1753 ivtrain=0 10s
+10:13:12 pass1 2023-10-01 train=42686 test=1745 ivtrain=0 14s
+10:13:23 pass1 2024-01-01 train=44449 test=1814 ivtrain=0 10s
+10:13:33 pass1 2024-04-01 train=46239 test=1856 ivtrain=0 10s
+10:13:43 pass1 2024-07-01 train=48097 test=1881 ivtrain=0 10s
+10:13:56 pass1 2024-10-01 train=49982 test=1906 ivtrain=51 13s
+10:14:08 pass1 2025-01-01 train=51905 test=1941 ivtrain=605 12s
+10:14:19 pass1 2025-04-01 train=53814 test=1958 ivtrain=1141 10s
+10:14:30 pass1 2025-07-01 train=55786 test=2001 ivtrain=1682 11s
+10:14:41 pass1 2025-10-01 train=57784 test=2083 ivtrain=2235 11s
+10:15:06 pass1 2026-01-01 train=59888 test=2129 ivtrain=2802 25s
+10:15:31 pass1 2026-04-01 train=61971 test=2194 ivtrain=3356 26s
+10:16:04 pass1 2026-07-01 train=64194 test=2215 ivtrain=3924 33s
+10:16:34 pass1 2026-10-01 train=66410 test=66 ivtrain=4490 30s
+10:16:34 champion=A3 selection={'A1': 1.5543836495421104, 'A3': 1.5521254796102675}
+10:16:36 pass2 2025-01-01 ivtrain=605 s1train=553 crushtrain=553 test=1941 2s
+10:16:39 pass2 2025-04-01 ivtrain=1141 s1train=1089 crushtrain=1089 test=1958 3s
+10:16:44 pass2 2025-07-01 ivtrain=1682 s1train=1630 crushtrain=1630 test=2001 5s
+10:16:48 pass2 2025-10-01 ivtrain=2235 s1train=2183 crushtrain=2183 test=2083 4s
+10:16:50 pass2 2026-01-01 ivtrain=2802 s1train=2750 crushtrain=2750 test=2129 2s
+10:16:53 pass2 2026-04-01 ivtrain=3356 s1train=3304 crushtrain=3304 test=2194 2s
+10:16:55 pass2 2026-07-01 ivtrain=3924 s1train=3872 crushtrain=3872 test=2215 2s
+10:16:58 pass2 2026-10-01 ivtrain=4490 s1train=4438 crushtrain=4438 test=66 4s
+~/Trading View/sp500-dashboard/models/M-026/code/m026_validate.py:233: RuntimeWarning: divide by zero encountered in log
+  yy = np.log(d["y_move"].to_numpy(float) / d["B1x"].to_numpy(float))
+10:17:45 done in 439s decision={'move_status': 'FORECAST', 'move_shipped': 'S1', 's1_beats_all_iv_benchmarks': True, 'champion_beats_B2_and_B3': True, 'crush_status': 'DESCRIPTIVE', 'crush_shipped': 'K1', 'ko_beats_all_crush_baselines': False, 'band_calibrated': True, 'band_cover_headline': 0.50204394481349}
+wrote ~/Trading View/sp500-dashboard/models/M-026/artifacts/results_tables.md (17,602 chars)
+wrote ~/Trading View/sp500-dashboard/models/M-026/MODEL_CARD.json
+ALL_DONE

@@ -1,0 +1,61 @@
+{
+ "summary": {
+  "y_move": {
+   "n_compared": 60,
+   "n_nan_pattern_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "n_both_nan": 0
+  },
+  "y_crush": {
+   "n_compared": 30,
+   "n_nan_pattern_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "n_both_nan": 30
+  },
+  "B1": {
+   "n_compared": 30,
+   "n_nan_pattern_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "n_both_nan": 30
+  },
+  "iv_pre": {
+   "n_compared": 29,
+   "n_nan_pattern_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "n_both_nan": 31
+  },
+  "B1x": {
+   "n_compared": 29,
+   "n_nan_pattern_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "n_both_nan": 31
+  },
+  "dte": {
+   "n_compared": 60,
+   "n_nan_pattern_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "n_both_nan": 0
+  },
+  "iv": {
+   "n_compared": 30,
+   "n_nan_pattern_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "n_both_nan": 30
+  },
+  "iv_R": {
+   "n_compared": 30,
+   "n_nan_pattern_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "n_both_nan": 30
+  },
+  "tm1": {
+   "n_compared": 60,
+   "n_exact_match": 60
+  }
+ },
+ "bad": [],
+ "passed": true,
+ "n": 60,
+ "n_finite_crush": 30,
+ "n_B1x": 29
+}

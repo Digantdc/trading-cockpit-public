@@ -1,0 +1,605 @@
+{
+ "composites": {
+  "US": {
+   "market": "US",
+   "kind": "index",
+   "symbol": "TVC:SPX",
+   "fx": null,
+   "span_years": 35.8,
+   "tried": [
+    [
+     "TVC:SPX",
+     35.8,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1990-12-26",
+   "last": "2026-10-16"
+  },
+  "India": {
+   "market": "India",
+   "kind": "index",
+   "symbol": "NSE:NIFTY",
+   "fx": "FX_IDC:USDINR",
+   "span_years": 26.9,
+   "tried": [
+    [
+     "NSE:NIFTY",
+     26.9,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1999-11-15",
+   "last": "2026-10-16"
+  },
+  "Japan": {
+   "market": "Japan",
+   "kind": "index",
+   "symbol": "TVC:NI225",
+   "fx": "FX_IDC:USDJPY",
+   "span_years": 23.1,
+   "tried": [
+    [
+     "TVC:NI225",
+     23.1,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2003-09-26",
+   "last": "2026-10-16"
+  },
+  "Korea": {
+   "market": "Korea",
+   "kind": "index",
+   "symbol": "TVC:KOSPI",
+   "fx": "FX_IDC:USDKRW",
+   "span_years": 28.3,
+   "tried": [
+    [
+     "TVC:KOSPI",
+     28.3,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1998-06-17",
+   "last": "2026-10-16"
+  },
+  "Hong Kong": {
+   "market": "Hong Kong",
+   "kind": "index",
+   "symbol": "HSI:HSI",
+   "fx": "FX_IDC:USDHKD",
+   "span_years": 24.3,
+   "tried": [
+    [
+     "HSI:HSI",
+     24.3,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2002-06-12",
+   "last": "2026-10-16"
+  },
+  "Taiwan": {
+   "market": "Taiwan",
+   "kind": "index",
+   "symbol": "TWSE:TAIEX",
+   "fx": "FX_IDC:USDTWD",
+   "span_years": 23.1,
+   "tried": [
+    [
+     "TWSE:TAIEX",
+     23.1,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2003-09-23",
+   "last": "2026-10-16"
+  },
+  "Canada": {
+   "market": "Canada",
+   "kind": "index",
+   "symbol": "TSX:TSX",
+   "fx": "FX_IDC:USDCAD",
+   "span_years": 46.2,
+   "tried": [
+    [
+     "TSX:TSX",
+     46.2,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1980-07-28",
+   "last": "2026-10-16"
+  },
+  "Singapore": {
+   "market": "Singapore",
+   "kind": "index",
+   "symbol": "TVC:STI",
+   "fx": "FX_IDC:USDSGD",
+   "span_years": 26.9,
+   "tried": [
+    [
+     "TVC:STI",
+     26.9,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1999-11-24",
+   "last": "2026-10-16"
+  },
+  "UK": {
+   "market": "UK",
+   "kind": "index",
+   "symbol": "FTSE:UKX",
+   "fx": "FX_IDC:GBPUSD",
+   "span_years": 38.5,
+   "tried": [
+    [
+     "FTSE:UKX",
+     38.5,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1988-04-05",
+   "last": "2026-10-16"
+  },
+  "Germany": {
+   "market": "Germany",
+   "kind": "index",
+   "symbol": "XETR:DAXK",
+   "fx": "FX_IDC:EURUSD",
+   "span_years": 23.1,
+   "tried": [
+    [
+     "XETR:DAXK",
+     23.1,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2003-09-26",
+   "last": "2026-10-16"
+  },
+  "France": {
+   "market": "France",
+   "kind": "index",
+   "symbol": "EURONEXT:PX1",
+   "fx": "FX_IDC:EURUSD",
+   "span_years": 23.1,
+   "tried": [
+    [
+     "EURONEXT:PX1",
+     23.1,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2003-09-26",
+   "last": "2026-10-16"
+  },
+  "Switzerland": {
+   "market": "Switzerland",
+   "kind": "index",
+   "symbol": "SIX:SMI",
+   "fx": "FX_IDC:USDCHF",
+   "span_years": 38.4,
+   "tried": [
+    [
+     "SIX:SMI",
+     38.4,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1988-05-31",
+   "last": "2026-10-16"
+  },
+  "Netherlands": {
+   "market": "Netherlands",
+   "kind": "index",
+   "symbol": "EURONEXT:AEX",
+   "fx": "FX_IDC:EURUSD",
+   "span_years": 23.1,
+   "tried": [
+    [
+     "EURONEXT:AEX",
+     23.1,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2003-09-26",
+   "last": "2026-10-16"
+  },
+  "Italy": {
+   "market": "Italy",
+   "kind": "index",
+   "symbol": "INDEX:FTSEMIB",
+   "fx": "FX_IDC:EURUSD",
+   "span_years": 23.0,
+   "tried": [
+    [
+     "INDEX:FTSEMIB",
+     23.0,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2003-11-03",
+   "last": "2026-10-16"
+  },
+  "Spain": {
+   "market": "Spain",
+   "kind": "index",
+   "symbol": "BME:IBC",
+   "fx": "FX_IDC:EURUSD",
+   "span_years": 23.1,
+   "tried": [
+    [
+     "BME:IBC",
+     23.1,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2003-09-26",
+   "last": "2026-10-16"
+  },
+  "Sweden": {
+   "market": "Sweden",
+   "kind": "index",
+   "symbol": "OMXSTO:OMXS30",
+   "fx": "FX_IDC:USDSEK",
+   "span_years": 40.0,
+   "tried": [
+    [
+     "OMXSTO:OMXS30",
+     40.0,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1986-09-30",
+   "last": "2026-10-16"
+  },
+  "Denmark": {
+   "market": "Denmark",
+   "kind": "index",
+   "symbol": "OMXCOP:OMXCPI",
+   "fx": "FX_IDC:USDDKK",
+   "span_years": 22.4,
+   "tried": [
+    [
+     "OMXCOP:OMXC25",
+     9.8,
+     "price"
+    ],
+    [
+     "OMXCOP:OMXCPI",
+     22.4,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2004-05-11",
+   "last": "2026-10-16"
+  },
+  "Norway": {
+   "market": "Norway",
+   "kind": "etf",
+   "symbol": "CBOE:ENOR",
+   "fx": null,
+   "span_years": 14.7,
+   "tried": [
+    [
+     "OSL:OBX",
+     33.0,
+     "total-return"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2012-01-24",
+   "last": "2026-10-16"
+  },
+  "Poland": {
+   "market": "Poland",
+   "kind": "index",
+   "symbol": "GPW:WIG20",
+   "fx": "FX_IDC:USDPLN",
+   "span_years": 32.5,
+   "tried": [
+    [
+     "GPW:WIG20",
+     32.5,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1994-04-18",
+   "last": "2026-10-16"
+  },
+  "Finland": {
+   "market": "Finland",
+   "kind": "index",
+   "symbol": "OMXHEX:OMXH25",
+   "fx": "FX_IDC:EURUSD",
+   "span_years": 23.1,
+   "tried": [
+    [
+     "OMXHEX:OMXH25",
+     23.1,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2003-09-26",
+   "last": "2026-10-16"
+  },
+  "Australia": {
+   "market": "Australia",
+   "kind": "etf",
+   "symbol": "AMEX:EWA",
+   "fx": null,
+   "span_years": 30.6,
+   "tried": [
+    [
+     "ASX:XJO",
+     10.3,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "1996-03-18",
+   "last": "2026-10-16"
+  },
+  "China": {
+   "market": "China",
+   "kind": "index",
+   "symbol": "SSE:000300",
+   "fx": "FX_IDC:USDCNY",
+   "span_years": 21.2,
+   "tried": [
+    [
+     "SSE:000300",
+     21.2,
+     "price"
+    ]
+   ],
+   "tail_idx": 0,
+   "tail_fx": 0,
+   "first": "2005-08-19",
+   "last": "2026-10-16"
+  }
+ },
+ "series": {
+  "US": {
+   "y2": "TVC:US02Y",
+   "y10": "TVC:US10Y",
+   "pol": "ECONOMICS:USINTR",
+   "cpi": "ECONOMICS:USIRYY",
+   "tot": "ECONOMICS:USTOT"
+  },
+  "India": {
+   "y2": "TVC:IN02Y",
+   "y10": "TVC:IN10Y",
+   "pol": "ECONOMICS:ININTR",
+   "cpi": "ECONOMICS:INIRYY",
+   "tot": null
+  },
+  "Japan": {
+   "y2": "TVC:JP02Y",
+   "y10": "TVC:JP10Y",
+   "pol": "ECONOMICS:JPINTR",
+   "cpi": "ECONOMICS:JPIRYY",
+   "tot": "ECONOMICS:JPTOT"
+  },
+  "Korea": {
+   "y2": "TVC:KR02Y",
+   "y10": "TVC:KR10Y",
+   "pol": "ECONOMICS:KRINTR",
+   "cpi": "ECONOMICS:KRIRYY",
+   "tot": "ECONOMICS:KRTOT"
+  },
+  "Hong Kong": {
+   "y2": "TVC:HK02Y",
+   "y10": "TVC:HK10Y",
+   "pol": "ECONOMICS:HKINTR",
+   "cpi": "ECONOMICS:HKIRYY",
+   "tot": "ECONOMICS:HKTOT"
+  },
+  "Taiwan": {
+   "y2": "TVC:TW02Y",
+   "y10": "TVC:TW10Y",
+   "pol": "ECONOMICS:TWINTR",
+   "cpi": "ECONOMICS:TWIRYY",
+   "tot": "ECONOMICS:TWTOT"
+  },
+  "Canada": {
+   "y2": "TVC:CA02Y",
+   "y10": "TVC:CA10Y",
+   "pol": "ECONOMICS:CAINTR",
+   "cpi": "ECONOMICS:CAIRYY",
+   "tot": "ECONOMICS:CATOT"
+  },
+  "Singapore": {
+   "y2": "TVC:SG02Y",
+   "y10": "TVC:SG10Y",
+   "pol": "ECONOMICS:SGINTR",
+   "cpi": "ECONOMICS:SGIRYY",
+   "tot": "ECONOMICS:SGTOT"
+  },
+  "UK": {
+   "y2": "TVC:GB02Y",
+   "y10": "TVC:GB10Y",
+   "pol": "ECONOMICS:GBINTR",
+   "cpi": "ECONOMICS:GBIRYY",
+   "tot": "ECONOMICS:GBTOT"
+  },
+  "Germany": {
+   "y2": "TVC:DE02Y",
+   "y10": "TVC:DE10Y",
+   "pol": "ECONOMICS:EUINTR",
+   "cpi": "ECONOMICS:DEIRYY",
+   "tot": "ECONOMICS:DETOT"
+  },
+  "France": {
+   "y2": "TVC:DE02Y",
+   "y10": "TVC:FR10Y",
+   "pol": "ECONOMICS:EUINTR",
+   "cpi": "ECONOMICS:FRIRYY",
+   "tot": "ECONOMICS:FRTOT"
+  },
+  "Switzerland": {
+   "y2": "TVC:CH02Y",
+   "y10": "TVC:CH10Y",
+   "pol": "ECONOMICS:CHINTR",
+   "cpi": "ECONOMICS:CHIRYY",
+   "tot": "ECONOMICS:CHTOT"
+  },
+  "Netherlands": {
+   "y2": "TVC:DE02Y",
+   "y10": "TVC:NL10Y",
+   "pol": "ECONOMICS:EUINTR",
+   "cpi": "ECONOMICS:NLIRYY",
+   "tot": "ECONOMICS:NLTOT"
+  },
+  "Italy": {
+   "y2": "TVC:DE02Y",
+   "y10": "TVC:IT10Y",
+   "pol": "ECONOMICS:EUINTR",
+   "cpi": "ECONOMICS:ITIRYY",
+   "tot": "ECONOMICS:ITTOT"
+  },
+  "Spain": {
+   "y2": "TVC:DE02Y",
+   "y10": "TVC:ES10Y",
+   "pol": "ECONOMICS:EUINTR",
+   "cpi": "ECONOMICS:ESIRYY",
+   "tot": "ECONOMICS:ESTOT"
+  },
+  "Sweden": {
+   "y2": "TVC:SE02Y",
+   "y10": "TVC:SE10Y",
+   "pol": "ECONOMICS:SEINTR",
+   "cpi": "ECONOMICS:SEIRYY",
+   "tot": "ECONOMICS:SETOT"
+  },
+  "Denmark": {
+   "y2": "TVC:DK02Y",
+   "y10": "TVC:DK10Y",
+   "pol": "ECONOMICS:DKINTR",
+   "cpi": "ECONOMICS:DKIRYY",
+   "tot": "ECONOMICS:DKTOT"
+  },
+  "Norway": {
+   "y2": "TVC:NO01Y",
+   "y10": "TVC:NO10Y",
+   "pol": "ECONOMICS:NOINTR",
+   "cpi": "ECONOMICS:NOIRYY",
+   "tot": "ECONOMICS:NOTOT"
+  },
+  "Poland": {
+   "y2": "TVC:PL02Y",
+   "y10": "TVC:PL10Y",
+   "pol": "ECONOMICS:PLINTR",
+   "cpi": "ECONOMICS:PLIRYY",
+   "tot": "ECONOMICS:PLTOT"
+  },
+  "Finland": {
+   "y2": "TVC:DE02Y",
+   "y10": "TVC:FI10Y",
+   "pol": "ECONOMICS:EUINTR",
+   "cpi": "ECONOMICS:FIIRYY",
+   "tot": "ECONOMICS:FITOT"
+  },
+  "Australia": {
+   "y2": "TVC:AU02Y",
+   "y10": "TVC:AU10Y",
+   "pol": "ECONOMICS:AUINTR",
+   "cpi": "ECONOMICS:AUIRYY",
+   "tot": "ECONOMICS:AUTOT"
+  },
+  "China": {
+   "y2": "TVC:CN02Y",
+   "y10": "TVC:CN10Y",
+   "pol": "ECONOMICS:CNINTR",
+   "cpi": "ECONOMICS:CNIRYY",
+   "tot": "ECONOMICS:CNTOT"
+  }
+ },
+ "sessions": {
+  "first": "1990-12-26",
+  "last": "2026-10-16",
+  "n": 9016
+ },
+ "rebalance": {
+  "first": "1990-12-31",
+  "last": "2026-09-30",
+  "n": 430
+ },
+ "data": {
+  "models/M-028/data/deep_phase1.parquet": {
+   "bytes": 8033552,
+   "mtime": "2026-10-19T03:12:41",
+   "sha256_16": "7c51ce6c76ad9936"
+  },
+  "models/M-028/data/deep_phase2.parquet": {
+   "bytes": 1569084,
+   "mtime": "2026-10-19T03:12:51",
+   "sha256_16": "e4ccbeb4e50aba18"
+  },
+  "models/M-028/data/deep_phase3.parquet": {
+   "bytes": 1636249,
+   "mtime": "2026-10-19T03:13:02",
+   "sha256_16": "7cb99ce2442bee5d"
+  },
+  "data/xasset_history.parquet": {
+   "bytes": 37803865,
+   "mtime": "2026-10-16T22:56:56"
+  },
+  "data/macro_history.parquet": {
+   "bytes": 3618767,
+   "mtime": "2026-10-16T22:42:24"
+  },
+  "data/fx_series.parquet": {
+   "bytes": 452986,
+   "mtime": "2026-10-16T22:47:26"
+  },
+  "web/data/world_cap.json": {
+   "bytes": 5104,
+   "mtime": "2026-10-16T22:32:41"
+  }
+ },
+ "code_sha256_16": "d7be63c5dac335e3"
+}

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Trading Cockpit — Multi-Market Swing &amp; Options Research Platform</title>
+<meta name="description" content="A top-down swing-trading &amp; options research platform across the US, Canada, India and Asia: macro regime, sector rotation, trend, entry-readiness, levels, patterns, volume and options — every number a measured historical base rate, never a textbook figure.">
+<meta property="og:title" content="Trading Cockpit — Multi-Market Swing &amp; Options Research Platform">
+<meta property="og:description" content="Top-down swing &amp; options research platform across the US, Canada, India and Asia — macro → sector rotation → trend → entry. Measured base rates, not textbook numbers.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<!-- 2026-10-27 load time — these run BEFORE the stylesheets below (an inline script waits for every stylesheet above
+     it, which cost ~0.5 s whenever a CSS file had changed): dfetch.js (the hash map stamp_public.py inlines sits just
+     before it), the #company= hook, and the company page's early start — the slim index and the cross-listing file
+     at once, then (once the index is in) the company's bucket, extras and the buckets of its predicted peers, all
+     while the page scripts are still downloading. Every request goes through dfetch.js, so company.js's own fetches
+     of the same files share these downloads; company.js reuses the parsed index from window.CV_PRE. -->
+<script src="dfetch.js?v=3"></script>
+<script>try{(function(){var m=/^#company=([^&?]+)/.exec(location.hash);if(m){window.CV_BOOT=decodeURIComponent(m[1]);window.CV_BOOT_HASH=location.hash;}})();}catch(e){}</script>
+<script>try{(function(){var s=window.CV_BOOT;if(!s||!window.fetch||!window.Promise)return;var D='data/',j=function(u){return fetch(D+u).then(function(r){return r.ok?r.json():null;});};
+fetch(D+'dup_lines.json').catch(function(){});
+window.CV_PRE={idx:j('cv/index.json').then(function(x){try{if(!x||!x.cols)return x;var c=x.cols,v2=x.v===2&&x.colv,iS=c.indexOf('symbol'),iB=c.indexOf('b'),iH=c.indexOf('hint'),S=v2?x.colv.symbol:null,n=v2?S.length:(x.rows||[]).length,
+g=function(k,i){return v2?(x.colv[c[k]]||[])[i]:x.rows[i][k];},u=String(s).toUpperCase(),hit=-1,i,y,b,h,p;
+for(i=0;i<n;i++){y=g(iS,i);if(y===s){hit=i;break;}if(hit<0&&(y===u||y===u+'.NS'))hit=i;}
+if(hit<0)return x;b=g(iB,hit);if(b==null)return x;h=g(iH,hit)||[];if(v2){p=b;h=h.map(function(d){return p+=d;});}
+fetch(D+'cv/x/'+b+'.json').catch(function(){});[b].concat(h).forEach(function(k){fetch(D+'cv/b/'+k+'.json').catch(function(){});});}catch(e){}return x;})};})();}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=203">
+<link rel="stylesheet" href="company.css?v=17">
+<link rel="stylesheet" href="company_compare.css?v=23">
+<link rel="stylesheet" href="company_fin.css?v=29">
+<link rel="stylesheet" href="company_backlog.css?v=11">
+<link rel="stylesheet" href="company_product.css?v=5">
+<link rel="stylesheet" href="plab_prod.css?v=6">
+<link rel="stylesheet" href="plab_build.css?v=6">
+<link rel="stylesheet" href="plab_story.css?v=2">
+<link rel="stylesheet" href="plab_boards.css?v=2">
+<link rel="stylesheet" href="company_earnings.css?v=7">
+<link rel="stylesheet" href="earnings_gaps.css?v=4">
+<link rel="stylesheet" href="company_moves.css?v=10">
+<link rel="stylesheet" href="company_debt.css?v=4">
+<link rel="stylesheet" href="company_compute.css?v=6">
+<link rel="stylesheet" href="ai_takeoff.css?v=1">
+<link rel="stylesheet" href="ai_payback.css?v=1">
+<link rel="stylesheet" href="company_case.css?v=2">
+<link rel="stylesheet" href="company_ai.css?v=3">
+<link rel="stylesheet" href="company_dossier.css?v=2">
+<link rel="stylesheet" href="company_landscape.css?v=2">
+<link rel="stylesheet" href="compute_lab.css?v=3">
+<link rel="stylesheet" href="company_cmp_backlog.css?v=5">
+<link rel="stylesheet" href="chart_views.css?v=4">
+<link rel="stylesheet" href="macro_charts.css?v=3">
+<link rel="stylesheet" href="peer3d.css?v=5">
+<link rel="stylesheet" href="vol_surface.css?v=1">
+<link rel="stylesheet" href="odesk.css?v=4">
+<link rel="stylesheet" href="mrm_hub.css?v=1">
+<link rel="stylesheet" href="macro_insights.css?v=2">
+<link rel="stylesheet" href="seasonality.css?v=4">
+<link rel="stylesheet" href="mrm_hub_lists.css?v=1">
+<link rel="stylesheet" href="mrm_hub_views.css?v=1">
+<link rel="stylesheet" href="mrm6.css?v=16">
+<link rel="stylesheet" href="asset_floor.css?v=1">
+<link rel="stylesheet" href="intraday.css?v=1">
+<link rel="stylesheet" href="ipo.css?v=12">
+<link rel="stylesheet" href="etf.css?v=3">
+<link rel="stylesheet" href="run_pop.css?v=1">
+<link rel="stylesheet" href="alert_feed.css?v=4">
+<link rel="stylesheet" href="book_lens.css?v=1">
+<link rel="stylesheet" href="tip_cards.css?v=3">
+<link rel="stylesheet" href="guide_cards.css?v=1">
+<link rel="stylesheet" href="infographics.css?v=4">
+<link rel="stylesheet" href="ig_company.css?v=2">
+<link rel="stylesheet" href="ig_macro.css?v=2">
+<link rel="stylesheet" href="ig_tabs.css?v=3">
+<link rel="stylesheet" href="china_access.css?v=1">
+<link rel="stylesheet" href="tutor.css?v=9">
+<link rel="stylesheet" href="saved_views.css?v=2">
+<link rel="stylesheet" href="col_presets.css?v=1">
+<!-- SKINS (2026-09-30): a second axis beside light/dark. skins.css is inert until <html> carries
+     data-skin; skins.js sets it before first paint and adds the picker beside the theme button.
+     Both are generated — edit skins/ and run `python3 skins/build_skins.py build`. Loaded last so
+     its zero-specificity overrides win ties; localhost-only until LIVE is set in skins/skins.src.js. -->
+<!-- READABLE (2026-09-30): ink-only fixes that make every data label legible in every look, Classic
+     included (text dimmed with opacity, column tags, text on heat cells, chart axis labels). Generated
+     from skins/readable.base.css by skins/build_skins.py. Remove this one link to undo it. -->
+<link rel="stylesheet" href="readable.css?v=5">
+<link rel="stylesheet" href="skins.css?v=12">
+<script src="skins.js?v=9" data-mode-key="dash-theme-mode"></script>
+<!-- ◔ USAGE BEACON (2026-10-21): people, engaged minutes and tabs used, no personal data — web/usage.js → POST
+     /api/usage (Pages Function) → D1 "cockpit-usage"; read at localhost:8799/usage (bin/cockpit usage).
+     Delete this line to switch it off. -->
+<script defer src="usage.js?v=2"></script>
+</head>
+<body>
+
+<header class="page-header">
+  <h1 title="S&P 500 + watchlists · every probability is a measured historical base rate — never a textbook number.">Trading Cockpit</h1>
+  <nav class="nav-bar" id="nav-grid" aria-label="Scanner tabs — ordered as the trade funnel: macro, trend, swing, levels, volume, options">
+  <div class="nav-group" role="group" aria-label="Step 0 — daily brief across every scanner">
+    <span class="nav-group-label" title="Step 0 — daily brief">⓪</span>
+    <button class="nav-item" data-tab="home">Home</button>
+  </div>
+  <!-- ONE MACRO TAB (2026-09-03). Countries, FX and the gauge dashboard were three
+       nav entries answering one question — what is the macro backdrop — and the
+       country board was the only one that compared markets on it. They are now
+       three FACES of a single tab: the nav entry keeps data-tab="countries" (the
+       alias over the Companies data path) and switchTab routes the face switch to
+       the FX / gauges tabs without a nav entry of their own, so every existing
+       renderer is untouched. #macro is canonical; #countries, #fx, #macro/fx,
+       #macro/gauges and #macro-old all still resolve. -->
+  <div class="nav-group" role="group" aria-label="Step 1 — macro backdrop: markets compared, currencies, gauges">
+    <span class="nav-group-label" title="Step 1 — macro backdrop: markets compared, currencies, gauges">①</span>
+    <button class="nav-item" data-tab="msectors" data-tip="MACRO — the whole backdrop on one tab. Opens on ▦ Market × sector: one metric, every market down the side and the eleven GICS sectors across, sortable on any column. 🌐 Countries: one row per market, compared on macro series, performance, fundamentals and capital, with change over a horizon you choose. 💱 FX: the currency board and pairs table, on the same horizon selector. 📊 Gauges: the risk gauges, regime ratios, credit, rates, futures and commodities. 🏦 Bonds: one row per market, the corporate bond market compared — families and screener coverage, debt and its share of equity cap, spreads over the sovereign 10-year, the agencies-vs-market rating gap, stress and the widest / tightest names.">Macro</button>
+  </div>
+  <div class="nav-group" role="group" aria-label="Step 2 — the business behind the price">
+    <span class="nav-group-label" title="Step 2 — the business behind the price">②</span>
+    <button class="nav-item" data-tab="rotation">Markets</button>
+    <button class="nav-item" data-tab="etf" title="ETFs — every US-listed ETF and ETN: what it is, what it holds, total return 1D…15Y, cost, risk, flows; shortlist, compare and track funds">ETFs</button>
+    <button class="nav-item" data-tab="ipo">IPOs</button>
+  </div>
+  <!-- FIVE NAV ENTRIES BECAME TWO (2026-09-03). edge-lab re-tested every signal
+       behind steps 3-7 out of sample (2000→2026): MA cross ×4 and stack ×7, the
+       swing score and all its components, 14/14 candlestick patterns and 17
+       chart-pattern metrics ALL returned NO MEASURED EDGE — and pennant_brk came
+       back INVERTED (−9.9pp, survives BH). Volume climax was never re-tested at
+       all. Exactly two buckets survived, and both live on Highs & Lows.
+       So: Highs & Lows is promoted to step ③ and renamed LEVELS (it is the only
+       step with a confirmed edge), and the four no-edge scanners fold into ONE
+       "Technicals" dropdown labelled for what they are — context, not triggers.
+       No tab, route or renderer was deleted: #ma, #swing, #candles, #chartpat and
+       #volume all still resolve, and My Watchlist's metric columns still read all
+       five files. This is a nav change and an honesty change, not a data change. -->
+  <div class="nav-group" role="group" aria-label="Step 3 — levels: the one confirmed out-of-sample edge">
+    <span class="nav-group-label" title="Step 3 — levels: the one confirmed out-of-sample edge">③</span>
+    <button class="nav-item" data-tab="highlow" data-tip="LEVELS (was Highs &amp; Lows) — retests of prior 100d / 250d / all-time highs and lows, and the only scanner where anything survived the out-of-sample re-validation. ONE confirmed result: an ALL-TIME LOW tested from above resolves −11.3pp (p&lt;0.001, survives multiple-testing correction) — an avoid/short filter. ONE qualified candidate: a LOW approached from below snaps back +6.2pp (p=0.018) but is null in the true 2000-15 pre-sample, so read it and do not size off it. Both wear a chip; every other bucket here is a descriptive pool rate.">Levels</button>
+  </div>
+  <!-- PRE-OPEN GAPS IS A STEP, NOT A LIST (2026-09-03). It sat in the personal
+       ★ Tracked menu beside three forward-scored call records, which it is not — it is
+       a daily scanner. It also should not be buried in ④ Technicals: everything in
+       there was REFUTED out of sample, while the gap-reversal band (a gap DOWN of 3-8%
+       in a name still above its 200-DMA, +1.14pp of 10-session alpha over 8,642 cases)
+       is the strongest UNVALIDATED candidate on the platform — one grid search, no
+       holdout, edge-lab re-test pending, but nothing in Technicals comes close. It is
+       also time-critical: it is read before the open, so it earns one click, not two.
+       Ranked with Levels, ahead of the context tabs. -->
+  <div class="nav-group" role="group" aria-label="Step 4 — pre-open gaps: the strongest unvalidated candidate on the platform">
+    <span class="nav-group-label" title="Step 4 — pre-open gaps: the strongest unvalidated candidate on the platform">④</span>
+    <button class="nav-item" data-tab="gap" data-tip="PRE-OPEN GAPS — every name that gapped away from its prior close, read by what the measurement says rather than by the size of the gap. REVERSAL (a gap DOWN of 3-8% in a name above its 200-DMA with 6-month RS over 60) is the only measured-positive band: +1.14pp of 10-session alpha vs SPY over 8,642 cases. A CANDIDATE, not a validated edge — the bands came from one grid search over 2018-26 with no holdout, so its ±0.44 is the discovery sample's own error bar; the out-of-sample re-test is pending. Gap-UPS fade monotonically the bigger they are.">Pre-open Gaps</button>
+  </div>
+  <div class="nav-group nav-dd" role="group" aria-label="Step 5 — technical context: no measured edge, use for sizing and timing only">
+    <button class="nav-dd-btn" type="button" data-default="Technicals" aria-haspopup="true" aria-expanded="false"
+            title="Step 5 — technical CONTEXT. Every signal behind these four scanners was re-tested out of sample (edge-lab, 2000→2026) and none of them carries a measured edge. Use them to size and time an entry you already decided on from Levels, Gaps, Markets or Picks — never as the trigger itself.">
+      <span class="nav-dd-num">⑤</span><span class="nav-dd-label">Technicals</span><span class="nav-dd-caret">▾</span>
+    </button>
+    <div class="nav-dd-menu" role="menu">
+      <button class="nav-item" role="menuitem" data-tab="ma">Moving Averages</button>
+      <button class="nav-item" role="menuitem" data-tab="swing">Swing Scanner</button>
+      <button class="nav-item" role="menuitem" data-tab="candles">Candlesticks</button>
+      <button class="nav-item" role="menuitem" data-tab="chartpat">Chart Patterns</button>
+      <button class="nav-item" role="menuitem" data-tab="volume">Volume Climax</button>
+    </div>
+  </div>
+  <div class="nav-group nav-dd" role="group" aria-label="Step 6 — options structure">
+    <button class="nav-dd-btn" type="button" data-default="Options" aria-haspopup="true" aria-expanded="false"
+            title="Step 6 — options structure">
+      <span class="nav-dd-num">⑥</span><span class="nav-dd-label">Options</span><span class="nav-dd-caret">▾</span>
+    </button>
+    <div class="nav-dd-menu" role="menu">
+      <button class="nav-item" role="menuitem" data-tab="odesk" title="Options Desk — one desk for the focus names: verdict, ranked structures, vol surface, expected move, greeks, dealer gamma, entry cards">Options Desk</button>
+      <button class="nav-item" role="menuitem" data-tab="options">Options Scanner</button>
+      <button class="nav-item" role="menuitem" data-tab="optstrat">Strategy Board</button>
+      <button class="nav-item" role="menuitem" data-tab="oi">Open Interest</button>
+      <!-- Model Lab was renamed Option Pricer and FOLDED into the Model Hub (2026-09-03):
+           reached from the hub's M-009 page. The route (#models) and its renderer are
+           untouched, so every existing deep link still opens it. -->
+    </div>
+  </div>
+  <div class="nav-group" role="group" aria-label="Models — model risk management: inventory, development, validation, outputs, monitoring">
+    <span class="nav-group-label" title="Model Risk Management — every quantitative model on the platform: what it is, how it was built, how it was validated, what it produced and how that did">⑦</span>
+    <button class="nav-item" data-tab="mrm" title="Model Hub — every model on the platform: inventory, tier matrix, development and validation records, outputs tracked forward, compare, policy">Model Hub</button>
+  </div>
+  <!-- ★ TRACKED — LAST, AND IT HOLDS IBD NOW (2026-09-03). Two changes, one idea.
+       (a) The personal lane moved from position 2 to the END of the bar: the funnel
+       reads Home → Macro → Markets → Levels → Technicals → Options → Model Hub, which
+       is the order the question is actually asked, and the owner's own stuff sits at
+       the end where he reaches for it rather than interrupting step 1.
+       (b) IBD stopped being funnel step ⑥. It never was one — the numbers are someone
+       else's published calls — and structurally it is the SAME OBJECT as Paper Trades
+       and Model Picks: all three write a w1..w4 + now scorecard with hit_rate,
+       median_alpha and alpha_hit_rate, and home.json already groups all three under
+       `track`. Three forward-scored call records belong in one place where their hit
+       rates can be read against each other. Following the Picks precedent it is ONE
+       menu item; the toolbar's Summary | Bases | Breakdowns switch chooses the face.
+       NOT named "Watchlist": the ☆ watchlist is a cross-tab system and every scan tab
+       already carries an "All watchlists" filter — reusing the word here would name
+       two different controls the same thing. -->
+  <div class="nav-group nav-dd nav-dd-end" role="group" aria-label="Tracked — your watchlist, your paper trades, the model's picks and IBD's calls, all scored forward on the same scorecard">
+    <button class="nav-dd-btn" type="button" data-default="Tracked" aria-haspopup="true" aria-expanded="false"
+            title="TRACKED — everything being scored forward, and the only lane that is about your names rather than the universe. Star any symbol on any tab to keep it on your watchlist. Paper Trades scores your simulated buys W1–W4; Model Picks scores the cockpit's own calls (M-011 stocks, M-005 options); IBD scores an outside newsletter's published calls the same way — same scorecard on all three (w1..w4 + now, hit rate and alpha), so the three hit rates are directly comparable. Everything in here is a RECORD; the scanners live on the numbered steps.">
+      <span class="nav-dd-num">★</span><span class="nav-dd-label">Tracked</span><span class="nav-dd-caret">▾</span>
+    </button>
+    <div class="nav-dd-menu" role="menu">
+      <button class="nav-item" role="menuitem" data-tab="paper">Paper Trades</button>
+      <!-- Options Picks folded into Picks (2026-09-03): one menu item; the toolbar's
+           Stock picks | Option picks switch chooses which scorecard shows. Both tabs
+           (#picks, #opicks) and their renderers are untouched. -->
+      <button class="nav-item" role="menuitem" data-tab="picks">Model Picks</button>
+      <!-- IBD folded the same way (2026-09-03): one item, three faces on the toolbar.
+           #ibd_summary, #ibd_bases and #ibd_breaks all still resolve. -->
+      <button class="nav-item" role="menuitem" data-tab="ibd_summary">IBD Calls</button>
+    </div>
+  </div>
+  <div class="nav-group dsw-group" role="group" aria-label="Dashboards — switch between the Cockpit, the Nation Tracker and Bonds &amp; Credit without leaving the site family">
+    <span class="nav-group-label" title="Dashboards">⇄</span>
+    <nav class="dsw" id="dash-switch" data-here="cockpit" aria-label="Dashboards"><a data-dash="cockpit" href="#" title="Trading Cockpit — markets, macro, levels, options, model picks">Cockpit</a><a data-dash="bonds" href="#" title="Bonds &amp; Credit — every issuer's bonds read next to its stock">Bonds &amp; Credit</a><a data-dash="nation" href="#" title="Nation Tracker — Singapore and China read as companies">Nation Tracker</a></nav>
+  </div>
+  <style>
+  .dsw{display:inline-flex;align-items:center;gap:3px}
+  .dsw a{padding:4px 9px;border-radius:6px;font-size:12px;color:var(--muted);text-decoration:none;white-space:nowrap;line-height:1.3}
+  .dsw a:hover{background:var(--accent-soft);color:var(--accent)}
+  .dsw a.here{background:var(--accent);color:#fff;font-weight:600}
+  </style>
+  <script>
+/* dashboard switcher: same three links on every site; localhost ports locally, site paths when published */
+(function(){var s=document.getElementById("dash-switch");if(!s)return;var h=location.hostname,local=(h==="localhost"||h==="127.0.0.1"),
+u=local?{cockpit:"http://localhost:8799/",nation:"http://localhost:8800/",bonds:"http://localhost:8802/"}:{cockpit:"/",nation:"/nation/",bonds:"/bonds/"};
+s.querySelectorAll("a[data-dash]").forEach(function(a){var k=a.dataset.dash;if(k===s.dataset.here){a.classList.add("here");a.setAttribute("href","#");a.setAttribute("aria-current","page");}else a.setAttribute("href",u[k]);});})();
+</script>
+  </nav>
+  <a id="run-badge" class="run-badge" href="#" title="Data freshness — green: every dataset at the latest US close due · amber: one session behind · red: two or more, or a failed run. Hover for the run record.">·&nbsp;checking&hellip;</a>
+  <button id="theme-btn" type="button" data-tip="Switch between light and dark mode">☾ Dark</button>
+</header>
+
+<main class="panel">
+  <div class="controls" id="controls">
+    <!-- TWO SEMANTIC GROUPS (2026-09-04). The row used to be one flat list of up to
+         sixteen controls that wrapped wherever the window happened to break, splitting
+         a face off its own family. Filters (which ROWS) and views (how they are SHOWN)
+         are now separate flex groups: each wraps as a unit, so the break always lands
+         on the boundary between them and never inside a control family. -->
+    <span class="ctl-grp ctl-filters">
+    <input type="search" id="f-search" placeholder="Search symbol / name&hellip;" autocomplete="off">
+    <button type="button" id="f-watchlist" class="wl-pick" title="Filter to a watchlist, index, or country — indices are nested under their country">All watchlists</button>
+    <select id="f-sector" title="Filter by region / country"></select>
+    <button type="button" id="f-gics" class="hidden" title="Markets is scoped to this sector (set from a Home heat-map cell or a leaderboard row) — click to show every sector again"></button>
+    <select id="f-dir" class="hidden" title="Filter by pattern direction">
+      <option value="">Direction: any</option>
+      <option value="bull">Bullish</option>
+      <option value="bear">Bearish</option>
+    </select>
+    <select id="f-status" class="hidden" title="Filter by pattern status — forming (trigger not yet crossed) vs breakout (trigger crossed within the last 5 sessions)">
+      <option value="">Status: all</option>
+      <option value="forming">Forming</option>
+      <option value="breakout">Breakout</option>
+    </select>
+    <select id="f-stack" title="MA stack alignment — mutually-exclusive buckets: each company falls in exactly one, so the counts partition the universe (P = price, numbers = EMA 8/21/50, SMA 100/200)">
+      <option value="">MA stack: any</option>
+    </select>
+    <select id="f-val" title="Minimum average daily dollar value traded (20 sessions). Defaults to the $50M/day liquidity gate: thinner names are untradeable no matter how good their numbers look. This dropdown sets a FLOOR — for a band (say $1B to $5B, to isolate mid-caps and exclude the megacaps that dominate every momentum screen) use the ▾ funnel on the Avg $ Val column header, which takes a min AND a max.">
+      <option value="0">Avg $ value: any</option>
+      <!-- $2M / $5M added 2026-08-23 with the Singapore market: SGX's whole tape is
+           198 names and only 7 clear $50M/day, so the default gate hides it almost
+           entirely and the next rung down was $10M. These are ADDITIVE — the $50M
+           default (app.js DEFAULT_VAL) is unchanged. India benefits the same way. -->
+      <option value="2000000">&ge; $2M/day</option>
+      <option value="5000000">&ge; $5M/day</option>
+      <option value="10000000">&ge; $10M/day</option>
+      <option value="50000000" selected>&ge; $50M/day</option>
+      <option value="100000000">&ge; $100M/day</option>
+      <option value="200000000">&ge; $200M/day</option>
+      <option value="500000000">&ge; $500M/day</option>
+      <option value="1000000000">&ge; $1B/day</option>
+      <option value="2000000000">&ge; $2B/day</option>
+      <option value="5000000000">&ge; $5B/day</option>
+      <option value="10000000000">&ge; $10B/day</option>
+    </select>
+    <button id="f-short" type="button" class="hidden" data-tip="Show only the names you have marked with ＋ in the Symbol column. THE POINT: screen a sector on ▦ Fundamentals, mark the few you like, hit this, then switch to ▦ Performance — the same short list, now with returns and relative strength instead of margins. It works on every tab and both faces, survives reloads, and is a scratch pad, not a position: marking a name buys nothing and tracks nothing (that is what ☆ does). ✕ beside it clears the list.">✓ Shortlist</button>
+    <button id="f-shortclear" type="button" class="hidden" data-tip="Clear every shortlisted name.">✕</button>
+    </span>
+    <span class="ctl-grp ctl-views">
+    <button id="f-guide" type="button" data-tip="Plain-English definitions of every column in this tab, what it scans for, and the methodology behind the numbers">ⓘ Guide</button>
+    <button id="f-visuals" type="button" class="hidden" data-tip="Mini diagrams of every pattern this tab scans for, with live counts — click a card to filter the table to it">▦ Visuals</button>
+    <button id="f-rotlead" type="button" class="hidden" data-tip="Show or hide the sector leaderboard on top — hide it to give the constituent table below the full screen. Your choice is remembered.">▤ Leaderboard</button>
+    <!-- ONE GROUP, ONE CHOICE (2026-09-03): four peer buttons read as four controls;
+         grouped, they read as one, and only the ACTIVE face keeps a coloured outline.
+         The model-id pills that used to sit inside this block moved to the #mb-tab
+         slot in the strip below, which now names the active face's model. -->
+    <span class="face-group" id="face-group">
+    <button id="f-face-perf" type="button" class="hidden face-btn face-perf" data-tip="PERFORMANCE — what the stock has been DOING. Multi-timeframe returns, relative strength against its own sector and its whole market, momentum rank and acceleration, distance from the 50-day and the 52-week high, ATR%, dollar liquidity and days to earnings, with last close, market cap and its weight in its market and in its sector frozen beside the name. The SAME columns as the Markets tab, on every tab — the other scanners&#39; read (MA, level, setup, climax, options) is under ▦ Scanners. Same rows, same filters, same sort. Click it again to go back to this tab&#39;s own columns.">▦ Performance</button>
+    <button id="f-face-fund" type="button" class="hidden face-btn face-fund" data-tip="FUNDAMENTALS — is there a BUSINESS under it. The Read verdict crossing momentum against value and growth, the Q/V/G within-sector composites, forward and trailing P/E, FCF yield and conversion, revenue growth and acceleration, EPS growth, gross margin, operating margin and its delta, return on capital and last quarter&#39;s surprise. Every cell shaded by within-sector percentile, so green always means attractive FOR ITS SECTOR. The SAME columns as the Markets tab, on every tab. Click it again to go back to this tab&#39;s own columns.">▦ Fundamentals</button>
+    <button id="f-face-bonds" type="button" class="hidden face-btn face-bonds" data-tip="BONDS — what the CREDIT MARKET says about the same company. Each issuer&#39;s bond family beside its stock: the harshest agency rating against the rating its bonds actually trade at and the notch gap between them (▼ = the market is harsher than the agencies), the outstanding-weighted spread over Treasuries and the ~10-year spread, weighted and lowest bond price, yield-to-worst, debt outstanding, distressed face, the last agency action and the 90-day action count, with a link to the issuer page on Bonds &amp; Credit. Blank where the company has no priced bonds. The sector board above becomes the credit read per sector. Markets only. Click it again to go back to the momentum columns.">🏦 Bonds</button>
+    <button id="f-face-cap" type="button" class="hidden face-btn face-cap" data-tip="CAPITAL — what the price already assumes, and whether the business earns its cost of capital. ROIC−WACC first, because below zero growth destroys value and no price fixes that; then the reverse DCF (the exit multiple today&#39;s price requires, the re-rating it is counting on, how far growth must beat the company&#39;s own record), the honesty flag on those figures, earnings quality, working capital and what lenders charge. Blank where free cash flow is not positive, because the model is undefined there. The SAME columns as the Markets tab, on every tab. Click it again to go back to this tab&#39;s own columns.">◆ Capital</button>
+    <button id="f-face-val" type="button" class="hidden face-btn face-val" data-tip="VALUATION MODELS — every valuation model side by side. Auto routes each business to the model with measured edge for its type (banks on P/TBV + normalised P/E, REITs on warranted book, utilities and staples on yield-anchored models, industrials on the Capital DCF); or force ONE model on every row to compare. Heat only where the model has measured edge (t&ge;2.2); grey means context only.">◇ Valuation Models</button>
+    <button id="f-face-scan" type="button" class="hidden face-btn face-scan" data-tip="SCANNERS — what the OTHER scanners say about this name, in one row: the moving average under test and the distance from it, the nearest 100d / 250d / all-time high or low and whether price is testing it or running at it, today&#39;s swing setup, the freshest volume climax, and the options read (IV percentile, VRP, straddle edge, dealer gamma, open-interest tilt). Markets has no such face, so this one appears only on the scanner and Tracked tabs. Click it again to go back to this tab&#39;s own columns.">▦ Scanners</button>
+    </span>
+    <select id="f-valmodel" class="hidden ctry-sel valmodel-sel" data-tip="Which LENS speaks for each row. Auto routes every company to the lens that fits its business type (then promotes the cycle lens on a cyclical and the earnings-power lens on a high-growth name); pick a single lens to force it on every row, including the rows it does not fit — those are never shaded, because a lens with measured edge somewhere has none on a business type it was never tested on. The eight models that cannot be built from this data at all are named in the ⓘ Guide with the feed each one is missing."><option value="auto">Auto &middot; the lens routed to each business type</option></select>
+    <select id="f-ol-lens" class="hidden ctry-sel valmodel-sel" data-tip="LENS &mdash; every option model inverted into what the option price implies vs what the underlying delivered. Auto routes to Event when earnings sit inside the far expiry, otherwise Vol (the only lens with measured cells)."><option value="auto">Auto &middot; the lens the calendar routes each row to</option></select>
+    <span class="view-toggle hidden" id="picks-kind">
+      <button id="f-picks-stk" class="vt" type="button" data-tip="STOCK PICKS — the Daily Picks scorecard: entry, W1–W4, α vs SPY and its sector, MFE/MAE, verdict. ▦ Thesis shows the reasoning behind each pick.">Stock picks</button>
+      <button id="f-picks-opt" class="vt" type="button" data-tip="OPTION PICKS — the Options Picks scorecard: the structure and its legs, P&amp;L if it expired now, IV regime, verdict. ▦ Thesis shows the reasoning behind each pick.">Option picks</button>
+    </span>
+    <button id="f-picksview" type="button" class="hidden" data-tip="Switch this tab between TRACK (the live scorecard — entry, W1–W4, α vs SPY and sector, MFE/MAE, verdict) and THESIS (the frozen reasoning behind each pick — setup, measured odds, RS, pullback depth, squeeze, accumulation, stop size, H&amp;L edge, regime). Same rows either way. The thesis numbers never update; the tracking ones do, and where they diverge is the record. Your choice is remembered.">▦ Thesis</button>
+    <button id="f-paperwait" type="button" class="hidden" data-tip="Switch the Paper tab between BOOK (simulated longs you have entered, scored forward) and WAITING (names you want to buy at a lower price, with a target and the gap to it). Nothing in Waiting is scored or counted in the track record — they are limit orders, not positions. Your choice is remembered.">◷ Waiting</button>
+    <button id="f-fxboard" type="button" class="hidden" data-tip="Show or hide the 23×22 currency board on top — hide it to give the pairs table below the full screen. Your choice is remembered.">▦ Board</button>
+    <span class="view-toggle">
+      <button id="view-table" class="vt active" type="button" data-tip="Classic scanner table">☰ Table</button>
+      <button id="view-chart" class="vt" type="button" data-tip="Visual briefing — what this scan looks like today and the setups worth acting on, with a second visual you can switch to inside the panel">✦ Briefing</button>
+    </span>
+    <!-- ⋯ MORE: Columns and Reset are setup controls, reached a few times a week, and
+         they were holding two permanent slots in a row used all day. They keep their
+         ids and listeners and simply live in a tray that is never painted; the ⋯ menu
+         lists whichever of them is available on this tab and forwards the click. -->
+    <span id="more-tray" class="more-tray">
+    <button id="f-cols" type="button" data-tip="Show or hide columns for this tab — your choice is saved per tab">⚙ Columns</button>
+    <button id="f-reset" type="button" title="Restore THIS tab's defaults (the time-of-day default watchlist — India during NSE hours, 11am–7pm SGT; otherwise S&amp;P 500 — plus the $50M/day liquidity gate) and clear its other filters. Every tab keeps its own filters, so this leaves the other tabs alone.">Reset</button>
+    </span>
+    <button id="f-more" type="button" data-tip="More — column chooser and Reset for this tab.">&ctdot;</button>
+    </span>
+    <div class="qchips" id="qchips"></div>
+  </div>
+
+  <!-- playbook strip doubles as the scan-line's row; #pb-body is the only part
+       re-rendered, so the scan-line node survives every render -->
+  <div class="playbook" id="playbook">
+    <div class="pb-body" id="pb-body"></div>
+    <span class="scan-line" id="scan-line"></span>
+    <span class="mb-slot" id="mb-tab"></span>
+  </div>
+  <!-- breadcrumb back into the Model Hub, shown only on tabs the hub owns -->
+  <div class="tab-crumb" id="tab-crumb" hidden></div>
+  <div id="demo-warn"></div>
+  <div class="metric-guide" id="metric-guide" style="display:none"></div>
+  <div id="custom-top"></div>
+
+  <div class="table-wrap" id="table-wrap">
+    <div class="placeholder">Loading&hellip;</div>
+  </div>
+
+  <div class="chart-panel" id="chart-panel" style="display:none">
+    <!-- one segmented control per tab: each tab declares its own visuals in
+         briefing.js, and the scatter is appended everywhere as the escape hatch -->
+    <div class="bf-switch" id="bf-switch"></div>
+
+    <div class="bf-body" id="bf-body"></div>
+
+    <div class="chart-scatter" id="chart-scatter" style="display:none">
+      <div class="chart-controls">
+        <label>X&nbsp;<select id="chart-x"></select></label>
+        <label>Y&nbsp;<select id="chart-y"></select></label>
+        <span class="muted" id="chart-hint"></span>
+      </div>
+      <canvas id="chart-canvas"></canvas>
+    </div>
+    <div id="chart-tip"></div>
+  </div>
+</main>
+
+<script defer src="briefing.js?v=2"></script>
+<script defer src="bf_tabs.js?v=12"></script>
+<script defer src="home.js?v=31"></script>
+<script>try{if(/^#mrm(\/|$)/.test(location.hash))window.MRM_BOOT_HASH=location.hash;}catch(e){}</script>
+<script>try{if(/^#ipo([\/?]|$)/.test(location.hash))window.IPO_BOOT_HASH=location.hash;}catch(e){}</script>
+<script>try{if(/^#etf([\/?]|$)/.test(location.hash))window.ETF_BOOT_HASH=location.hash;}catch(e){}</script>
+<script>try{if(/^#odesk([\/?]|$)/.test(location.hash))window.ODESK_BOOT_HASH=location.hash;}catch(e){}</script>
+<script defer src="app.js?v=483"></script>
+<script defer src="macro_insights.js?v=5"></script>
+<script defer src="macro_pages.js?v=2"></script>
+<script defer src="seasonality_kit.js?v=2"></script>
+<script defer src="seasonality.js?v=5"></script>
+<script defer src="company_charts.js?v=6"></script>
+<script defer src="company_compare.js?v=32"></script>
+<script defer src="company_fin.js?v=33"></script>
+<script defer src="company_backlog.js?v=16"></script>
+<script defer src="company_cmp_backlog.js?v=7"></script>
+<script defer src="company_product.js?v=11"></script>
+<script defer src="plab_prod.js?v=7"></script>
+<script defer src="plab_story.js?v=5"></script>
+<script defer src="plab_boards.js?v=1"></script>
+<script defer src="plab_build.js?v=7"></script>
+<script defer src="company_earnings.js?v=9"></script>
+<script defer src="earnings_gaps.js?v=12"></script>
+<script defer src="company_moves.js?v=14"></script>
+<script defer src="company_debt.js?v=20"></script>
+<script defer src="compute_lab.js?v=8"></script>
+<script defer src="company_compute.js?v=10"></script>
+<script defer src="ai_takeoff.js?v=2"></script>
+<script defer src="ai_payback.js?v=1"></script>
+<script defer src="company_case.js?v=4"></script>
+<script defer src="company_ai.js?v=3"></script>
+<script defer src="company_dossier.js?v=8"></script>
+<script defer src="company_landscape.js?v=2"></script>
+<script defer src="company.js?v=63"></script>
+<script defer src="surface3d.js?v=9"></script>
+<script defer src="chart_views.js?v=7"></script>
+<script defer src="peer3d.js?v=9"></script>
+<script defer src="vol_surface.js?v=4"></script>
+<script defer src="odesk_strat.js?v=2"></script>
+<script defer src="odesk.js?v=6"></script>
+<!-- secondary views (lane w1-options 2026-10-23/24): Strategy Board card P&L views (+ OPTPNL, the shared Black-Scholes P&L-grid helper) + 3D chip on every Scatter view + Competitor rel. performance / backlog views (peer_views.js) + IPO History curves (ipo_views.js, tag after ipo_hist.js); hook-ins, gated on CVW.live() -->
+<script defer src="os_views.js?v=5"></script>
+<script defer src="scatter3d.js?v=7"></script>
+<script defer src="peer_views.js?v=3"></script>
+<!-- secondary views (lane w1-macro 2026-10-23/24): yield-curve panel, country curves, sector leaderboard, FX board, Home rotation, Seasonality path / calendar / months / from-today / cycle; hook-in, gated on the CVW ship switch -->
+<script defer src="cvw_macro.js?v=7"></script>
+<!-- 2026-10-25 Macro ▸ ▦ / 🌐 / 🏦 Charts view (hook-in; PUBLIC_ON gate inside: on, live on the public site since 2026-10-26) -->
+<script defer src="macro_charts.js?v=8"></script>
+<script defer src="mrm_hub_lists.js?v=2"></script>
+<script defer src="mrm_hub_views.js?v=1"></script>
+<script defer src="mrm_hub.js?v=1"></script>
+<script defer src="mrm6_pages.js?v=18"></script>
+<script defer src="mrm6_model.js?v=12"></script>
+<script defer src="mrm6_core.js?v=15"></script>
+<!-- ▣ ASSET FLOOR (2026-10-01, lane AF / approval AF-1): a sixth face on Markets, hooked in over
+     app.js by name (no app.js edit); paints web/data/asset_floor.json. Remove this line and the
+     asset_floor.css link above to undo it. -->
+<script defer src="asset_floor.js?v=2"></script>
+<!-- ◈ IPO MONITOR (2026-10-13; v3 2026-10-20): the IPOs tab (nav step ②), hooked in over app.js by name (no
+     app.js edit). ipo.js paints Now and Pipeline from web/data/ipo.json; ipo_hist.js paints History and Performance
+     from ipo_history.json + ipo_perf.json. Remove these two lines, the ipo.css link, the IPO_BOOT_HASH line and the
+     IPOs nav button to undo it. -->
+<script defer src="ipo.js?v=13"></script>
+<script defer src="ipo_hist.js?v=5"></script>
+<script defer src="ipo_views.js?v=3"></script>
+<!-- ◧ ETFS TAB (2026-11-03): nav step ②, hooked in over app.js by name (no app.js edit); paints web/data/etf.json
+     (+ etf/p/NN.json fund shards and etf/holders.json, loaded on demand). Remove this line, the etf.css link, the
+     ETF_BOOT_HASH line and the ETFs nav button to undo it. Spec: state/briefs/etf-dashboard.md -->
+<script defer src="etf.js?v=4"></script>
+<script defer src="intraday.js?v=1"></script><!-- ⏱ INTRADAY RANKER (2026-11-03, M-030 lane S): the #intraday page + its ★ Tracked nav entry, hooked in over app.js by name (no app.js edit); paints web/data/intraday_model.json. Remove this line and the intraday.css link to undo it. -->
+<!-- ◐ RUN-STATUS CARD (2026-10-02): the header badge's hover as a card panel instead of five lines
+     of prose; hooked in over app.js (loadRunStatus hands its facts over on a 'run-status' event).
+     Remove this line and the run_pop.css link above to get the text tooltip back. -->
+<script defer src="run_pop.js?v=1"></script>
+<script defer src="alert_feed.js?v=6"></script>
+<script defer src="book_lens.js?v=1"></script>
+<script defer src="tip_cards.js?v=4"></script>
+<!-- 🇨🇳 CHINA ACCESS PILL (2026-10-28): HK / SC / Inst / No after every Shanghai-Shenzhen ticker — how an individual
+     outside mainland China can buy it; paints web/data/china_access.json (pipeline/build_china_access.py), zero app.js
+     edits. Remove this line and the china_access.css link above to undo it. -->
+<script defer src="china_access.js?v=2"></script>
+<script defer src="guide_cards.js?v=1"></script>
+<!-- ◧ INFOGRAPHICS (2026-11-20): explanations drawn as small pictures (worked-number strips, meters, annotated
+     thumbnails) hooked in after each tab renders; zero app.js edits. PUBLIC_ON in the file: owner OK'd the style 2026-11-20, live site-wide. Remove this line and the infographics.css link above to undo it. -->
+<script defer src="infographics.js?v=3"></script>
+<script defer src="ig_company.js?v=5"></script>
+<script defer src="ig_macro.js?v=2"></script>
+<script defer src="ig_tabs.js?v=3"></script>
+<script defer src="tutor.js?v=12"></script>
+<script defer src="tutor_chars.js?v=7"></script>
+<script defer src="tutor_stories.js?v=6"></script>
+<script defer src="hotkeys.js?v=1"></script>
+<script defer src="saved_views.js?v=1"></script>
+<script defer src="col_presets.js?v=3"></script>
+<!-- BROWSE (2026-12-04): plain links for search engines and AI crawlers. The app's nav is buttons on hash routes,
+     so without this block the homepage linked to none of the ~14k public pages (crawlers start here). -->
+<nav class="site-index" aria-label="Browse public pages" style="max-width:1100px;margin:28px auto 18px;padding:0 16px;font-size:12px;line-height:1.8;opacity:.75">
+<p style="margin:0 0 4px"><b>Trading Cockpit</b> — free, evidence-first stock research across 22 markets: competitor analysis, valuation read as what the price implies, SEC backlog, ETFs, IPOs, macro and scanners with measured out-of-sample records. No price targets or ratings.</p>
+<p style="margin:0">Browse: <a href="/markets/">22 stock markets</a> · <a href="/markets/compare/">Compare markets: P/E, growth, ROIC</a> · <a href="/sectors/">Sectors</a> · <a href="/screens/">Stock screens</a> · <a href="/scanners/">Scanners with measured records</a> · <a href="/macro/">Macro: FX, gauges, commodities, crypto</a> · <a href="/etfs/">ETFs compared</a> · <a href="/ipos/">IPO calendar</a> · <a href="/research/">Model research and validation</a> · <a href="/research/ai-compute-economics/">AI compute economics</a> · <a href="/bonds/">Bonds &amp; credit</a> · <a href="/nation/">Nation tracker</a> · <a href="/about/">About and method</a></p>
+<p style="margin:0">Company pages: <a href="/stock/nvda/">NVIDIA</a> · <a href="/stock/aapl/">Apple</a> · <a href="/stock/msft/">Microsoft</a> · <a href="/stock/2330-tw/">TSMC</a> · <a href="/stock/asml-as/">ASML</a> · <a href="/stock/crwv/">CoreWeave</a> · <a href="/stock/7203-t/">Toyota</a> · <a href="/stock/reliance-ns/">Reliance</a> · <a href="/stock/d05-si/">DBS</a> · <a href="/sitemap.xml">all 14,000+</a></p>
+</nav>
+</body>
+</html>

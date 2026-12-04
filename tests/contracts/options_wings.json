@@ -1,0 +1,40 @@
+{
+  "file": "options_wings.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:51+00:00",
+  "shape": "row_list",
+  "required_keys": [
+    "as_of",
+    "method",
+    "pooled",
+    "rows"
+  ],
+  "columns": {
+    "atm_spread_pct": "mixed|null",
+    "close": "float",
+    "days_to_earnings": "mixed",
+    "deal_pinned": "bool",
+    "horizon": "int",
+    "iv30": "float",
+    "iv_src": "str",
+    "n_obs": "int",
+    "name": "str",
+    "near_dte": "int",
+    "oi_total": "int",
+    "rv20": "float",
+    "sector": "str",
+    "shape_dn15": "float",
+    "shape_dn20": "float",
+    "shape_dn25": "float",
+    "shape_up15": "float",
+    "shape_up20": "float",
+    "shape_up25": "float",
+    "symbol": "str",
+    "verdict": "str",
+    "vol_factor": "float",
+    "wing_edge": "float",
+    "wing_strike": "float",
+    "wing_strike_pct": "float",
+    "wing_sym": "mixed"
+  }
+}

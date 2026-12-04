@@ -1,0 +1,392 @@
+{
+ "note": "Commitments that filers state in the TEXT of a filing, not in a standard XBRL tag: the largest ones are only there (Alphabet tags none of its $924B). Every amount below was read in the filing itself on 2026-11-30 (USD millions; a schedule is stored only when its rows add up to the stated total). Kinds: purchase, lease_nc (leases signed, not yet started), capex (equipment and construction ordered), other. An item replaces the same kind from tags. Add one only after reading the sentence; give the filing and where it is. Past one quarter old an item is shown, not added. `derived` names a row worked out by subtraction, not printed. An item may carry its own form, period and filing when it comes from an earlier report (a yearly table in the 10-K).",
+ "read_on": "2026-11-30",
+ "co": {
+  "AMKR": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "items": [
+    {
+     "kind": "purchase",
+     "where": "MD&A, off-balance-sheet purchase obligations",
+     "note": "$2,635.3M payable within 12 months",
+     "v": 2687.6
+    }
+   ],
+   "acc": "0001047127-26-000052",
+   "filed": "2026-10-27"
+  },
+  "AMZN": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "acc": "0001018724-26-000040",
+   "items": [
+    {
+     "kind": "rpo",
+     "where": "Note 1, revenue: customer commitments not yet recognised",
+     "v": 578000,
+     "note": "mostly AWS; contracts whose original term is over one year"
+    },
+    {
+     "kind": "lease_nc",
+     "where": "Note on commitments, table",
+     "v": 164922,
+     "rem": 2590,
+     "y": [
+      12448,
+      11477,
+      12193,
+      11385,
+      null
+     ],
+     "later": 114829
+    },
+    {
+     "kind": "capex",
+     "where": "Note on commitments, table (property and equipment)",
+     "v": 159640,
+     "rem": 13955,
+     "y": [
+      63900,
+      25220,
+      25400,
+      28941,
+      null
+     ],
+     "later": 2224
+    },
+    {
+     "kind": "purchase",
+     "where": "Note on commitments, table (unconditional purchase obligations)",
+     "v": 94759,
+     "rem": 6000,
+     "y": [
+      10152,
+      10209,
+      8759,
+      8185,
+      null
+     ],
+     "later": 51454
+    },
+    {
+     "kind": "other",
+     "where": "Note on commitments, table (other commitments)",
+     "v": 18994,
+     "rem": 1446,
+     "y": [
+      2692,
+      1381,
+      1092,
+      982,
+      null
+     ],
+     "later": 11401
+    }
+   ],
+   "filed": "2026-10-30"
+  },
+  "CIFR": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "items": [
+    {
+     "kind": "capex",
+     "where": "Commitments note (construction)",
+     "v": 1610.1
+    }
+   ],
+   "acc": "0001819989-26-000050",
+   "filed": "2026-11-02"
+  },
+  "CORZ": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "items": [
+    {
+     "kind": "capex",
+     "where": "Capital Expenditure Commitments",
+     "note": "infrastructure, power deposits, equipment and labour",
+     "v": 4400
+    }
+   ],
+   "acc": "0001839341-26-000030",
+   "filed": "2026-11-05"
+  },
+  "CRWV": {
+   "form": "10-Q",
+   "period": "2026-06-30",
+   "acc": "0001769628-26-000366",
+   "items": [
+    {
+     "kind": "lease_nc",
+     "where": "Leases Not Yet Commenced",
+     "note": "start between 2026 and 2029, terms of 7 to 16 years; other arrangements are excluded",
+     "v": 35500
+    }
+   ],
+   "filed": "2026-08-12"
+  },
+  "DELL": {
+   "form": "10-Q",
+   "period": "2026-07-31",
+   "acc": "0001571996-26-000046",
+   "items": [
+    {
+     "kind": "purchase",
+     "where": "MD&A, purchase obligations",
+     "note": "$24.6B payable within twelve months",
+     "v": 34800,
+     "rem": 22400,
+     "y": [
+      4900,
+      6100,
+      800,
+      null,
+      null
+     ],
+     "later": 600
+    }
+   ],
+   "filed": "2026-09-08"
+  },
+  "GFS": {
+   "form": "20-F",
+   "period": "2025-12-31",
+   "items": [
+    {
+     "kind": "capex",
+     "where": "Contractual Obligations",
+     "v": 800
+    }
+   ],
+   "acc": "0001709048-26-000022",
+   "filed": "2026-02-27"
+  },
+  "GLXY": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "items": [
+    {
+     "kind": "capex",
+     "where": "Contractual Commitments (Helios construction)",
+     "v": 3158.9
+    }
+   ],
+   "acc": "0001859392-26-000112",
+   "filed": "2026-11-09"
+  },
+  "GOOGL": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "acc": "0001652044-26-000084",
+   "items": [
+    {
+     "kind": "purchase",
+     "where": "MD&A, Purchase Commitments and Other Contractual Obligations (Note 10)",
+     "note": "of which $802.1B is multi-year, beyond one year; most is fulfilled through 2031",
+     "v": 924400
+    },
+    {
+     "kind": "lease_nc",
+     "where": "Note 4, Leases",
+     "note": "data centres and energy; start between 2026 and 2031, terms of 1 to 26 years",
+     "v": 130500
+    }
+   ],
+   "filed": "2026-10-29"
+  },
+  "HPE": {
+   "form": "10-Q",
+   "period": "2026-07-31",
+   "items": [
+    {
+     "kind": "purchase",
+     "where": "Unconditional Purchase Obligations",
+     "v": 30400,
+     "rem": 4200,
+     "y": [
+      11600,
+      4400,
+      4200,
+      4000,
+      null
+     ],
+     "later": 2000
+    }
+   ],
+   "acc": "0001645590-26-000080",
+   "filed": "2026-09-03"
+  },
+  "INTC": {
+   "form": "10-Q",
+   "period": "2026-09-26",
+   "acc": "0000050863-26-000191",
+   "items": [
+    {
+     "kind": "capex",
+     "where": "Commitments note",
+     "note": "most due within 12 months",
+     "v": 19600
+    },
+    {
+     "kind": "purchase",
+     "where": "Commitments note (other purchase obligations)",
+     "note": "most due beyond 12 months",
+     "v": 9800
+    }
+   ],
+   "filed": "2026-10-30"
+  },
+  "IREN": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "acc": "0001878848-26-000066",
+   "items": [
+    {
+     "kind": "capex",
+     "where": "Note 24, capital commitments",
+     "v": 18947
+    }
+   ],
+   "filed": "2026-11-05"
+  },
+  "META": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "acc": "0001628280-26-066773",
+   "items": [
+    {
+     "kind": "purchase",
+     "where": "Note 10, Commitments and Contingencies",
+     "note": "non-cancelable contracts: cloud capacity, servers, network, energy; $45.85B due in 2026 and $121.41B in 2027",
+     "v": 454520,
+     "rem": 45850,
+     "y": [
+      121410,
+      null,
+      null,
+      null,
+      null
+     ],
+     "later": 287260,
+     "derived": [
+      "later"
+     ]
+    },
+    {
+     "kind": "lease_nc",
+     "where": "Note 10, Commitments and Contingencies",
+     "note": "data centres, energy and colocation; start through 2036, terms up to 30 years. The filer puts this amount under the purchase-obligation tag",
+     "v": 355730
+    }
+   ],
+   "filed": "2026-10-22"
+  },
+  "MSFT": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "acc": "0001193125-26-436133",
+   "items": [
+    {
+     "kind": "lease_nc",
+     "where": "Leases note",
+     "note": "mostly data centres, some subject to conditions; start in fiscal 2027 to 2034, terms of 1 to 20 years",
+     "v": 364600
+    },
+    {
+     "kind": "purchase",
+     "v": 194060,
+     "y": [
+      169008,
+      null,
+      null,
+      null,
+      null
+     ],
+     "later": 25052,
+     "where": "MD&A, Contractual Obligations table",
+     "note": "the first row is fiscal 2027; the rest is later. Published once a year",
+     "form": "10-K",
+     "period": "2026-06-30",
+     "acc": "0001193125-26-323660",
+     "filed": "2026-07-29"
+    },
+    {
+     "kind": "capex",
+     "v": 34566,
+     "y": [
+      29848,
+      null,
+      null,
+      null,
+      null
+     ],
+     "later": 4718,
+     "where": "MD&A, Contractual Obligations table (construction commitments)",
+     "note": "the first row is fiscal 2027; the rest is later. Published once a year",
+     "form": "10-K",
+     "period": "2026-06-30",
+     "acc": "0001193125-26-323660",
+     "filed": "2026-07-29"
+    }
+   ],
+   "filed": "2026-10-28"
+  },
+  "MU": {
+   "form": "10-K",
+   "period": "2026-09-03",
+   "items": [
+    {
+     "kind": "purchase",
+     "where": "Commitments note (terms over one year)",
+     "v": 10800,
+     "y": [
+      1300,
+      1800,
+      1400,
+      1100,
+      800
+     ],
+     "later": 4400
+    },
+    {
+     "kind": "capex",
+     "where": "Commitments note (property, plant and equipment)",
+     "note": "nearly all due within one year",
+     "v": 4180
+    }
+   ],
+   "acc": "0000723125-26-000023",
+   "filed": "2026-10-09"
+  },
+  "ORCL": {
+   "form": "10-Q",
+   "period": "2026-08-31",
+   "acc": "0001193125-26-389274",
+   "items": [
+    {
+     "kind": "lease_nc",
+     "where": "Leases note",
+     "note": "nearly all data centres; start between the second quarter of fiscal 2027 and fiscal 2029, terms of 15 to 19 years",
+     "v": 288000
+    }
+   ],
+   "filed": "2026-09-11"
+  },
+  "SMCI": {
+   "form": "10-Q",
+   "period": "2026-09-30",
+   "acc": "0001375365-26-000027",
+   "items": [
+    {
+     "kind": "purchase",
+     "where": "Purchase Commitments",
+     "note": "inventory and other items, mostly within 12 months; $0.2B is with related parties",
+     "v": 33300
+    }
+   ],
+   "filed": "2026-11-06"
+  }
+ }
+}

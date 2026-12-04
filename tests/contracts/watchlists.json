@@ -1,0 +1,18 @@
+{
+  "file": "watchlists.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:52+00:00",
+  "shape": "bespoke",
+  "required_keys": [
+    "as_of",
+    "indices",
+    "lists",
+    "regions"
+  ],
+  "columns": {
+    "as_of": "str",
+    "indices": "dict",
+    "lists": "dict",
+    "regions": "dict"
+  }
+}

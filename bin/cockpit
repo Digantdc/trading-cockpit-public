@@ -1,0 +1,7 @@
+#!/bin/zsh
+# cockpit — one command for operating the Trading Cockpit (markets.digantdc.com).
+# Run `bin/cockpit help` for the command list. Handbook: docs/handbook/ (localhost:8799/handbook/).
+DIR="${0:A:h:h}"
+PY="${PY:-/Library/Frameworks/Python.framework/Versions/3.13/bin/python3}"
+cd "$DIR" || exit 1
+exec "$PY" -m cockpit "$@"

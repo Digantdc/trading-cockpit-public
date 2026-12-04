@@ -1,0 +1,160 @@
+/* ★ Book (book_lens.js) — the header button and its panel (lane F2, 2026-10-19). PRIVATE feature: the script returns
+   before doing anything off localhost, so on the public site these rules style nothing.
+   Colour comes only from the app's tokens (styles.css, re-tinted by every skin): risk severity reads red = --bear,
+   amber = --amber, each on its soft fill; bars are --accent on --accent-soft (--bear for a negative weight). Corners
+   follow the skins' shape tokens (--r-box panel, --r-ctl controls, --r-pill chips) with the plain look's radii as
+   fallbacks. z-index 94 like the alert panel: above the company view (45) and nav menus (60), under #tipbox (95). */
+
+/* ---------- the button: same family as the 🔔 bell, travels with the run badge (order 2) ---------- */
+.page-header #book-btn { order: 2; }
+#book-btn {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 5px;
+  font: inherit; font-size: 12px; line-height: 1.2;
+  background: var(--panel); color: var(--muted);
+  border: 1px solid var(--border); border-radius: var(--r-ctl, 6px);
+  padding: 3px 8px; cursor: pointer; white-space: nowrap;
+}
+#book-btn:hover, #book-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+#book-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#book-btn .bk-bstar { color: var(--accent); }
+#book-btn .bk-bdot { width: 7px; height: 7px; border-radius: var(--r-pill, 999px); background: var(--muted); flex: none; }
+#book-btn[data-tone="red"] .bk-bdot { background: var(--bear); }
+#book-btn[data-tone="amber"] .bk-bdot { background: var(--amber); }
+#book-btn[data-tone="green"] .bk-bdot { background: var(--bull); }
+/* the header row must not grow: under 820 px the labelled button wraps it (width sweep 2026-10-19: labelled fits from
+   ~800 px, the star alone from ~750 px and at every phone width), so the star and the tone dot only — the name stays
+   for screen readers. 701–750 px still wraps by one row (the header is full there before this button). */
+@media (max-width: 819px) {
+  #book-btn { padding: 3px 6px; gap: 4px; }
+  #book-btn .bk-bword { display: none; }
+}
+
+/* ---------- the panel ---------- */
+#book-pop {
+  position: absolute; z-index: 94;
+  display: flex; flex-direction: column;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--r-box, 10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  font-size: 12px; line-height: 1.4;
+  overflow: hidden;
+}
+:root[data-theme="dark"] #book-pop { box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6); }
+#book-pop[hidden] { display: none; }
+#book-pop:focus { outline: none; }
+#book-pop.bk-full { border-radius: 0 0 var(--r-box, 10px) var(--r-box, 10px); border-left: 0; border-right: 0; }
+
+.bk-head { display: flex; align-items: center; gap: 8px; padding: 9px 10px 7px 12px; flex: none; border-bottom: 1px solid var(--border); }
+.bk-title { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; margin-right: auto; }
+.bk-tstar { color: var(--accent); }
+.bk-src {
+  font-size: 11px; color: var(--muted); padding: 1px 8px; white-space: nowrap;
+  border: 1px solid var(--border); border-radius: var(--r-pill, 999px);
+}
+.bk-src.bk-standin { color: var(--amber); background: var(--amber-bg); border-color: transparent; font-weight: 700; }
+.bk-amt, .bk-x {
+  font: inherit; font-size: 11.5px; color: var(--muted); background: none; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--r-ctl, 6px); padding: 2px 8px; white-space: nowrap;
+}
+.bk-x { border-color: transparent; padding: 2px 6px; font-size: 13px; line-height: 1; }
+.bk-amt:hover, .bk-x:hover, .bk-amt[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.bk-amt:focus-visible, .bk-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.bk-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 10px 12px 12px; }
+.bk-sec { margin-top: 12px; }
+.bk-h { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.bk-hn { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.bk-msg { color: var(--muted); padding: 2px 0 4px; }
+
+/* the verdict: one sentence, the tone on its left edge */
+.bk-verdict {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 10px; border-radius: var(--r-ctl, 6px);
+  border-left: 3px solid var(--amber); background: var(--amber-bg);
+  font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--text);
+}
+.bk-verdict.bk-t-red { border-left-color: var(--bear); background: var(--bear-bg); }
+.bk-verdict.bk-t-green { border-left-color: var(--bull); background: var(--bull-bg); }
+.bk-vdot { width: 8px; height: 8px; margin-top: 6px; border-radius: var(--r-pill, 999px); background: var(--amber); flex: none; }
+.bk-t-red .bk-vdot { background: var(--bear); }
+.bk-t-green .bk-vdot { background: var(--bull); }
+
+/* ranked risks */
+.bk-risks { list-style: none; margin: 0; padding: 0; }
+.bk-risk {
+  display: grid; grid-template-columns: 16px auto minmax(0, 1fr); align-items: baseline; gap: 2px 8px;
+  padding: 5px 6px; border-radius: var(--r-ctl, 6px); border-bottom: 1px solid var(--row-border);
+}
+.bk-risk:last-child { border-bottom: 0; }
+.bk-risk[role="link"] { cursor: pointer; }
+.bk-risk[role="link"]:hover { background: var(--hover); }
+.bk-risk:focus-visible, .bk-tbl tr:focus-visible, .bk-optl:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.bk-rank { font-size: 11px; font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.bk-kind {
+  font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: var(--r-pill, 999px); white-space: nowrap;
+  color: var(--amber); background: var(--amber-bg);
+}
+.bk-red .bk-kind { color: var(--bear); background: var(--bear-bg); }
+.bk-rt { display: flex; flex-direction: column; min-width: 0; }
+.bk-rt b { font-weight: 600; overflow-wrap: anywhere; }
+.bk-rd { color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; }
+
+/* stat tiles */
+.bk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 12px; }
+.bk-tile { border: 1px solid var(--border); border-radius: var(--r-ctl, 6px); padding: 5px 8px 6px; min-width: 0; }
+.bk-tk { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-tv { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-ts { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-warn { color: var(--amber); }
+.bk-bad { color: var(--bear); }
+.bk-up { color: var(--bull); }
+.bk-dn { color: var(--bear); }
+
+/* exposure bars (CSS only) */
+.bk-exp { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 18px; }
+.bk-eg { min-width: 0; }
+.bk-eh { font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.bk-br { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 42px; align-items: center; gap: 6px; padding: 2px 0; }
+.bk-bl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.bk-bt { display: block; height: 8px; background: var(--accent-soft); border-radius: var(--r-pill, 999px); overflow: hidden; }
+.bk-bt i { display: block; height: 100%; background: var(--accent); border-radius: var(--r-pill, 999px); }
+.bk-bt i.bk-neg { background: var(--bear); }
+.bk-bv { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.bk-more { font-size: 10.5px; color: var(--muted); padding-top: 2px; }
+
+/* the slim positions table: scrolls inside its own box on a narrow screen, never the page */
+.bk-twrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bk-tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bk-tbl th {
+  font-size: 10.5px; font-weight: 600; color: var(--muted); text-align: left; white-space: nowrap;
+  padding: 3px 6px; border-bottom: 1px solid var(--border); background: var(--thead);
+}
+.bk-tbl td { padding: 4px 6px; border-bottom: 1px solid var(--row-border); white-space: nowrap; }
+.bk-tbl th.n, .bk-tbl td.n { text-align: right; }
+.bk-tbl tbody tr { cursor: pointer; }
+.bk-tbl tbody tr:hover { background: var(--hover); }
+.bk-sym b { font-weight: 700; }
+.bk-bond, .bk-off {
+  margin-left: 6px; font-size: 10px; font-weight: 600; padding: 0 6px; border-radius: var(--r-pill, 999px);
+  color: var(--grey-chip); background: var(--grey-chip-bg);
+}
+.bk-bond.bk-bwarn { color: var(--amber); background: var(--amber-bg); }
+.bk-side { color: var(--muted); }
+
+.bk-opt { display: flex; flex-direction: column; gap: 3px; }
+.bk-optl[role="link"] { cursor: pointer; }
+.bk-optl:hover { color: var(--accent); }
+
+.bk-foot { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.bk-note { color: var(--amber); }
+.bk-method summary { cursor: pointer; color: var(--muted); }
+.bk-method summary:hover { color: var(--accent); }
+.bk-method div { padding-top: 4px; line-height: 1.45; }
+
+@media (max-width: 560px) {
+  .bk-c-side { display: none; }              /* a short already reads as a negative weight */
+  .bk-body { padding: 8px 10px 12px; }
+  .bk-head { flex-wrap: wrap; }
+  .bk-tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+}

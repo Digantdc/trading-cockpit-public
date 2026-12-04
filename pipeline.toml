@@ -1,0 +1,902 @@
+# pipeline.toml — human-editable map of every scheduled group on this Mac.
+#
+# STRANGLER PATTERN (plan step B2): nothing here replaces a script. cockpit/runner.py
+# launches the SAME legacy cmd argv that launchd already calls (Phase 1: one opaque
+# stage per group). [groups.close_decomposed] is a Phase-2 PREVIEW of the same close
+# ladder split into per-script stages with explicit `needs` edges — validated by
+# `cockpit run close_decomposed --dry-run` and `cockpit parity close`, not yet wired
+# to any launchd plist (that is plan step B7, later).
+#
+# Generated 2026-09-25 by a script (see state/LANE_P3BA.md); hand-edit freely
+# from here on — the runner re-reads this file on every invocation, nothing is cached.
+#
+# SCHEMA
+#   [groups.<name>]
+#     enabled     = bool, default true. false = documented but not run (never-scheduled
+#                   producers below: attribution, fx_swing, model_rv).
+#     daemon      = bool, default false. true = a launchd KeepAlive process, not a batch
+#                   job; `cockpit run <name>` refuses with a pointer to the real label.
+#     description = one line.
+#     cwd         = working directory the legacy script expects (absolute; may be in a
+#                   SIBLING repo — bonds/m022d/m022g/swingodds/backup all are).
+#     legacy_log  = (optional) absolute path to the real cron log, for `cockpit parity`.
+#   [[groups.<name>.schedule]]  -- zero or more rungs; a group can fire at several
+#     tz       = IANA zone. Always Asia/Singapore here (see launchd-timezone-drift memory:
+#                the plists are meant to fire on the SGT wall clock).
+#     weekdays = launchd's own convention: 0=Sun .. 6=Sat.
+#     times    = ["HH:MM", ...] local to tz.
+#     note     = free text (retry cadence, absorbed jobs, discrepancies found while
+#                writing this file).
+#   [[groups.<name>.stages]]  -- ordered; Phase-1 groups have exactly one.
+#     id        = unique within the group.
+#     cmd       = argv, absolute paths (byte-identical to the launchd ProgramArguments
+#                 or the script's own `"$PY" pipeline/X.py` call).
+#     timeout_s = 0 = no timeout. Every legacy run_*.sh has NO per-step timeout at all
+#                 (a wedged Gateway hangs the whole ladder — see options-picks-staleness
+#                 memory); a real number here is a new safety property, not a behaviour
+#                 match, so treat these as starting defaults, not measured limits.
+#     resource  = "ibkr" | "cpu" | "net" | "null" — see [resources] below.
+#     gate      = "qa" | "null" — "qa" = only run if the stage id "qa_checks" in the
+#                 SAME group already reached status "ok" (mirrors
+#                 run_close_refresh.sh:213-228's QA_RC branch).
+#     on_fail   = "stop" | "continue" | "mark-stale". "stop" propagates to every
+#                 transitive dependent (they become "skipped", never run). The legacy
+#                 scripts are almost all `cmd || echo WARN` (= continue); the one real
+#                 `set -e` exposure is documented per-stage below.
+#     needs     = [] or a list of stage ids in the SAME group.
+#     retries   = optional, default 0. Not used by any stage below (Phase 1 must match
+#                 "same behaviour"); wired in the runner for later tuning.
+#     env       = optional, default {}. Extra environment variables merged over the
+#                 runner's own environment (e.g. PUBLISH_STRICT=1 on `publish`) — an
+#                 addition beyond the brief's literal field list, needed because at
+#                 least one real stage's behaviour is controlled by an env var, not argv.
+#     notes     = short pointer, not prose; longer reasoning lives in state/LANE_P3BA.md.
+#
+# [resources]
+#   ibkr = 1   the real constraint: one IB Gateway. Enforced two ways (runner.py):
+#              (a) a cross-process fcntl lock on data/run_state/options.lock.fcntl;
+#              (b) before that, the runner checks run_options.sh's OWN mkdir-lock
+#              (data/run_state/options.lock/pid) and treats a live legacy pid as busy,
+#              so a hand-run legacy script and a cockpit-run stage cannot overlap.
+#              The two lock mechanisms are independent (mkdir vs fcntl) — full mutual
+#              exclusion needs ibd_history.py/cache.py/doctor to also take the fcntl
+#              lock, which the plan places at "before close cuts over" (B7), not here.
+#   cpu  = 3   matches run_all.sh's ENGINE_JOBS=3 / the measured 16GB budget
+#              (run_all.sh:137-150: 3 concurrent common.load_panel() peaks fit, a 4th
+#              swaps). Shared conservatively by every engine_*.py stage, not just the
+#              six documented as mutually independent — see close_decomposed notes.
+#   net  = 4   starting default for TradingView-scanner-bound stages; untuned.
+
+[resources]
+ibkr = 1
+cpu = 3
+net = 4
+
+# ====================================================================
+# close — settled-close refresh, all markets (06:15 SGT + retries)
+# ====================================================================
+[groups.close]
+description = "Settled-close refresh: bars, fundamentals, every panel engine, Home, QA gate, publish, alerts."
+cwd = "${ROOT}"
+legacy_log = "${ROOT}/data/cron_close.log"
+
+[[groups.close.schedule]]
+tz = "Asia/Singapore"
+weekdays = [2, 3, 4, 5, 6]
+times = ["06:15", "06:45", "07:15", "07:45", "08:15", "08:45", "09:15"]
+note = "base rung 06:15 SGT Tue-Sat + retries every 30m for ~3h per run_close_refresh.sh's own header comment (the plist itself does not parse — atlas/jobs.json parse_error, invalid XML from a literal '--' inside a comment, out of this lane's scope); FORCE_RUN=1 bypasses the done-marker."
+
+[[groups.close.stages]]
+id = "close_ladder"
+cmd = ["/bin/zsh", "${ROOT}/run_close_refresh.sh"]
+timeout_s = 5400
+resource = "net"
+gate = "null"
+on_fail = "stop"
+needs = []
+notes = "Phase 1: legacy script unchanged. Decomposed at [groups.close_decomposed]."
+
+# ====================================================================
+# close_decomposed — Phase-2 PREVIEW: same ladder, ~46 stages, real `needs`.
+# Not wired to launchd (B7 is later). Methodology for `needs` below:
+#   default  = chain to the immediately-previous REAL invocation in file order
+#              (reproduces the legacy total order exactly, the safe baseline).
+#   override = wherever run_close_refresh.sh's OWN comments state an explicit
+#              dependency ("must follow/precede", "after every X rebuild"),
+#              that replaces the chain — cited in `notes` by line range.
+#   six-block override = engine_chartpat/ma/highlow/volume/swing/candles all read
+#              the SAME ohlcv panel and write their OWN file — proven independent
+#              in run_all.sh:131-150 (measured, not this script's own comment; the
+#              lane brief explicitly authorises borrowing that fact here: "engines
+#              may run 3-wide like run_all.sh lines ~156-176"). ibd_history is also
+#              pulled into this wave (resource=ibkr, no stated data dependency on
+#              the six) since it only needs the panel current, same as they do.
+# CAVEATS (see state/LANE_P3BA.md for the full list):
+#   - 3 stages call run_status.py with args that are dynamic at real run time
+#     (--started-epoch, --rc, --log); cmd below omits them (the runner has no
+#     templated-argv support yet) — cosmetic for a dry run, would need fixing
+#     before this group is ever run for real.
+#   - `publish` needs PUBLISH_STRICT=1 as an ENV VAR, not argv — added an optional
+#     per-stage `env` field (beyond the brief's literal schema list) to carry it.
+#   - `engine_options_india` is wrapped in a file-existence guard in the legacy
+#     script; not modeled (the file exists today, so behaviour is unaffected).
+# ====================================================================
+[groups.close_decomposed]
+description = "Phase-2 preview of the close ladder as ~46 stages with real needs edges (see notes above). Same schedule as close."
+cwd = "${ROOT}"
+legacy_log = "${ROOT}/data/cron_close.log"
+
+[[groups.close_decomposed.schedule]]
+tz = "Asia/Singapore"
+weekdays = [2, 3, 4, 5, 6]
+times = ["06:15", "06:45", "07:15", "07:45", "08:15", "08:45", "09:15"]
+note = "mirrors [groups.close]; only one of the two should ever be live on launchd at a time."
+
+[[groups.close_decomposed.stages]]
+id = "market_calendar_session"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/market_calendar.py", "--last-settled-us"]
+timeout_s = 120
+resource = "null"
+gate = "null"
+on_fail = "stop"
+needs = []
+notes = "sets $SESSION; no `|| ` guard + set -e (line 37,66) -> a real failure kills the whole legacy ladder"
+
+[[groups.close_decomposed.stages]]
+id = "status_running"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/run_status.py", "--state", "running", "--kind", "close"]
+timeout_s = 60
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["market_calendar_session"]
+notes = "real call also passes --started-epoch <now>; guarded by `|| true` (line 113)"
+
+[[groups.close_decomposed.stages]]
+id = "fetch_indices"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_indices.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["status_running"]
+
+[[groups.close_decomposed.stages]]
+id = "fetch_us_universe"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_us_universe.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_indices"]
+
+[[groups.close_decomposed.stages]]
+id = "fix_sectors_1"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fix_sectors.py"]
+timeout_s = 300
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_us_universe"]
+notes = "\"re-applied after every universe rebuild\" (line 121-122)"
+
+[[groups.close_decomposed.stages]]
+id = "gdp"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/gdp.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fix_sectors_1"]
+
+[[groups.close_decomposed.stages]]
+id = "fetch_fundamentals"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_fundamentals.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_us_universe"]
+notes = "\"must follow fetch_us_universe, whose us_scan.json supplies the GICS-11 buckets\" (line 126-129) -- overrides the file-order chain (gdp), runs alongside it"
+
+[[groups.close_decomposed.stages]]
+id = "fetch_valuation"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_valuation.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_fundamentals"]
+
+[[groups.close_decomposed.stages]]
+id = "fetch_world_cap"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_world_cap.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_fundamentals"]
+notes = "\"reads fetch_fundamentals' FX block\" (line 132)"
+
+[[groups.close_decomposed.stages]]
+id = "engine_valuation_models"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_valuation_models.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_valuation", "fetch_fundamentals"]
+notes = "\"reads valuation.json + fundamentals.json, must follow both\" (line 134)"
+
+[[groups.close_decomposed.stages]]
+id = "fetch_intl_universe"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_intl_universe.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_indices"]
+notes = "no stated dependency on the US fundamentals/valuation/world-cap chain; anchored to fetch_indices as the shared index-membership root"
+
+[[groups.close_decomposed.stages]]
+id = "fix_sectors_2"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fix_sectors.py"]
+timeout_s = 300
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_intl_universe"]
+notes = "\"(intl pass)\" (line 136), same re-apply rule as fix_sectors_1"
+
+[[groups.close_decomposed.stages]]
+id = "seed_history"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/seed_history.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fix_sectors_2"]
+
+[[groups.close_decomposed.stages]]
+id = "fetch_today_tv"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_today_tv.py"]
+timeout_s = 1200
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["seed_history"]
+
+[[groups.close_decomposed.stages]]
+id = "coverage_check"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/coverage_check.py"]
+timeout_s = 300
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv"]
+notes = "compares the session fetch_today_tv just wrote against the trailing 20 (line 139-152)"
+
+[[groups.close_decomposed.stages]]
+id = "tv_ws_history_patch"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/tv_ws_history.py", "--patch-india-macro"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["coverage_check"]
+
+[[groups.close_decomposed.stages]]
+id = "macro_history"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/macro_history.py", "--append"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["tv_ws_history_patch"]
+
+[[groups.close_decomposed.stages]]
+id = "fetch_country_macro"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_country_macro.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["macro_history"]
+
+[[groups.close_decomposed.stages]]
+id = "fetch_commodities"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_commodities.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_country_macro"]
+
+[[groups.close_decomposed.stages]]
+id = "fetch_crypto"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_crypto.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_country_macro"]
+notes = "sibling of fetch_commodities, not chained to it -- \"no other engine reads either file\" (run_all.sh ~120)"
+
+[[groups.close_decomposed.stages]]
+id = "make_watchlists"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/make_watchlists.py"]
+timeout_s = 300
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_commodities", "fetch_crypto"]
+
+[[groups.close_decomposed.stages]]
+id = "engine_fx"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_fx.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["make_watchlists"]
+
+[[groups.close_decomposed.stages]]
+id = "build_earnings_ledger"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/build_earnings_ledger.py", "nightly", "--budget-s", "600"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["make_watchlists"]
+notes = "2026-10-16: EDGAR 8-K 2.02 earnings-date ledger + 30-day watchlist calendar; mirrors run_close_refresh.sh"
+
+[[groups.close_decomposed.stages]]
+id = "build_face_shards"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/build_face_shards.py"]
+timeout_s = 300
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_valuation", "fetch_fundamentals"]
+notes = "2026-10-19: per-face browser shards of fundamentals/valuation; mirrors run_close_refresh.sh"
+
+[[groups.close_decomposed.stages]]
+id = "engine_macro"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_macro.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_fx"]
+
+[[groups.close_decomposed.stages]]
+id = "engine_rotation"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_rotation.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_macro", "fetch_short_interest"]   # SI columns (2026-10-13)
+
+[[groups.close_decomposed.stages]]
+id = "model_earnings_move"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/model_earnings_move.py", "--score"]
+timeout_s = 300
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_rotation", "build_earnings_ledger"]
+notes = "2026-10-19: M-026 expected earnings move + crush (shadow) -> web/data/earnings_moves.json; mirrors run_close_refresh.sh"
+
+[[groups.close_decomposed.stages]]
+id = "build_macro_grid"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/build_macro_grid.py"]
+timeout_s = 300
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_rotation"]
+notes = "2026-10-16: Macro grid + Countries board precompute (web/data/macro_grid.json, countries_board.json); reads rotation/fundamentals/valuation outputs; mirrors run_close_refresh.sh"
+
+[[groups.close_decomposed.stages]]
+id = "model_rv_deploy"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/model_rv.py", "--deploy"]
+timeout_s = 300
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_rotation"]
+notes = "2026-10-16: M-019 realized-vol forecast → web/data/rv_forecast.json (shadow columns); mirrors run_close_refresh.sh"
+
+[[groups.close_decomposed.stages]]
+id = "engine_attribution"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_attribution.py"]
+timeout_s = 300
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_rotation"]
+notes = "2026-10-12: return attribution joined onto the Markets tab (Own 1M/3M); 32 s; mirrors run_close_refresh.sh"
+
+[[groups.close_decomposed.stages]]
+id = "fetch_short_interest"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_short_interest.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv"]
+notes = "no stated upstream dependency (FINRA fetch, unrelated to engine_rotation) -- joins the six-block's wave, needing only the panel/session current"
+
+[[groups.close_decomposed.stages]]
+id = "engine_ma"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_ma.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv"]
+notes = "six-block (run_all.sh:131-150): reads the shared panel, writes its own file, no ordering constraint vs. its five siblings"
+
+[[groups.close_decomposed.stages]]
+id = "engine_highlow"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_highlow.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv"]
+notes = "six-block, see engine_ma"
+
+[[groups.close_decomposed.stages]]
+id = "engine_swing"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_swing.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv", "fetch_short_interest"]
+notes = "six-block + \"FINRA short interest feeds engine_swing's SI column -- must precede it\" (line 167)"
+
+[[groups.close_decomposed.stages]]
+id = "engine_volume"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_volume.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv"]
+notes = "six-block, see engine_ma"
+
+[[groups.close_decomposed.stages]]
+id = "engine_candles"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_candles.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv"]
+notes = "six-block, see engine_ma"
+
+[[groups.close_decomposed.stages]]
+id = "engine_chartpat"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_chartpat.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv"]
+notes = "six-block, see engine_ma; measured 512s alone (run_all.sh:144)"
+
+[[groups.close_decomposed.stages]]
+id = "ibd_history"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/ibd_history.py"]
+timeout_s = 600
+resource = "ibkr"
+gate = "null"
+on_fail = "continue"
+needs = ["fetch_today_tv"]
+notes = "only needs the panel current, same as the six-block; IBKR via TWS :4001 (line 173) -- tight timeout given the wedge failure mode (memory: options-picks-staleness)"
+
+[[groups.close_decomposed.stages]]
+id = "engine_ibd"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_ibd.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["ibd_history"]
+notes = "\"must precede engine_ibd\" (line 173)"
+
+[[groups.close_decomposed.stages]]
+id = "export_model_outputs"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/export_model_outputs.py"]
+timeout_s = 600
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_ibd"]
+
+[[groups.close_decomposed.stages]]
+id = "monitor_psi"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/monitor_psi.py"]
+timeout_s = 600
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["export_model_outputs"]
+notes = "2026-10-16: PSI drift monitor -> web/data/model_monitor.json; precedes engine_models; cards refreshed monthly by the shell (--write-cards on the 1st)"
+
+[[groups.close_decomposed.stages]]
+id = "engine_models"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_models.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["export_model_outputs", "monitor_psi"]
+
+[[groups.close_decomposed.stages]]
+id = "engine_paper"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_paper.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_models"]
+
+[[groups.close_decomposed.stages]]
+id = "engine_options_india"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_options_india.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_paper"]
+notes = "legacy wraps this in `[[ -f ... ]]` (line 182); file exists today, not modeled"
+
+[[groups.close_decomposed.stages]]
+id = "make_spark"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/make_spark.py"]
+timeout_s = 300
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_options_india"]
+
+[[groups.close_decomposed.stages]]
+id = "engine_picks_us"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_picks.py", "--market=US"]
+timeout_s = 600
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_valuation_models", "engine_fx", "engine_macro", "engine_rotation", "engine_ma", "engine_highlow", "engine_swing", "engine_volume", "engine_candles", "engine_chartpat", "engine_ibd", "export_model_outputs", "engine_models", "engine_paper", "engine_options_india", "make_spark"]
+notes = "\"Both run AFTER every engine above\" (line 187-189); rc=4 means stale inputs (non-fatal, notify_once in legacy, not modeled 1:1 -- see LANE_P3BA.md)"
+
+[[groups.close_decomposed.stages]]
+id = "engine_picks_in"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_picks.py", "--market=IN"]
+timeout_s = 600
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_valuation_models", "engine_fx", "engine_macro", "engine_rotation", "engine_ma", "engine_highlow", "engine_swing", "engine_volume", "engine_candles", "engine_chartpat", "engine_ibd", "export_model_outputs", "engine_models", "engine_paper", "engine_options_india", "make_spark"]
+notes = "same fan-in and rc=4 caveat as engine_picks_us"
+
+[[groups.close_decomposed.stages]]
+id = "build_home"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/build_home.py"]
+timeout_s = 300
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["engine_picks_us", "engine_picks_in"]
+
+[[groups.close_decomposed.stages]]
+id = "build_cast"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/tutorials/build_cast.py"]
+timeout_s = 120
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["build_home"]
+notes = "tutorial cast numbers (web/data/tutor_cast.json) follow tonight's tape; added 2026-10-13, the file had no job"
+
+[[groups.close_decomposed.stages]]
+id = "status_auto"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/run_status.py", "--state", "auto", "--kind", "close", "--rc", "0"]
+timeout_s = 60
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["build_cast"]
+notes = "real call also passes --started-epoch/--log (dynamic); guarded by `|| true` (line 205-206)"
+
+[[groups.close_decomposed.stages]]
+id = "qa_checks"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/qa_checks.py"]
+timeout_s = 600
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["status_auto"]
+notes = "C4 freshness reads run_status.json, which status_auto just stamped"
+
+[[groups.close_decomposed.stages]]
+id = "status_refresh_dates"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/run_status.py", "--refresh-dates"]
+timeout_s = 60
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["qa_checks"]
+notes = "\"re-read every file's as_of into run_status.json\" (line 215-218)"
+
+[[groups.close_decomposed.stages]]
+id = "publish"
+cmd = ["/bin/bash", "${ROOT}/deploy_public.sh"]
+timeout_s = 600
+resource = "net"
+gate = "qa"
+on_fail = "mark-stale"
+needs = ["qa_checks", "status_refresh_dates"]
+env = { PUBLISH_STRICT = "1" }
+notes = "gate=qa mirrors run_close_refresh.sh:219-228's QA_RC branch; mark-stale is a status-label choice (legacy just WARNs), behaviour unchanged"
+
+[[groups.close_decomposed.stages]]
+id = "alerts"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/alerts.py", "--commit", "--sink", "ntfy"]
+timeout_s = 300
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["publish"]
+notes = "unconditional in legacy (line 231-235) -- runs whatever the QA/publish outcome"
+
+[[groups.close_decomposed.stages]]
+id = "export_alerts"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/export_alerts.py"]
+timeout_s = 120
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = ["alerts"]
+notes = "alert ledger -> web/data/alerts_feed.json; added 2026-10-13, the feed had no job. Legacy re-reads the file dates right after (run_status.py --refresh-dates)"
+
+# ====================================================================
+# options -- US options chain end to end (Phase 1)
+# ====================================================================
+[groups.options]
+description = "US options: Gateway check, IV history, chain walk (3-wide), wings/audit/picks/strategies/model-lab, publish."
+cwd = "${ROOT}"
+
+[[groups.options.schedule]]
+tz = "Asia/Singapore"
+weekdays = [1, 2, 3, 4, 5]
+times = ["23:35"]
+note = "primary rung, US-session NY-clock phase gate"
+
+[[groups.options.schedule]]
+tz = "Asia/Singapore"
+weekdays = [2, 3, 4, 5, 6]
+times = ["04:30", "05:30"]
+note = "retry rungs -- still the same US afternoon by the NY clock (SGT date would roll over)"
+
+[[groups.options.stages]]
+id = "options_ladder"
+cmd = ["/bin/zsh", "${ROOT}/run_options.sh"]
+timeout_s = 5400
+resource = "ibkr"
+gate = "null"
+on_fail = "stop"
+needs = []
+notes = "Phase 1: legacy script unchanged, incl. Gateway check + chain walk + derived engines + publish. Takes the SAME options.lock the runner's ibkr resource respects (run_options.sh:88-101). Proposed new exit-code contract (not applied -- see LANE_P3BA.md): 0 ok / 10 phase-closed / 11 lock-held / 12 session-done / 20 partial / 30 failed."
+
+# ====================================================================
+# gap -- pre-open gap board
+# ====================================================================
+[groups.gap]
+description = "Pre-open gap board: engine_gap.py + publish (the one other ungated auto-publisher besides options)."
+cwd = "${ROOT}"
+
+[[groups.gap.schedule]]
+tz = "Asia/Singapore"
+weekdays = [1, 2, 3, 4, 5]
+times = ["21:00"]
+note = "atlas/jobs.json shows one 21:00 SGT Mon-Fri rung; run_gap.sh's own header describes a 15-min ladder 20:00-22:45 SGT -- worth the owner confirming which is truly live (out of this lane's scope to change)."
+
+[[groups.gap.stages]]
+id = "gap_ladder"
+cmd = ["/bin/zsh", "${ROOT}/run_gap.sh"]
+timeout_s = 600
+resource = "net"
+gate = "null"
+on_fail = "stop"
+needs = []
+notes = "Phase 1: legacy script unchanged."
+
+# ====================================================================
+# optionswatch -- Gateway watchdog daemon (documentation only, per B2)
+# ====================================================================
+[groups.optionswatch]
+daemon = true
+description = "Gateway health watchdog -- restarts nothing, alerts ntfy on state change. launchd KeepAlive, not a batch job."
+cwd = "${ROOT}"
+
+[[groups.optionswatch.stages]]
+id = "watchdog"
+cmd = ["/bin/bash", "${ROOT}/pipeline/options_gateway_watchdog.sh"]
+timeout_s = 0
+resource = "null"
+gate = "null"
+on_fail = "continue"
+needs = []
+notes = "note only (B2): `cockpit run optionswatch` refuses -- see runner.py's daemon check. No cadence: launchd keeps it alive continuously."
+
+# ====================================================================
+# bonds -- Bonds & Credit dashboard (separate repo: bonds-dashboard)
+# ====================================================================
+[groups.bonds]
+description = "Bonds & Credit dashboard refresh. Cross-repo: lives in bonds-dashboard, not sp500-dashboard."
+cwd = "${PARENT}/bonds-dashboard"
+
+[[groups.bonds.schedule]]
+tz = "Asia/Singapore"
+weekdays = [2, 3, 4, 5, 6]
+times = ["09:30"]
+
+[[groups.bonds.stages]]
+id = "bonds_ladder"
+cmd = ["/bin/zsh", "${PARENT}/bonds-dashboard/run_all.sh"]
+timeout_s = 3600
+resource = "net"
+gate = "null"
+on_fail = "stop"
+needs = []
+notes = "cross-repo, wrapped here only so every scheduled group appears in one map (B2); nothing in bonds-dashboard changes."
+
+# ====================================================================
+# m022d / m022g / swingodds -- Model Hub daily scorers (cross-repo)
+# ====================================================================
+[groups.m022d]
+description = "M-022 (Swing Excess-Return Ranker) US daily scoring. Cross-repo: swing-excess-ranker."
+cwd = "${PARENT}/swing-excess-ranker/code"
+
+[[groups.m022d.schedule]]
+tz = "Asia/Singapore"
+weekdays = [0, 1, 2, 3, 4, 5, 6]
+times = ["07:50", "11:40"]  # 07:50 since 2026-11-06: straight after close, queued by ops/serial_job.py
+
+[[groups.m022d.stages]]
+id = "m022d_run"
+cmd = ["/bin/zsh", "${PARENT}/swing-excess-ranker/code/run_daily_m022.sh"]
+timeout_s = 1800
+resource = "net"
+gate = "null"
+on_fail = "stop"
+needs = []
+
+[groups.m022g]
+description = "M-022 global (non-US, 21 TV markets) daily scoring. Cross-repo: swing-excess-ranker."
+cwd = "${PARENT}/swing-excess-ranker/code"
+
+[[groups.m022g.schedule]]
+tz = "Asia/Singapore"
+weekdays = [0, 1, 2, 3, 4, 5, 6]
+times = ["08:10", "12:05"]  # 08:10 since 2026-11-06 (was 10:05)
+
+[[groups.m022g.stages]]
+id = "m022g_run"
+cmd = ["/bin/zsh", "${PARENT}/swing-excess-ranker/code/run_global_daily.sh"]
+timeout_s = 1800
+resource = "net"
+gate = "null"
+on_fail = "stop"
+needs = []
+
+[groups.swingodds]
+enabled = false
+description = "RETIRED 2026-10-26 (decision D-007): Swing Target Odds Model (M-021) daily shadow scoring. Validated NOT FIT; launchd job booted out, vintages kept in swing-odds-model. Documented, never run."
+cwd = "${PARENT}/swing-odds-model/code"
+
+[[groups.swingodds.schedule]]
+tz = "Asia/Singapore"
+weekdays = [0, 1, 2, 3, 4, 5, 6]
+times = ["09:05", "11:05"]
+
+[[groups.swingodds.stages]]
+id = "swingodds_run"
+cmd = ["/bin/zsh", "${PARENT}/swing-odds-model/code/run_daily.sh"]
+timeout_s = 1800
+resource = "net"
+gate = "null"
+on_fail = "stop"
+needs = []
+
+# ====================================================================
+# backup -- weekly DR snapshot (cross-repo; the plan keeps this OFF the runner at B7)
+# ====================================================================
+[groups.backup]
+description = "Weekly DR snapshot + private-repo push. Cross-repo: markets-platform-rebuild-kit. Plan B7: \"the backup job stays off the runner\" -- mapped here for the ledger/health view only."
+cwd = "${PARENT}/markets-platform-rebuild-kit"
+
+[[groups.backup.schedule]]
+tz = "Asia/Singapore"
+weekdays = [0]
+times = ["14:00"]
+
+[[groups.backup.stages]]
+id = "backup_run"
+cmd = ["/bin/bash", "${PARENT}/markets-platform-rebuild-kit/scripts/backup_cron.sh"]
+timeout_s = 3600
+resource = "net"
+gate = "null"
+on_fail = "stop"
+needs = []
+notes = "excluded from the B7 launchd-cutover order by design; kept runnable/dry-run-able here for completeness."
+
+# ====================================================================
+# Never-scheduled producers (disabled by default) -- flip enabled=true once
+# a real cadence is approved; see plan step B2b.
+# ====================================================================
+[groups.attribution]
+enabled = false
+description = "Return attribution (moved-with-market/sector vs on-its-own). Superseded 2026-10-12: runs as a close_decomposed stage behind engine_rotation (and in run_close_refresh.sh); this standalone group stays disabled."
+cwd = "${ROOT}"
+
+[[groups.attribution.schedule]]
+tz = "Asia/Singapore"
+weekdays = [2, 3, 4, 5, 6]
+times = ["06:45"]
+note = "proposed: nightly after close (not live anywhere -- pick a real slot before enabling)"
+
+[[groups.attribution.stages]]
+id = "engine_attribution"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/engine_attribution.py"]
+timeout_s = 900
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = []
+
+[groups.fx_swing]
+enabled = false
+description = "FX swing signal fetch. Never scheduled -- last run 2026-09-01."
+cwd = "${ROOT}"
+
+[[groups.fx_swing.schedule]]
+tz = "Asia/Singapore"
+weekdays = [2, 3, 4, 5, 6]
+times = ["06:50"]
+note = "proposed: nightly (not live anywhere)"
+
+[[groups.fx_swing.stages]]
+id = "fetch_fx_swing"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/fetch_fx_swing.py"]
+timeout_s = 900
+resource = "net"
+gate = "null"
+on_fail = "continue"
+needs = []
+
+[groups.model_rv]
+enabled = false
+description = "M-019 realized-vol forecaster FULL validation race (walk-forward). Not scheduled; the nightly deploy is the close_decomposed stage model_rv_deploy (2026-10-16)."
+cwd = "${ROOT}"
+
+[[groups.model_rv.schedule]]
+tz = "Asia/Singapore"
+weekdays = [0]
+times = ["07:00"]
+note = "proposed: weekly (not live anywhere)"
+
+[[groups.model_rv.stages]]
+id = "model_rv_run"
+cmd = ["/Library/Frameworks/Python.framework/Versions/3.13/bin/python3", "${ROOT}/pipeline/model_rv.py"]
+timeout_s = 1200
+resource = "cpu"
+gate = "null"
+on_fail = "continue"
+needs = []
+

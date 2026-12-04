@@ -1,0 +1,32 @@
+# Trading Cockpit pipeline — Python 3.13, pinned to the versions it runs on.
+# Lists only packages this repo actually imports (grep over pipeline/,
+# valuation-models/ and tests/); everything else is the standard library.
+numpy==2.1.3
+pandas==2.2.3
+# parquet stores (read directly and as pandas' parquet engine)
+pyarrow==24.0.0
+scipy==1.18.1
+scikit-learn==1.6.1
+statsmodels==0.14.6
+joblib==1.4.2
+# TradingView chart websocket (tv_ws_history.py; macro_history.py goes through it)
+websockets==15.0.1
+# HKEX Stock Connect eligible lists ship as legacy .xls (build_china_access.py)
+xlrd==2.0.1
+# CA bundle for TLS: the python.org macOS build ships without one
+certifi==2025.4.26
+# paper_encrypt.py: encrypts the paper-trade book for the public site
+cryptography==45.0.4
+# IB Gateway API: options chains, IV history, gateway probes
+ib_async==2.1.0
+# not imported directly: the parser behind pandas.read_html in fetch_indices.py
+lxml==6.1.1
+# warehouse queries (cockpit/warehouse.py, bin/cockpit q); 2.0 removed relation.fetchone()
+duckdb==1.5.5
+# yfinance is imported at module top by engine_fx.py, engine_macro.py,
+# engine_options.py, fetch_data.py and fetch_extras.py, so it must be installed
+# for those modules to import. Every Yahoo call is gated behind ALLOW_YF=1
+# (the data policy is TradingView + IBKR only) and never runs by default.
+yfinance==0.2.61
+# Optional, deliberately not pinned: arch (GARCH benchmark in model_rv.py).
+# The code falls back cleanly when it is absent; the reference install lacks it.

@@ -1,0 +1,16 @@
+{"lane": "network", "as_of": "2026-11-27",
+ "components": {
+  "network": {"label": "Scale-out network", "per_gw": {"value_bn": 2.0, "low_bn": 1.5, "high_bn": 3.0, "math": "parts", "tag": "E"},
+   "parts": [{"id": "switches", "label": "Switches", "value_bn": 1.144, "tag": "E"},
+             {"id": "optics_800g", "label": "800G transceivers", "value_bn": 0.428, "tag": "E"},
+             {"id": "optics_1p6t", "label": "1.6T transceivers", "value_bn": 0.428, "tag": "E"}],
+   "sliders": [{"id": "opt800_usd", "part": "optics_800g", "label": "800G price", "unit": "$ each", "min": 250, "max": 800, "step": 10, "default": 450, "qty_per_gw": 952000, "qty_unit": "800G units per GW (at 3 per GPU)"},
+               {"id": "opt16_usd", "part": "optics_1p6t", "label": "1.6T price", "unit": "$ each", "min": 500, "max": 1500, "step": 25, "default": 900, "qty_per_gw": 476000, "qty_unit": "1.6T units per GW (1/3 of 3 per GPU)"},
+               {"id": "tx_per_gpu", "part": "optics_800g", "label": "Transceivers per GPU", "unit": "per GPU", "min": 2, "max": 6, "step": 0.5, "default": 3, "qty_per_gw": 476000, "qty_unit": "GPUs per GW", "formula": "800G and 1.6T qty scale by tx_per_gpu/3"}],
+   "prices": [{"item": "800G module", "value": "$450 each", "date": "2026-11", "tag": "E", "src": "file:///Users/someone/notes.txt"}],
+   "trend": {"label": "1.6T module price", "unit": "$ each", "points": [["2025-06", 1300], ["2026-11", 900]], "src": "https://technews.tw/x", "tag": "E"},
+   "players": [{"name": "Innolight", "ticker": "SZSE:300308", "role": "Sells 800G/1.6T optics to Nvidia", "share": "#1"},
+               {"name": "Arista", "ticker": "NYSE:ANET", "role": "Ethernet switches; consensus upside", "share": ""}],
+   "notes": ["Analysts at Jefferies see optics doubling.", "One more line."],
+   "cpo_alternative": {"math": "CPO saves 13.6 MW", "usd_saved_bn": 0.33, "tag": "E", "note": "vendor claims"}}
+ }}

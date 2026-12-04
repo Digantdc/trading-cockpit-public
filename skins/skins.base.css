@@ -1,0 +1,881 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════
+   SKINS — a second axis beside light/dark (2026-09-30).
+
+   <html data-skin="…"> picks the skin; <html data-theme="light|dark"> is still the polarity,
+   set by the Auto / Light / Dark button exactly as before. Every skin carries both a light and a
+   dark palette, so the two axes multiply instead of competing. Classic is the absence of
+   data-skin: with no attribute on the root, nothing in this file matches and the app paints
+   precisely as it did before this file existed.
+
+   Three layers, in this order:
+     1. TOKENS      the app's own colour tokens, re-tinted per skin and mode (generated and
+                    contrast-checked by skins/build_skins.py — that script is the source of truth)
+     2. PLUMBING    what any skin needs: glass chrome, the backdrop layer, ink on accent fills
+     3. CHARACTER   per-skin backdrop art, title, glow, shape and type
+
+   THE LINE SKINS DO NOT CROSS. The table surface (.table-wrap, sticky cells, the header band)
+   stays flat and opaque in every skin: app.js shades cells with fixed translucent green and red,
+   and a backdrop bleeding through a table would read as heat that is not there. Character lives
+   in the chrome around the data, never under it.
+
+   Overrides of the app's own selectors are wrapped in :where(), which adds no specificity: this
+   file loads last, so it wins ties, but a more specific rule in the app's CSS still beats it —
+   the app's internal cascade is left exactly as it was.
+   ═══════════════════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────── 1. tokens (generated) ───────────── */
+/*@TOKENS@*/
+
+/* ───────────── 2. plumbing ───────────── */
+:root[data-skin] { background-color: var(--ground); accent-color: var(--accent); scrollbar-color: var(--border) transparent; background-attachment: fixed; }
+:where(:root[data-skin]) body {
+  background: transparent;   /* the root paints the ground; the backdrop layer sits between the two */
+  font-family: var(--skin-font, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+}
+:where(:root[data-skin]) main.panel,
+:where(:root[data-skin]) .nav-bar { background: var(--glass); box-shadow: var(--skin-shadow, none); }
+:where(:root[data-skin]) .table-wrap:not(.home) { box-shadow: var(--skin-table-shadow, none); }
+:where(:root[data-skin]) ::selection { background: var(--accent); color: var(--on-flat); }
+:where(:root[data-skin]) .cellbar i { background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+/* not :where() — the switcher's own rule is an inline <style> in the body, so it comes later */
+:root[data-skin] .dsw a.here { color: var(--on-accent); background-image: var(--accent-grad, none); }
+:where(:root[data-skin]) .nav-item.cv-nav.cv-on .cv-nav-chip { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-accent) 55%, transparent); }
+:where(:root[data-skin]) .page-header h1 {
+  background-image: var(--title-grad, none);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: var(--title-fill, currentColor);
+  filter: var(--title-glow, none);
+}
+/* ink on accent fills — generated from the app's own stylesheets */
+/*@ON_ACCENT@*/
+
+/* the backdrop layer: fixed, behind everything, never interactive */
+#skin-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; display: none; }
+:root[data-skin] #skin-fx { display: block; }
+#skin-fx > i { position: absolute; display: block; }
+#skin-fx > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+
+@keyframes sk-bob    { from { transform: translateY(-5px); } to { transform: translateY(7px); } }
+@keyframes sk-floor  { to { transform: translateY(44px); } }
+@keyframes sk-blink  { 50% { opacity: 0; } }
+@keyframes sk-hue    { to { background-position: 300% 0; } }
+@keyframes sk-drift1 { from { transform: translate(-6%, -4%) rotate(-10deg) scale(1); }    to { transform: translate(14%, 10%) rotate(6deg) scale(1.18); } }
+@keyframes sk-drift2 { from { transform: translate(8%, 2%) rotate(12deg) scale(1.1); }     to { transform: translate(-16%, 12%) rotate(-8deg) scale(.92); } }
+@keyframes sk-drift3 { from { transform: translate(-10%, 6%) rotate(4deg) scale(.95); }    to { transform: translate(12%, -6%) rotate(-14deg) scale(1.2); } }
+@keyframes sk-drift4 { from { transform: translate(6%, 8%) rotate(-6deg) scale(1.15); }    to { transform: translate(-12%, -10%) rotate(10deg) scale(.9); } }
+@keyframes sk-foil   { from { transform: translate3d(-14%, 0, 0); } to { transform: translate3d(14%, 0, 0); } }
+@keyframes sk-sheen  { 0%, 62% { transform: translateX(-130%) skewX(-24deg); } 100% { transform: translateX(330%) skewX(-24deg); } }
+@keyframes sk-glitch {
+  0%, 91%, 100% { transform: none; text-shadow: none; }
+  92% { transform: translate(-2px, 0) skewX(-8deg); text-shadow: 2px 0 var(--fx-3), -2px 0 var(--fx-2); }
+  94% { transform: translate(2px, 1px); text-shadow: -3px 0 var(--fx-3), 3px 0 var(--fx-2); }
+  96% { transform: translate(-1px, -1px) skewX(6deg); text-shadow: 1px 0 var(--fx-2); }
+}
+/* wave 2 (2026-10-02) */
+@keyframes sk-spin    { to { transform: rotate(360deg); } }
+@keyframes sk-rise    { to { transform: translateY(-50%); } }
+@keyframes sk-pulse   { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes sk-beam    { 0%, 100% { transform: translateX(-10%) skewX(-18deg); } 50% { transform: translateX(420%) skewX(-18deg); } }
+@keyframes sk-grain   { 0% { transform: translate(0, 0); } 25% { transform: translate(-2%, 1%); } 50% { transform: translate(1%, -2%); } 75% { transform: translate(-1%, 2%); } 100% { transform: translate(2%, -1%); } }
+@keyframes sk-twinkle { from { opacity: .25; } to { opacity: .95; } }
+/* transform only (a blurred layer that also animates its border-radius repaints every frame) */
+@keyframes sk-lava1   { from { transform: translateY(0) rotate(-6deg) scale(1); } to { transform: translateY(-62vh) rotate(9deg) scale(.82, 1.14); } }
+@keyframes sk-lava2   { from { transform: translateY(-40vh) rotate(7deg) scale(.9, 1.1); } to { transform: translateY(4vh) rotate(-10deg) scale(1.08, .92); } }
+@keyframes sk-lava3   { from { transform: translateY(-8vh) rotate(-4deg) scale(1.05); } to { transform: translateY(-70vh) rotate(12deg) scale(.78, 1.2); } }
+/* wave 3 */
+@keyframes sk-sweep   { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes sk-smoke   { from { transform: translateY(12vh) scale(1); } to { transform: translateY(-28vh) scale(1.25, 1.1); } }
+/* motion is opt-out: the Motion switch in the picker, or the OS "reduce motion" setting */
+:root[data-skin-motion="off"] #skin-fx *, :root[data-skin-motion="off"] .page-header h1,
+:root[data-skin-motion="off"] .page-header h1::after, :root[data-skin-motion="off"] .page-header h1::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #skin-fx *, :root[data-skin] .page-header h1, :root[data-skin] .page-header h1::after { animation: none !important; }
+}
+
+/* ───────────── 3. character ───────────── */
+
+/* ── SYNTHWAVE — vaporwave pastels by day, an outrun sunset by night ── */
+:root[data-skin="synthwave"] {
+  --title-grad: linear-gradient(90deg, #d325c9, #7c3aed 55%, #0a9fbd); --title-fill: transparent;
+  --skin-shadow: 0 10px 34px -18px rgba(177, 31, 208, .55);
+  --skin-table-shadow: 0 0 0 1px rgba(177, 31, 208, .06), 0 12px 32px -22px rgba(124, 58, 237, .6);
+  background-image: linear-gradient(180deg, #ffd3f0 0, #ecdcff 240px, #f3e6ff 560px);
+}
+:root[data-skin="synthwave"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #ff6bd6, #b98cff 50%, #35e3ff);
+  --title-glow: drop-shadow(0 0 7px rgba(255, 92, 214, .55));
+  --skin-shadow: 0 0 0 1px rgba(228, 107, 255, .10), 0 0 34px -12px rgba(228, 107, 255, .55);
+  --skin-table-shadow: 0 0 0 1px rgba(53, 227, 255, .10), 0 0 30px -14px rgba(228, 107, 255, .7);
+  background-image:
+    radial-gradient(1.2px 1.2px at 22px 31px, rgba(255,255,255,.75) 50%, transparent 52%),
+    radial-gradient(1px 1px at 97px 12px, rgba(255,255,255,.5) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 151px 74px, rgba(255,200,255,.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 61px 96px, rgba(190,230,255,.6) 50%, transparent 52%),
+    linear-gradient(180deg, #2a1166 0, #160838 200px, #0c0420 520px);
+  background-size: 190px 120px, 190px 120px, 190px 120px, 190px 120px, auto;
+}
+:root[data-skin="synthwave"] #skin-fx .fx1 {            /* the striped sun, half set behind the header */
+  width: 236px; height: 236px; left: 55%; top: -121px; border-radius: 50%;
+  background: linear-gradient(180deg, var(--fx-3) 35%, var(--fx-1) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0 57%, transparent 57% 59%, #000 59% 66%, transparent 66% 69%, #000 69% 76%, transparent 76% 80%, #000 80% 86.5%, transparent 86.5% 91.5%, #000 91.5% 95.5%, transparent 95.5%);
+          mask-image: linear-gradient(180deg, #000 0 57%, transparent 57% 59%, #000 59% 66%, transparent 66% 69%, #000 69% 76%, transparent 76% 80%, #000 80% 86.5%, transparent 86.5% 91.5%, #000 91.5% 95.5%, transparent 95.5%);
+  animation: sk-bob 9s ease-in-out infinite alternate;
+}
+:root[data-skin="synthwave"] #skin-fx .fx2 {            /* the grid floor, running to the horizon */
+  left: -60%; right: -60%; bottom: -2px; height: 56vh; overflow: hidden;
+  transform: perspective(420px) rotateX(63deg); transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 75%); mask-image: linear-gradient(180deg, transparent 0, #000 75%);
+}
+:root[data-skin="synthwave"] #skin-fx .fx2 b {
+  position: absolute; inset: -44px 0 0 0;
+  background:
+    linear-gradient(to right, var(--fx-grid) 1.5px, transparent 1.5px) 0 0 / 44px 44px,
+    linear-gradient(to bottom, var(--fx-grid) 1.5px, transparent 1.5px) 0 0 / 44px 44px;
+  animation: sk-floor 2.8s linear infinite;
+}
+:root[data-skin="synthwave"] #skin-fx .fx3 {            /* haze on the horizon */
+  left: 4%; right: 30%; top: -150px; height: 300px;
+  background: radial-gradient(closest-side, var(--fx-2), transparent 72%); filter: blur(26px);
+}
+:root[data-skin="synthwave"] #skin-fx .fx4 {
+  left: 38%; right: -6%; top: -170px; height: 330px;
+  background: radial-gradient(closest-side, var(--fx-4), transparent 72%); filter: blur(30px);
+}
+
+/* ── MATRIX — green-bar printout by day, phosphor rain by night ── */
+:root[data-skin="matrix"] {
+  --skin-font: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --r-box: 2px; --r-ctl: 2px; --r-pill: 2px;
+  --skin-shadow: none;
+  background-image: linear-gradient(180deg, #d3e6c9 0, #e6eedf 150px);
+}
+:root[data-skin="matrix"][data-theme="dark"] {
+  --title-glow: drop-shadow(0 0 6px rgba(0, 255, 102, .65));
+  --skin-shadow: 0 0 0 1px rgba(0, 255, 102, .07), 0 0 26px -12px rgba(0, 255, 102, .5);
+  --skin-table-shadow: 0 0 24px -14px rgba(0, 255, 102, .75);
+  background-image: linear-gradient(180deg, #062312 0, #020a04 260px);
+}
+:where(:root[data-skin="matrix"]) body { letter-spacing: -.035em; }
+/* text the app truncates keeps the proportional face, so Matrix never hides a character Classic shows (generated) */
+/*@MATRIX_CLIP@*/
+/* a monospace nav is a fifth wider; a point smaller keeps it on the rows Classic uses */
+:where(:root[data-skin="matrix"]) :is(.nav-item, .nav-dd-btn, .nav-group-label, .nav-dd-num) { font-size: 11.5px; letter-spacing: -.06em; }
+:root[data-skin="matrix"] .dsw a { font-size: 11.5px; letter-spacing: -.06em; }
+:where(:root[data-skin="matrix"]) .page-header h1 { color: var(--accent); }
+:where(:root[data-skin="matrix"][data-theme="dark"]) .page-header h1 { color: var(--accent-2); }
+:root[data-skin="matrix"][data-theme="dark"] #skin-fx > canvas { display: block; opacity: .9; }
+:root[data-skin="matrix"][data-theme="dark"] body::after {      /* CRT scan lines, over everything, never interactive */
+  content: ""; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, var(--fx-scan) 2px 3px);
+}
+:root[data-skin="matrix"] #skin-fx .fx1 {
+  left: -10%; right: -10%; top: -160px; height: 300px;
+  background: radial-gradient(closest-side, var(--fx-2), transparent 70%); filter: blur(30px);
+}
+
+/* ── AURORA — an opal sky by day, the northern lights by night ── */
+:root[data-skin="aurora"] {
+  --title-grad: linear-gradient(90deg, #0d9f6e, #2a7fd6 50%, #7a4fe0); --title-fill: transparent;
+  --skin-shadow: 0 12px 40px -22px rgba(74, 79, 224, .5);
+  --skin-table-shadow: 0 14px 36px -26px rgba(20, 33, 58, .55);
+}
+:root[data-skin="aurora"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #4dffb5, #6cc4ff 50%, #b79bff);
+  --title-glow: drop-shadow(0 0 8px rgba(77, 255, 181, .35));
+  --skin-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 14px 44px -18px rgba(0, 0, 0, .8);
+  --skin-table-shadow: 0 0 0 1px rgba(108, 196, 255, .06), 0 0 34px -16px rgba(77, 255, 181, .45);
+  background-image:
+    radial-gradient(1.2px 1.2px at 31px 22px, rgba(255,255,255,.8) 50%, transparent 52%),
+    radial-gradient(1px 1px at 120px 64px, rgba(200,230,255,.6) 50%, transparent 52%),
+    radial-gradient(1px 1px at 78px 108px, rgba(255,255,255,.45) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 170px 140px, rgba(180,255,220,.55) 50%, transparent 52%);
+  background-size: 210px 160px;
+}
+:root[data-skin="aurora"] #skin-fx > i { border-radius: 50%; filter: blur(44px); }
+:root[data-skin="aurora"] #skin-fx .fx1 { left: -12%; top: -240px; width: 64%; height: 470px; background: radial-gradient(closest-side, var(--fx-1), transparent 72%); animation: sk-drift1 41s ease-in-out infinite alternate; }
+:root[data-skin="aurora"] #skin-fx .fx2 { right: -14%; top: -260px; width: 70%; height: 520px; background: radial-gradient(closest-side, var(--fx-2), transparent 72%); animation: sk-drift2 53s ease-in-out infinite alternate; }
+:root[data-skin="aurora"] #skin-fx .fx3 { left: 24%; top: -170px; width: 52%; height: 350px; background: radial-gradient(closest-side, var(--fx-3), transparent 72%); animation: sk-drift3 37s ease-in-out infinite alternate; }
+:root[data-skin="aurora"] #skin-fx .fx4 { left: 8%; bottom: -260px; width: 84%; height: 480px; background: radial-gradient(closest-side, var(--fx-4), transparent 72%); animation: sk-drift4 47s ease-in-out infinite alternate; }
+
+/* ── ACID — a groovy poster by day, blacklight by night ── */
+:root[data-skin="acid"] {
+  --r-box: 14px; --r-ctl: 999px; --r-pill: 999px;
+  --title-grad: linear-gradient(90deg, #e0329a, #ff6a00, #c99700, #12a594, #7a2bd6, #e0329a); --title-fill: transparent;
+  --skin-shadow: 0 12px 36px -20px rgba(122, 43, 214, .5);
+  --skin-table-shadow: 0 14px 34px -24px rgba(45, 26, 14, .6);
+}
+:root[data-skin="acid"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #ff4fb4, #ff9a2e, #ffe600, #4fe38a, #c98aff, #ff4fb4);
+  --title-glow: drop-shadow(0 0 8px rgba(255, 79, 180, .45));
+  --skin-shadow: 0 0 0 1px rgba(201, 138, 255, .10), 0 0 38px -14px rgba(255, 46, 147, .5);
+  --skin-table-shadow: 0 0 0 1px rgba(255, 138, 0, .08), 0 0 34px -14px rgba(122, 43, 255, .7);
+}
+:where(:root[data-skin="acid"]) .page-header h1 { background-size: 300% 100%; animation: sk-hue 16s linear infinite; }
+:root[data-skin="acid"] #skin-fx > i { border-radius: 46% 54% 60% 40% / 52% 44% 56% 48%; filter: blur(30px); }
+:root[data-skin="acid"] #skin-fx .fx1 { left: -8%; top: -200px; width: 44%; height: 400px; background: var(--fx-1); animation: sk-drift1 29s ease-in-out infinite alternate; }
+:root[data-skin="acid"] #skin-fx .fx2 { right: -6%; top: -220px; width: 40%; height: 420px; background: var(--fx-2); animation: sk-drift2 35s ease-in-out infinite alternate; }
+:root[data-skin="acid"] #skin-fx .fx3 { left: 32%; top: -190px; width: 34%; height: 330px; background: var(--fx-3); animation: sk-drift3 24s ease-in-out infinite alternate; }
+:root[data-skin="acid"] #skin-fx .fx4 { left: 18%; bottom: -260px; width: 60%; height: 460px; background: var(--fx-4); animation: sk-drift4 39s ease-in-out infinite alternate; }
+
+/* ── PRISM — hologram foil by day, an oil slick by night ── */
+:root[data-skin="prism"] {
+  --title-grad: linear-gradient(90deg, #e0329a, #6a4bf0 35%, #0a9fbd 65%, #c18a00); --title-fill: transparent;
+  --skin-shadow: -1px -1px 0 var(--fx-edge-a), 1px 1px 0 var(--fx-edge-b), 0 14px 40px -24px rgba(90, 61, 240, .6);
+  --skin-table-shadow: -1px -1px 0 var(--fx-edge-a), 1px 1px 0 var(--fx-edge-b);
+}
+:root[data-skin="prism"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #ff9bd5, #a594ff 35%, #7ee8ff 65%, #ffe08a);
+  --title-glow: drop-shadow(0 0 7px rgba(165, 148, 255, .45));
+}
+:root[data-skin="prism"] #skin-fx .fx1 {                /* the foil: one wide gradient, sliding */
+  inset: -10% -40%;
+  background: linear-gradient(112deg, var(--fx-1), var(--fx-2) 14%, var(--fx-3) 28%, var(--fx-4) 42%, var(--fx-1) 56%, var(--fx-2) 70%, var(--fx-3) 84%, var(--fx-4));
+  animation: sk-foil 44s ease-in-out infinite alternate;
+}
+:root[data-skin="prism"] #skin-fx .fx2 {                /* a sheen that crosses now and then */
+  top: -20%; bottom: -20%; left: 0; width: 22%;
+  background: linear-gradient(90deg, transparent, var(--fx-sheen), transparent); filter: blur(12px);
+  animation: sk-sheen 13s ease-in-out infinite;
+}
+
+/* ── CYBERPUNK — hazard yellow by day, a neon city by night ── */
+:root[data-skin="cyberpunk"] {
+  --r-box: 0px; --r-ctl: 0px; --r-pill: 0px;
+  --skin-shadow: 5px 5px 0 rgba(10, 10, 12, .9);
+  --skin-table-shadow: none;
+  background-image:
+    repeating-linear-gradient(-45deg, #0a0a0c 0 11px, transparent 11px 22px),
+    radial-gradient(rgba(10, 10, 12, .16) 1.1px, transparent 1.4px);
+  background-size: 100% 6px, 9px 9px; background-repeat: no-repeat, repeat;
+}
+:root[data-skin="cyberpunk"][data-theme="dark"] {
+  --skin-shadow: 0 0 0 1px rgba(47, 196, 255, .14), 0 0 30px -14px rgba(47, 196, 255, .7);
+  --skin-table-shadow: 0 0 28px -14px rgba(255, 42, 109, .6);
+  background-image:
+    repeating-linear-gradient(-45deg, #fcee0a 0 11px, #0a0a0c 11px 22px),
+    linear-gradient(rgba(47, 196, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 196, 255, .05) 1px, transparent 1px);
+  background-size: 100% 5px, 36px 36px, 36px 36px; background-repeat: no-repeat, repeat, repeat;
+}
+:where(:root[data-skin="cyberpunk"]) .page-header h1 { animation: sk-glitch 7s steps(1) infinite; }
+/* the accent edges are inset shadows, not borders: a border would narrow the nav by 3px and, at the
+   widths where the nav only just fits, wrap it onto another row */
+:where(:root[data-skin="cyberpunk"]) .nav-bar { box-shadow: inset 4px 0 0 var(--accent-2), var(--skin-shadow, 0 0 #0000); }
+:where(:root[data-skin="cyberpunk"]) main.panel { box-shadow: inset 0 2px 0 var(--accent-2), var(--skin-shadow, 0 0 #0000); }
+:root[data-skin="cyberpunk"] #skin-fx .fx1 { left: -12%; top: -260px; width: 54%; height: 480px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-2), transparent 70%); filter: blur(40px); animation: sk-drift1 33s ease-in-out infinite alternate; }
+:root[data-skin="cyberpunk"] #skin-fx .fx2 { right: -12%; top: -250px; width: 54%; height: 470px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-3), transparent 70%); filter: blur(40px); animation: sk-drift2 39s ease-in-out infinite alternate; }
+
+/* ── KALEIDOSCOPE — a candy pinwheel by day, a spinning mandala by night ── */
+:root[data-skin="kaleidoscope"] {
+  --title-grad: linear-gradient(90deg, #c026d3, #7c3aed 40%, #0891b2 70%, #d97706); --title-fill: transparent;
+  --skin-shadow: 0 12px 36px -20px rgba(192, 38, 211, .5);
+  --skin-table-shadow: 0 14px 34px -24px rgba(42, 18, 48, .5);
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .38) 0 16px, transparent 16px 34px);
+}
+:root[data-skin="kaleidoscope"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #f0abfc, #c084fc 40%, #67e8f9 70%, #ffc94a);
+  --title-glow: drop-shadow(0 0 8px rgba(240, 171, 252, .45));
+  --skin-shadow: 0 0 0 1px rgba(240, 171, 252, .10), 0 0 38px -14px rgba(255, 63, 164, .5);
+  --skin-table-shadow: 0 0 0 1px rgba(103, 232, 249, .07), 0 0 34px -14px rgba(168, 85, 247, .7);
+  background-image: none;
+}
+/* three mandalas: sectors of the four backdrop colours, blurred a little, turning at different speeds */
+:root[data-skin="kaleidoscope"] #skin-fx > i { border-radius: 50%; filter: blur(14px); }
+:root[data-skin="kaleidoscope"] #skin-fx .fx1 {
+  left: 50%; top: -46vmax; width: 88vmax; height: 88vmax; margin-left: -44vmax;
+  background: repeating-conic-gradient(from 0deg, var(--fx-1) 0 12deg, var(--fx-2) 12deg 24deg, var(--fx-3) 24deg 36deg, var(--fx-4) 36deg 48deg, transparent 48deg 60deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 18%, transparent 100%); mask-image: radial-gradient(closest-side, #000 18%, transparent 100%);
+  animation: sk-spin 110s linear infinite;
+}
+:root[data-skin="kaleidoscope"] #skin-fx .fx2 {
+  left: -34vmax; bottom: -52vmax; width: 72vmax; height: 72vmax;
+  background: repeating-conic-gradient(from 30deg, var(--fx-4) 0 20deg, var(--fx-3) 20deg 40deg, transparent 40deg 60deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 10%, transparent 100%); mask-image: radial-gradient(closest-side, #000 10%, transparent 100%);
+  animation: sk-spin 150s linear infinite reverse;
+}
+:root[data-skin="kaleidoscope"] #skin-fx .fx3 {
+  right: -32vmax; bottom: -48vmax; width: 66vmax; height: 66vmax;
+  background: repeating-conic-gradient(from 15deg, var(--fx-2) 0 18deg, var(--fx-1) 18deg 36deg, transparent 36deg 54deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 10%, transparent 100%); mask-image: radial-gradient(closest-side, #000 10%, transparent 100%);
+  animation: sk-spin 90s linear infinite;
+}
+
+/* ── ABYSS — a tide pool by day, the bioluminescent deep by night ── */
+:root[data-skin="abyss"] {
+  --title-grad: linear-gradient(90deg, #0a6aa0, #0d9488 50%, #4f46e5); --title-fill: transparent;
+  --skin-shadow: 0 12px 36px -20px rgba(10, 106, 160, .45);
+  --skin-table-shadow: 0 12px 30px -24px rgba(15, 42, 46, .5);
+  background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(255, 255, 255, .75), transparent 70%);
+}
+:root[data-skin="abyss"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #3cc8f8, #2dd4bf 50%, #a5b4fc);
+  --title-glow: drop-shadow(0 0 8px rgba(60, 200, 248, .45));
+  --skin-shadow: 0 0 0 1px rgba(60, 200, 248, .08), 0 0 36px -14px rgba(60, 200, 248, .5);
+  --skin-table-shadow: 0 0 30px -16px rgba(45, 212, 191, .5);
+  background-image: linear-gradient(180deg, #06243a 0, #02101a 420px);
+}
+/* caustics: two drifting ripple fields; bubbles: five dot layers on a double-height sheet that scrolls up */
+:root[data-skin="abyss"] #skin-fx .fx1 { inset: -20% -10%; opacity: .55; filter: blur(1.5px); background: repeating-radial-gradient(circle at 30% 20%, transparent 0 38px, var(--fx-1) 40px 42px, transparent 44px 92px); animation: sk-drift1 64s ease-in-out infinite alternate; }
+:root[data-skin="abyss"] #skin-fx .fx2 { inset: -20% -10%; opacity: .5; filter: blur(1.5px); background: repeating-radial-gradient(circle at 70% 60%, transparent 0 52px, var(--fx-2) 54px 56px, transparent 58px 122px); animation: sk-drift2 79s ease-in-out infinite alternate; }
+:root[data-skin="abyss"] #skin-fx .fx3 {
+  left: 0; right: 0; top: 0; height: 200%;
+  background:
+    radial-gradient(circle at 12% 80%, var(--fx-3) 0 3px, transparent 4px),
+    radial-gradient(circle at 48% 30%, var(--fx-3) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 60%, var(--fx-3) 0 4px, transparent 5px),
+    radial-gradient(circle at 30% 10%, var(--fx-3) 0 2px, transparent 3px),
+    radial-gradient(circle at 65% 90%, var(--fx-3) 0 3px, transparent 4px);
+  background-size: 260px 420px, 330px 520px, 410px 640px, 290px 380px, 370px 560px;
+  animation: sk-rise 42s linear infinite;
+}
+:root[data-skin="abyss"] #skin-fx .fx4 { left: 52%; top: -210px; width: 48%; height: 430px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-4), transparent 72%); filter: blur(40px); animation: sk-drift4 49s ease-in-out infinite alternate; }
+
+/* ── NOIR — newsprint by day, film noir by night ── */
+:root[data-skin="noir"] {
+  --r-box: 3px; --r-ctl: 3px; --r-pill: 3px;
+  --skin-shadow: 0 1px 0 rgba(0, 0, 0, .08), 0 10px 24px -18px rgba(0, 0, 0, .5);
+  --skin-table-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
+  background-image: radial-gradient(rgba(20, 20, 19, .12) 1px, transparent 1.3px);     /* halftone */
+  background-size: 7px 7px;
+}
+:root[data-skin="noir"][data-theme="dark"] {
+  --skin-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 40px -20px #000;
+  --skin-table-shadow: 0 0 0 1px rgba(255, 255, 255, .05);
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.3px);
+  background-size: 6px 6px;
+}
+/* vignette, a spotlight that sweeps the room, and (at night) film grain */
+:root[data-skin="noir"] #skin-fx .fx1 { inset: 0; background: radial-gradient(ellipse at 50% 30%, transparent 42%, var(--fx-3) 100%); }
+:root[data-skin="noir"] #skin-fx .fx2 { top: -30%; bottom: -30%; left: -4%; width: 24%; background: linear-gradient(90deg, transparent, var(--fx-2), transparent); filter: blur(26px); animation: sk-beam 27s ease-in-out infinite; }
+:root[data-skin="noir"][data-theme="dark"] #skin-fx .fx3 {
+  inset: -4%; opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: sk-grain .5s steps(5) infinite;
+}
+
+/* ── NEBULA — an observatory at dawn by day, deep space by night ── */
+:root[data-skin="nebula"] {
+  --title-grad: linear-gradient(90deg, #5b21b6, #db2777 50%, #0891b2); --title-fill: transparent;
+  --skin-shadow: 0 12px 40px -22px rgba(91, 33, 182, .5);
+  --skin-table-shadow: 0 14px 36px -26px rgba(21, 22, 46, .5);
+}
+:root[data-skin="nebula"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #c4b5fd, #f472b6 50%, #7dd3fc);
+  --title-glow: drop-shadow(0 0 8px rgba(196, 181, 253, .45));
+  --skin-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 14px 44px -18px rgba(0, 0, 0, .85);
+  --skin-table-shadow: 0 0 0 1px rgba(196, 181, 253, .06), 0 0 34px -16px rgba(124, 58, 237, .5);
+  background-image:
+    radial-gradient(1.2px 1.2px at 31px 22px, rgba(255,255,255,.85) 50%, transparent 52%),
+    radial-gradient(1px 1px at 120px 64px, rgba(220,230,255,.6) 50%, transparent 52%),
+    radial-gradient(1px 1px at 78px 108px, rgba(255,255,255,.5) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 170px 140px, rgba(255,220,240,.6) 50%, transparent 52%),
+    radial-gradient(1px 1px at 200px 30px, rgba(255,255,255,.45) 50%, transparent 52%);
+  background-size: 230px 170px;
+}
+/* a spiral galaxy turning once every four minutes, two nebula clouds, and (at night) stars that breathe */
+:root[data-skin="nebula"] #skin-fx .fx1 {
+  left: 50%; top: -36vmax; width: 84vmax; height: 84vmax; margin-left: -42vmax; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 20deg, var(--fx-1) 60deg, transparent 110deg 200deg, var(--fx-2) 240deg, transparent 290deg 360deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .55) 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .55) 50%, transparent 100%);
+  filter: blur(32px); animation: sk-spin 240s linear infinite;
+}
+:root[data-skin="nebula"] #skin-fx .fx2 { left: -10%; bottom: -260px; width: 60%; height: 480px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-3), transparent 72%); filter: blur(44px); animation: sk-drift2 61s ease-in-out infinite alternate; }
+:root[data-skin="nebula"] #skin-fx .fx3 { right: -12%; top: -200px; width: 50%; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-4), transparent 72%); filter: blur(44px); animation: sk-drift3 53s ease-in-out infinite alternate; }
+:root[data-skin="nebula"][data-theme="dark"] #skin-fx .fx4 {
+  inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 40px 60px, rgba(255,255,255,.9) 50%, transparent 52%),
+    radial-gradient(1px 1px at 150px 20px, rgba(255,255,255,.8) 50%, transparent 52%),
+    radial-gradient(2px 2px at 90px 140px, rgba(200,220,255,.9) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 210px 110px, rgba(255,230,250,.85) 50%, transparent 52%);
+  background-size: 250px 190px; animation: sk-twinkle 3.6s ease-in-out infinite alternate;
+}
+
+/* ── HYPNO — op-art by day, hypnosis by night ── */
+:root[data-skin="hypno"] {
+  --skin-shadow: 0 10px 30px -18px rgba(0, 0, 0, .35);
+  --skin-table-shadow: 0 0 0 1px rgba(17, 17, 17, .08);
+}
+:root[data-skin="hypno"][data-theme="dark"] {
+  --title-glow: drop-shadow(0 0 7px rgba(142, 197, 255, .45));
+  --skin-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 16px 40px -18px #000;
+  --skin-table-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
+}
+/* concentric rings that breathe, a spiral that turns, and a checkerboard floor in perspective */
+:root[data-skin="hypno"] #skin-fx .fx1 {
+  left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; border-radius: 50%;
+  background: repeating-radial-gradient(circle, var(--fx-1) 0 13px, transparent 13px 34px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0, transparent 68%); mask-image: radial-gradient(closest-side, #000 0, transparent 68%);
+  animation: sk-pulse 7s ease-in-out infinite;
+}
+:root[data-skin="hypno"] #skin-fx .fx2 {
+  left: 50%; top: -42vmax; width: 92vmax; height: 92vmax; margin-left: -46vmax; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--fx-2) 0 9deg, transparent 9deg 30deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0, transparent 86%); mask-image: radial-gradient(closest-side, #000 0, transparent 86%);
+  animation: sk-spin 70s linear infinite;
+}
+:root[data-skin="hypno"] #skin-fx .fx3 {
+  left: -40%; right: -40%; bottom: -4px; height: 40vh;
+  background: repeating-conic-gradient(var(--fx-1) 0 25%, transparent 0 50%) 0 0 / 48px 48px;
+  transform: perspective(520px) rotateX(60deg); transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 82%); mask-image: linear-gradient(180deg, transparent, #000 82%);
+}
+
+/* ── LAVA — terracotta and turquoise by day, a lava lamp by night ── */
+:root[data-skin="lava"] {
+  --r-box: 16px; --r-ctl: 999px; --r-pill: 999px;
+  --title-grad: linear-gradient(90deg, #c2410c, #e11d48 50%, #0a6ea8); --title-fill: transparent;
+  --skin-shadow: 0 12px 34px -20px rgba(194, 65, 12, .45);
+  --skin-table-shadow: 0 12px 30px -24px rgba(44, 21, 16, .5);
+  background-image: linear-gradient(180deg, #ffd9c2 0, #fbe9dc 300px);
+}
+:root[data-skin="lava"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #ff6a1a, #ff2d55 50%, #67e8f9);
+  --title-glow: drop-shadow(0 0 8px rgba(255, 106, 26, .5));
+  --skin-shadow: 0 0 0 1px rgba(255, 106, 26, .10), 0 0 36px -14px rgba(255, 61, 0, .55);
+  --skin-table-shadow: 0 0 30px -16px rgba(255, 61, 0, .6);
+  background-image: linear-gradient(180deg, #1a0806 0, #0c0504 400px);
+}
+/* the lamp: three wax blobs that rise, swell and sink on their own clocks, under a warm glow */
+:root[data-skin="lava"] #skin-fx > i { filter: blur(26px); border-radius: 48% 52% 55% 45% / 55% 45% 55% 45%; }
+:root[data-skin="lava"] #skin-fx .fx1 { left: 6%; bottom: -34vh; width: 34%; height: 62vh; background: var(--fx-1); animation: sk-lava1 29s ease-in-out infinite alternate; }
+:root[data-skin="lava"] #skin-fx .fx2 { left: 40%; bottom: -38vh; width: 30%; height: 58vh; background: var(--fx-2); animation: sk-lava2 37s ease-in-out infinite alternate; }
+:root[data-skin="lava"] #skin-fx .fx3 { right: 4%; bottom: -36vh; width: 32%; height: 66vh; background: var(--fx-3); animation: sk-lava3 43s ease-in-out infinite alternate; }
+:root[data-skin="lava"] #skin-fx .fx4 { left: -10%; right: -10%; top: -230px; height: 410px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-4), transparent 70%); filter: blur(40px); }
+
+/* ── SPIDER-MAN — red and blue, webs and halftone ── */
+:root[data-skin="spiderman"] {
+  --title-grad: linear-gradient(90deg, #dc2626, #1e3a8a 60%); --title-fill: transparent;
+  --skin-shadow: 0 10px 30px -18px rgba(220, 38, 38, .45);
+  --skin-table-shadow: 0 0 0 1px rgba(30, 58, 138, .06);
+  background-image: radial-gradient(rgba(220, 38, 38, .11) 1px, transparent 1.4px);     /* halftone */
+  background-size: 8px 8px;
+}
+:root[data-skin="spiderman"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #ff5a5a, #93c5fd 60%);
+  --title-glow: drop-shadow(0 0 7px rgba(255, 59, 59, .45));
+  --skin-shadow: 0 0 0 1px rgba(147, 197, 253, .08), 0 0 34px -14px rgba(255, 59, 59, .5);
+  --skin-table-shadow: 0 0 30px -16px rgba(79, 124, 255, .5);
+  background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1.4px), linear-gradient(160deg, #1a0609 0, #060a1a 60%);
+  background-size: 7px 7px, auto;
+}
+/* two webs in opposite corners: spokes and rings, masked to a circle; a blue glow between them */
+:root[data-skin="spiderman"] #skin-fx .fx1, :root[data-skin="spiderman"] #skin-fx .fx2 {
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+}
+:root[data-skin="spiderman"] #skin-fx .fx1 {
+  left: -16vmax; top: -16vmax; width: 62vmax; height: 62vmax;
+  background: repeating-conic-gradient(from 0deg, var(--fx-1) 0 1.1deg, transparent 1.1deg 22.5deg), repeating-radial-gradient(circle, transparent 0 34px, var(--fx-1) 34px 36px);
+  animation: sk-pulse 9s ease-in-out infinite;
+}
+:root[data-skin="spiderman"] #skin-fx .fx2 {
+  right: -18vmax; bottom: -18vmax; width: 56vmax; height: 56vmax;
+  background: repeating-conic-gradient(from 10deg, var(--fx-2) 0 1.1deg, transparent 1.1deg 20deg), repeating-radial-gradient(circle, transparent 0 30px, var(--fx-2) 30px 32px);
+  animation: sk-pulse 12s ease-in-out infinite reverse;
+}
+:root[data-skin="spiderman"] #skin-fx .fx3 { left: 30%; top: -200px; width: 50%; height: 400px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-3), transparent 70%); filter: blur(40px); animation: sk-drift3 47s ease-in-out infinite alternate; }
+
+/* ── BATMAN — Gotham: rain-grey by day, the Bat-Signal in the clouds by night ── */
+:root[data-skin="batman"] {
+  --skin-shadow: 0 10px 28px -18px rgba(15, 23, 42, .5);
+  --skin-table-shadow: 0 0 0 1px rgba(15, 23, 42, .06);
+  background-image: linear-gradient(180deg, #d9dee6 0, #e9ecf0 320px);
+}
+:root[data-skin="batman"][data-theme="dark"] {
+  --title-glow: drop-shadow(0 0 7px rgba(245, 197, 24, .35));
+  --skin-shadow: 0 0 0 1px rgba(148, 163, 184, .08), 0 18px 40px -20px #000;
+  --skin-table-shadow: 0 0 0 1px rgba(255, 255, 255, .05);
+  background-image: linear-gradient(180deg, #121a2a 0, #070a10 380px);
+}
+/* skyline: two bands of buildings at different heights; a searchlight that sweeps; clouds it lights up */
+:root[data-skin="batman"] #skin-fx .fx1 {
+  left: 0; right: 0; bottom: 0; height: 24vh;
+  background: repeating-linear-gradient(90deg, var(--fx-1) 0 46px, transparent 46px 58px, var(--fx-1) 58px 84px, transparent 84px 92px, var(--fx-1) 92px 150px, transparent 150px 166px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 45%); mask-image: linear-gradient(180deg, transparent 0, #000 45%);
+}
+:root[data-skin="batman"] #skin-fx .fx4 {
+  left: 0; right: 0; bottom: 0; height: 13vh;
+  background: repeating-linear-gradient(90deg, var(--fx-4) 0 22px, transparent 22px 30px, var(--fx-4) 30px 70px, transparent 70px 76px, var(--fx-4) 76px 98px, transparent 98px 112px) 37px 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 50%); mask-image: linear-gradient(180deg, transparent 0, #000 50%);
+}
+:root[data-skin="batman"] #skin-fx .fx2 {
+  left: 50%; bottom: 6vh; width: 22vmax; height: 90vh; margin-left: -11vmax;   /* the wide end, and the signal on it, stay inside the viewport */
+  background: linear-gradient(0deg, var(--fx-2), transparent 80%);
+  clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0); transform-origin: 50% 100%; filter: blur(4px);
+  animation: sk-sweep 23s ease-in-out infinite alternate;
+}
+/* the Bat-Signal: a disc of the beam's own light at its wide end, a bat cut out of it (clip-path) */
+:root[data-skin="batman"] #skin-fx .fx2 b { position: absolute; left: 50%; top: 2%; width: 10vmax; height: 10vmax; margin-left: -5vmax; border-radius: 50%; background: var(--fx-2); box-shadow: 0 0 40px 12px var(--fx-2); }
+:root[data-skin="batman"] #skin-fx .fx2 b::before { content: ""; position: absolute; left: 12%; top: 26%; width: 76%; height: 48%; background: var(--fx-1);
+  clip-path: polygon(50% 12%, 56% 2%, 58% 16%, 66% 14%, 78% 4%, 100% 22%, 86% 30%, 90% 40%, 76% 42%, 80% 54%, 66% 48%, 58% 60%, 53% 54%, 50% 64%, 47% 54%, 42% 60%, 34% 48%, 20% 54%, 24% 42%, 10% 40%, 14% 30%, 0% 22%, 22% 4%, 34% 14%, 42% 16%, 44% 2%); }
+:root[data-skin="batman"] #skin-fx .fx3 { left: 10%; top: -220px; width: 80%; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-3), transparent 72%); filter: blur(44px); animation: sk-drift2 59s ease-in-out infinite alternate; }
+
+/* ── SOLO LEVELING — the shadow army's violet mist, the System's blue window ── */
+:root[data-skin="sololeveling"] {
+  --title-grad: linear-gradient(90deg, #3730a3, #7c3aed 55%, #2563eb); --title-fill: transparent;
+  --skin-shadow: 0 12px 36px -20px rgba(55, 48, 163, .5);
+  --skin-table-shadow: 0 0 0 1px rgba(55, 48, 163, .06);
+}
+:root[data-skin="sololeveling"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #818cf8, #c084fc 55%, #60a5fa);
+  --title-glow: drop-shadow(0 0 8px rgba(129, 140, 248, .5));
+  --skin-shadow: 0 0 0 1px rgba(129, 140, 248, .10), 0 0 38px -14px rgba(109, 40, 217, .6);
+  --skin-table-shadow: 0 0 0 1px rgba(168, 85, 247, .07), 0 0 34px -16px rgba(59, 130, 246, .45);
+  background-image: linear-gradient(180deg, #120a2a 0, #07040f 360px);
+}
+/* shadow mist rising from the floor; a system line and glow along the top */
+:root[data-skin="sololeveling"] #skin-fx .fx1 { left: -10%; bottom: -30vh; width: 60%; height: 60vh; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-1), transparent 70%); filter: blur(36px); animation: sk-smoke 31s ease-in-out infinite alternate; }
+:root[data-skin="sololeveling"] #skin-fx .fx3 { right: -12%; bottom: -34vh; width: 64%; height: 64vh; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-3), transparent 70%); filter: blur(40px); animation: sk-smoke 41s ease-in-out infinite alternate-reverse; }
+:root[data-skin="sololeveling"] #skin-fx .fx2 { left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--fx-2) 30%, var(--fx-2) 70%, transparent); box-shadow: 0 0 18px 2px var(--fx-2); }
+/* the System window: a bordered, glowing panel that hangs from the system line, with a title bar and a few "lines" */
+:root[data-skin="sololeveling"] #skin-fx .fx2 b { position: absolute; left: 50%; top: 14px; width: 30vmax; height: 11vmax; margin-left: -15vmax; border: 1.5px solid var(--fx-2); border-radius: 6px;
+  background: linear-gradient(180deg, var(--fx-2) 0 22%, transparent 22%), repeating-linear-gradient(180deg, transparent 0 34%, var(--fx-4) 34% 38%, transparent 38% 56%, var(--fx-4) 56% 60%, transparent 60% 78%, var(--fx-4) 78% 82%, transparent 82%) 12% 0 / 60% 100% no-repeat;
+  box-shadow: 0 0 28px -4px var(--fx-2), inset 0 0 40px -20px var(--fx-2); opacity: .8; }
+:root[data-skin="sololeveling"] #skin-fx .fx4 { left: 20%; top: -240px; width: 60%; height: 400px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-4), transparent 70%); filter: blur(44px); animation: sk-drift1 53s ease-in-out infinite alternate; }
+
+/* ── ATTACK ON TITAN — the Walls: stone and steam by day, a red sky by night ── */
+:root[data-skin="aot"] {
+  --skin-shadow: 0 10px 28px -18px rgba(31, 26, 20, .45);
+  --skin-table-shadow: 0 0 0 1px rgba(31, 26, 20, .07);
+  background-image: linear-gradient(180deg, #e2dac8 0, #ece6d8 300px);
+}
+:root[data-skin="aot"][data-theme="dark"] {
+  --title-glow: drop-shadow(0 0 7px rgba(220, 38, 38, .35));
+  --skin-shadow: 0 0 0 1px rgba(214, 211, 209, .07), 0 18px 40px -20px #000;
+  --skin-table-shadow: 0 0 0 1px rgba(255, 255, 255, .05);
+  background-image: linear-gradient(180deg, #1b1310 0, #0e0b09 380px);
+}
+/* the wall: mortar lines in a running bond, fading upward; steam rising past it; the horizon glow */
+:root[data-skin="aot"] #skin-fx .fx1 {
+  left: 0; right: 0; bottom: 0; height: 30vh;
+  background-image: linear-gradient(var(--fx-1) 2px, transparent 2px), linear-gradient(90deg, var(--fx-1) 2px, transparent 2px), linear-gradient(90deg, var(--fx-1) 2px, transparent 2px);
+  background-size: 100% 28px, 64px 56px, 64px 56px; background-position: 0 0, 0 0, 32px 28px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 60%); mask-image: linear-gradient(180deg, transparent 0, #000 60%);
+}
+:root[data-skin="aot"] #skin-fx .fx2 { left: 8%; bottom: -20vh; width: 44%; height: 50vh; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-2), transparent 70%); filter: blur(34px); animation: sk-smoke 37s ease-in-out infinite alternate; }
+:root[data-skin="aot"] #skin-fx .fx3 { left: -10%; right: -10%; bottom: 18vh; height: 26vh; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-3), transparent 72%); filter: blur(40px); }
+:root[data-skin="aot"] #skin-fx .fx4 { right: 4%; bottom: -24vh; width: 40%; height: 54vh; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-4), transparent 70%); filter: blur(36px); animation: sk-smoke 47s ease-in-out infinite alternate-reverse; }
+
+/* ── JUJUTSU KAISEN — Domain Expansion: Infinity blue, cursed red, a torii ── */
+:root[data-skin="jjk"] {
+  --title-grad: linear-gradient(90deg, #0c4a6e, #7c3aed 60%); --title-fill: transparent;
+  --skin-shadow: 0 12px 36px -20px rgba(12, 74, 110, .45);
+  --skin-table-shadow: 0 0 0 1px rgba(15, 23, 51, .06);
+}
+:root[data-skin="jjk"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #bae6fd, #c084fc 60%);
+  --title-glow: drop-shadow(0 0 8px rgba(56, 189, 248, .45));
+  --skin-shadow: 0 0 0 1px rgba(186, 230, 253, .08), 0 0 38px -14px rgba(124, 58, 237, .6);
+  --skin-table-shadow: 0 0 0 1px rgba(56, 189, 248, .06), 0 0 34px -16px rgba(239, 68, 68, .35);
+  background-image: radial-gradient(ellipse 70% 50% at 50% 30%, #140f3a 0, #03050e 70%);
+}
+/* a ring of thin arcs turning around a violet core; the red crescent low on the right */
+:root[data-skin="jjk"] #skin-fx .fx1 { left: 50%; top: -30vmax; width: 70vmax; height: 70vmax; margin-left: -35vmax; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-2), transparent 70%); filter: blur(40px); animation: sk-pulse 11s ease-in-out infinite; }
+:root[data-skin="jjk"] #skin-fx .fx2 {
+  left: 50%; top: -44vmax; width: 98vmax; height: 98vmax; margin-left: -49vmax; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--fx-1) 0 .8deg, transparent .8deg 7deg, var(--fx-1) 7deg 9.5deg, transparent 9.5deg 24deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 50%, #000 56%, #000 74%, transparent 82%); mask-image: radial-gradient(closest-side, transparent 50%, #000 56%, #000 74%, transparent 82%);
+  filter: blur(1px); animation: sk-spin 80s linear infinite;
+}
+:root[data-skin="jjk"] #skin-fx .fx3 { right: -14vmax; bottom: -28vmax; width: 56vmax; height: 56vmax; border-radius: 50%; background: radial-gradient(closest-side, transparent 58%, var(--fx-3) 66%, transparent 76%); filter: blur(14px); animation: sk-drift4 57s ease-in-out infinite alternate; }
+/* a torii gate low on the left: two pillars, the kasagi with upturned ends, the nuki beam, the tie-beam */
+:root[data-skin="jjk"] #skin-fx .fx2 b { position: absolute; left: 4%; bottom: 0; width: 22vmax; height: 24vmax; opacity: .9; filter: blur(.4px);
+  background:
+    linear-gradient(var(--fx-3), var(--fx-3)) 0 6% / 100% 7% no-repeat,
+    linear-gradient(var(--fx-3), var(--fx-3)) 50% 20% / 70% 4% no-repeat,
+    linear-gradient(var(--fx-3), var(--fx-3)) 50% 11% / 6% 10% no-repeat,
+    linear-gradient(var(--fx-3), var(--fx-3)) 16% 100% / 8% 90% no-repeat,
+    linear-gradient(var(--fx-3), var(--fx-3)) 84% 100% / 8% 90% no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+:root[data-skin="jjk"] #skin-fx .fx4 { left: 6%; top: -180px; width: 40%; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-4), transparent 70%); filter: blur(44px); animation: sk-drift1 49s ease-in-out infinite alternate; }
+
+/* ── DEMON SLAYER — Tanjiro's checker, the waves of Water Breathing, Rengoku's flame, Nezuko's pink ── */
+:root[data-skin="demonslayer"] {
+  --title-grad: linear-gradient(90deg, #0ea5e9, #86198f 60%); --title-fill: transparent;
+  --skin-shadow: 0 12px 34px -20px rgba(14, 165, 233, .4);
+  --skin-table-shadow: 0 0 0 1px rgba(16, 35, 27, .06);
+}
+:root[data-skin="demonslayer"][data-theme="dark"] {
+  --title-grad: linear-gradient(90deg, #38bdf8, #e879f9 60%, #fb923c);
+  --title-glow: drop-shadow(0 0 8px rgba(232, 121, 249, .4));
+  --skin-shadow: 0 0 0 1px rgba(232, 121, 249, .08), 0 0 36px -14px rgba(56, 189, 248, .5);
+  --skin-table-shadow: 0 0 30px -16px rgba(249, 115, 22, .45);
+  background-image: linear-gradient(180deg, #0b1f14 0, #06100b 360px);
+}
+/* an ichimatsu checker band down the left, a seigaiha wave band along the bottom, a flame and a blossom glow */
+:root[data-skin="demonslayer"] #skin-fx .fx1 {
+  left: 0; top: 0; bottom: 0; width: 11vmax;
+  background: repeating-conic-gradient(var(--fx-1) 0 25%, transparent 0 50%) 0 0 / 46px 46px;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 100%); mask-image: linear-gradient(90deg, #000 40%, transparent 100%);
+}
+:root[data-skin="demonslayer"] #skin-fx .fx2 {
+  left: 0; right: 0; bottom: 0; height: 22vh;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 26px, var(--fx-2) 27px 29px, transparent 30px, transparent 36px, var(--fx-2) 37px 39px, transparent 40px) 0 0 / 64px 40px,
+    radial-gradient(circle at 50% 100%, transparent 26px, var(--fx-2) 27px 29px, transparent 30px, transparent 36px, var(--fx-2) 37px 39px, transparent 40px) 32px 20px / 64px 40px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 55%); mask-image: linear-gradient(180deg, transparent 0, #000 55%);
+}
+:root[data-skin="demonslayer"] #skin-fx .fx3 { right: 8%; top: -200px; width: 40%; height: 380px; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-3), transparent 70%); filter: blur(40px); animation: sk-drift3 43s ease-in-out infinite alternate; }
+:root[data-skin="demonslayer"] #skin-fx .fx4 { right: -8%; bottom: -26vh; width: 44%; height: 56vh; border-radius: 50%; background: radial-gradient(closest-side, var(--fx-4), transparent 70%); filter: blur(38px); animation: sk-smoke 35s ease-in-out infinite alternate; }
+
+/* TITLE GEOMETRY ONLY WHERE THERE IS ROOM (2026-09-30). Uppercase, tracking, the cursor and the
+   plate all widen the title. On a phone the title shares its row with the status badge and the
+   two buttons, and a wider title pushed one of them onto a row of its own. Under 761px every skin
+   keeps the title at Classic's width and only colours it (701px until 2026-11-21: the header sweep
+   found Cyberpunk, Matrix and Hypno's wider titles adding a row at 704–734px). */
+@media (min-width: 761px) {
+  :where(:root[data-skin="synthwave"]) .page-header h1 { font-style: italic; letter-spacing: .06em; text-transform: uppercase; }
+  :where(:root[data-skin="matrix"]) .page-header h1 { text-transform: uppercase; letter-spacing: .1em; }
+  :root[data-skin="matrix"] .page-header h1::after { content: "▮"; margin-left: 5px; animation: sk-blink 1.15s steps(1) infinite; }
+  :where(:root[data-skin="acid"]) .page-header h1 { font-weight: 800; letter-spacing: .02em; }
+  :where(:root[data-skin="cyberpunk"]) .page-header h1 {
+    background: #0a0a0c; -webkit-text-fill-color: #fcee0a; color: #fcee0a;
+    padding: 1px 16px 1px 9px; text-transform: uppercase; letter-spacing: .12em;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+  :where(:root[data-skin="cyberpunk"][data-theme="dark"]) .page-header h1 { background: #fcee0a; -webkit-text-fill-color: #0a0a0c; color: #0a0a0c; }
+  :where(:root[data-skin="noir"]) .page-header h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: .03em; }
+  :where(:root[data-skin="hypno"]) .page-header h1 { font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  :where(:root[data-skin="lava"]) .page-header h1 { font-weight: 800; }
+  :where(:root[data-skin="spiderman"]) .page-header h1 { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: .04em; }
+  :where(:root[data-skin="batman"]) .page-header h1 { text-transform: uppercase; letter-spacing: .1em; }
+  :where(:root[data-skin="sololeveling"]) .page-header h1 { text-transform: uppercase; letter-spacing: .08em; }
+  :where(:root[data-skin="aot"]) .page-header h1 { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  :where(:root[data-skin="jjk"]) .page-header h1 { font-weight: 800; letter-spacing: .03em; }
+  :where(:root[data-skin="demonslayer"]) .page-header h1 { font-weight: 800; }
+}
+
+/* …and on a phone Matrix sets the title row in the system face: monospace is a fifth wider, and
+   that was enough to wrap the row at one width */
+@media (max-width: 760px) {
+  :where(:root[data-skin="matrix"]) .page-header :is(h1, .run-badge, #theme-btn, #skin-btn) {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: normal;
+  }
+}
+
+/* shape — only the skins that set --r-* change any radius */
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) :is(main.panel, .nav-bar, .table-wrap, .chart-panel, .home-card, .playbook, .metric-guide, .regime-strip, .seg-bar, #colmenu, .nav-dd-menu, #tipbox, #skin-pop) { border-radius: var(--r-box); }
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) :is(.controls input[type="search"], .controls select, .controls button, button.wl-pick, #theme-btn, #skin-btn, .view-toggle) { border-radius: var(--r-ctl); }
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) :is(.nav-item, .nav-dd-btn, .qchips .qchip, .chip, .dsw a) { border-radius: var(--r-pill); }
+
+/* ───────────── 4. props — characters, symbols and small interactions around the chrome (2026-10-02) ─────────────
+   Declared per skin in build_skins.py (props=…); the generated per-skin lines land at /*@PROPS@*/ below. The rule of
+   this section: NOT ONE PIXEL OF LAYOUT. Badges and the title emblem are absolutely positioned pseudo-elements, the
+   cast is a fixed overlay above the chrome's top band, entrance effects animate what is already there. */
+
+/* nav badges: a glyph hanging off the top-right corner of a nav entry; it pops on hover */
+:where(:root[data-skin]) :is(.nav-item, .nav-dd-btn) { position: relative; }
+:root[data-skin] :is(.nav-item, .nav-dd-btn)::before {
+  content: none; position: absolute; top: -8px; right: -5px; z-index: 1;
+  font-size: 11px; line-height: 1; font-style: normal; font-weight: 400; letter-spacing: 0; pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35));
+  transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.2, 1.4, .4, 1);
+}
+:root[data-skin] :is(.nav-item, .nav-dd-btn):hover::before { transform: scale(1.5) rotate(-12deg); }
+@media (max-width: 700px) { :root[data-skin] :is(.nav-item, .nav-dd-btn)::before { top: -6px; right: -3px; font-size: 9px; } }
+
+/* the title emblem: floats off the title's top-right corner, only where the title row has room (≥701px) */
+:where(:root[data-skin]) .page-header h1 { position: relative; }
+@media (min-width: 701px) {
+  :root[data-skin] .page-header h1::before {
+    content: var(--sk-emblem, none); position: absolute; right: -1em; top: -.7em; font-size: .9em; line-height: 1;
+    font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; pointer-events: none;
+    -webkit-text-fill-color: initial; background: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+    animation: sk-emblem 3.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes sk-emblem { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-3px) rotate(10deg); } }
+
+/* the skin button's glyph wiggles on hover */
+#skin-btn:hover { animation: sk-wiggle .5s ease-in-out 1; }
+@keyframes sk-wiggle { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+
+/* the cast: a fixed overlay above the page, never interactive; characters live in the top band (--sk-band tall)
+   except petals, which fall the height of the page and fade past its middle */
+#skin-cast { position: fixed; inset: 0; z-index: 9991; pointer-events: none; overflow: hidden; contain: strict; --sk-band: 64px; }
+#skin-cast .sk-c { position: absolute; left: 0; top: 0; font-size: var(--size, 16px); line-height: 1; will-change: transform; color: var(--text); }
+#skin-cast .sk-c > i { display: inline-block; font-style: normal; }
+#skin-cast .sk-c-silhouette > i { filter: brightness(0) opacity(.72); }
+:root[data-skin][data-theme="dark"] #skin-cast .sk-c-silhouette > i { filter: brightness(0) invert(1) opacity(.5); }
+#skin-cast .sk-c-violet > i { filter: brightness(0) opacity(.75) drop-shadow(0 0 5px #8b5cf6) drop-shadow(0 0 12px #6d28d9); }
+#skin-cast .sk-c-colour > i { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .3)); }
+#skin-cast .sk-c-fly { animation: sk-cast-fly var(--dur) linear var(--d) infinite; opacity: 0; }
+#skin-cast .sk-c-fall { animation: sk-cast-fall var(--dur) linear var(--d) infinite; opacity: 0; }
+#skin-cast .sk-c-drop { left: var(--x); top: -22px; animation: sk-cast-drop var(--dur) ease-in-out var(--d) infinite; }
+#skin-cast .sk-c-drop::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 200vh; background: currentColor; opacity: .3; }
+#skin-cast .sk-c-flicker { left: var(--x); top: var(--y); animation: sk-cast-flicker var(--dur) ease-in-out var(--d) infinite; opacity: 0; }
+#skin-cast .sk-c-rise { left: var(--x); top: var(--y); animation: sk-cast-rise var(--dur) ease-out var(--d) infinite; opacity: 0; }
+#skin-cast .sk-i-flap { animation: sk-flap .16s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+#skin-cast .sk-i-gallop { animation: sk-gallop .3s ease-in-out infinite alternate; }
+@keyframes sk-cast-fly {
+  0% { transform: translate(-8vw, var(--y)); opacity: 0; } 1% { opacity: 1; }
+  3% { transform: translate(18vw, calc(var(--y) - 12px)); } 5% { transform: translate(44vw, calc(var(--y) + 8px)); }
+  7% { transform: translate(72vw, calc(var(--y) - 10px)); } 9% { transform: translate(108vw, var(--y)); opacity: 1; }
+  9.1%, 100% { transform: translate(108vw, var(--y)); opacity: 0; }
+}
+@keyframes sk-cast-fall {
+  0% { transform: translate(var(--x), -6vh) rotate(0); opacity: 0; } 5% { opacity: .8; } 55% { opacity: .8; }
+  100% { transform: translate(calc(var(--x) + 10vw), 104vh) rotate(420deg); opacity: 0; }
+}
+@keyframes sk-cast-drop {
+  0%, 100% { transform: translateY(0); } 25% { transform: translateY(var(--len)); } 40% { transform: translateY(calc(var(--len) - 10px)); }
+  55% { transform: translateY(var(--len)); } 80% { transform: translateY(0); }
+}
+@keyframes sk-cast-flicker { 0%, 86%, 100% { opacity: 0; transform: scale(.7); } 89% { opacity: .9; transform: scale(1.15); } 91% { opacity: .25; } 94% { opacity: .9; transform: scale(1); } 97% { opacity: 0; } }
+@keyframes sk-cast-rise { 0%, 66%, 100% { opacity: 0; transform: translateY(14px); } 72%, 92% { opacity: .9; transform: translateY(0); } }
+@keyframes sk-flap { from { transform: scaleY(1); } to { transform: scaleY(.55); } }
+@keyframes sk-gallop { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-3px) rotate(4deg); } }
+:root:not([data-skin]) #skin-cast, :root[data-skin-motion="off"] #skin-cast { display: none; }
+@media (prefers-reduced-motion: reduce) { #skin-cast { display: none; } }
+
+/* entrance: one shot when a skin is picked (data-skin-enter is on the root for 1.8s) */
+:root[data-skin-enter] #skin-fx { animation: sk-enter-fade .8s ease-out both; }
+@keyframes sk-enter-fade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sk-enter-pop   { 0% { transform: scale(0); opacity: 0; } 55% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes sk-enter-web   { 0% { transform: scale(.1) rotate(-60deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes sk-enter-ring  { 0% { transform: scale(.15); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); } }
+@keyframes sk-enter-steam { 0% { transform: scale(.2) translateY(20vh); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+@keyframes sk-enter-word  { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -62%) scale(1.1); } }
+@keyframes sk-enter-slash { 0% { transform: translateX(-120vw) rotate(-16deg); opacity: 0; } 8% { opacity: 1; } 55% { transform: translateX(120vw) rotate(-16deg); opacity: 1; } 56%, 100% { opacity: 0; } }
+:root[data-skin-enter="batman"] #skin-fx .fx2 b { animation: sk-enter-pop 1.3s cubic-bezier(.2, 1.3, .4, 1) both; }
+:root[data-skin-enter="spiderman"] #skin-fx :is(.fx1, .fx2) { animation: sk-enter-web 1.2s ease-out both; }
+:root[data-skin-enter="sololeveling"] #skin-fx .fx2 b { animation: sk-enter-pop 1.1s cubic-bezier(.2, 1.3, .4, 1) both; }
+:root[data-skin-enter="jjk"] #skin-fx .fx2 { animation: sk-enter-ring 1.3s ease-out both; }
+:root[data-skin-enter="aot"] #skin-fx :is(.fx2, .fx4) { animation: sk-enter-steam 1.4s ease-out both; }
+#skin-cast::after { content: none; position: absolute; pointer-events: none; }
+:root[data-skin-enter="sololeveling"] #skin-cast::after { content: "⟦ ARISE ⟧"; left: 50%; top: 34%; white-space: nowrap; font: 800 clamp(26px, 5vw, 56px)/1 system-ui, sans-serif; letter-spacing: .3em; color: #c7d2fe; text-shadow: 0 0 24px #6366f1, 0 0 60px #7c3aed; animation: sk-enter-word 1.7s ease-out both; }
+:root[data-skin-enter="jjk"] #skin-cast::after { content: "DOMAIN EXPANSION"; left: 50%; top: 34%; white-space: nowrap; font: 800 clamp(20px, 4vw, 48px)/1 system-ui, sans-serif; letter-spacing: .25em; color: #e0f2fe; text-shadow: 0 0 24px #38bdf8, 0 0 60px #7c3aed; animation: sk-enter-word 1.7s ease-out both; }
+:root[data-skin-enter="demonslayer"] #skin-cast::after { content: ""; left: -10vw; top: 40%; width: 120vw; height: 3px; background: linear-gradient(90deg, transparent, #e0f2fe, #38bdf8, transparent); box-shadow: 0 0 18px 4px #38bdf8; animation: sk-enter-slash 1.1s ease-in both; }
+
+/* the loading placeholder, dressed (2026-10-04): the app's own "Loading…" element (static markup) in the skin's
+   line and mark, only while data-skin-loading is on the root — skins.js sets it in <head> before the first paint and
+   clears it the moment the app's first render replaces the element. Pure CSS on what is already there: nothing is
+   fetched, nothing waits. */
+:root[data-skin][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading) {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  min-height: 220px; font-size: 0; line-height: 1; color: var(--muted);
+}
+:root[data-skin][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::before {
+  content: var(--sk-load-mark, "◌"); font-size: 46px; line-height: 1; font-style: normal;
+  animation: sk-load-mark 1.6s ease-in-out infinite;
+}
+:root[data-skin][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::after {
+  content: var(--sk-load-word, "Loading…"); font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--muted); animation: sk-load-word 1.3s ease-in-out infinite alternate;
+}
+@keyframes sk-load-mark { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(8deg); } }
+@keyframes sk-load-word { from { opacity: .4; } to { opacity: 1; } }
+@keyframes sk-load-ring { from { box-shadow: 0 0 0 0 rgba(56, 189, 248, .7), 0 0 0 0 rgba(124, 58, 237, .5); } to { box-shadow: 0 0 0 70px rgba(56, 189, 248, 0), 0 0 0 130px rgba(124, 58, 237, 0); } }
+@keyframes sk-load-swing { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+@keyframes sk-load-glow { 0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 197, 24, .5)); } 50% { filter: drop-shadow(0 0 18px rgba(245, 197, 24, 1)); } }
+@keyframes sk-load-sys { 0%, 100% { box-shadow: 0 0 14px -2px #6366f1, inset 0 0 24px -16px #818cf8; } 50% { box-shadow: 0 0 30px 2px #6366f1, inset 0 0 30px -12px #818cf8; } }
+/* Domain Expansion: a ring that keeps expanding from the mark */
+:root[data-skin="jjk"][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::before { border-radius: 50%; padding: 10px; animation: sk-load-ring 1.5s ease-out infinite; }
+:root[data-skin="jjk"][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::after { color: var(--accent); text-shadow: 0 0 14px rgba(56, 189, 248, .6); }
+/* the System window */
+:root[data-skin="sololeveling"][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::before { font-size: 20px; letter-spacing: .3em; color: #c7d2fe; text-shadow: 0 0 18px #6366f1; animation: sk-load-word 1.1s ease-in-out infinite alternate; }
+:root[data-skin="sololeveling"][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::after { border: 1px solid #818cf8; border-radius: 6px; padding: 9px 16px; color: #c7d2fe; text-transform: none; letter-spacing: .08em; animation: sk-load-sys 1.4s ease-in-out infinite; }
+/* a spider swinging on its thread; the Bat-Signal warming up; Matrix's cursor */
+:root[data-skin="spiderman"][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::before { transform-origin: 50% -40px; animation: sk-load-swing 1.6s ease-in-out infinite; }
+:root[data-skin="batman"][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::before { animation: sk-load-glow 1.4s ease-in-out infinite; }
+:root[data-skin="matrix"][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::before { color: var(--accent-2, var(--accent)); animation: sk-blink 1.1s steps(1) infinite; }
+:root[data-skin="matrix"][data-skin-loading] :is(#table-wrap > .placeholder, #main > .loading)::after { text-transform: none; letter-spacing: .1em; }
+:root[data-skin-motion="off"] :is(#table-wrap > .placeholder, #main > .loading)::before, :root[data-skin-motion="off"] :is(#table-wrap > .placeholder, #main > .loading)::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { :root[data-skin] :is(#table-wrap > .placeholder, #main > .loading)::before, :root[data-skin] :is(#table-wrap > .placeholder, #main > .loading)::after { animation: none !important; } }
+
+/* section loaders (the company view's .cv-skel "Loading the company profile…" / "Reading the peers…" / "Loading the
+   bonds pack…" and its chart waits, the Macro insights and Model Hub waits): the skin's mark pulses above the app's own line, which stays —
+   it says what is loading. These are loading states by definition, so they are keyed on the skin alone. */
+:root[data-skin] :is(.cv-skel, .cv-wait, .mi-wait, .h6 .h6-wait)::before {
+  content: var(--sk-load-mark, "◌"); display: block; font-size: 26px; line-height: 1; margin: 0 auto 8px; width: max-content;
+  font-style: normal; animation: sk-load-mark 1.6s ease-in-out infinite;
+}
+:root[data-skin] :is(.cv-skel, .mi-wait, .h6 .h6-wait)::before { display: inline-block; font-size: 16px; margin: 0 8px 0 0; vertical-align: -2px; }
+:root[data-skin="jjk"] :is(.cv-skel, .cv-wait, .mi-wait, .h6 .h6-wait)::before { border-radius: 50%; animation: sk-load-ring 1.5s ease-out infinite; }
+:root[data-skin="spiderman"] :is(.cv-skel, .cv-wait, .mi-wait, .h6 .h6-wait)::before { transform-origin: 50% -30px; animation: sk-load-swing 1.6s ease-in-out infinite; }
+:root[data-skin="batman"] :is(.cv-skel, .cv-wait, .mi-wait, .h6 .h6-wait)::before { animation: sk-load-glow 1.4s ease-in-out infinite; }
+:root[data-skin="matrix"] :is(.cv-skel, .cv-wait, .mi-wait, .h6 .h6-wait)::before { color: var(--accent-2, var(--accent)); animation: sk-blink 1.1s steps(1) infinite; }
+:root[data-skin="sololeveling"] :is(.cv-skel, .cv-wait, .mi-wait, .h6 .h6-wait)::before { font-size: 13px; letter-spacing: .3em; color: #818cf8; animation: sk-load-word 1.1s ease-in-out infinite alternate; }
+:root[data-skin-motion="off"] :is(.cv-skel, .cv-wait, .mi-wait, .h6 .h6-wait)::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { :root[data-skin] :is(.cv-skel, .cv-wait, .mi-wait, .h6 .h6-wait)::before { animation: none !important; } }
+
+/* per-skin props (generated: emblem, badges, cursor) */
+/*@PROPS@*/
+
+/* ───────────── the picker (skin-independent: it wears whatever skin is on) ───────────── */
+.page-header #skin-btn { order: 3; }
+#skin-btn {
+  font: inherit; font-size: 12px;
+  background: var(--panel); color: var(--muted);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 4px 10px; cursor: pointer; white-space: nowrap;
+}
+#skin-btn:hover, #skin-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+/* ON A PHONE THE SKIN BUTTON MUST NOT COST A HEADER ROW (2026-09-30: a width sweep showed the
+   labelled button adding a 35px row at 416–524px, which is every large phone). Under 701px:
+   - it is the icon alone, 26px (the name stays in the button for screen readers; the wide word
+     gap pushes it past the fixed width, which clips it);
+   - it travels WITH the theme button: that button reserves 30px to its right and the skin button
+     sits inside the reservation (its negative margin cancels its own width and the row gap), so
+     the pair wraps as one item and the skin button can never be left on a row by itself;
+   - the status badge may give up to ~35px to an ellipsis rather than let the pair wrap: its basis
+     is below its natural width and it grows straight back whenever the row has room, so with room
+     to spare nothing moves.
+   2026-11-21: the sweep found rows added again at 320 and 572–596px. The badge now reads
+   "✓ current · 20h ago" (~130px), under the old 150px basis, so it lent nothing; and the Views
+   button (added since) carries a 6px lead of its own. Basis 96px, no lead after the skin button,
+   and the whole block up to 760px. */
+@media (max-width: 760px) {
+  .page-header #theme-btn { margin-right: 30px; }
+  .page-header #skin-btn { display: inline-flex; justify-content: flex-start; width: 26px; padding: 4px 0 4px 5px; margin-left: -38px; overflow: hidden; word-spacing: 40px; }
+  .page-header #skin-btn + #views-btn { margin-left: 0; }
+  .page-header .run-badge { flex: 1000 1 96px; max-width: max-content; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+#skin-pop {
+  position: fixed; z-index: 9995; width: min(620px, calc(100vw - 16px));
+  max-height: calc(100vh - 60px); overflow: auto;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .32);
+  padding: 10px 10px 8px; font-size: 12px; line-height: 1.4;
+}
+#skin-pop[hidden] { display: none; }
+#skin-pop .sk-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0 2px 8px; }
+#skin-pop .sk-head b { font-size: 13px; }
+#skin-pop .sk-head span { color: var(--muted); }
+#skin-pop .sk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+#skin-pop .sk-card {
+  display: grid; gap: 5px; padding: 6px; text-align: left;
+  font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+}
+#skin-pop .sk-card:hover { border-color: var(--accent); }
+#skin-pop .sk-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+#skin-pop .sk-pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: 5px; overflow: hidden; }
+#skin-pop .sk-name { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+#skin-pop .sk-name em { font-style: normal; font-weight: 600; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+#skin-pop .sk-vibe { color: var(--muted); font-size: 11px; }
+/* a preview tile carries its own data-skin + data-theme, so the tokens inside it are that skin's */
+.sk-tile { display: block; position: relative; height: 54px; background: var(--bg) var(--tile-art, none); overflow: hidden; }
+.sk-tile > .sk-t-nav { position: absolute; left: 6px; top: 6px; width: 22px; height: 6px; border-radius: 3px; background: var(--accent) var(--accent-grad, none); }
+.sk-tile > .sk-t-panel {
+  position: absolute; left: 6px; right: 6px; top: 17px; bottom: -1px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 4px 4px 0 0;
+  padding: 5px 6px 0; display: grid; gap: 4px; align-content: start;
+}
+.sk-tile .sk-t-row { display: flex; gap: 4px; align-items: center; }
+.sk-tile .sk-t-row i { display: block; height: 4px; border-radius: 2px; }
+.sk-tile .sk-t-tx { width: 34%; background: var(--text); opacity: .85; }
+.sk-tile .sk-t-mu { width: 22%; background: var(--muted); opacity: .8; }
+.sk-tile .sk-t-up { width: 16%; background: var(--bull); margin-left: auto; }
+.sk-tile .sk-t-dn { width: 16%; background: var(--bear); margin-left: auto; }
+.sk-tile .sk-t-am { width: 12%; background: var(--amber); }
+#skin-pop .sk-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 9px 2px 0; color: var(--muted); }
+#skin-pop .sk-foot label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--text); }
+#skin-pop .sk-foot button {
+  font: inherit; font-size: 12px; color: var(--muted); background: var(--panel);
+  border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; cursor: pointer;
+}
+#skin-pop .sk-foot button:hover { color: var(--accent); border-color: var(--accent); }
+#skin-pop .sk-foot .sk-note { margin-left: auto; font-size: 11px; }

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3D lab — Trading Cockpit (localhost)</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../readable.css">
+<link rel="stylesheet" href="../skins.css">
+<link rel="stylesheet" href="lab.css?v=5">
+<link rel="stylesheet" href="../chart_views.css?v=1">
+<script src="../skins.js" data-mode-key="dash-theme-mode"></script>
+</head>
+<body>
+<div class="lab">
+  <header class="lab-top">
+    <a class="lab-back" href="../index.html">← Cockpit</a>
+    <h1>3D lab <span>does a 3D chart say more than the best 2D chart of the same numbers?</span></h1>
+    <button id="theme-btn" type="button">🌗 Auto</button>
+  </header>
+  <p class="lab-asof" id="asof">Loading data…</p>
+
+  <div class="lab-verdict" id="verdict">Measuring…</div>
+  <div class="lab-tblwrap"><table class="lab-sb" id="scoreboard"><thead><tr>
+    <th>#</th><th>Use case · data shape (x × y → z)</th><th>Grid</th><th>What 3D adds</th><th>Best 2D</th>
+    <th title="Share of grid nodes (or markers) hidden behind the surface at the default 3D angle. 2D charts hide none.">Hidden · 3D</th>
+    <th title="Share of point pairs whose on-screen order contradicts their true order on at least one axis, at the default 3D angle.">Misread · 3D</th>
+    <th title="The same measure on the 2D chart's positional axes (colour / size carry the third number).">Misread · 2D</th>
+    <th>Verdict</th></tr></thead><tbody></tbody></table></div>
+  <p class="lab-note">Hidden and misread are measured live by the chart engine on the data below (the median over a sample of names / roots / strategies; the selected one in brackets). Thresholds and method: <a href="#how">How these numbers are measured</a>.</p>
+
+  <section class="uc" id="uc-vol">
+    <h2><b>a</b> Implied-volatility surface</h2>
+    <div class="ctl"><label>Ticker <input id="volPick" list="volNames" autocomplete="off" spellcheck="false" placeholder="AAPL"></label><datalist id="volNames"></datalist>
+      <span class="ctl-note" id="volMeta"></span></div>
+    <p class="read" id="volRead"></p>
+    <div class="pair">
+      <div class="pane"><h3>3D surface</h3><div id="vol3d"></div><div class="meas" id="volM3"></div></div>
+      <div class="pane"><h3>Best 2D: heat map + one smile per expiry</h3><div id="volTop"></div><div id="volFront"></div><div class="meas" id="volM2"></div></div>
+    </div>
+  </section>
+
+  <section class="uc" id="uc-chg">
+    <h2><b>b</b> Vol surface — 5-session change</h2>
+    <div class="ctl"><span class="ctl-note" id="chgMeta"></span></div>
+    <p class="read" id="chgRead"></p>
+    <div class="pair">
+      <div class="pane"><h3>3D change surface</h3><div id="chg3d"></div><div class="meas" id="chgM3"></div></div>
+      <div class="pane"><h3>Best 2D: diverging heat map</h3><div id="chgTop"></div><div class="meas" id="chgM2"></div></div>
+    </div>
+  </section>
+
+  <section class="uc" id="uc-ust">
+    <h2><b>c</b> US Treasury curve through time</h2>
+    <div class="ctl"><span class="ctl-note" id="ustMeta"></span></div>
+    <p class="read" id="ustRead"></p>
+    <div class="pair">
+      <div class="pane"><h3>3D: tenor × week → yield</h3><div id="ust3d"></div><div class="meas" id="ustM3"></div></div>
+      <div class="pane"><h3>Best 2D: heat map + 2s10s line</h3><div id="ustTop"></div><div id="ust2s10"></div><div class="meas" id="ustM2"></div></div>
+    </div>
+  </section>
+
+  <section class="uc" id="uc-fut">
+    <h2><b>d</b> Commodity futures curves through time</h2>
+    <div class="ctl"><label>Root <select id="futPick"></select></label>
+      <label>Height <select id="futVal"><option value="pct">% vs front month</option><option value="settle">Settle</option></select></label>
+      <span class="ctl-note" id="futMeta"></span></div>
+    <p class="read" id="futRead"></p>
+    <div class="pair">
+      <div class="pane"><h3>3D: contract × session → price</h3><div id="fut3d"></div><div class="meas" id="futM3"></div></div>
+      <div class="pane"><h3>Best 2D: overlaid curves, one per session</h3><div id="futFront"></div><div class="meas" id="futM2"></div></div>
+    </div>
+  </section>
+
+  <section class="uc" id="uc-pnl">
+    <h2><b>e</b> Option strategy P&amp;L</h2>
+    <div class="ctl"><label>Strategy <select id="pnlPick"></select></label><span class="ctl-note" id="pnlMeta"></span></div>
+    <p class="read" id="pnlRead"></p>
+    <div class="pair">
+      <div class="pane"><h3>3D: price × days elapsed → P&amp;L per lot</h3><div id="pnl3d"></div><div class="meas" id="pnlM3"></div></div>
+      <div class="pane"><h3>Best 2D: payoff today / halfway / expiry</h3><div id="pnl2d"></div><div class="meas" id="pnlM2"></div></div>
+    </div>
+  </section>
+
+  <section class="uc" id="uc-peer">
+    <h2><b>f</b> Peer positioning on three metrics</h2>
+    <div class="ctl"><label>Set <select id="peerSet"></select></label>
+      <label>x <select id="peerX"></select></label><label>y <select id="peerY"></select></label><label>z / size <select id="peerZ"></select></label></div>
+    <p class="read" id="peerRead"></p>
+    <div class="pair">
+      <div class="pane"><h3>3D scatter</h3><div id="peer3d"></div><div class="meas" id="peerM3"></div></div>
+      <div class="pane"><h3>Best 2D: scatter, third metric = bubble area</h3><div id="peer2d"></div><div class="meas" id="peerM2"></div></div>
+    </div>
+  </section>
+
+  <section class="uc" id="uc-cvw">
+    <h2><b>g</b> Secondary views component (CVW) — one line of chips, best view primary</h2>
+    <p class="read">CVW.gridViews(el, {id, grid, primary}) from web/chart_views.js: the primary chip is first and marked with a dot; the reader's choice is remembered per chart.</p>
+    <div class="pair">
+      <div class="pane"><h3>US Treasury: tenor × week → yield</h3><div id="cvwUst"></div><div class="meas" id="cvwUstNote"></div></div>
+      <div class="pane"><h3>Vol grid: strike ÷ spot × expiry → IV</h3><div id="cvwVol"></div><div class="meas" id="cvwVolNote"></div></div>
+    </div>
+  </section>
+
+  <details class="how" id="how">
+    <summary>How these numbers are measured</summary>
+    <div class="how-body">
+      <p><b>Same numbers, two pictures.</b> Each 3D chart and its 2D partner are drawn from the identical grid or point list. A 3D chart never holds more numbers than a heat map of the same grid: x and y become positions on a flat plane and z becomes colour. 3D can only win on <i>shape</i> — seeing a fold, a ridge or a twist at a glance — and it pays for that in <i>values</i>.</p>
+      <p><b>Hidden (occlusion).</b> At the default 3D angle (azimuth −38°, elevation 26°) the engine projects every grid node and counts the ones that lie behind another part of the surface. Example: 120 hidden of 600 nodes = 20% of the data you cannot see without rotating. A heat map or line chart draws every value in its own spot, so it hides 0. For scatters the engine counts markers whose centre sits under a nearer marker.</p>
+      <p><b>Misread (order errors).</b> Take every pair of points that differ by more than 10% of an axis's range on x, y or z. On screen, project their offset onto that axis's drawn direction; if the on-screen order is the opposite of the true order, the pair is misread on that axis. Example: two strikes where the higher IV is drawn lower on the page because it sits further back. Misread = pairs wrong on at least one axis ÷ pairs counted. On a 2D chart, x and y are perpendicular screen axes, so position never contradicts the true order (the engine confirms 0 on the heat-map and smile views); the third number is read from colour or bubble area, which keeps order but reads ratios loosely.</p>
+      <p><b>Verdict rule</b> (set before measuring): <b>Keep 3D</b> = 3D adds a shape read the 2D chart lacks <i>and</i> hidden &lt; 10% <i>and</i> misread &lt; 25%. <b>3D as an extra view</b> = it adds a shape read and hidden &lt; 30% and misread &lt; 40% — show it behind a toggle beside the 2D chart. <b>2D wins</b> = otherwise, or when 3D adds no shape the 2D chart does not already show.</p>
+      <p><b>Data.</b> Vol surfaces: banked option chains (OTM quotes only, at-the-money strike = average of put and call; 3+ days to expiry; IV between 2% and 300%; quotes more than 4 MADs off the expiry's fitted smile dropped; expiries with fewer than 4 clean quotes dropped), interpolated along each expiry in log(strike/spot) only between quoted strikes — never across expiries, never beyond the quotes (half a grid step of tolerance). "close" means IV backed out from the last trade, not a live bid/ask. Treasury: TradingView TVC:US.. closes, last of each week, isolated bad prints removed (pipeline/yield_guard.py). Futures: daily settles since 2026-09-24. Strategy P&amp;L: Black–Scholes on each leg at its own quoted IV (the strategy's reference IV when a leg has none), r = 4%, per lot of 100. Peers: the Competitor Analysis data (Markets fundamentals).</p>
+    </div>
+  </details>
+</div>
+<script src="../surface3d.js?v=1"></script>
+<script src="../chart_views.js?v=1"></script>
+<script src="lab.js?v=11"></script>
+<script src="cvw_demo.js?v=1"></script>
+</body>
+</html>

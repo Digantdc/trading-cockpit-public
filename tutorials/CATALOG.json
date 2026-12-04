@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "status_values": [
+    "todo",
+    "draft",
+    "built",
+    "verified",
+    "published"
+  ],
+  "stories": [
+    {
+      "id": "markets",
+      "group": "cockpit",
+      "title": "Markets in one minute",
+      "where": "#rotation",
+      "phase": 1,
+      "status": "published",
+      "flagship": true,
+      "minutes": 1.1,
+      "file": "tutorials/stories/markets.js",
+      "scenes": [
+        "system",
+        "intro",
+        "race (real 6m closes)",
+        "slice=gauges",
+        "tags=bar scale",
+        "podium=ranked board",
+        "stage"
+      ],
+      "audio": "web/tutor_audio/markets.m4a (Kokoro am_fenrir)",
+      "style": "cinematic motion-graphics, Monarch silhouette"
+    },
+    {
+      "id": "markets-performance",
+      "group": "cockpit",
+      "title": "Markets · Performance face",
+      "where": "#rotation (face perf)",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "markets-fundamentals",
+      "group": "cockpit",
+      "title": "Markets · Fundamentals face",
+      "where": "#rotation (face fund)",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "markets-capital",
+      "group": "cockpit",
+      "title": "Markets · Capital face",
+      "where": "#rotation (face cap)",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "markets-valuation",
+      "group": "cockpit",
+      "title": "Markets · Valuation Models face",
+      "where": "#rotation (face val)",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "markets-bonds",
+      "group": "cockpit",
+      "title": "Markets · Bonds face",
+      "where": "#rotation (face bonds)",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "markets-scanners",
+      "group": "cockpit",
+      "title": "Markets · Scanners face",
+      "where": "#rotation (face scan)",
+      "phase": 2,
+      "status": "dropped",
+      "note": "▦ Scanners face is hidden on Markets (INVENTORY.md); the scanner tabs own it — covered by tech-* and levels stories"
+    },
+    {
+      "id": "markets-leaderboard",
+      "group": "cockpit",
+      "title": "Markets · Sector leaderboard",
+      "where": "#rotation (▤ Leaderboard)",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "markets-briefing",
+      "group": "cockpit",
+      "title": "Markets · ✦ Briefing visuals",
+      "where": "#rotation (view chart)",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "company-overview",
+      "group": "company",
+      "title": "Company view · Overview",
+      "where": "#company=SYM",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "company-financials",
+      "group": "company",
+      "title": "Company view · Financials",
+      "where": "#company=SYM&sec=financials",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "company-charts",
+      "group": "company",
+      "title": "Company view · Charts",
+      "where": "#company=SYM&sec=charts",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "company-compare",
+      "group": "company",
+      "title": "Company view · Peers & Compare",
+      "where": "#company=SYM&sec=peers",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "company-bonds",
+      "group": "company",
+      "title": "Company view · Bonds",
+      "where": "#company=SYM&sec=bonds",
+      "phase": 2,
+      "status": "todo"
+    },
+    {
+      "id": "home",
+      "group": "cockpit",
+      "title": "Home: the daily brief in 2 minutes",
+      "where": "#home",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "macro-sectors",
+      "group": "macro",
+      "title": "Macro · Market × sector grid",
+      "where": "#macro/sectors",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "macro-countries",
+      "group": "macro",
+      "title": "Macro · Countries board",
+      "where": "#macro/countries",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "macro-bonds",
+      "group": "macro",
+      "title": "Macro · Bond markets compared",
+      "where": "#macro/bonds",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "macro-gauges",
+      "group": "macro",
+      "title": "Macro · Risk gauges",
+      "where": "#macro/gauges",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "macro-fx",
+      "group": "macro",
+      "title": "Macro · FX → your money",
+      "where": "#macro/fx",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "macro-commodities",
+      "group": "macro",
+      "title": "Macro · Commodities → equities",
+      "where": "#macro/commodities",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "macro-crypto",
+      "group": "macro",
+      "title": "Macro · Crypto → equities",
+      "where": "#macro/crypto",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "levels",
+      "group": "cockpit",
+      "title": "Levels: the one confirmed edge",
+      "where": "#highlow",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "gaps",
+      "group": "cockpit",
+      "title": "Pre-open Gaps",
+      "where": "#gap",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "tech-ma",
+      "group": "cockpit",
+      "title": "Technicals · Moving Averages",
+      "where": "#ma",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "tech-swing",
+      "group": "cockpit",
+      "title": "Technicals · Swing Scanner",
+      "where": "#swing",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "tech-candles",
+      "group": "cockpit",
+      "title": "Technicals · Candlesticks",
+      "where": "#candles",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "tech-chartpat",
+      "group": "cockpit",
+      "title": "Technicals · Chart Patterns",
+      "where": "#chartpat",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "tech-volume",
+      "group": "cockpit",
+      "title": "Technicals · Volume Climax",
+      "where": "#volume",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "options-scanner",
+      "group": "cockpit",
+      "title": "Options · Scanner",
+      "where": "#options",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "options-strategy",
+      "group": "cockpit",
+      "title": "Options · Strategy Board",
+      "where": "#optstrat",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "options-oi",
+      "group": "cockpit",
+      "title": "Options · Open Interest",
+      "where": "#oi",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "modelhub",
+      "group": "cockpit",
+      "title": "Model Hub",
+      "where": "#mrm",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "tracked-paper",
+      "group": "cockpit",
+      "title": "Tracked · Paper Trades",
+      "where": "#paper",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "tracked-picks",
+      "group": "cockpit",
+      "title": "Tracked · Model Picks",
+      "where": "#picks",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "tracked-ibd",
+      "group": "cockpit",
+      "title": "Tracked · IBD Calls",
+      "where": "#ibd_summary",
+      "phase": 3,
+      "status": "todo"
+    },
+    {
+      "id": "watchlist",
+      "group": "cockpit",
+      "title": "Watchlists & shortlist: the picker, ☆ and ✓ on every scan tab",
+      "where": "#rotation (#f-watchlist, ☆ star, #f-short)",
+      "phase": 3,
+      "status": "todo",
+      "note": "My Watchlist tab retired 2026-08-15; story starts from the live controls (INVENTORY.md)"
+    },
+    {
+      "id": "bonds-home",
+      "group": "bonds",
+      "title": "Bonds & Credit · Home",
+      "where": "/bonds/#home",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "bonds-issuer",
+      "group": "bonds",
+      "title": "Bonds & Credit · Issuer",
+      "where": "/bonds/#issuer",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "bonds-ratings",
+      "group": "bonds",
+      "title": "Bonds & Credit · Ratings",
+      "where": "/bonds/#ratings",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "bonds-universe",
+      "group": "bonds",
+      "title": "Bonds & Credit · Universe",
+      "where": "/bonds/#universe",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "bonds-bonds",
+      "group": "bonds",
+      "title": "Bonds & Credit · Bonds table",
+      "where": "/bonds/#bonds",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "bonds-curve",
+      "group": "bonds",
+      "title": "Bonds & Credit · Curve",
+      "where": "/bonds/#curve",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "nation-home",
+      "group": "nation",
+      "title": "Nation Tracker · Home",
+      "where": "/nation/#home",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "nation-books",
+      "group": "nation",
+      "title": "Nation Tracker · P&L and Balance Sheet",
+      "where": "/nation/#pnl",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "nation-spending",
+      "group": "nation",
+      "title": "Nation Tracker · Ministries and Capex",
+      "where": "/nation/#ministries",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "nation-people",
+      "group": "nation",
+      "title": "Nation Tracker · Population, Health, Education, Income, Housing",
+      "where": "/nation/#population",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "nation-infra",
+      "group": "nation",
+      "title": "Nation Tracker · Transport, Port & Air, Map 3D",
+      "where": "/nation/#transport",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "nation-money",
+      "group": "nation",
+      "title": "Nation Tracker · MAS & Money, Economy",
+      "where": "/nation/#money",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "nation-state",
+      "group": "nation",
+      "title": "Nation Tracker · Defence, Politics",
+      "where": "/nation/#defence",
+      "phase": 4,
+      "status": "todo"
+    },
+    {
+      "id": "nation-future",
+      "group": "nation",
+      "title": "Nation Tracker · Resilience, Targets, Regions",
+      "where": "/nation/#resilience",
+      "phase": 4,
+      "status": "todo"
+    }
+  ]
+}

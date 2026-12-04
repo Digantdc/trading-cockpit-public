@@ -1,0 +1,77 @@
+{
+ "train_end": "2019-12-25",
+ "val": [
+  "2020-01-01",
+  "2021-01-01"
+ ],
+ "n_train": 17666,
+ "n_val": 5911,
+ "trials": [
+  {
+   "i": 0,
+   "cfg": {
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 200,
+    "max_iter": 300
+   },
+   "val_pinball3": 1.5146049418987686,
+   "secs": 7.4
+  },
+  {
+   "i": 1,
+   "cfg": {
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 800,
+    "max_iter": 300
+   },
+   "val_pinball3": 1.502324525412133,
+   "secs": 8.2
+  },
+  {
+   "i": 2,
+   "cfg": {
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 200,
+    "max_iter": 300
+   },
+   "val_pinball3": 1.5127344716136262,
+   "secs": 19.5
+  },
+  {
+   "i": 3,
+   "cfg": {
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 800,
+    "max_iter": 300
+   },
+   "val_pinball3": 1.5038245873635097,
+   "secs": 16.5
+  },
+  {
+   "i": 4,
+   "cfg": {
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 400,
+    "max_iter": 600
+   },
+   "val_pinball3": 1.51749489096884,
+   "secs": 20.5
+  },
+  {
+   "i": 5,
+   "cfg": {
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 400,
+    "max_iter": 150
+   },
+   "val_pinball3": 1.494188298630053,
+   "secs": 7.3
+  }
+ ],
+ "n_trials": 6,
+ "chosen": {
+  "max_leaf_nodes": 31,
+  "min_samples_leaf": 400,
+  "max_iter": 150
+ }
+}

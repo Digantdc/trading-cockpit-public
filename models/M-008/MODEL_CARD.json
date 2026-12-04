@@ -1,0 +1,553 @@
+{
+ "id": "M-008",
+ "name": "Strategy Board — 24 structures × 4 expiry rungs",
+ "slug": "strategy-board",
+ "category": "Options · multi-leg structure pricing and empirical probability",
+ "asset_class": "US single-name equity options",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Which multi-leg option structure, at which expiry, is priced away from what the underlying's own realised distribution delivers — as opposed to the broker win rate, which carries no edge by construction?",
+  "method": "Price all 24 templates at 4 expiry rungs off the banked per-strike chain; score each twice — risk-neutral P_model vs dedrifted, moment-matched empirical P_emp — and rank on edge_pp = P_emp − P_model",
+  "inputs": "Banked per-strike chain (data/chain_history) + the name's own daily returns",
+  "output": "edge_pp per structure × expiry; best template per symbol on the outputs view",
+  "method_name": "Risk-neutral vs empirical P",
+  "inputs_short": "Banked per-strike chain + daily returns",
+  "features": [
+   "Banked per-strike option chain",
+   "Own daily return distribution",
+   "Risk-neutral vs empirical odds",
+   "24 structures × 4 expiry rungs",
+   "Bid/ask mid leg pricing"
+  ],
+  "output_short": "One structure per name, ranked",
+  "horizon": "the rung's expiry — near ~21d, mid ~55d, far ~120d, LEAPS ~300d",
+  "universe": "US names with a banked chain (176 symbols / 1,408 rows on the 2026-08-31 run)",
+  "used_for": [
+   "5% options sleeve — structure selection for near-ATM spreads and 8-9 month multi-leg trades",
+   "Options tab · Strategy Board (optstrat), read after the name and the view are chosen elsewhere"
+  ],
+  "perf": [
+   [
+    "Edge, median (after the 2026-08-30 fix)",
+    "+0.2pp (was +9.7pp)"
+   ],
+   [
+    "Rows with positive edge",
+    "53% (was 100%)"
+   ],
+   [
+    "Forward P&L test",
+    "none — NOT VALIDATED"
+   ]
+  ],
+  "surface": {
+   "tab": "Strategy Board",
+   "face": "Edge"
+  }
+ },
+ "status": "research",
+ "owner": "Digant",
+ "created": "2026-08-28",
+ "version": "v2",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-28",
+   "summary": "First board: 24 templates × 4 expiry rungs priced off the banked chain, liquidity-gated, ranked on edge_pp. Empirical POP rescaled each historical window by iv ÷ trailing-20d realised vol.",
+   "metrics": {
+    "median_edge_pp": 9.7,
+    "share_positive_edge": 1.0,
+    "sd_ratio_median": 1.28
+   }
+  },
+  {
+   "v": "v2",
+   "date": "2026-08-30",
+   "summary": "Variance-artifact fix: winsorise the rescale denominator at its own 5th/95th percentile, moment-match the standardised distribution to exactly iv·√T, and dedrift on the sample so E[S_T] = S·exp(rT). Each row now ships sd_ratio. Evidence gate added: n_eff < 40 blanks the empirical half.",
+   "metrics": {
+    "median_edge_pp": 0.2,
+    "share_positive_edge": 0.53,
+    "median_pnl_on_risk": 0.0,
+    "share_positive_pnl_on_risk": 0.35
+   }
+  }
+ ],
+ "components": [
+  {
+   "name": "Single legs (4)",
+   "subtype": "structural",
+   "evidence": "options_structures.TEMPLATES",
+   "note": "long_call, short_call, long_put, short_put — the primitives every other template is built from."
+  },
+  {
+   "name": "Stock + option (2)",
+   "subtype": "structural",
+   "evidence": "options_structures.TEMPLATES",
+   "note": "covered_call, protective_put — the only templates carrying a stock leg (right 'S', priced at spot)."
+  },
+  {
+   "name": "Verticals (4)",
+   "subtype": "structural",
+   "evidence": "options_structures.TEMPLATES",
+   "note": "bull_call_spread, bear_call_spread, bull_put_spread, bear_put_spread — defined risk, the sleeve's near-ATM workhorse."
+  },
+  {
+   "name": "Straddles & strangles (4)",
+   "subtype": "structural",
+   "evidence": "options_structures.TEMPLATES",
+   "note": "long/short straddle, long/short strangle — pure vol expressions; the long block collapsed to zero edge after the v2 fix."
+  },
+  {
+   "name": "Butterflies & condors (4)",
+   "subtype": "structural",
+   "evidence": "options_structures.TEMPLATES",
+   "note": "iron_condor, iron_butterfly, call_butterfly, put_butterfly — pinning structures; the family that rose after the fix."
+  },
+  {
+   "name": "Calendars (1)",
+   "subtype": "structural",
+   "evidence": "options_structures.TEMPLATES",
+   "note": "calendar_call — the surviving back leg is valued at intrinsic, so its payoff reads as a floor, not an estimate."
+  },
+  {
+   "name": "Hybrid credit (1)",
+   "subtype": "structural",
+   "evidence": "options_structures.TEMPLATES",
+   "note": "jade_lizard — short put plus a short call spread; no upside risk when the credit exceeds the call width."
+  },
+  {
+   "name": "Synthetics & weighted (4)",
+   "subtype": "structural",
+   "evidence": "options_structures.TEMPLATES",
+   "note": "synthetic_long, synthetic_short, strip, strap — the synthetic is the PDE sanity check: delta 100 with gamma, theta and vega exactly zero."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "structural",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0 far beyond arithmetic; T1 both probabilities estimate an unknown forward outcome; T2 Black-Scholes, European exercise, moment-match and dedrift are assumptions that could be wrong; T3 it ranks a shortlist; distribution fitted per name.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "descriptive",
+ "horizon_sessions": 21,
+ "benchmark": null,
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_options.sh US-session ladder, after engine_options_ibkr banks the per-strike chain into data/chain_history",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "no persisted coefficients — the empirical distribution is re-estimated from each name's own returns on every run",
+  "revalidation": "12m",
+  "monitoring": "board-level edge distribution is the bias monitor (median ≈ 0, ~53% positive); per-row sd_ratio and n_eff ship on every row"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "It shortlists structures for the 5% options sleeve, which is leveraged and hard to reverse, but every row is human-reviewed, it never sizes, and it is labelled research on the tab itself."
+ },
+ "complexity": {
+  "rating": "High",
+  "rationale": "24 templates over a shared payoff evaluator, four expiry rungs, real-strike snapping to delta targets computed from each contract's own IV, two probability engines, a moment-match plus martingale-dedrift calibration, a liquidity gate and a separate evidence gate."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-08-30"
+ },
+ "links": {
+  "code": "pipeline/engine_options_strategies.py",
+  "dev_doc_md": "data/mrm_docs/M-008/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-008/VALIDATION.md",
+  "evidence": [
+   "STRATEGY_BOARD_GUIDE.md",
+   "pipeline/options_structures.py",
+   "pipeline/engine_options_strategies.py",
+   "valuation-models/OPTION_MODELS_ASSESSMENT.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-008"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "Banked per-strike option chain (data/chain_history/<date>)",
+   "use": "real listed strikes, bid/ask, per-contract IV and open interest for every leg",
+   "pit": true,
+   "caveat": "banking began 2026-08-29 — one day deep at first, so no retrospective run is possible yet"
+  },
+  {
+   "name": "TradingView daily OHLCV panel (data/ohlcv.parquet)",
+   "use": "the underlying's own realised dte-day return distribution behind P_emp",
+   "pit": true,
+   "caveat": "~2,500 bars per name; overlapping windows, so n_eff = n ÷ dte is the honest count"
+  },
+  {
+   "name": "Dashboard universe (name, sector, avg_val20)",
+   "use": "identity and the dollar-liquidity context beside each row",
+   "pit": false
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "The board prices every structure honestly; its edge column now behaves like an unbiased measure — median +0.2pp, 53% positive. It has never tested a structure against realised P&L, so the ranking is an unvalidated research shortlist.",
+   "evidence": [
+    {
+     "label": "Edge median after the variance fix",
+     "value": "+0.2pp",
+     "vs": "+9.7pp before",
+     "note": "the median row now has no edge, which is the correct answer for fairly priced options"
+    },
+    {
+     "label": "Rows with positive edge",
+     "value": "53%",
+     "vs": "100% before",
+     "note": "a measure positive on every row of 960 was an artifact, not a discovery"
+    },
+    {
+     "label": "Empirical sd ÷ implied sd (the bug)",
+     "value": "median 1.28, above 1.0 on 213 of 213",
+     "vs": "1.00 required",
+     "note": "a noisy mean-reverting vol estimate in a denominator; excess kurtosis was 0.3, so no fat-tail story was involved"
+    },
+    {
+     "label": "Dedrift on NVDA, 13-day ATM call",
+     "value": "30.9% vs P_model 31.6%",
+     "vs": "44.5% vs 31.6% before dedrifting",
+     "note": "the apparent +12.8pp was the stock's own uptrend, 3.27% per 13-day window"
+    },
+    {
+     "label": "Greeks vs TradingView's builder (NVDA Sep-11 217.5C)",
+     "value": "delta 50.67, gamma 1.70, vega 16.31, rho 3.59",
+     "vs": "50.40 / 1.73 / 16.37 / 3.61",
+     "note": "net cost, breakeven and max loss exact; theta differs only because this engine prices at r = 0"
+    },
+    {
+     "label": "Forward P&L test",
+     "value": "none",
+     "vs": "required for any use beyond a shortlist",
+     "note": "needs historical option CHAINS; nothing was stored before 2026-08-29 and no subscription sells them back"
+    }
+   ],
+   "caveats": [
+    "Entry is today's price and the exit is modelled at expiry intrinsic — there is no path, no early exit and no assignment.",
+    "Edge is thin where it exists: the median pick is +2.2pp with P&L/Risk +0.010, and that is before commission and before the round-trip spread."
+   ]
+  },
+  "purpose": "For every symbol with a banked chain, price all 24 named structures at every expiry rung the chain can fill, gate them on liquidity, and score each one twice — risk-neutral P_model from the legs' own IV, and empirical P_emp from the underlying's realised distribution over the same horizon — so the gap between them can be ranked.",
+  "use": "A research shortlist on the Strategy Board tab. The intended reading order is liquidity gate → edge → expectancy → greeks, and the intended workflow is to pick the name and the directional view elsewhere (Swing, Options Scanner VRP, Patterns) and come here only to choose the structure. Nothing on the board is a trade instruction.",
+  "business_need": "The options tab could describe a CHAIN but not a TRADE. Options Picks (M-005) emitted one structure per name from a hand-written handful; the ~30 structures a trader actually chooses between had no representation. And every broker screen — TradingView's 'Win rate' included — reports the risk-neutral probability, which contains no edge by construction: it is the number that makes the option's price fair, and a book ranked on it earns the risk-free rate minus costs.",
+  "data_inputs": "Per symbol per day: the banked per-strike chain (strike, bid, ask, per-contract IV, open interest) for every listed expiry, and ~2,500 daily closes for the empirical distribution. Legs are priced at bid/ask mid where a book exists and at the settlement close otherwise. Strikes are real listed strikes snapped to a target absolute delta computed from each contract's own stored IV; a structure whose target wing was not in the sampled chain is DROPPED rather than extrapolated.",
+  "methodology": "One payoff evaluator over four primitives (long/short × call/put) plus a template table covers all 24 structures. P_model = risk-neutral P(payoff > 0) under a lognormal at the legs' IV. P_emp = the same probability measured on the underlying's own dte-day realised returns, after three corrections: (1) winsorise the per-window rescale denominator at its own 5th/95th percentile; (2) moment-match — standardise, then rescale so the distribution's sd is exactly iv·√T, which removes the level error by construction and leaves only skew and kurtosis to carry edge; (3) martingale dedrift — shift so E[S_T] = S·exp(rT) measured ON THE SAMPLE rather than assuming the lognormal identity μ = rT − σ²/2, which on a fat-tailed sample leaves residual positive drift favouring every upside structure. edge_pp = P_emp − P_model. Greeks are full Black-Scholes per position in contract units at r = 0.",
+  "how_built": "pipeline/options_structures.py holds the payoff evaluator, TEMPLATES, the strike snapper, the liquidity verdict and both probability functions; pipeline/engine_options_strategies.py walks the banked chain, fills the four buckets, applies the evidence gate and writes web/data/options_strategies.json. Constants: MIN_N_EFF 40, TOP_PICKS_PER_SYM 2, KEEP_PER_SYM 8, RISK_FREE 0.0, MIN_LEG_OI 250, MIN_SHORT_LEG_OI 1000, MAX_LEG_SPREAD_PCT 15.0, DELTA_NEUTRAL_PER_CONTRACT 12.0. Expiry floors: near ≥21d, mid ≥55d, far ≥120d, leaps ≥300d.",
+  "assumptions": [
+   "European exercise throughout. US single-stock options and the index ETFs are American; the early-exercise premium bites on deep ITM puts and on calls into a dividend.",
+   "The position is held to expiry and exits at intrinsic — no path, no early close, no assignment, no roll.",
+   "Today's mid is an achievable entry price; the round-trip spread and commission are not modelled.",
+   "The underlying's own realised distribution over ~10 years is the right reference for the next dte days, once the level is moment-matched to today's implied vol.",
+   "Removing drift is the correct null, because a directional view is meant to come from outside the board.",
+   "Greeks priced at r = 0 (theta absorbs the difference; validated against an external builder).",
+   "Dividends default to zero unless a yield is passed."
+  ],
+  "limitations": [
+   "NOT VALIDATED — no forward P&L test of any structure exists, because that needs historical option chains and nothing stored them before 2026-08-29.",
+   "No bootstrap. Every other measured tab on this platform is held to a moving-block bootstrap standard; here n_eff and sd_ratio are the only uncertainty signals shipped.",
+   "The far and leaps rungs cannot clear their own evidence bar at any name on any day (n_eff ~19 and ~7 against a bar of 40), so their empirical half is blanked; the mechanics, greeks and liquidity verdict remain real.",
+   "Calendars value the surviving back leg at intrinsic and are therefore understated — read their payoff as a floor.",
+   "Edge is measured pre-cost; the median pick's +2.2pp sits inside a plausible round-trip spread on many names.",
+   "Only 24 of the ~88 structure × rung combinations per symbol survive to the file (KEEP_PER_SYM 8), so a structure discarded by the ranking cannot be reconsidered from the published data.",
+   "Liquidity gating is strict enough that most of the highest-edge rows fail it — on the 2026-08-31 file only 24 of 141 per-symbol best rows pass."
+  ],
+  "testing": "Greeks validated against TradingView's own strategy builder (NVDA Sep-11 217.5C: delta 50.67 vs 50.40, gamma 1.70 vs 1.73, vega 16.31 vs 16.37, rho 3.59 vs 3.61; net cost, breakeven and max loss exact). PDE consistency checked: theta = −½σ²S²Γ for a delta-hedged book, so long gamma always costs theta, and the synthetic comes out delta 100 with gamma, theta and vega exactly zero, which put-call parity requires. Variance diagnostic run across 213 symbol-expiry pairs to find and then close the sd_ratio bias. Column redundancy checked by Spearman on 960 rows (5th %ile ↔ max loss ρ +0.995). No forward P&L test.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-08-30"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Edge median (v2)",
+     "+0.2pp"
+    ],
+    [
+     "Edge quartiles (v2)",
+     "−1.8 / +1.6pp"
+    ],
+    [
+     "Rows with positive edge",
+     "53%"
+    ],
+    [
+     "P&L/Risk median",
+     "+0.000"
+    ],
+    [
+     "Median top pick",
+     "+2.2pp edge, P&L/Risk +0.010, pre-cost"
+    ],
+    [
+     "Board size (2026-08-31)",
+     "1,408 rows · 176 symbols · 21 picks"
+    ],
+    [
+     "Forward P&L test",
+     "none"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "coverage_pct",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-008/DEVELOPMENT.md §9 (board size only, no coverage share)",
+     "measurable": false,
+     "reason": "not recorded"
+    },
+    {
+     "key": "edge_pp",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-008/VALIDATION.md (backtesting: none)",
+     "measurable": false,
+     "reason": "no forward P&L test"
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT VALIDATED. Pricing, greeks and both probability engines were checked; the 2026-08-30 fix removed a 1.28x variance artifact that had made 100% of rows positive — but no structure has ever been tested against realised P&L.",
+   "may_use": [
+    "Choosing between structures once the name and the directional view are set elsewhere.",
+    "Reading the mechanics — cost, max loss, breakevens, greeks, liquidity verdict — which are real at every rung including far and leaps.",
+    "Reading the SIGN of edge_pp as a weak preference between two otherwise similar structures on the same name."
+   ],
+   "must_not": [
+    "Treating edge_pp as an expected return, a win rate you will realise, or a reason to size.",
+    "Comparing a near/mid row against a far/leaps row on empirical grounds — the long rungs have no evidence behind them.",
+    "Acting on a row flagged thin_history or untradeable, or on a magnitude smaller than the round-trip spread.",
+    "Reading calendars' payoff as anything but a floor (the back leg is valued at intrinsic).",
+    "Assuming European exercise holds — deep ITM American puts and calls into a dividend carry assignment risk this engine does not model."
+   ],
+   "top_findings": [
+    "No forward P&L test exists for any of the 24 structures; the board is a pricing and probability surface, not a strategy backtest.",
+    "The edge column was a pure variance artifact until 2026-08-30 — positive on 213 of 213 pairs — which is the strongest available warning about trusting an unvalidated column.",
+    "No bootstrap: n_eff and sd_ratio are the only uncertainty signals, against a platform standard of date-clustered block bootstrap CIs everywhere else."
+   ]
+  },
+  "date": "2026-08-30",
+  "validator": "In-engine review (Digant) documented in STRATEGY_BOARD_GUIDE.md — variance diagnostic, dedrift check, external greek cross-check, column redundancy; no independent replication and no forward test",
+  "rating": "NOT VALIDATED",
+  "reliance": "CAN rely on the structure mechanics, the greeks and the liquidity verdict, all of which are computed and externally cross-checked. CANNOT rely on edge_pp, P_emp, expected P&L, P&L/Risk or the 5th percentile as statements about money, at any rung, until a forward P&L test on banked chains exists.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Run the forward P&L test once data/chain_history has depth: re-price each shipped structure at a later banked date, mark it to the real book, and compare realised P&L with the edge_pp that was published on entry. Pre-register the horizon (hold to expiry vs 50% of max profit), the cost model (round-trip spread + commission) and the null (edge_pp has no relationship to realised P&L) before looking.",
+    "status": "open — blocked until the chain store spans several months"
+   },
+   {
+    "id": "C2",
+    "text": "Add a moving-block bootstrap CI on edge_pp, clustered by date, to bring this board to the same uncertainty standard as every other measured tab.",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "Re-rank on the corrected edge rather than inheriting the selection: the v1 top-8 ranking discarded verticals, condors and short premium before the fix, so those families are under-represented in what survives to the file.",
+    "status": "done on the first full rebuild after 2026-08-30"
+   },
+   {
+    "id": "C4",
+    "text": "Model the round-trip spread and commission in edge_pp, or state the net figure alongside it, since the median pick sits inside a plausible transaction cost.",
+    "status": "open"
+   },
+   {
+    "id": "C5",
+    "text": "Keep the 'NOTHING HERE IS VALIDATED' banner on the tab and in every export until C1 closes.",
+    "status": "done"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The central idea is right and rare: rank on the gap between an empirical probability and the risk-neutral one, because the risk-neutral number is by construction edge-free. The moment-match refinement is the sharpest part — it concedes that the LEVEL of the empirical distribution cannot carry information once it is calibrated to today's implied vol, leaving only skew and kurtosis, which is exactly what Black-Scholes gets wrong. The dedrift is equally load-bearing: without it every upside structure inherits the stock's trend.",
+   "data_quality": "Chains are real, banked per-strike, and legs are dropped rather than extrapolated when a target strike is absent — a strong discipline. The underlying panel is survivorship-biased. The chain store started on 2026-08-29, so there is no history to test against and the earliest boards were partly modelled surfaces.",
+   "implementation": "One payoff evaluator over four primitives keeps 24 templates consistent by construction. Liquidity gates run before any edge number is computed, and a failing row is marked and sorted down rather than silently rescored. The evidence gate is on n_eff rather than on a bucket name, so a recently listed name is caught in the near and mid rungs too.",
+   "replication": "Greeks reproduce an external commercial builder to within 0.5% on delta, gamma, vega and rho, with net cost, breakeven and max loss exact. The synthetic reproduces put-call parity exactly (delta 100, gamma/theta/vega zero). Both probability engines were re-derived by hand on the ABBV worked example in the guide.",
+   "backtesting": "None, and this is the finding that sets the rating. Entry is today's price, exit is modelled at expiry intrinsic, and no structure has been marked to a later real book.",
+   "benchmarking": "P_model is itself the benchmark for P_emp, which is the right comparison. The board's edge distribution after the fix (median +0.2pp, 53% positive) benchmarks the measure against what an unbiased estimator should look like, and it passes. Median edge by family moved from a uniform +10pp on long vol to +6 to +7pp on the pinning family, consistent with the variance risk premium this platform measured independently (VRP > 8 worth +1.18 vol points over a +1.09 always-sell baseline).",
+   "sensitivity": "The sd_ratio column is a per-row sensitivity monitor for the exact bias that was found, which is good practice. No sensitivity has been run on the winsorisation percentiles, on MIN_N_EFF, on the delta targets in the templates, or on the r = 0 assumption.",
+   "monitoring": "Every row ships n_eff and sd_ratio; the board-level edge distribution is the standing bias check. There is no stored history of that distribution, so drift has to be re-measured rather than read off a series.",
+   "governance": "Solo owner/developer. The tab, the engine docstrings and the guide all carry the 'nothing here is validated' statement, and the guide documents the v1 defect in full rather than quietly patching it — which is why the v2 numbers can be trusted more than the v1 ones ever could."
+  },
+  "counts": {
+   "High": 2,
+   "Medium": 4,
+   "Low": 3
+  }
+ },
+ "outputs": {
+  "source": "outputs.csv",
+  "ranking_column": "edge_pp",
+  "screen_column": "screen",
+  "thesis_column": "thesis",
+  "top_n": 20,
+  "basket_k": 20,
+  "columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol"
+   },
+   {
+    "key": "rank",
+    "label": "#"
+   },
+   {
+    "key": "screen",
+    "label": "Liquid"
+   },
+   {
+    "key": "score",
+    "label": "Edge pp",
+    "fmt": "0.0"
+   },
+   {
+    "key": "structure",
+    "label": "Structure"
+   },
+   {
+    "key": "bucket",
+    "label": "Rung"
+   },
+   {
+    "key": "dte",
+    "label": "DTE"
+   },
+   {
+    "key": "n_eff",
+    "label": "n eff"
+   },
+   {
+    "key": "thesis",
+    "label": "Why"
+   }
+  ],
+  "full_columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol",
+    "fmt": null
+   },
+   {
+    "key": "name",
+    "label": "Name",
+    "fmt": null
+   },
+   {
+    "key": "sector",
+    "label": "Sector",
+    "fmt": null
+   },
+   {
+    "key": "rank",
+    "label": "#",
+    "fmt": null
+   },
+   {
+    "key": "score",
+    "label": "Edge pp",
+    "fmt": "0.0"
+   },
+   {
+    "key": "structure",
+    "label": "Structure",
+    "fmt": null
+   },
+   {
+    "key": "bucket",
+    "label": "Rung",
+    "fmt": null
+   },
+   {
+    "key": "dte",
+    "label": "DTE",
+    "fmt": null
+   },
+   {
+    "key": "expiry",
+    "label": "Expiry",
+    "fmt": null
+   },
+   {
+    "key": "direction",
+    "label": "Dir",
+    "fmt": null
+   },
+   {
+    "key": "p_emp",
+    "label": "P(emp) %",
+    "fmt": "0.0"
+   },
+   {
+    "key": "p_model",
+    "label": "P(model) %",
+    "fmt": "0.0"
+   },
+   {
+    "key": "n_eff",
+    "label": "n eff",
+    "fmt": null
+   },
+   {
+    "key": "sd_ratio",
+    "label": "sd ratio",
+    "fmt": "0.00"
+   },
+   {
+    "key": "ev_lot",
+    "label": "Exp P&L $",
+    "fmt": "0.0"
+   },
+   {
+    "key": "ev_on_risk",
+    "label": "P&L/Risk",
+    "fmt": "0.000"
+   },
+   {
+    "key": "net_cost",
+    "label": "Net $",
+    "fmt": "0.0"
+   },
+   {
+    "key": "max_loss",
+    "label": "Max loss $",
+    "fmt": "0.0"
+   },
+   {
+    "key": "gate",
+    "label": "Gate",
+    "fmt": null
+   }
+  ],
+  "stamp": {
+   "files": [
+    "../../web/data/options_strategies.json"
+   ],
+   "key": "as_of"
+  },
+  "full_url": "https://github.com/Digantdc/trading-cockpit/blob/main/models/M-008/outputs.csv"
+ }
+}

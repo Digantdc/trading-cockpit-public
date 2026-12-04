@@ -1,0 +1,42 @@
+{
+  "file": "home.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:51+00:00",
+  "shape": "bespoke",
+  "required_keys": [
+    "as_of",
+    "built_at",
+    "counts",
+    "counts_prev",
+    "counts_prev_as_of",
+    "diff",
+    "gauges",
+    "heat",
+    "markets",
+    "method",
+    "options",
+    "regime",
+    "sets",
+    "sources",
+    "stocks",
+    "track"
+  ],
+  "columns": {
+    "as_of": "str",
+    "built_at": "str",
+    "counts": "dict",
+    "counts_prev": "dict",
+    "counts_prev_as_of": "str",
+    "diff": "dict",
+    "gauges": "list",
+    "heat": "dict",
+    "markets": "list",
+    "method": "str",
+    "options": "dict",
+    "regime": "dict",
+    "sets": "dict",
+    "sources": "dict",
+    "stocks": "dict",
+    "track": "dict"
+  }
+}

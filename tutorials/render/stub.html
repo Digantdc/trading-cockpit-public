@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutor export stub</title>
+<!--
+  A stand-in for web/tutor.js that implements the MP4 export contract, so tutorials/render/render.py
+  can be built and tested before the engine lands. Open it normally and it plays in a loop; open it
+  with ?export=1 and the player bar hides and time only moves when Tutor.exportSeek(t) is called.
+
+  Reference techniques for the engine (every pixel is a pure function of t):
+    - DOM: render(t) sets transforms / opacity / text from t, never from the wall clock.
+    - CSS @keyframes: paused through the Web Animations API, then animation.currentTime = t * 1000.
+    - Canvas: a seeded random generator, so the particles at time t are the same on every seek.
+    - exportSeek resolves after two animation frames, so the frame is painted when render.py shoots.
+-->
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d1a;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  #stage { position: fixed; inset: 0; overflow: hidden; }
+  #bg { position: absolute; width: 250vmax; height: 250vmax; left: calc(50% - 125vmax); top: calc(50% - 125vmax);
+    will-change: transform;   /* a square past the diagonal: covers the frame at every angle and drift */
+    background:
+      radial-gradient(circle at 30% 35%, #ff3cac 0, rgba(255,60,172,0) 22%),
+      radial-gradient(circle at 70% 60%, #2b86c5 0, rgba(43,134,197,0) 25%),
+      radial-gradient(circle at 55% 25%, #f9d423 0, rgba(249,212,35,0) 16%),
+      conic-gradient(from 0deg at 50% 50%, #3a1c71, #784ba0, #2b86c5, #1fd1a1, #3a1c71); }
+  #veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(11,13,26,0) 35%, rgba(11,13,26,.72) 100%); }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #ring { position: absolute; width: 44vh; height: 44vh; left: calc(50% - 22vh); top: 14vh; box-sizing: border-box;
+    border-radius: 50%; border: 1.1vh solid rgba(255,255,255,.6); border-top-color: transparent; border-left-color: rgba(255,255,255,.2);
+    animation: spin 2.4s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #num { position: absolute; left: 0; right: 0; top: 25vh; text-align: center; color: #fff; font-weight: 800;
+    font-size: 15vh; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 .5vh 2.4vh rgba(0,0,0,.4); }
+  #lbl { position: absolute; left: 0; right: 0; top: 42vh; text-align: center; color: rgba(255,255,255,.85);
+    font-size: 2.6vh; letter-spacing: .4vh; text-transform: uppercase; }
+  #cap { position: absolute; left: 50%; bottom: 9vh; max-width: 70vw; transform: translateX(-50%); opacity: 0;
+    padding: 1.6vh 3vh; border-radius: 1.6vh; background: rgba(8,10,24,.82); color: #fff;
+    font-size: 3.8vh; line-height: 1.3; text-align: center; box-shadow: 0 1vh 4vh rgba(0,0,0,.35); }
+  #tc { position: absolute; right: 2.2vh; top: 1.8vh; padding: .6vh 1.2vh; border-radius: .8vh; background: rgba(0,0,0,.45);
+    color: rgba(255,255,255,.92); font: 600 1.9vh ui-monospace, Menlo, monospace; }
+  #bar { position: absolute; left: 0; bottom: 0; height: .8vh; width: 100%; background: #fff; opacity: .7;
+    transform-origin: 0 50%; transform: scaleX(0); }
+  #player { position: fixed; left: 50%; bottom: 2vh; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
+    padding: 8px 12px; border-radius: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; }
+  #player button { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid #fff4; background: #fff2; color: #fff; cursor: pointer; }
+  html.export #player { display: none; }   /* the contract: player chrome hidden in export mode */
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="veil"></div><canvas id="fx"></canvas>
+  <div id="ring"></div><div id="num">0</div><div id="lbl">counting up</div>
+  <div id="cap"></div><div id="tc"></div><div id="bar"></div>
+</div>
+<div id="player"><button id="pp" type="button">Pause</button><input id="scrub" type="range" min="0" max="12" step="0.01" value="0"><span id="ptime">0.0 s</span></div>
+<script>
+(function () {
+  'use strict';
+  var qs = new URLSearchParams(location.search);
+  var EXPORT = qs.get('export') === '1';
+  var ID = qs.get('tour') || 'stub';
+  var PAINT = qs.get('paint') || 'raf2';      // raf2 (default) | raf1 | sync: for measuring the capture cost of each
+  var DUR = 12, FPS = 30, W = 1920, H = 1080;
+  var CAPTIONS = [
+    { t0: 0.5, t1: 4.2, text: 'Here is a stub story, rendered frame by frame.' },
+    { t0: 4.5, t1: 8.2, text: 'The gradient drifts while the counter climbs to one thousand.' },
+    { t0: 8.5, t1: 11.8, text: 'Same time in, same pixels out. That is the contract.' }
+  ];
+  if (EXPORT) document.documentElement.classList.add('export');
+
+  var $ = function (id) { return document.getElementById(id); };
+  var bg = $('bg'), veil = $('veil'), fx = $('fx'), num = $('num'), cap = $('cap'), tc = $('tc'), bar = $('bar');
+  var ctx = fx.getContext('2d');
+
+  /* particles: a seeded generator, so the field at time t never depends on what was drawn before */
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = mulberry32(20261009), P = [];
+  for (var i = 0; i < 90; i++) P.push({ x: rnd(), y: rnd(), vx: (rnd() - .5) * .05, vy: -.01 - rnd() * .04,
+    r: 2 + rnd() * 7, hue: Math.floor(rnd() * 360), w: .6 + rnd() * 2.2, ph: rnd() * 6.283 });
+
+  function sizeCanvas() { var w = window.innerWidth, h = window.innerHeight;
+    if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; } }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }   // easeInOutCubic
+  function wrap(x) { return x - Math.floor(x); }
+
+  /* the whole frame as a function of t (seconds) */
+  function render(t) {
+    t = clamp(+t || 0, 0, DUR);
+    bg.style.transform = 'rotate(' + (t * 14).toFixed(3) + 'deg) scale(' + (1 + .06 * Math.sin(t * .9)).toFixed(4) + ') translate(' +
+      (4 * Math.sin(t * .55)).toFixed(3) + '%,' + (3 * Math.cos(t * .4)).toFixed(3) + '%)';
+    veil.style.opacity = (.85 + .15 * Math.sin(t * 1.3)).toFixed(4);
+    sizeCanvas();
+    var w = fx.width, h = fx.height;
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], x = wrap(p.x + p.vx * t) * w, y = wrap(p.y + p.vy * t) * h;
+      ctx.fillStyle = 'hsla(' + ((p.hue + t * 25) % 360).toFixed(1) + ',95%,70%,' + (.35 + .3 * Math.sin(t * p.w + p.ph)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.2832); ctx.fill();
+    }
+    num.textContent = Math.round(1000 * ease(clamp((t - .5) / 10.5, 0, 1))).toLocaleString('en-US');
+    var c = null;
+    for (var k = 0; k < CAPTIONS.length; k++) if (t >= CAPTIONS[k].t0 && t < CAPTIONS[k].t1) c = CAPTIONS[k];
+    if (c) { if (cap.textContent !== c.text) cap.textContent = c.text;
+      cap.style.opacity = clamp(Math.min((t - c.t0) / .25, (c.t1 - t) / .25), 0, 1).toFixed(3); }
+    else cap.style.opacity = '0';
+    tc.textContent = ID + ' · t ' + t.toFixed(3) + ' s · frame ' + (Math.round(t * FPS) + 1) + '/' + Math.ceil(DUR * FPS);
+    bar.style.transform = 'scaleX(' + (t / DUR).toFixed(5) + ')';
+  }
+
+  /* CSS animations: paused and seeked, never left running on the wall clock */
+  function syncCss(t) {
+    var all = document.getAnimations ? document.getAnimations() : [];
+    for (var i = 0; i < all.length; i++) { if (all[i].playState !== 'paused') all[i].pause(); all[i].currentTime = t * 1000; }
+  }
+  function painted() {
+    if (PAINT === 'sync') return Promise.resolve(true);
+    return new Promise(function (res) { requestAnimationFrame(function () {
+      if (PAINT === 'raf1') return res(true);
+      requestAnimationFrame(function () { res(true); }); }); });
+  }
+
+  var ready = (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve())
+    .then(function () { render(0); if (EXPORT) syncCss(0); return painted(); });
+
+  window.Tutor = {
+    exportInfo: function () {
+      return { id: ID, duration: DUR, fps_hint: FPS, width: W, height: H,
+        captions: CAPTIONS.map(function (c) { return { t0: c.t0, t1: c.t1, text: c.text }; }) };
+    },
+    exportReady: function () { return ready; },
+    exportSeek: function (t) { render(t); syncCss(clamp(+t || 0, 0, DUR)); return painted(); }
+  };
+
+  if (EXPORT) return;
+  /* normal mode: a looping player, so the stub can be eyeballed in a browser */
+  var playing = true, start = performance.now(), held = 0, pp = $('pp'), scrub = $('scrub'), ptime = $('ptime');
+  function now() { return playing ? ((performance.now() - start) / 1000) % DUR : held; }
+  function tick() { var t = now(); render(t); scrub.value = t.toFixed(2); ptime.textContent = t.toFixed(1) + ' s'; requestAnimationFrame(tick); }
+  pp.addEventListener('click', function () {
+    if (playing) { held = now(); playing = false; pp.textContent = 'Play'; syncCss(held); }
+    else { start = performance.now() - held * 1000; playing = true; pp.textContent = 'Pause';
+      document.getAnimations().forEach(function (a) { a.play(); }); }
+  });
+  scrub.addEventListener('input', function () { held = +scrub.value; start = performance.now() - held * 1000; if (!playing) syncCss(held); });
+  ready.then(tick);
+})();
+</script>
+</body>
+</html>

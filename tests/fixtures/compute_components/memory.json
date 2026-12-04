@@ -1,0 +1,21 @@
+{"lane": "memory", "as_of": "2026-11-27",
+ "components": {
+  "hbm": {"label": "HBM memory", "per_gw": {"value_bn": 1.7, "low_bn": 1.3, "high_bn": 2.2, "math": "137M GB x $12.4/GB", "tag": "E"},
+   "parts": [{"id": "hbm3e_12hi", "label": "HBM3e 12-high stacks", "value_bn": 1.7, "math": "137,088,000 GB x $12.4", "tag": "E"}],
+   "sliders": [{"id": "hbm_usd_gb", "part": "hbm3e_12hi", "label": "HBM price per GB", "unit": "$/GB", "min": 8, "max": 40, "step": 0.5, "default": 12.4, "qty_per_gw": 137088000, "qty_unit": "GB per GW"}],
+   "prices": [{"item": "HBM3e contract, per GB", "value": "$12.0-12.8", "date": "2026-07", "tag": "P", "src": "https://www.trendforce.com/presscenter/news/x", "note": "TrendForce press release"}],
+   "trend": {"label": "DDR5 16Gb contract price", "unit": "$/chip", "points": [["2026-11", 14.0], ["2024-11", 3.6], ["2025-11", 6.1], ["bad", "x"]], "src": "https://www.trendforce.com/presscenter/news/y", "tag": "P"},
+   "players": [{"name": "SK hynix", "ticker": "KRX:000660", "role": "HBM leader", "share": "≈55%", "src": "https://news.skhynix.com/"},
+               {"name": "SK hynix", "ticker": "000660.KS", "role": "HBM4 supplier", "share": ""},
+               {"name": "Micron", "ticker": "MU", "role": "HBM3e", "share": "≈20%"},
+               {"name": "Not Listed Here", "ticker": "NOTREAL.XX", "role": "test", "share": ""}],
+   "notes": ["Memory prices rose."]},
+  "cpu": {"label": "LPDDR5X system memory", "per_gw": {"value_bn": 1.39, "low_bn": 1.0, "high_bn": 1.8, "math": "114M GB x $12.2", "tag": "E"},
+   "parts": [{"id": "lpddr5x_sysmem", "label": "LPDDR5X attached to Grace", "value_bn": 1.39, "math": "114,240,000 GB x $12.2", "tag": "E"}],
+   "sliders": [{"id": "lpddr_usd_gb", "part": "lpddr5x_sysmem", "label": "LPDDR5X price per GB", "unit": "$/GB", "min": 4, "max": 25, "step": 0.1, "default": 12.2, "qty_per_gw": 114240000, "qty_unit": "GB per GW"}],
+   "prices": [{"item": "LPDDR5X contract", "value": "$12.2/GB", "date": "2026-10", "tag": "P", "src": "https://www.trendforce.com/presscenter/news/z"}],
+   "players": [{"name": "Samsung Electronics", "ticker": "KRX:005930", "role": "LPDDR5X", "share": ""}]},
+  "storage": {"label": "Storage", "per_gw": {"value_bn": 3.0, "low_bn": 1.5, "high_bn": 5.0, "math": "stated 3.0 but parts sum to 2.0", "tag": "E"},
+   "parts": [{"id": "ssd", "label": "Local NVMe", "value_bn": 1.2, "tag": "E"}, {"id": "net_store", "label": "Networked tier", "value_bn": 0.8, "tag": "E"}],
+   "sliders": [], "prices": [], "players": [{"name": "Western Digital", "ticker": "WDC", "role": "HDD", "share": ""}]}
+ }}

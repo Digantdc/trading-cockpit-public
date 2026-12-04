@@ -1,0 +1,222 @@
+{
+ "id": "T-004",
+ "name": "Sector rotation & leaderboard",
+ "slug": "sector-rotation-leaderboard",
+ "category": "Relative-strength reporting · multi-timeframe total returns vs peer medians",
+ "asset_class": "Global listed equities",
+ "perf_class": "tool",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US",
+   "India",
+   "Japan",
+   "Korea",
+   "Hong Kong",
+   "Taiwan",
+   "Canada",
+   "Singapore",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "scope": "multi-market (20)",
+  "problem": "Which sector is money flowing into, and which names inside it are leading or lagging, measured on the same basis in every market without an external benchmark feed?",
+  "method": "Multi-timeframe total returns (1W/2W/3W/1M/3M/6M/YTD/1Y) per name, ranked against its own sector median and its own region median; breadth and advance/decline per sector.",
+  "inputs": "data/ohlcv.parquet only (TradingView / IBKR history) + universe.csv sectors",
+  "output": "rotation.json — rows[] per company, sectors[] per region x sector, regions{}",
+  "method_name": "Multi-timeframe return ranking",
+  "inputs_short": "OHLCV history + universe sector map",
+  "features": [
+   "Daily price history (OHLCV)",
+   "Sector and region groupings",
+   "Liquidity floor (~USD 300M)"
+  ],
+  "output_short": "Sector/region return ranks + breadth",
+  "horizon": "backward-looking windows only; no forward horizon is claimed",
+  "universe": "liquid names above roughly a USD 300M floor across 20 markets",
+  "used_for": [
+   "Companies tab base rows (TABS.rotation) and the sector leaderboard",
+   "Upstream rows for the 🌐 Countries board (T-003)",
+   "25% momentum swing sleeve: orientation only, never an entry rule"
+  ],
+  "perf": [
+   [
+    "External benchmark feed required",
+    "none — benchmarks are constituent medians computed in-file"
+   ],
+   [
+    "Network calls",
+    "zero; derived entirely from ohlcv.parquet"
+   ],
+   [
+    "Forward-return validation",
+    "none — no rotation read has a measured base rate"
+   ]
+  ],
+  "surface": {
+   "tab": "Companies",
+   "face": "Leaderboard rows"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-22",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-22",
+   "summary": "Sector-rotation / relative-strength scanner: multi-timeframe total returns ranked against own-sector and own-region medians, sector breadth and advance/decline, leader/laggard per cell."
+  }
+ ],
+ "classification": {
+  "class": "tool",
+  "subtype": "report",
+  "tests": {
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T1 fails at the first step: every cell is a realised total return or a rank of one against a median computed from the same rows. Nothing is estimated, assumed or fitted — a reporting tool that re-presents observed prices.",
+  "feeds": [
+   "T-003"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT (all markets) + run_close_refresh.sh 06:15-09:15 SGT settled-close ladder + run_india_morning.sh 12:00 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "No estimation. The timeframe set and the liquidity floor are design choices, revisited only on a re-audit.",
+  "revalidation": "24m",
+  "monitoring": "qa_checks.py C1 session alignment, C6 unit traps (the GBX pence check runs against this file's parquet), C12 GICS-11 sector coverage per market and the join coverage into fundamentals and valuation"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A descriptive board. It ranks what already happened, sizes nothing and gates nothing; the momentum sleeve uses it for orientation and takes its entries from screens that carry their own cards."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "Percentage changes over eight windows, medians by group, ranks against those medians, and counts for breadth. One parquet read, no network calls, no parameters."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-08-31"
+ },
+ "outputs": null,
+ "outputs_note": "n/a — a tool. rotation.json is the base row set the Companies tab renders and other engines join to; the sector leaderboard ranks sectors, not investable names, so there is no recommendation list to export.",
+ "links": {
+  "code": "pipeline/engine_rotation.py",
+  "dev_doc_md": "data/mrm_docs/T-004/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-004/VALIDATION.md",
+  "evidence": [
+   "SIGNALS_ASSESSMENT.md",
+   "DATA_CONSISTENCY_FINDINGS.md",
+   "COUNTRY_METRICS_AUDIT.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-004"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "data/ohlcv.parquet (TradingView / IBKR daily history)",
+   "use": "every return window, breadth count and median in the file",
+   "pit": true,
+   "caveat": "Price history only — no dividends are added, so 'total return' is a price return in practice for the markets where the parquet carries unadjusted closes. Currency is the listing currency; the GBX pence trap is checked by qa_checks C6."
+  },
+  {
+   "name": "universe.csv (sectors, region, liquidity)",
+   "use": "the sector and region grouping every median is computed within",
+   "pit": false,
+   "caveat": "TradingView industry strings misfile names into the wrong GICS sector; sector_overrides.py corrects ~85 names on every run. A misfiled name changes its own rank and its sector's median."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Correct as a report and deliberately self-contained: benchmarks are constituent medians from the same rows, so it needs no benchmark feed and behaves identically in every market. No rotation read has been tested against forward returns.",
+   "evidence": [
+    {
+     "label": "Benchmark construction",
+     "value": "own-sector and own-region medians, computed in-file",
+     "vs": "an external index feed",
+     "note": "works identically across all 20 markets with no extra plumbing"
+    },
+    {
+     "label": "Network calls",
+     "value": "zero",
+     "vs": "derived entirely from ohlcv.parquet",
+     "note": "cannot go stale independently of the price tape"
+    },
+    {
+     "label": "Forward-return evidence",
+     "value": "none",
+     "vs": "—",
+     "note": "the platform-wide finding is that in-sample pool rates were being shipped as if validated; this file makes no such claim in its own method strings"
+    }
+   ],
+   "caveats": [
+    "A misfiled sector moves both the name's rank and its sector's median, so the sector overrides are a correctness dependency, not a cosmetic one.",
+    "Returns are computed from the price parquet; dividends are not added back."
+   ]
+  },
+  "purpose": "A top-down bridge between the Macro tab's sector-index heatmap and the single-name scanners: which sector is leading, and who inside it is leading or lagging.",
+  "use": "Companies tab base rows and the sector leaderboard; orientation for the 25% momentum sleeve; the row set the Countries board is rebuilt from.",
+  "business_need": "Relative strength had to work identically across 20 markets without buying or plumbing a benchmark index for each one.",
+  "methodology": "For every liquid company compute total returns over 1W/2W/3W/1M/3M/6M/YTD/1Y from ohlcv.parquet, then rank each name against BOTH its own sector median and its own region median. Per (region, sector) publish medians, breadth, advance/decline and the leader and laggard. Per region publish the median return by timeframe as that market's own baseline.",
+  "how_built": "pipeline/engine_rotation.py (744 lines) → web/data/rotation.json with rows[], sectors[] and regions{}. Liquidity floor roughly USD 300M, matching the universe build. Empty-slice warnings are suppressed for tiny regions where a sector's 1Y column is all-NaN.",
+  "assumptions": "The median constituent is a fair benchmark for its own sector and region; a name's sector label is correct (enforced by sector_overrides.py); the price parquet is complete enough that a median over a small sector is meaningful.",
+  "limitations": "No dividends. No forward-return evidence for any read on the face. Small regions can produce a sector median over very few names. The liquidity floor excludes microcaps entirely. Rankings are within-snapshot and are not comparable across days without re-reading the file.",
+  "testing": "Correctness only: nightly qa_checks C1 (all covering datasets stamp the same session), C6 (unit traps, including the ~100x GBX pence check against this parquet and a median-market-cap sanity band), C12 (GICS-11 coverage per market plus join coverage into fundamentals and valuation). The independent country-board rebuild also consumed rotation.json directly and reproduced the shipped numbers, which is indirect evidence that the row set is what it claims to be.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-08-31"
+  },
+  "performance": {
+   "headline": [
+    [
+     "qa_checks C1 / C6 / C12",
+     "pass on the 2026-09-01 full run"
+    ],
+    [
+     "Indirect replication",
+     "rotation.json + fundamentals.json rebuilt the 20-market country board exactly"
+    ],
+    [
+     "Forward-return base rates",
+     "none exist"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "n/a",
+  "note": "tool — reviewed for correctness, not validated for predictive use; no rotation read has a measured forward base rate and none is claimed on the face",
+  "date": "2026-08-31",
+  "findings": [
+   "MEDIUM — no rotation or relative-strength read has ever been tested against forward returns. The platform-wide finding in SIGNALS_ASSESSMENT is that several tabs ship in-sample pool rates dressed as validation; this file's own method strings do not, but any tooltip that implies a rotation read predicts would be making a claim nothing supports. What would close it: a pre-registered forward test of sector-median relative strength against a matched control, on the same panel the Picks screen uses.",
+   "MEDIUM — sector labelling is a correctness dependency. TradingView industry strings misfile roughly 85 names into the wrong GICS sector; sector_overrides.py corrects them on every run. A misfiled name changes both its own rank and its sector's median, so a lapse in the overrides is a silent data error, not a cosmetic one.",
+   "LOW — returns are computed from the price parquet with no dividend add-back, so 'total return' is a price return for any market whose closes are unadjusted. Cross-market comparisons of a dividend-heavy sector are biased low.",
+   "LOW — tiny regions can produce a sector median over very few constituents; the code suppresses the resulting empty-slice warnings, which means a thin cell is not visible as thin on the face.",
+   "LOW — the roughly USD 300M liquidity floor must stay aligned with the universe's own per-market floor, the same failure mode that left 48 Singapore names with empty fundamentals in 2026-08.",
+   "REVIEW SCOPE — correctness and consistency only. rotation.json was consumed by an independent rebuild of the country board that reproduced the shipped numbers for all 20 markets, which is the strongest available check that the row set is what it claims to be."
+  ]
+ }
+}

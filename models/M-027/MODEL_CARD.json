@@ -1,0 +1,364 @@
+{
+ "id": "M-027",
+ "name": "US 12-month Sector-Routed Ranker",
+ "slug": "us-sector-routed-ranker",
+ "category": "Cross-sectional equity ranking · 12-month, within sector",
+ "asset_class": "US common stocks filing us-gaap XBRL; mcap >= $300M, >= $1M/day, price >= $1",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "2,504 US names, 226,008 name-months, monthly formations 2012-01..2025-08 (12m labels matured); test 2021-24",
+  "problem": "Rank US stocks within their sector for a 12-month hold, routing the value read by business model (banks, bond-proxies, everything else)",
+  "method": "Equal-weight within-sector rank composite: routed value + quality + low volatility; per-route OLS and gradient-boosting challengers",
+  "method_name": "Routed rank composite (V_EQ)",
+  "inputs": "SEC XBRL as first reported (book, normalised earnings, dividends, EBITDA, accruals, share count), reverse-DCF hurdle, daily bars",
+  "inputs_short": "SEC PIT fundamentals, DCF hurdle, bars",
+  "features": [
+   "Banks: P/TBV + 7y-median P/E",
+   "Staples/utilities: dividend + cash yield",
+   "Others: reverse-DCF hurdle, else EBIT/EV",
+   "Quality: ROA, GP/A, accruals, dilution",
+   "Low 12m volatility"
+  ],
+  "output": "Per US name: within-sector percentile (100 = most attractive), score, top-5 components",
+  "output_short": "Within-sector rank %, top components",
+  "horizon": "12 months (252 sessions) from a month-end formation; 6 months secondary",
+  "universe": "deep-value-lab PIT panel eligible names, mcap >= $300M, >= $1M/day, >= $1, sector known; 93 delisted names carried",
+  "used_for": [
+   "Shadow descriptive output web/data/us_ranker.json (--score, < 60 s); not wired into any tab, pick or tag"
+  ],
+  "perf": [
+   [
+    "12m within-sector rank IC 2021-24",
+    "+0.119 (momentum +0.029)"
+   ],
+   [
+    "Gap over 12-1 momentum",
+    "+0.090, t +1.32, not significant"
+   ],
+   [
+    "Placebo-calibrated t (12m)",
+    "+1.49 — not significant"
+   ]
+  ],
+  "coverage": "US us-gaap filers in the deep-value-lab panel (69% of today's US names >= $10B; foreign filers and some mapping holes absent)",
+  "strengths": "Point-in-time SEC data as first reported, delisted names, rolling cutoffs, BH over 246 tests, persistent-placebo calibration",
+  "limitations": "Does not beat momentum; edge is a 2021-24 value/low-vol regime that reversed in 2025",
+  "data_refresh": "Fundamentals = the PIT panel snapshot (rebuild monthly); prices and hurdle nightly",
+  "surface": {
+   "tab": "Model Hub",
+   "face": "Models"
+  },
+  "headline": "NOT FIT — nothing beats 12-1 momentum at 12 months. 2021-24: the routed composite's within-sector IC +0.119 vs momentum +0.029, but the gap (+0.090, t +1.3, 2/4 years) is noise, its own IC fails placebo calibration (t +1.5), 2012-19 was flat (+0.018) and 2025 reversed (-0.140)."
+ },
+ "status": "validated — NOT FIT (shadow descriptive output)",
+ "owner": "Digant",
+ "created": "2026-10-19",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-10-19",
+   "summary": "Initial build + walk-forward validation (lane E3). SPEC frozen before any fit; 9 variants x 12 groups x 2 horizons + 30 paired tests, BH; amendment A1 (placebo calibration) after run 1 failed its own placebo check."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": false,
+   "fitted_to_data": false
+  },
+  "rationale": "Frozen rule-based rank composite estimating relative future returns; challengers are fitted. Shadow only (decision_use=False).",
+  "feeds": [],
+  "review_as_model": true,
+  "override": {
+   "class": "model",
+   "by": "lane E3 (developer; owner to confirm)",
+   "date": "2026-10-19",
+   "why": "Estimates relative future returns from theory-led inputs; fitted challengers raced it. Shadow only, so decision_use is False today."
+  }
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 252,
+ "benchmark": "12-1 momentum within sector; unrouted trailing E/P; M-001 v4 OOT 12m rank",
+ "target_return": null,
+ "frequency": {
+  "scoring": "monthly",
+  "scoring_note": "python3 pipeline/model_us_ranker.py --score (measured < 2 s); not scheduled",
+  "data_refresh": "monthly (PIT panel), nightly (bars, hurdle)",
+  "retrain": "annual",
+  "retrain_note": "panel + validate + calibrate + card (~3 min, detached); the spec changes only through a SPEC amendment",
+  "revalidation": "12m",
+  "monitoring": "forward/issued.parquet after every --score; matured cohorts scored 12m later"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "Decision support for the 70% value sleeve's review list; no autopilot. NOT FIT, so shadow only."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "Routed rank composite with fitted challengers, PIT panel, rolling cutoffs, Newey-West, BH and placebo calibration."
+ },
+ "cadence": {
+  "last_retrain": "2026-10-19",
+  "last_validation": "2026-10-19"
+ },
+ "outputs": null,
+ "outputs_note": "web/data/us_ranker.json: header (status, headline, as_of, fundamentals_as_of, staleness, routes, field notes) + one row per scored US name {symbol, sector, route, rank_pct, decile, score, mom_pct, components (top 5), as_of, flags}. models/M-027/forward/issued.parquet: every issue. No export_outputs.py (would auto-run nightly via pipeline/export_model_outputs.py:41).",
+ "links": {
+  "code": "models/M-027/code/",
+  "runner": "pipeline/model_us_ranker.py",
+  "spec": "models/M-027/SPEC.md",
+  "dev_doc_md": "models/M-027/docs/DEV_M-027_v1.md",
+  "validation_doc_md": "models/M-027/docs/VAL_M-027_v1.md",
+  "results": "models/M-027/artifacts/results_tables.md",
+  "deploy_json": "web/data/us_ranker.json",
+  "tests": "tests/test_model_us_ranker.py",
+  "evidence": [
+   "state/LANE_E3_us_ranker.md"
+  ]
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "deep-value-lab/data/dataset.parquet + pit_fund.parquet",
+   "use": "monthly PIT formations, SEC facts as first reported, split chain, labels",
+   "pit": true,
+   "caveat": "~1 in 5 historical delistings present; some US filers missing (META, GOOGL, BRK-B) or partial"
+  },
+  {
+   "name": "archive/valmodel-study/panel_dcf_forward.pkl (DCF harness)",
+   "use": "reverse-DCF hurdle, annual, carried July-June",
+   "pit": true,
+   "caveat": "survivors only; TV-vintage fundamentals; today's beta"
+  },
+  {
+   "name": "data/ohlcv.parquet, data/benchmarks.parquet",
+   "use": "repricing, momentum, volatility, SPY read",
+   "pit": true,
+   "caveat": "SPY from 2016-07"
+  },
+  {
+   "name": "data/valuation_history.parquet",
+   "use": "live hurdle at --score",
+   "pit": true,
+   "caveat": "full engine (cash netted) vs the harness proxy"
+  },
+  {
+   "name": "growth-model wf_preds deep_v4a_from2009_rf_a.parquet",
+   "use": "M-001 baseline (OOT)",
+   "pit": true,
+   "caveat": "2020-01..2025-08 only"
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Registered rule -> NOT FIT. V_EQ 12m within-sector IC +0.119 (NW t +2.94) beats E/P and M-001 but not 12-1 momentum (+0.090, t +1.32); fitted challengers lose to it.",
+   "evidence": [
+    {
+     "label": "12m pooled IC, test 2021-24",
+     "value": "+0.119",
+     "vs": "MOM +0.029",
+     "note": "NW t +2.94; calibrated t +1.49"
+    },
+    {
+     "label": "V_EQ minus 12-1 momentum",
+     "value": "+0.090",
+     "vs": "0",
+     "note": "t +1.32, 2/4 years > 0"
+    },
+    {
+     "label": "Top-bottom decile, 12m",
+     "value": "+2.3 pp",
+     "vs": "0",
+     "note": "t +0.28"
+    },
+    {
+     "label": "Train-window IC 2012-19",
+     "value": "+0.018",
+     "vs": "test",
+     "note": "decile spread -12.2 pp"
+    },
+    {
+     "label": "2025 forward read",
+     "value": "-0.140",
+     "vs": "test",
+     "note": "8 formations, not measurable"
+    }
+   ],
+   "caveats": [
+    "Persistent scores inflate Newey-West t about 2x (placebo kappa 1.98); sector cells are not supportable.",
+    "Base panel misses some US filers and ~4 in 5 delistings."
+   ]
+  },
+  "period": {
+   "train": "2012-01→2019-12",
+   "test": "2021-01→2024-12"
+  },
+  "performance": {
+   "standard": [
+    {
+     "key": "rank_ic",
+     "value": 0.119,
+     "unit": "",
+     "ci": null,
+     "vs": 0.0287,
+     "window": "2021-01→2024-12",
+     "source": "artifacts/results.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "icir",
+     "value": 1.11,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "2021-01→2024-12",
+     "source": "artifacts/results.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "spread_h",
+     "value": 2.34,
+     "unit": "pp",
+     "ci": null,
+     "vs": 0,
+     "window": "2021-01→2024-12",
+     "source": "artifacts/results.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "precision_k",
+     "value": 54.9,
+     "unit": "%",
+     "ci": null,
+     "vs": 49.5,
+     "window": "2021-01→2024-12",
+     "source": "artifacts/results.json (k=50)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 226008,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "2012-01→2025-08",
+     "source": "artifacts/results.json",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  },
+  "purpose": "Test whether a sector-routed value read plus quality and low volatility ranks 12-month within-sector excess return out of sample, against momentum, P/E and M-001.",
+  "use": "Shadow JSON only (web/data/us_ranker.json); no tab reads it."
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT FIT as a 12-month ranker: it does not beat 12-1 momentum, its own IC fails placebo calibration, and its sign flipped across 2012-19, 2021-24 and 2025.",
+   "rating": "NOT FIT",
+   "may_use": [
+    "rank_pct as a DESCRIPTIVE within-sector read of cheapness + quality + low volatility (what the composite says, not a forecast)",
+    "components to see which input drives a name's position"
+   ],
+   "must_not": [
+    "Treat rank_pct as an expected-return or 12-month outperformance forecast",
+    "Claim a per-sector edge: placebo cells pass the frozen inference",
+    "Prefer it to momentum or trailing P/E as a stock selector"
+   ],
+   "top_findings": [
+    {
+     "id": "V-1",
+     "severity": "High",
+     "title": "No baseline beaten at 12m after calibration; momentum not beaten even uncalibrated"
+    },
+    {
+     "id": "V-2",
+     "severity": "High",
+     "title": "Frozen NW inference anti-conservative for persistent scores (placebo passes 6 sector cells)"
+    },
+    {
+     "id": "V-3",
+     "severity": "Medium",
+     "title": "Base panel holes: ~4/5 delistings and some US filers (META, GOOGL, BRK-B, XOM) missing"
+    }
+   ],
+   "open_high": 2,
+   "open_conditions": [],
+   "date": "2026-10-19",
+   "validator": "Self-validated in a separate pass (SPEC frozen first; placebo calibration A1) plus an independent re-implementation by a separate agent (docs/VAL_M-027_v1.md §4)."
+  },
+  "date": "2026-10-19",
+  "rating": "NOT FIT",
+  "reliance": "CAN rely on rank_pct as a description of the routed composite; CANNOT rely on it to beat 12-1 momentum, trailing P/E or M-001 over 12 months.",
+  "conditions": []
+ },
+ "monitoring": {
+  "designed": "2026-10-19",
+  "metric": "Matured 12m within-sector IC of the issued rank_pct vs mom_pct on the same rows (forward/issued.parquet), coverage by route, hurdle fallback share, fundamentals age",
+  "population": "every issued row, scored 12 months after its as_of",
+  "writer": "python3 pipeline/model_us_ranker.py --score -> models/M-027/forward/issued.parquet",
+  "reference": {
+   "ic_test_12m": 0.119,
+   "ic_mom_test_12m": 0.0287,
+   "kappa_pooled_12m": 1.979,
+   "fallback_share_dcf_test": 0.22
+  },
+  "thresholds": {
+   "ok": "fundamentals_age_days <= 45 and dcf fallback share <= 0.30",
+   "watch": "fundamentals_age_days 46-75 or fallback share 0.30-0.45",
+   "breach": "fundamentals_age_days > 75, fallback share > 0.45, or < 1,500 names scored"
+  },
+  "actions": [
+   "breach: status -> SUSPENDED in the feed until the PIT panel is rebuilt (deep-value-lab code/run_all.sh, then panel)",
+   "promotion review only after >= 24 matured monthly cohorts show IC above momentum with placebo-calibrated t >= 2 (change memo, back to G5)"
+  ],
+  "caveat": "First cohort matures 2027-10; until then the forward record is coverage-only."
+ },
+ "assumptions": [
+  "A1 Today's GICS sector applies to history (re-classifications 2018/2023 ignored).",
+  "A2 The DCF harness hurdle (evaluated 30 June) holds for the following 12 formations.",
+  "A3 A missing dividend tag is missing, not zero; components average what is present.",
+  "A4 Delisted names in the base panel are representative of the delistings it lacks.",
+  "A5 Within-sector ranks make the SPY and sector-median targets rank-equivalent."
+ ],
+ "limitations": [
+  "Does not beat 12-1 momentum at 12 months; edge is regime-dependent (2021-24 only).",
+  "No historical short interest on disk: SI is not in any variant (not measurable).",
+  "Live score uses the live hurdle (cash netted) and today's prices on a fundamentals snapshot (train/serve definitions differ; dcf fallback share is higher live)."
+ ],
+ "provenance": {
+  "run_at": "2026-10-19T03:10:45Z",
+  "spec_md5": "9d0c018851baa885bb8172417dbf5d22",
+  "panel_md5": "d2d973f1b1d266871b8ca41bd39cd060",
+  "spec_frozen_md5": "7e01238a88295af8346a5250201380c5",
+  "sklearn": "1.6.1",
+  "seeds": {
+   "gbm": 27,
+   "placebo": 20261019,
+   "calibration": 20261100
+  },
+  "rerun_vs_run1": {
+   "max_abs_diff_decisive": 0.0,
+   "bh_flips": 0,
+   "decision_identical": true
+  },
+  "code_md5": {
+   "m027_calibrate.py": "da4efd442d21bd87f8be595335e14921",
+   "m027_card.py": "36b3353afbd0b51e43ef82ca2f7885b3",
+   "m027_common.py": "4a26d10446fca42c5d2ab9f2e2618bae",
+   "m027_panel.py": "876978f5301e7902b977ce74bcea0f28",
+   "m027_report.py": "5641efb555bf572e22fd6735ae66bafc",
+   "m027_score.py": "b1acceec51327e3bb02f15fff573cff7",
+   "m027_validate.py": "e28007b3cdc50e43e4ff3e7efc3537bf"
+  }
+ }
+}

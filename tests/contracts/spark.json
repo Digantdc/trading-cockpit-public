@@ -1,0 +1,20 @@
+{
+  "file": "spark.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:51+00:00",
+  "shape": "bespoke",
+  "required_keys": [
+    "as_of",
+    "dates",
+    "days",
+    "meta",
+    "series"
+  ],
+  "columns": {
+    "as_of": "str",
+    "dates": "list",
+    "days": "int",
+    "meta": "dict",
+    "series": "dict"
+  }
+}

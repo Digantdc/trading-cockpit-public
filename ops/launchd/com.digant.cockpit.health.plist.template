@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.digant.cockpit.health</string>
+
+  <!-- Two placeholders, composed as __HOME__/Trading View/__REPO__ — __HOME__
+       matches every other template in ../markets-platform-rebuild-kit/ops/launchd/
+       (substituted by scripts/install_launchd.sh's `sed s#__HOME__#$HOME#g`);
+       __REPO__ is NEW here (= "sp500-dashboard") so this template can be
+       re-stencilled for another repo's own health job (bonds-dashboard,
+       sg-nation-tracker) by swapping one token instead of hand-editing every
+       path. install_launchd.sh does not substitute __REPO__ yet — add
+       `sed s#__REPO__#sp500-dashboard#g` to that script (a different repo,
+       out of this lane's file scope) before using it to install this plist;
+       until then, substitute both by hand.
+
+       ONE job, TWO behaviours, because launchd cannot vary ProgramArguments
+       per firing: every 30 minutes it runs the notify flag (see the exact
+       string below; worse-only and deduped — cockpit/health.py's own RULES 4
+       — so running it around the clock never spams the phone); the one
+       firing that lands exactly at 07:00 SGT also adds the digest flag
+       (<=12 lines) so there is always at least one compact, human-readable
+       status line in the log to start the day with, independent of whether
+       anything actually got worse overnight. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-c</string>
+    <string>FLAGS="--notify"; [ "$(TZ=Asia/Singapore date +%H:%M)" = "07:00" ] &amp;&amp; FLAGS="--notify --digest"; exec /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -m cockpit.health $FLAGS</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__HOME__/Trading View/__REPO__</string>
+
+  <!-- No PATH/HOME in EnvironmentVariables: this job only shells out to
+       launchctl/lsof/tail (cockpit/ops_status.py), all on macOS launchd's own
+       default agent PATH (/usr/bin:/bin:/usr/sbin:/sbin); Path.home() falls
+       back to the password database when HOME is unset. Compare
+       com.digant.m022.daily.plist.template, which DOES need EnvironmentVariables
+       because it shells out to tools under /opt/homebrew/bin. -->
+
+  <key>StartCalendarInterval</key>
+  <array>
+    <!-- Every 30 minutes, all day: 00:00, 00:30, 01:00, ... 23:30 SGT (48 firings/day). -->
+    <dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>1</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>1</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>30</integer></dict>
+  </array>
+
+  <key>StandardOutPath</key>
+  <string>__HOME__/Trading View/__REPO__/logs/health.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Trading View/__REPO__/logs/health.log</string>
+</dict>
+</plist>

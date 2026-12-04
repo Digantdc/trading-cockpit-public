@@ -1,0 +1,200 @@
+{
+ "id": "T-009",
+ "name": "Paper Trade Tracker",
+ "slug": "paper-trade-tracker",
+ "category": "Equity performance tracker · scores the owner's own simulated trades forward",
+ "asset_class": "US + India + watchlist equities (panel universe)",
+ "perf_class": "tool",
+ "horizon_sessions": 20,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US",
+   "India"
+  ],
+  "scope": "multi-market (panel universe)",
+  "problem": "\"If I had bought this on my pick date, how did it do?\" — scoring the owner's own simulated long entries forward on real prices, with no lookahead.",
+  "method": "Fixed-horizon forward-return tracker (W1-W4 = 5/10/15/20 sessions) vs SPY and the name's own GICS-sector SPDR ETF, reusing engine_ibd.score_entry on a private log of simulated entries",
+  "inputs": "data/paper_trades.json (private, append-only log of entry_date/symbol); OHLCV panel + IBKR-sourced IBD store, with an optional Gateway top-up",
+  "output": "One row per simulated entry with W1-W4 return/alpha/sector-alpha/MFE-MAE/verdict, plus an aggregate scoreboard",
+  "method_name": "Fixed-horizon forward tracker",
+  "inputs_short": "Paper-trade log + OHLCV price history",
+  "features": [
+   "Simulated-entry log (symbol, date)",
+   "Daily price history (OHLCV panel)",
+   "IBKR price store for other names",
+   "SPY and sector-ETF returns",
+   "IBKR Gateway top-up (if reachable)"
+  ],
+  "output_short": "W1-W4 return/alpha + MFE-MAE scoreboard",
+  "horizon": "5/10/15/20 trading sessions from entry",
+  "universe": "Whichever names the owner has logged a simulated entry for",
+  "used_for": [
+   "Paper tab — private tracker of the owner's own simulated long entries (monitoring only)"
+  ],
+  "perf": [
+   [
+    "Design",
+    "no-lookahead entry (first session on/after entry_date), same horizon math as T-008"
+   ],
+   [
+    "Data cost",
+    "no new data source, no per-request billing (Gateway top-up only, no snapshot fees)"
+   ],
+   [
+    "Status",
+    "report/tracker, private — no predictive claim of its own"
+   ]
+  ],
+  "surface": {
+   "tab": "Paper",
+   "face": "Tracker"
+  }
+ },
+ "status": "production (private)",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "tool",
+  "subtype": "report",
+  "tests": {
+   "complex": false,
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T0/T1 fail: reuses engine_ibd.score_entry to apply a fixed horizon return calc to the owner's own already-made trades — a deterministic report of realized outcomes, not a fitted estimate of an unknown. Tool · report.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A private monitoring report of the owner's own simulated trades; it does not size, screen or trade anything — read-only performance tracking with no downstream consumer."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "Reuses the same shared scoring function as T-008 (engine_ibd.score_entry); only the input log and the verdict labels differ. No fitted parameters."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "outputs": null,
+ "outputs_note": "One row per simulated entry plus an aggregate scoreboard — a private performance report on the owner's own trades, not a ranked list of names to act on.",
+ "links": {
+  "code": "pipeline/engine_paper.py",
+  "dev_doc_md": "data/mrm_docs/T-009/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-009/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_paper.py"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-009"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "data/paper_trades.json (private, append-only)",
+   "use": "the simulated-entry log itself (symbol, entry_date), added via paper_add.py",
+   "pit": true,
+   "caveat": "Manually logged by the owner; only as complete as that log."
+  },
+  {
+   "name": "Local OHLCV panel + IBKR-sourced IBD store, with an optional Gateway top-up",
+   "use": "forward price history for W1-W4/alpha/MFE-MAE scoring; a pick in neither store is topped up from IBKR only if the Gateway is reachable",
+   "pit": true,
+   "caveat": "Same two-source blend as T-008, plus a third (Gateway top-up) path; no cross-source reconciliation was found in reviewed evidence. Docstring confirms no per-request billing on the top-up."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "A thin, well-reused sibling of T-008 (same no-lookahead anchoring and horizon math) that correctly overrides IBD-specific buy-point/sell-rule verdicts with a simpler working/losing/too_early/no_data read for a plain long entry.",
+   "evidence": [
+    {
+     "label": "Shared scoring logic",
+     "value": "engine_ibd.score_entry(section='bases')",
+     "vs": "a separate implementation",
+     "note": "keeps W1-W4/alpha/MFE-MAE columns consistent across Paper, IBD and Picks tabs"
+    },
+    {
+     "label": "Verdict override",
+     "value": "working / losing / too_early / no_data",
+     "vs": "IBD's triggered/no_trigger/sell-rule states",
+     "note": "correct simplification — a paper trade has no IBD buy point, the entry IS the buy"
+    },
+    {
+     "label": "Data cost",
+     "value": "no new data source, no per-request billing",
+     "vs": "a metered IBKR snapshot call",
+     "note": "docstring states the Gateway top-up path is billing-free"
+    }
+   ],
+   "caveats": [
+    "A third price-source path (IBKR Gateway top-up) exists alongside the two T-008 already blends; no cross-source reconciliation was found in reviewed evidence.",
+    "Private tool: only the owner's own logged entries are covered, so the scoreboard's sample size is whatever has been manually logged."
+   ]
+  },
+  "purpose": "Score the owner's own simulated long entries forward on real prices, exactly like T-008 scores IBD's calls, so past 'I would have bought this' decisions get an honest, no-lookahead forward read instead of hindsight.",
+  "use": "Private monitoring only. Not a screen, not sized, not fed into any other model.",
+  "data_inputs": "data/paper_trades.json (append-only, via paper_add.py); price history from the main OHLCV panel first, then the IBKR-sourced IBD store, then (only if the Gateway is reachable) a direct IBKR top-up for a pick in neither store.",
+  "methodology": "Every entry is a long. Entry = close of the first real session on/after entry_date (no lookahead). W1-W4 = 5/10/15/20 sessions, alpha vs SPY, alpha_sec vs the name's own GICS-sector SPDR ETF, MFE/MAE, 52-week position, distance to 50/200-DMA, ATR% — same fields as the IBD Bases tab. Verdict: working / losing / too_early / no_data, judged on return to date (the entry IS the buy, so no triggered/no_trigger/sell-rule concept applies).",
+  "how_built": "pipeline/engine_paper.py: load_trades() reads the private log -> build_history() (three-tier price source: main panel, IBKR IBD store, Gateway top-up) -> engine_ibd.score_entry(section='bases') with the verdict override -> web/data/paper.json + scoreboard.",
+  "assumptions": [
+   "The owner's manually logged entry_date/symbol pairs are accurate; no independent check against a brokerage record exists.",
+   "The same sector-ETF and noise-band assumptions as T-008 (see T-008's card) carry over unchanged."
+  ],
+  "limitations": [
+   "Same two-price-source reconciliation gap as T-008, plus an unreconciled third (Gateway top-up) path.",
+   "Sample is whatever the owner has logged — not a systematic universe, so hit rates are not comparable to a screened backtest.",
+   "Same raw (non-beta-adjusted) sector-alpha limitation as T-008."
+  ],
+  "testing": "No dedicated backtest applies — a realized-outcome tracker of the owner's own trades, not a model with a train/test split. The verdict-override logic and the three-tier price source were read against the code and the shared score_entry function.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Anchoring",
+     "no-lookahead (first close on/after entry_date)"
+    ],
+    [
+     "Horizons",
+     "W1-W4 = 5/10/15/20 sessions, same as T-008"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "n/a",
+  "note": "tool — reviewed for correctness, not validated for predictive use (it reports realized outcomes of the owner's own trades, not a dashboard-generated forecast)",
+  "date": "2026-09-03",
+  "findings": [
+   "Medium — a third price-source path (IBKR Gateway top-up) exists alongside the two T-008 already blends (main panel, IBKR IBD store); no cross-source reconciliation across all three was found in reviewed evidence.",
+   "Low — the verdict override (working/losing/too_early/no_data) correctly removes the IBD-specific buy-point concept, but a reader unfamiliar with the override could mistake a paper-trade row for one carrying IBD trigger semantics.",
+   "Low — same raw (non-beta-adjusted) sector-alpha limitation as T-008 applies here unchanged."
+  ]
+ }
+}

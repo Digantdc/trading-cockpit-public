@@ -1,0 +1,248 @@
+{
+ "id": "T-006",
+ "name": "Options tag audit harness",
+ "slug": "options-tag-audit",
+ "category": "Options · validation harness",
+ "asset_class": "US single-stock options",
+ "perf_class": "tool",
+ "horizon_sessions": 21,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "The options tab shipped four strategy tags whose thresholds had been asserted and never measured. Does any of them beat simply always selling premium?",
+  "method": "Score each rule as conditional mean vol_pnl minus the unconditional baseline, with a 21-day moving-block bootstrap clustered by date.",
+  "inputs": "data/iv_history.parquet + the dashboard OHLCV panel",
+  "output": "options_audit.json: one row per rule with n, edge, 95% CI, verdict",
+  "method_name": "Block-bootstrap rule audit",
+  "inputs_short": "IV history + OHLCV panel",
+  "features": [
+   "Daily 30-day implied vol (T-007)",
+   "Daily prices for realised vol",
+   "The 8 options-tag rules"
+  ],
+  "output_short": "Per-rule edge, 95% CI, verdict",
+  "horizon": "21 sessions forward",
+  "universe": "175,722 symbol-days over 667 US names (run as_of 2026-09-24; inputs through 2026-10-23)",
+  "used_for": [
+   "Sets the thresholds M-004 and M-005 ship",
+   "Read by M-006 for lenses[].evidence",
+   "5% options sleeve (governance, not a trade signal)"
+  ],
+  "perf": [
+   [
+    "Rules tested",
+    "8"
+   ],
+   [
+    "Verdict EDGE",
+    "5"
+   ],
+   [
+    "Verdict no measured edge",
+    "3"
+   ]
+  ],
+  "surface": {
+   "tab": "Options",
+   "face": "Audit numbers in tooltips"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-14",
+ "version": "v1.1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-14",
+   "summary": "Built the moment fetch_iv_history.py made an IV time series available. Retired the sell_premium tag's RV-percentile leg (+0.01) and starred the IV-percentile columns on the strength of the run.",
+   "metrics": {
+    "n_symbol_days": 141296,
+    "n_symbols": 604,
+    "baseline_vol_pnl": 1.33
+   }
+  },
+  {
+   "v": "v1.1",
+   "date": "2026-10-26",
+   "summary": "D-005: options_audit.json now states inputs_through, fwd_sessions and as_of_note beside as_of, so the 21-session lag of as_of behind its input reads as the forward window it is, not as staleness. Nothing it computes changed: the re-run on the same inputs reproduced every row.",
+   "metrics": {
+    "n_symbol_days": 175722,
+    "n_symbols": 667,
+    "baseline_vol_pnl": 1.65,
+    "as_of": "2026-09-24",
+    "inputs_through": "2026-10-23"
+   }
+  }
+ ],
+ "materiality": {
+  "rating": "Low",
+  "rationale": "It takes no position and publishes no signal. Its influence is governance: its numbers decided which tag legs shipped and which were retired, so an error here would have propagated into M-004 and M-005 rather than into a trade directly."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "A block-bootstrap inference design over overlapping forward windows on cross-correlated names — the part most easily got wrong — plus a reconstruction of the tab's own percentile fields from raw IV history."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "classification": {
+  "class": "tool",
+  "subtype": "report",
+  "tests": {
+   "complex": true,
+   "estimates_unknown": false,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T1 fails: it measures what already happened — a conditional mean and its bootstrap CI over a closed sample — and forecasts nothing. A validation harness, not a signal; the thresholds it tuned are carded as models (M-004, M-005).",
+  "feeds": [
+   "M-004",
+   "M-005",
+   "M-006"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_options.sh re-runs it after every chain refresh (and run_options_fix.sh), so as_of advances with each session; as_of is the last date whose 21-session outcome is complete and trails inputs_through by that window by construction. Last manual re-run 2026-10-26 (D-005): as_of 2026-09-24, inputs through 2026-10-23, identical to the scheduled 10-24 run.",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "revalidation": "24m",
+  "monitoring": "re-run when the IV history covers a second vol regime, and re-read M-004's thresholds against the new output."
+ },
+ "development": {
+  "summary": {
+   "verdict": "The design is right for the question — correct outcome variable, correct baseline, correct clustering — and its limits are printed in the output. Its weaknesses are sample, not method: one regime, no split, no multiplicity correction.",
+   "evidence": [
+    {
+     "label": "leg: VRP > 8 alone",
+     "value": "+1.28 vol pts",
+     "vs": "+1.65 always-sell baseline",
+     "note": "n 46,924; CI [+0.54, +1.98]; verdict EDGE — the leg that survived and still ships"
+    },
+    {
+     "label": "leg: RV %ile > 60 alone",
+     "value": "-0.00 vol pts",
+     "vs": "same baseline",
+     "note": "n 84,414; CI [-0.53, +0.78]; the finding that RETIRED a shipped threshold (+0.01 when it was retired)"
+    },
+    {
+     "label": "IV %ile <= 10 (buy)",
+     "value": "+1.91 vol pts",
+     "vs": "same baseline",
+     "note": "n 11,024; CI [+0.16, +4.03]; was +2.76 [+1.57, +4.53] as_of 2026-07-31 — the cell a chronological split later failed (M-006)"
+    },
+    {
+     "label": "long_premium vol leg (VRP < 2)",
+     "value": "+0.55 vol pts",
+     "vs": "same baseline",
+     "note": "n 79,572; CI [+0.10, +0.92]; PARTIAL — the straddle_edge and trend legs are not reconstructible"
+    },
+    {
+     "label": "IV rank >= 80 (desk default)",
+     "value": "+0.98 vol pts",
+     "vs": "same baseline",
+     "note": "n 12,648; CI [-1.70, +4.10]; no measured edge — the industry-standard trigger does not clear its own baseline"
+    }
+   ],
+   "caveats": [
+    "One published run over ~11 months of IV history, one vol regime, no train/test split and no multiple-testing correction across the eight rules — PROVISIONAL by the harness's own statement.",
+    "Four inputs (exp_move, straddle_edge, atm_spread_pct, oi_total) need historical option chains that nobody stores, so long_premium is only partly auditable and avoid_illiquid is not auditable at all."
+   ]
+  },
+  "purpose": "Give the options tab the audit every other tab on the dashboard already had: measure each shipped strategy threshold against a defensible forward outcome, and retire the ones that cannot beat doing nothing.",
+  "use": "Governance. Its numbers set and retired the thresholds in M-004 and M-005, and M-006 reads options_audit.json directly to decide which cells the Option Pricer may heat-shade. It is not fetched by app.js; its figures are quoted in tooltips and carried through option_lenses.json.",
+  "data_inputs": "data/iv_history.parquet (T-007) for iv30, and the dashboard OHLCV panel for realised vol. Everything else the tags use — spread, straddle price, open interest, expected move — is unobservable historically and is excluded rather than approximated.",
+  "methodology": "Outcome: vol_pnl = iv30(t) minus realised volatility over the NEXT FWD=21 sessions, in annualised vol points — what a variance seller captures and a buyer pays, before costs. Direction is deliberately NOT the outcome: a delta-hedged premium trade is not betting on it. Each rule is scored as its conditional mean vol_pnl MINUS the unconditional baseline over the same rows, because the variance risk premium makes the baseline already positive (+1.33 here): a rule must beat always-selling, not merely make money. Buy-side rules are sign-flipped so positive always means the rule beat its always-on alternative. Inference: moving-block bootstrap, BLOCK=21 day blocks over DATES, BOOT=2000 reps, 95% percentile CI — because overlapping 21-session windows across hundreds of correlated names are far from independent, and the i.i.d. version of this test is exactly what once passed six candlestick patterns that later proved to be noise. Percentile fields are rebuilt from raw IV over PCT_WIN=252 with RV_WIN=20 to match the engine's rv20. Below MIN_ROWS=5000 the harness reports 'insufficient', never a verdict.",
+  "how_built": "pipeline/engine_options_audit.py -> web/data/options_audit.json ({as_of, method, baseline_vol_pnl, n_symbol_days, n_symbols, rows[{rule, n, side, conditional_vol_pnl, edge_vol_pts, ci95, verdict, note}]}). Run from run_options.sh. The `method` string in the output carries the design and the WHAT CANNOT BE AUDITED list verbatim, so the limits travel with the numbers.",
+  "assumptions": [
+   "iv30 on the underlying is a fair stand-in for the premium a seller would actually have received — no strike, expiry, bid-ask or roll is modelled.",
+   "Close-to-close realised vol over the next 21 sessions is what the seller delivers against.",
+   "21-day blocks over dates capture the dependence induced by overlapping windows and cross-sectional correlation.",
+   "The rows the tab tags today are drawn from the same process as the historical panel — i.e. no regime change between the audit window and live use."
+  ],
+  "limitations": [
+   "~11 months of IV history in the published run, one vol regime, and no chronological split — the later lens validation (M-006) split the same estimator and found two of the audit's cells sign-flip between halves.",
+   "Eight rules tested with no Benjamini-Hochberg or equivalent correction; the dashboard applies one everywhere else.",
+   "exp_move, straddle_edge, atm_spread_pct and oi_total are not reconstructible, so avoid_illiquid is untestable and long_premium only partly testable.",
+   "Survivorship: the IV panel holds only names in today's options universe, which flatters short-vol results.",
+   "vol_pnl is an upper bound on a real delta-hedged short — spread, hedging error and discrete rebalancing all subtract."
+  ],
+  "testing": "Correctness review only. The estimator was re-read against its own output and cross-checked against an independent implementation: valuation-models/option_lenses_validate.py reproduces the same four house cells on a wider panel with the same sign and overlapping CIs (VRP>8: +1.91 [+0.69,+3.33] there vs +1.27 [+0.54,+2.07] here), the difference explained by the house panel dropping every row without a strict 252-session percentile. Refreshed 2026-10-26 (D-005): the scheduled T-006 run, re-run and reproduced byte-for-byte on IV history through 2026-10-23 (as_of 2026-09-24 = the last date with a complete 21-session outcome), 175,722 symbol-days, 667 names, always-sell baseline +1.65; 5 of 8 rules EDGE, 3 no measured edge, 0 inverted (VALIDATION.md addendum 2026-10-26).",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Panel",
+     "175,722 symbol-days / 667 names, as_of 2026-09-24 (inputs through 2026-10-23)"
+    ],
+    [
+     "Unconditional baseline (always sell)",
+     "+1.65 vol pts"
+    ],
+    [
+     "Rules with verdict EDGE",
+     "5 of 8"
+    ],
+    [
+     "Thresholds retired",
+     "1 (sell_premium's RV %ile > 60 leg, by the 2026-08-14 run)"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "n/a",
+  "note": "tool — reviewed for correctness, not validated for predictive use",
+  "date": "2026-09-03",
+  "findings": [
+   "Medium — no chronological split and no multiplicity correction, in a house that applies both everywhere else. The independent lens validation later split the same estimator and tiered the audit's own starred cell (IV %ile <= 10) as 'none' because it sign-flips between halves. The audit's verdicts should be read as full-sample only.",
+   "Medium — one vol regime. The published window does not contain the March-2025 shock that dominates a short-vol rule's risk, so the CIs understate tail exposure.",
+   "Low — sell_premium's combined-leg CI [+0.26, +4.49] is so wide that it does not separate from the VRP-alone leg; the retirement decision rested on the RV leg's own null result rather than on a comparison.",
+   "Low — the output is not fetched by app.js, so its numbers reach the UI only as hard-quoted tooltip text and via option_lenses.json. A stale audit cannot be detected from the tab.",
+   "Low — as_of 2026-07-31 while the IV history now runs to 2026-09-01: the published run is a month behind its own input. RESOLVED 2026-09-24: re-run to as_of 2026-08-24 (161,932 symbol-days), which trails the IV history only by the 21-session forward window; M-004 thresholds re-read and hold (VALIDATION.md addendum). RE-CONFIRMED 2026-10-26 (D-005): the run is scheduled after every chain refresh; re-run on IV history through 2026-10-23 gives as_of 2026-09-24 (175,722 symbol-days), byte-identical to the scheduled 10-24 output, and v1.1 now prints inputs_through beside as_of."
+  ]
+ },
+ "outputs": null,
+ "outputs_note": "No ranked list: the harness publishes one row per RULE (n, edge in vol points, 95% CI, verdict), not per symbol. It is evidence for other cards, not a shortlist.",
+ "links": {
+  "code": "pipeline/engine_options_audit.py",
+  "dev_doc_md": "data/mrm_docs/T-006/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-006/VALIDATION.md",
+  "evidence": [
+   "web/data/options_audit.json",
+   "OPTIONS_ASSESSMENT.md",
+   "valuation-models/OPTION_LENSES_VALIDATION.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-006"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "data/iv_history.parquet (T-007)",
+   "use": "iv30 and every percentile field, rebuilt from raw",
+   "pit": true,
+   "caveat": "621 names in today's universe only; strict-252 percentiles cost the panel its first year"
+  },
+  {
+   "name": "Dashboard OHLCV panel",
+   "use": "realised vol for the outcome and for rv20/rv_pctile",
+   "pit": true,
+   "caveat": "survivorship-biased: today's listings only"
+  }
+ ]
+}

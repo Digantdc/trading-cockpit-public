@@ -1,0 +1,402 @@
+{
+ "id": "M-002",
+ "name": "Capital reverse-DCF & ROIC engine",
+ "slug": "capital-reverse-dcf",
+ "category": "Equity · structural valuation (expectations inversion)",
+ "asset_class": "Global listed equities",
+ "summary": {
+  "region": [
+   "US",
+   "India",
+   "Japan",
+   "Korea",
+   "Hong Kong",
+   "Taiwan",
+   "Canada",
+   "Singapore",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "scope": "multi-market (20)",
+  "problem": "What growth, exit multiple and return on capital does today's price already require, and is that more or less than the business has actually delivered?",
+  "method": "Reverse DCF — 7y fade path, mid-year discounting, self-funding terminal; bisection inverts price into the assumption that justifies it. ROIC−WACC beside it.",
+  "inputs": "TTM revenue/FCF/EBIT/EBITDA, EV, 5y beta, debt, equity; SEC XBRL interest",
+  "output": "Req g, Exit ×, Perp g, Hurdle, ROIC−WACC and one verdict chip per row",
+  "method_name": "Reverse DCF (7y fade)",
+  "inputs_short": "TTM financials, EV, 5y beta, debt, equity",
+  "features": [
+   "Enterprise value & market cap",
+   "TTM free cash flow & EBITDA",
+   "5y beta (cost of equity)",
+   "Debt & cost of debt",
+   "5y revenue CAGR (Hurdle base)"
+  ],
+  "output_short": "Hurdle + verdict chip per name",
+  "horizon": "7-year explicit period plus a perpetuity; no forward-return horizon is claimed",
+  "universe": "10,631 listed names above each market's own USD cap floor; Financials and Real Estate masked",
+  "used_for": [
+   "Companies tab ◆ Capital face — verdict chips and the Expectations panel",
+   "70% value sleeve (3-6m+): which names deserve equity exposure and at what size"
+  ],
+  "perf": [
+   [
+    "Round-trip forward↔reverse assertion",
+    "4.2e-15 median error, 3,158 rows"
+   ],
+   [
+    "Req g rank stability under β noise",
+    "Spearman 0.979"
+   ],
+   [
+    "Forward-return validation",
+    "none — never tested"
+   ]
+  ],
+  "surface": {
+   "tab": "Companies",
+   "face": "◆ Capital"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-22",
+ "version": "v3",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-22",
+   "summary": "◆ Capital face built as the third face of Sector Rotation: reverse DCF solving the exit multiple and the implied perpetuity growth, one shared _fade_path for both directions, nightly round-trip assertion, FDep confidence share, sector masking."
+  },
+  {
+   "v": "v2",
+   "date": "2026-08-23",
+   "summary": "Terminal made to fund its own growth (terminal_roic, reinvestment haircut) — median Req g 1.6%→16.4%, median Hurdle −5.9pp→+8.7pp, 281 of 918 negative hurdles flipped. ROIC−WACC and the Burns capital chip added; g Gap dropped; exit multiple rolled the missing half-year; per-market ERP/tax/terminal-bar table adopted."
+  },
+  {
+   "v": "v3",
+   "date": "2026-08-25",
+   "summary": "Hurdle re-based on a trailing 5-year revenue CAGR with a 5y→3y→TTM ladder and a basis marker (selected out-of-sample: Spearman 0.222 vs 0.178 for TTM); Req g displayed as the 7-year CAGR; revenue-volatility flag with a 10-observation recency cap; 5y beta retained on measured grounds, 1y beta surfaced as a disagreement badge."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "structural",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "fitted_parameters": "none",
+  "frozen_choices": [
+   "Hurdle revenue base: trailing 5y CAGR on a 5y→3y→TTM ladder, chosen out-of-sample in v3 (Spearman 0.222 vs 0.178 for TTM)",
+   "Explicit fade horizon: 7 years"
+  ],
+  "rationale": "Not simple arithmetic (T0): a bisection inversion under a self-generated fade path, terminal ROIC and ERP. Output is an unobservable implied assumption (T1), theory-laden (T2), and drives verdict chips on 10k names (T3).",
+  "feeds": [
+   "M-003"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "pricing",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT (all markets) + run_close_refresh.sh 06:15-09:15 SGT settled-close ladder + run_india_morning.sh 12:00 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "No fitted coefficients. The two data-selected parameters — the 5y Hurdle revenue base and the 7-year explicit horizon — are re-selected only on a re-audit (semi-annual).",
+  "revalidation": "12m",
+  "monitoring": "monthly PSI + outcome loop (tier 2, policy 1.5 / D-001); today only the nightly round-trip assertion and qa_checks C8 run"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "base_rating": "High",
+  "human_reviewed": true,
+  "rationale": "§1 read literally returns High: it feeds M-003 (which imports its DCF machinery and carries its rdcf columns) and informs the ≥25%-of-capital value sleeve. Policy 1.5 structural discount (owner decision D-001, 2026-10-26): a deterministic reverse-DCF with no fitted parameters; every position is human-reviewed, nothing is auto-sized or auto-exited, equity positions are reversible → Medium, Tier 2 (12-month re-validation)."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "No fitted ML and no calibration layer, but a numerical inversion (48-iteration bisection) over a 7-year fade path with a self-funding terminal, ~20 derived fields, a per-market assumption table and two upstream pipelines (TradingView scanner, SEC XBRL frames)."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-01"
+ },
+ "outputs": null,
+ "outputs_note": "Empty by design — the engine publishes per-row reads and one of five verdict chips (demanding / priced_low / terminal_bet / burns_capital / credit_warn), not a ranked list. The chips are a description of what a price assumes, not a recommendation, and no forward-return evidence exists that would justify ranking on them.",
+ "links": {
+  "code": "pipeline/fetch_valuation.py",
+  "dev_doc_md": "data/mrm_docs/M-002/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-002/VALIDATION.md",
+  "evidence": [
+   "CAPITAL_METRICS_AUDIT.md",
+   "CAPITAL_DCF_ASSESSMENT.md",
+   "REVERSE_DCF_EXPLAINED.md",
+   "HURDLE_BASE_ANALYSIS.md",
+   "DATA_CONSISTENCY_FINDINGS.md",
+   "COUNTRY_METRICS_AUDIT.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-002"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView scanner (one call per market)",
+   "use": "EV, market cap, TTM revenue/FCF/EBIT/EBITDA, debt, equity, 5y and 1y beta, 20y fiscal revenue history",
+   "pit": false,
+   "caveat": "Snapshot only — the tape is today's constituents with history attached, so the universe is survivorship-biased. A throttled reply returns HTTP 200 with nulls; guarded by MIN_SCAN_ROWS / MIN_KEEP_FRAC upstream."
+  },
+  {
+   "name": "SEC XBRL frames (US only)",
+   "use": "quarterly interest expense and debt instalments behind cod_eff / cod_marg / cod_spread; SBC",
+   "pit": true,
+   "caveat": "cod_marg and cod_spread exist on 2.3% of the US tape by construction (they need a measurable recent raise). The family went 100% null between 2026-08-25 and 2026-09-01 on a NameError; restored in the 2026-09-02 run."
+  },
+  {
+   "name": "TradingView sovereign 10Y (TVC:xx10Y) via pipeline/markets.py",
+   "use": "risk-free rate per market and the terminal growth bar (rf − 0.70pp, floor 1.00%)",
+   "pit": false,
+   "caveat": "Cached in data/sovereign_yields.json with a 7-day staleness limit; a stale rf silently moves every WACC, so the basis used is logged."
+  },
+  {
+   "name": "data/valuation_history.parquet",
+   "use": "nightly append of the numeric fields — the only future path to a forward-return test",
+   "pit": true,
+   "caveat": "Started 2026-08-22. The first honest 12-month read is not available before 2027-08."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Conceptually sound and arithmetically verified, and nothing on this face has ever been tested against forward returns. It is built to be ranked and argued with, not quoted: a 1pp error in WACC moves Req g by 7.7pp.",
+   "evidence": [
+    {
+     "label": "Round-trip forward↔reverse assertion",
+     "value": "4.2e-15",
+     "vs": "0 (exact)",
+     "note": "median error, 3,158 rows; both directions call one _fade_path so they cannot drift"
+    },
+    {
+     "label": "Req g rank stability, β ~ N(0, 0.20)",
+     "value": "Spearman 0.979",
+     "vs": "1.000 = perfect",
+     "note": "36.5% of rows change decile; top-decile survival 90%"
+    },
+    {
+     "label": "Req g level sensitivity to WACC",
+     "value": "+7.73pp per +1pp",
+     "vs": "±1pp of CoE from β s.e. alone",
+     "note": "90th percentile +11.89pp — the levels are not quotable"
+    },
+    {
+     "label": "Terminal-reinvestment correction (v2)",
+     "value": "median Req g 1.6% → 16.4%",
+     "vs": "the 2026-08-22 build",
+     "note": "281 of 918 negative hurdles flipped positive; 76 rows re-chipped Burns capital"
+    },
+    {
+     "label": "Hurdle base: 5y revenue CAGR vs TTM",
+     "value": "Spearman 0.222 vs 0.178",
+     "vs": "TTM, the prior base",
+     "note": "9,100 matched observations, 1,979 names, forward 5y realised CAGR; MAE 0.102 vs 0.142"
+    },
+    {
+     "label": "Rows with both Exit × and Req g present and unflagged",
+     "value": "13% (469 / 3,509)",
+     "vs": "100% of rows rendered",
+     "note": "US tape, 2026-08-23 — the real size of the trustworthy universe"
+    }
+   ],
+   "caveats": [
+    "No forward-return test exists for any column: valuation_history.parquet only began accruing 2026-08-22, so the first 12-month read is 2027-08.",
+    "51% of the tape has negative free cash flow and is nulled outright, including WOLF and SOFI — the AI-bottleneck cohort is structurally outside this model."
+   ]
+  },
+  "purpose": "For every listed name with positive free cash flow, invert today's enterprise value into the assumption that would justify it — the seven-year required revenue CAGR (Req g), the exit EV/EBITDA the terminal implies (Exit ×), the perpetuity growth rate (Perp g) — and set that against what the business has delivered (Hurdle = Req g − trailing 5y revenue CAGR) and what it earns on capital (ROIC − WACC).",
+  "use": "Reads the ◆ Capital face of the Companies tab and sizes the 70% value sleeve. The decision it changes: whether a name is worth holding as a multi-month equity position and how large that position should be. It does not generate entries — those come from the Highs & Lows / Swing work — and it never sizes automatically.",
+  "business_need": "A forward DCF across 10,631 names ranks the assumption generator, not the companies. The reverse direction removes the analyst's opinion from the arithmetic entirely: the output is a claim about the business that can be checked against evidence rather than a fair value to be argued about. It is also the only layer that answers 'what would have to be true' at the scale of the whole tape, which is what a 70% value sleeve needs before it commits.",
+  "data_inputs": "One TradingView scanner call per market for EV, market cap, TTM revenue / FCF / EBIT / EBITDA, total debt, equity, total assets, 5-year and 1-year beta and a 20-year fiscal revenue array; SEC XBRL frames for US quarterly interest expense and debt instalments; the sovereign 10Y per market for the risk-free rate and the terminal growth bar. All rows are joined to universe.csv's GICS-11 buckets. No point-in-time reconstruction: the tape is a snapshot, so every level is 'as at the last run' and the fiscal arrays are as-restated, not as-first-reported.",
+  "methodology": "WACC = CAPM cost of equity (rf + β5·ERP) blended with an after-tax cost of debt at market-value weights, clipped to [5%, 20%]. The explicit path grows current free cash flow at the company's own TTM revenue growth (clamped to [−5%, +25%]), fading linearly to the terminal bar over PROJ_YEARS = 7, with a symmetric margin fade toward the NOPAT margin so capex intensity is not frozen forever. Cash flows are discounted mid-year. The terminal must fund its own growth: terminal FCF = NOPAT × (1 − g_t / ROIC_t) where ROIC_t fades halfway from the company's own ROIC toward WACC (TERMINAL_ROIC_FADE = 0.5, ROIC_CAP = 0.60, MAX_REINVEST = 0.95), and the terminal is discounted at (1+w)^(N−0.5). Two inversions run on that one machine: solve A holds the explicit path and solves the residual terminal for the exit multiple and the perpetuity growth (implied_perp_g); solve B holds the terminal bar and bisects the starting growth rate g0 that reproduces EV (implied_g0, bounds [−50%, +150%], 48 iterations), reported as the 7-year CAGR Req g. Hurdle = Req g − trailing 5-year revenue CAGR (5y→3y→TTM ladder, basis marked). ROIC = NOPAT / (debt + equity − cash), capped, with a floor on the capital base. verdict() then reduces the row to one chip.",
+  "how_built": "pipeline/fetch_valuation.py — scan() per market → sec_block()/cost_of_debt_q() for the US SEC family → derive() assembles the row → reverse_dcf() runs both inversions via _fade_path / forward_ev / implied_g0 / terminal_value / implied_perp_g → _path_cagr and _rev_history build the Hurdle base → mask_by_sector() → pct_ranks() → verdict(). Constants: ERP = 0.05 (US; per-market in pipeline/markets.py), RF_FALLBACK = 0.0471, PROJ_YEARS = 7, TERMINAL_G_BAR = 0.04, TERMINAL_ROIC_FADE = 0.5, ROIC_CAP = 0.60, MAX_REINVEST = 0.95, FDEP_FLOOR = 0.30, FADE_FLOOR/FADE_CAP = (−0.05, 0.25), MIN_WACC_SPREAD = 0.01, MIN_EBITDA_MARGIN = 0.05, MAX_EBITDA_MULT = 100, MASK_SECTORS = {Financials, Real Estate}. Output: web/data/valuation.json (10,631 rows, 20 markets) plus a nightly append to data/valuation_history.parquet.",
+  "assumptions": [
+   "Cost of equity is CAPM on a 5-year beta with a fixed per-market ERP (5.00% US → 7.20% India). Tested against the 1-year beta: the two correlate only +0.33 and disagree by >0.5 on 45% of names, and 8% of verdicts move on the window alone — surfaced as a β-disagreement badge rather than averaged away.",
+   "Growth fades linearly from the company's own TTM revenue growth to the terminal bar over exactly 7 years. Four horizon variants were measured; the best-scoring one was rejected because it relabelled assumption as forecast.",
+   "The terminal grows forever at rf − 0.70pp (floor 1.00%) and must reinvest g/ROIC to do so. The spread rule was validated on the US, where it returns 4.04% against the 4.00% independently derived from nominal GDP.",
+   "Terminal ROIC fades halfway to WACC. This is a convention, not a measurement, and it is the single largest lever on Req g after WACC.",
+   "Trailing revenue growth is a usable base for what the business has delivered. Measured: every trailing window is optimistic by 1-2pp against the next five years, and 405 rows with no TTM revenue growth are silently handed 5%.",
+   "Free cash flow is the right claim on the firm. Where it is negative the model is undefined and the row is nulled rather than estimated — 51% of the tape."
+  ],
+  "limitations": [
+   "No forward-return evidence exists for any column, chip or percentile on this face. Everything below is about internal correctness, not predictive power.",
+   "Levels are WACC-leveraged about 7.7:1 (Req g) and 1:1 (Perp g). Beta standard error alone puts a ±8-11pp band around a printed Req g.",
+   "The SIGN of Hurdle — the headline read — flips on 5.2% of rows from beta noise before any modelling error is counted.",
+   "Only 13% of US rows carry both Exit × and Req g present and unflagged; 48% carry Req g at all, and terminal_bet is the most common chip (825 of 1,733 chipped US rows) because FDep is below 30% on most of the tape.",
+   "Financials and Real Estate are masked entirely (0% coverage), and Utilities and Health Care were measured at 24.7% and 33.4% Exit × coverage — the surviving quarter of Utilities is the quarter not currently building anything, which is a systematic bias.",
+   "Exit × correlates +0.894 with today's EV/EBITDA, so as a RANKING it is largely a re-expression of the multiple; the independent content sits in Re-rate and Hurdle.",
+   "CoD divides interest on all indebtedness by long-term debt only (MSFT prints 7.73% against a real weighted-average coupon near 3%); cod_marg / cod_spread exist on 2.3% of the tape. Open, not fixed.",
+   "The sector-aggregate DCF on the Companies face consumes a cap-weighted mean ROIC (wt_roic_cap), which COUNTRY_METRICS_AUDIT measures as upward-biased — that bias propagates into the aggregate Exit ×, Req g, Hurdle, FDep and Burns verdict.",
+   "One equation, two unknowns: Req g's Spearman with WACC is +0.573, so part of what reads as a growth disagreement is a risk disagreement. The break-even-WACC companion is specified but not built."
+  ],
+  "testing": "Nightly round-trip assertion (feed req_g0 back through the forward path, must return EV within 0.5%) — passes at 4.2e-15 median error over 3,158 rows. Independent re-derivation of the mid-year terminal exponent (yrs − 0.5) from first principles. Beta-perturbation study: β ~ N(0, 0.20) re-solved, rank correlations 0.979-1.000 by column, decile churn 4.3-36.5%. WACC sensitivity sweep at +3pp on five named large caps. Horizon bake-off across four variants. Out-of-sample window selection for the Hurdle base (five trailing windows scored against realised forward 5y CAGR on 9,100 matched observations) and for the beta window. FCF- and revenue-persistence base rates from SEC frames (2,607 filers positive in all three years). qa_checks.py C8 asserts wacc ∈ [0.05, 0.20], implied_x > 0 and req_cagr inside its own fade band on every nightly file.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-09-01"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Round-trip forward↔reverse assertion",
+     "4.2e-15 median error over 3,158 rows"
+    ],
+    [
+     "Req g rank stability under β ~ N(0,0.20)",
+     "Spearman 0.979 (top-decile survival 90%)"
+    ],
+    [
+     "Exit × rank stability under β ~ N(0,0.20)",
+     "Spearman 0.998"
+    ],
+    [
+     "Req g level sensitivity",
+     "+7.73pp per +1pp of WACC (p90 +11.89pp)"
+    ],
+    [
+     "Hurdle base selection (5y vs TTM)",
+     "Spearman 0.222 vs 0.178; MAE 0.102 vs 0.142"
+    ],
+    [
+     "Live coverage, US tape 2026-09-02",
+     "Req g 48.1% · Exit × 42.4% · ROIC 65.0% · WACC 98.2%"
+    ],
+    [
+     "Forward-return performance",
+     "not measured — no test has ever been run"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "repl_err_median",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-002/VALIDATION.md §4 (worked replication: 2 names matched)",
+     "measurable": false,
+     "reason": "no error stat (2-name check)"
+    },
+    {
+     "key": "roundtrip_err",
+     "value": 4.2e-15,
+     "unit": "",
+     "ci": null,
+     "vs": "0 (exact)",
+     "window": "nightly · tape 2026-09-01/02",
+     "source": "models/M-002/VALIDATION.md §4; DEVELOPMENT.md §8",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 3158,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "round-trip rows · reviewed build",
+     "source": "models/M-002/VALIDATION.md §4; DEVELOPMENT.md §8",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR LIMITED USE — the ranking replicates and the arithmetic is verified; the levels, the sign of the headline read and any claim of predictive power are not supported. No forward-return evidence exists for any column on this face.",
+   "may_use": [
+    "Rank-ordering names within a sector on Req g / Hurdle / Exit × — β-noise Spearman 0.979-0.998.",
+    "Reading what a price already assumes, as the prompt for a research argument in the 70% value sleeve.",
+    "ROIC − WACC as a first gate: below zero, growth subtracts value and the price columns answer a question that does not matter yet."
+   ],
+   "must_not": [
+    "Quoting Req g or Hurdle to a decimal — the honest band is roughly ±8-11pp from beta estimation error alone.",
+    "Reading the SIGN of Hurdle as a fact: 5.2% of rows flip on beta noise before any modelling error.",
+    "Treating a verdict chip as a forward-return claim — not one of the five has a measured base rate.",
+    "Applying it to Financials or Real Estate (masked) or to the 51% of names with negative free cash flow.",
+    "Automatic sizing, entry or exit; and any use inside an options screen, where the horizon does not exist."
+   ],
+   "top_findings": [
+    "HIGH — no forward-return validation exists for any Capital column or chip; the history file needed to run one only began 2026-08-22.",
+    "MEDIUM — printed levels are WACC-leveraged ~7.7:1 and the Hurdle sign flips on 5.2% of rows from beta noise; the face renders one decimal place.",
+    "MEDIUM — CoD's numerator and denominator use different definitions of debt, and cod_spread (the sharper credit read) covers 2.3% of the tape."
+   ]
+  },
+  "date": "2026-09-01",
+  "validator": "Internal review — metric-by-metric audit against a live tape and a fresh scanner pull (CAPITAL_METRICS_AUDIT), a workflow/design assessment (CAPITAL_DCF_ASSESSMENT), an out-of-sample window study (HURDLE_BASE_ANALYSIS), and the 13-check data-consistency suite (qa_checks.py)",
+  "rating": "FIT FOR LIMITED USE — RELIABLE WITH CONDITIONS",
+  "reliance": "CAN rely on within-sector rank-ordering and on the model as a description of embedded expectations. CANNOT rely on levels, on the sign of Hurdle for a single name, on any chip as a forward-return claim, or on the Financials / Real Estate / negative-FCF part of the universe. The validator relied on the developer's own measured studies for the beta-perturbation, horizon and window results, and re-derived the mid-year terminal exponent independently.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Every Capital column stays out of any automatic screen or sizing rule until a forward-return test on valuation_history.parquet exists.",
+    "status": "open — earliest read 2027-08"
+   },
+   {
+    "id": "C2",
+    "text": "Req g and Hurdle are rendered as ranks/bands, and the ±8-11pp precision limit is stated on the face.",
+    "status": "partially done — the precision note is in the guide, the one-decimal rendering remains"
+   },
+   {
+    "id": "C3",
+    "text": "Fix the CoD debt-base mismatch (interest on all indebtedness ÷ long-term debt only) and demote cod_spread to a badge given 2.3% coverage.",
+    "status": "open (audit §4.1-4.3)"
+   },
+   {
+    "id": "C4",
+    "text": "Replace the cap-weighted mean ROIC feeding the sector-aggregate DCF with the Sum/Sum form, so the aggregate Exit ×/Req g/Hurdle stop inheriting an upward bias.",
+    "status": "open (COUNTRY_METRICS_AUDIT Tier 2 #6)"
+   },
+   {
+    "id": "C5",
+    "text": "Add the break-even-WACC companion so the growth-vs-risk confound is visible on the row rather than argued about.",
+    "status": "open — one more bisection on existing machinery"
+   },
+   {
+    "id": "C6",
+    "text": "Keep qa_checks C3/C8 in the nightly path; the SEC family blacked out for a week in 2026-08 without anyone noticing.",
+    "status": "done for the check, open for the run_all wiring"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The reverse-first design is right for a 10k-name tape and the file's own docstring says why. Mid-year terminal discounting re-derived independently and confirmed correct. The v2 correction — the terminal must fund its own growth — removed the one real economic error (at 12% ROIC the old terminal cash flow was overstated 50%; at 5% ROIC, 339%), and the bias had been largest exactly on the capital-hungry names the face flags as cheap. Remaining conceptual gap: one equation in two unknowns (growth vs discount rate), with Req g's Spearman against WACC at +0.573.",
+   "data_quality": "qa_checks.py 2026-09-01 full run: 1 RED · 6 AMBER · 12 OK across 26 datasets. The RED was the known SEC-family blackout (five US columns 100% null against a 40% baseline) caused by a NameError, not a data problem; the 2026-09-02 file shows sbc_rev 46.0%, fcf_sbc_yield 67.5% and debt_raised_pct 40.3% restored. Scanner throttles return HTTP 200 with nulls — guarded upstream by MIN_SCAN_ROWS = 3000 and MIN_KEEP_FRAC = 0.5. 405 rows with no TTM revenue growth are handed 5% with no flag. Universe is survivorship-biased (today's listings).",
+   "implementation": "One _fade_path shared by both directions with a nightly round-trip assertion — the strongest control on the face. Guards are individually justified and behave as blanks rather than as bounded answers (bisection hitting a bound is nulled, not reported). Two duplicate-column bugs (beta5/beta1) fixed in v2. The Exit × half-year roll fixed in v2 (+4.2% at the median, 60 of 1,083 negative Re-rate rows flipped). The two inversions run different effective models on fast growers: FADE_CAP clips the explicit path at 25% growth and binds on 18.9% of the tape, moving Exit × by −34.5% for those names, while Req g is unaffected.",
+   "replication": "Every number in REVERSE_DCF_EXPLAINED was re-derived from raw inputs for two named companies and matched the shipped valuation.json. The round-trip assertion is a continuous replication test and passes at 4.2e-15. The mid-year exponent was re-derived from scratch; the '5% error against the benchmark' recorded in the source comments was the benchmark being wrong.",
+   "backtesting": "None exists, and this is the single largest gap. valuation_history.parquet began 2026-08-22, so no column, percentile or chip has ever been scored against forward returns. The closest thing to a base rate is the persistence study: over four years, 9.6% of US filers sustained >25% revenue growth and 20.5% >15%; deceleration is near-universal (93.8% of the 25-50% growth bucket decelerated). That supports the fade convention and imposes a harsh prior on any positive Hurdle, but it is not a test of the model's output.",
+   "benchmarking": "Exit × correlates +0.894 with today's EV/EBITDA across the tape, so the plain multiple is a fair benchmark for how well the reverse DCF ranks — and the reverse DCF is not measurably better at ranking. Its independent content is Re-rate and Hurdle. Separately, the 8-year cross-sectional study of alternative valuation models found the reverse DCF earns its place on Industrials, Consumer Discretionary, Consumer Staples, Communication Services and Energy, and should be replaced on Financials, Real Estate, Utilities and Health Care — which is what M-003 does.",
+   "sensitivity": "WACC +1pp → Req g +7.73pp (p90 +11.89pp); worked examples at +3pp on five large caps. β ~ N(0, 0.20) → rank correlations Exit × 0.998, FDep 1.000, Perp g 0.985, Hurdle 0.980, Req g 0.979; decile churn up to 36.5%; Hurdle sign flips on 5.2% of rows. Beta window: 5y vs 1y moves 8% of verdicts. FADE_CAP relaxation 25%→50% moves Exit × −34.5% on the 18.9% of rows where it binds.",
+   "monitoring": "Present: the nightly round-trip assertion, qa_checks C3 (null-rate drift vs a frozen baseline), C7 (percentile integrity) and C8 (DCF identities: wacc ∈ [0.05,0.20], implied_x > 0, req_cagr inside its fade band). Absent: any outcome loop, any input-drift PSI, and any champion/challenger — all three are unavailable until the history file matures. qa_checks.py is not yet wired into run_all.sh.",
+   "governance": "Single owner/developer, no version control on the dashboard repo, no independent validator. Three dated version entries are reconstructed from the evidence documents rather than from commits. Documentation is unusually complete for a solo build (four evidence documents plus two playbooks), and the code carries its own reasoning inline. The classification is borderline and the owner's prior differs — see the classification block and classification.override."
+  },
+  "counts": {
+   "high": 1,
+   "medium": 4,
+   "low": 3
+  }
+ }
+}

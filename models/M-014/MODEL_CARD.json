@@ -1,0 +1,287 @@
+{
+ "id": "M-014",
+ "name": "Swing Setup Score",
+ "slug": "swing-setup-score",
+ "category": "Equity technical · composite entry-readiness score (retired to heuristic)",
+ "asset_class": "US + India + watchlist equities (panel universe)",
+ "summary": {
+  "region": [
+   "US",
+   "India"
+  ],
+  "scope": "multi-market (panel universe)",
+  "problem": "Which names are most entry-ready right now, combining relative strength, trend quality, volume accumulation, base tightness and pullback depth into one 0-100 score?",
+  "method": "Weighted composite (empirically re-weighted, not equal-weighted); decile-conditioned forward-10-session base rates backtested over a 4-year multi-market grid",
+  "inputs": "RS 1m/3m, trend efficiency, volume accumulation, Bollinger-width expansion/percentile, pullback depth (ATRs)",
+  "output": "0-100 Setup Score per symbol, plus decile-level forward R/up-rate/expected-move context",
+  "method_name": "Weighted composite score",
+  "inputs_short": "RS, trend efficiency, volume, BB width, pullback",
+  "features": [
+   "Bollinger-width expansion (50%)",
+   "Pullback depth in ATRs (30%)",
+   "6-month relative strength (20%)"
+  ],
+  "output_short": "0-100 Setup Score + decile forward stats",
+  "horizon": "10 sessions (the window the decile base rates are measured over)",
+  "universe": "~1,200-1,700-name panel (S&P 500 + Nifty + Digant's own watchlists)",
+  "used_for": [
+   "Swing tab — per-symbol Setup Score and decile context (informational only)",
+   "25% momentum/swing sleeve — no longer feeds M-011's Daily Picks screen"
+  ],
+  "perf": [
+   [
+    "Decile 10 vs 1 up-rate (in-sample re-weight test)",
+    "56.9% vs 51.8%"
+   ],
+   [
+    "Decile 10 vs 1 median 10d return",
+    "+1.03% vs +0.25%"
+   ],
+   [
+    "Out-of-sample stability",
+    "sign-flips — dropped from M-011 scoring 2026-08-15"
+   ]
+  ],
+  "surface": {
+   "tab": "Swing Scanner",
+   "face": "Setup Score"
+  }
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 10,
+ "benchmark": "SPY",
+ "target_return": null,
+ "status": "retired to heuristic",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0-T2 pass: WEIGHTS (0.5/0.3/0.2) were empirically re-fit on ~1,200 names x 1000 days; the score implies forward outperformance. T3 weakened: dropped from M-011's scoring 2026-08-15 after sign-flipping out-of-sample.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT + run_close_refresh.sh + run_india_morning.sh 12:00 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "WEIGHTS were re-fit once (2026-07, exact day not recorded) and the score was then downgraded to a heuristic 2026-08-15 after sign-flipping out-of-sample; no further retraining is planned unless reinstated.",
+  "revalidation": "24m",
+  "monitoring": "quarterly outcome check"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Displayed as context on the Swing tab only; explicitly dropped from M-011's Daily Picks scoring on 2026-08-15 after sign-flipping out-of-sample, so no live screening decision currently depends on it."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "A 3-term weighted composite, small in itself, but with an empirically re-fit weighting and decile-conditioned backtesting over a 4-year multi-market grid, plus a known out-of-sample instability that required active governance (removal from M-011)."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-08-15"
+ },
+ "outputs": null,
+ "outputs_note": "Per-symbol 0-100 Setup Score and decile base-rate context on the Swing tab, downgraded to a heuristic after sign-flipping out-of-sample; not a ranked cross-sectional list feeding any screen.",
+ "links": {
+  "code": "pipeline/engine_swing.py",
+  "dev_doc_md": "data/mrm_docs/M-014/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-014/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_swing.py"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-014"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "Local OHLCV panel (data/ohlcv.parquet)",
+   "use": "RS, trend efficiency (Kaufman-style), volume accumulation, Bollinger-width percentile, pullback depth, ATR",
+   "pit": false,
+   "caveat": "Same ~1,700-name panel as M-011/M-012/Volume, not the full scanner universe; the specific backtest grid used ~1,200 names with sufficient history."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "The 2026-07 re-weight replaced flat momentum components with vol-expansion + pullback depth + long-term RS on a modest in-sample decile signal (56.9% vs 51.8% up-rate) that then sign-flipped OOS; dropped from M-011 scoring 2026-08-15.",
+   "evidence": [
+    {
+     "label": "Decile 10 vs 1 up-rate",
+     "value": "56.9%",
+     "vs": "51.8% (decile 1)",
+     "note": "~1,200-name multi-market grid x 1000 days, re-weight test"
+    },
+    {
+     "label": "Decile 10 vs 1 median 10d return",
+     "value": "+1.03%",
+     "vs": "+0.25% (decile 1)",
+     "note": "same grid"
+    },
+    {
+     "label": "Rejected components",
+     "value": "RS 1/3m, trend efficiency, volume accumulation, tight bases",
+     "vs": "tested FLAT over fwd-10-session outcomes",
+     "note": "classic momentum inputs, not kept"
+    },
+    {
+     "label": "Out-of-sample behaviour",
+     "value": "sign-flips",
+     "vs": "in-sample decile monotonicity",
+     "note": "led to removal from M-011's scoring, 2026-08-15"
+    }
+   ],
+   "caveats": [
+    "The decile separation that justified the re-weight (56.9% vs 51.8%) is itself modest and was measured in-sample on the same grid used to choose the weights.",
+    "No longer trusted as a screening input as of 2026-08-15; retained on its own tab as descriptive context only."
+   ]
+  },
+  "purpose": "Rank entry-readiness across the panel with one 0-100 composite score, backed by decile-conditioned forward-10-session base rates rather than an asserted formula.",
+  "use": "Context only on the Swing tab (Setup Score, component breakdown, decile stats). No longer a Daily Picks input as of 2026-08-15.",
+  "business_need": "A single entry-readiness number is easier to scan than 5 separate component reads; measuring which components actually predicted forward returns (rather than assuming classic momentum factors work) was the original point.",
+  "data_inputs": "~1,200-1,700-name panel, up to ~4 years / 1000 trading days. Components: RS 1m/3m, trend efficiency (net move / sum of absolute daily moves), volume accumulation (up-day vs down-day volume, 20d), Bollinger-width expansion percentile, pullback depth (ATRs off a recent pivot).",
+  "methodology": "WEIGHTS = {bbw_exp: 0.5, pull_depth: 0.3, rs6: 0.2} (`engine_swing.py`), re-weighted 2026-07 after the original momentum-style blend (RS 1/3m, trend efficiency, volume accumulation, tight bases) tested flat over forward 10-session outcomes on the same grid. Score is a weighted percentile blend; validated by computing it daily over ~1000 days across the universe and reading forward outcomes by score decile.",
+  "how_built": "pipeline/engine_swing.py: `pivots()`/`atr_matrix()`/`components()` build the cross-sectional 0-100 component percentiles; WEIGHTS blend them into the Setup Score; a rolling BACKTEST_DAYS=1000 window supplies the decile base-rate table shown on the tab.",
+  "assumptions": [
+   "A fixed linear weighting (0.5/0.3/0.2), re-fit once, continues to reflect which components matter — not revisited since the 2026-08-15 downgrade.",
+   "The ~1,200-name backtest grid is representative of the live ~1,700-name panel."
+  ],
+  "limitations": [
+   "Sign-flips out-of-sample — the primary reason it was removed from M-011's scoring 2026-08-15; the mechanism of the flip has not been diagnosed in available evidence.",
+   "The in-sample decile separation used to justify the 2026-07 re-weight was itself modest (56.9% vs 51.8%), a thin margin to build a screening input on.",
+   "No walk-forward or held-out re-test has been run since the downgrade; status is 'retired to heuristic' rather than actively re-validated."
+  ],
+  "testing": "In-sample decile backtest over the 1000-day/~1,200-name grid (re-weight selection). Out-of-sample failure (sign-flip) is asserted in the inventory record and reflected in the 2026-08-15 removal from M-011, but the specific out-of-sample test itself is not in the reviewed evidence.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Decile 10 vs 1 up-rate (in-sample)",
+     "56.9% vs 51.8%"
+    ],
+    [
+     "Decile 10 vs 1 median 10d return",
+     "+1.03% vs +0.25%"
+    ],
+    [
+     "Decile 10 vs 1 expected move (exp_r)",
+     "1.41 vs 1.13"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "precision_k",
+     "value": 56.9,
+     "unit": "%",
+     "ci": null,
+     "vs": "decile 1 51.8%",
+     "window": "in-sample · top decile up-rate",
+     "source": "models/M-014/DEVELOPMENT.md §3",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "rank_ic",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-014/DEVELOPMENT.md §3",
+     "measurable": false,
+     "reason": "IC not recorded"
+    },
+    {
+     "key": "excess_h",
+     "value": null,
+     "unit": "pp",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-014/DEVELOPMENT.md §3",
+     "measurable": false,
+     "reason": "no SPY-relative figure recorded"
+    },
+    {
+     "key": "hit_h",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-014/DEVELOPMENT.md §3",
+     "measurable": false,
+     "reason": "share beating SPY not recorded"
+    },
+    {
+     "key": "n_obs",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-014/DEVELOPMENT.md §2",
+     "measurable": false,
+     "reason": "grid size approximate only"
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT RELIABLE as a screening or ranking input: the composite sign-flips out-of-sample and was already removed from M-011 for that reason on 2026-08-15; the tab's own display as descriptive context is the appropriate remaining use.",
+   "may_use": [
+    "As descriptive, per-symbol component context (which of RS/vol-expansion/pullback is elevated) on the Swing tab only."
+   ],
+   "must_not": [
+    "Use the Setup Score or its deciles to screen, rank, or size positions — it sign-flips out-of-sample and was removed from M-011 for exactly this reason.",
+    "Assume the in-sample decile separation (56.9% vs 51.8%) generalizes forward."
+   ],
+   "top_findings": [
+    "H-1 the composite sign-flips out-of-sample and has already been removed from the one screen that used it (M-011) — status correctly reads 'retired to heuristic', not production.",
+    "L-1 the in-sample decile separation used to justify the 2026-07 re-weight is itself modest (56.9% vs 51.8%), before any out-of-sample decay."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (lane S) — read of pipeline/engine_swing.py and the inventory's own recorded downgrade history; the out-of-sample sign-flip test itself was not independently reproduced.",
+  "rating": "NOT RELIABLE",
+  "reliance": "No reliance for screening or ranking; the tab's descriptive component display may be read as context only. The out-of-sample sign-flip finding is taken from the inventory record, not independently re-run.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "If reinstated as a decision input anywhere, re-run a genuine held-out test and document the specific out-of-sample failure mode before use.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The underlying instinct (measure which components predict, don't assume) is sound; the failure is that the measurement itself did not generalize out-of-sample, which the owner correctly acted on by downgrading it.",
+   "backtesting": "In-sample only in the reviewed evidence; the out-of-sample sign-flip is recorded as a fact (and acted on) but its own test design is not in the material reviewed here.",
+   "governance": "Good governance signal: the owner detected the OOS failure and removed the score from M-011's scoring rather than leaving a known-bad input live — exactly the right response, documented in the inventory."
+  },
+  "counts": {
+   "High": 1,
+   "Medium": 0,
+   "Low": 1
+  }
+ }
+}

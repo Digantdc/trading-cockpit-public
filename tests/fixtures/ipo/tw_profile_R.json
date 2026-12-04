@@ -1,0 +1,442 @@
+[
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "1260",
+"CompanyName": "富味鄉食品股份有限公司",
+"CompanyAbbreviation": "富味鄉",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "02",
+"DateOfListing": "20121126",
+"Symbol": "FLAVOR"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "1269",
+"CompanyName": "乾杯股份有限公司",
+"CompanyAbbreviation": "乾杯",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "16",
+"DateOfListing": "20160829",
+"Symbol": "KANPAI"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "2249",
+"CompanyName": "湧盛電機股份有限公司",
+"CompanyAbbreviation": "湧盛",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "05",
+"DateOfListing": "20191219",
+"Symbol": "YOUNG SHINE"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "2758",
+"CompanyName": "路易莎職人咖啡股份有限公司",
+"CompanyAbbreviation": "路易莎咖啡",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "16",
+"DateOfListing": "20210917",
+"Symbol": "LOUISA COFFEE"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "3595",
+"CompanyName": "山太士股份有限公司",
+"CompanyAbbreviation": "山太士",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "26",
+"DateOfListing": "20071116",
+"Symbol": "AMC"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "4537",
+"CompanyName": "旭東機械工業股份有限公司",
+"CompanyAbbreviation": "旭東",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "26",
+"DateOfListing": "20120503",
+"Symbol": "STMC"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "4565",
+"CompanyName": "宏偉電機工業股份有限公司",
+"CompanyAbbreviation": "宏偉",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "05",
+"DateOfListing": "20161005",
+"Symbol": "Hong-Wei"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "5262",
+"CompanyName": "立達國際電子股份有限公司",
+"CompanyAbbreviation": "立達",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "24",
+"DateOfListing": "20131021",
+"Symbol": "GST"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "6467",
+"CompanyName": "泰合生技藥品股份有限公司",
+"CompanyAbbreviation": "泰合",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "22",
+"DateOfListing": "20241230",
+"Symbol": "TAHO Pharma"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "6599",
+"CompanyName": "普達系統股份有限公司",
+"CompanyAbbreviation": "普達系統",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "25",
+"DateOfListing": "20171225",
+"Symbol": "Poindus"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "6825",
+"CompanyName": "和暢科技股份有限公司",
+"CompanyAbbreviation": "和暢科技",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "25",
+"DateOfListing": "20210429",
+"Symbol": "QBIC"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "6898",
+"CompanyName": "程曦資訊整合股份有限公司",
+"CompanyAbbreviation": "程曦資訊",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "30",
+"DateOfListing": "20220526",
+"Symbol": "ChainSea"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "6938",
+"CompanyName": "藍新資訊股份有限公司",
+"CompanyAbbreviation": "藍新資訊",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "30",
+"DateOfListing": "20240123",
+"Symbol": "Newebinfo"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "6959",
+"CompanyName": "兆捷科技國際股份有限公司",
+"CompanyAbbreviation": "兆捷科技",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "21",
+"DateOfListing": "20230713",
+"Symbol": "iemc"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7427",
+"CompanyName": "華上生技醫藥股份有限公司",
+"CompanyAbbreviation": "華上生醫",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "22",
+"DateOfListing": "20210708",
+"Symbol": "GNTbm"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7562",
+"CompanyName": "博來科技股份有限公司",
+"CompanyAbbreviation": "博來科技",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "25",
+"DateOfListing": "20230830",
+"Symbol": "LEX"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7669",
+"CompanyName": "碩正科技股份有限公司",
+"CompanyAbbreviation": "碩正科技",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "24",
+"DateOfListing": "20251127",
+"Symbol": "Suregiant"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7706",
+"CompanyName": "宏碁創達股份有限公司",
+"CompanyAbbreviation": "宏碁創達",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "20",
+"DateOfListing": "20231225",
+"Symbol": "ASM"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7710",
+"CompanyName": "東擎科技股份有限公司",
+"CompanyAbbreviation": "東擎科技",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "25",
+"DateOfListing": "20251028",
+"Symbol": "ASRockInd"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7729",
+"CompanyName": "仲恩生醫科技股份有限公司",
+"CompanyAbbreviation": "仲恩生醫",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "22",
+"DateOfListing": "20240311",
+"Symbol": "SBI"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7762",
+"CompanyName": "吉晟生技股份有限公司",
+"CompanyAbbreviation": "吉晟生",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "22",
+"DateOfListing": "20240725",
+"Symbol": "PET PHARM BIO"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7763",
+"CompanyName": "崇舜股份有限公司",
+"CompanyAbbreviation": "崇舜",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "21",
+"DateOfListing": "20240926",
+"Symbol": "Johnson Fine"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7789",
+"CompanyName": "開展餐飲股份有限公司",
+"CompanyAbbreviation": "開展",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "16",
+"DateOfListing": "20241120",
+"Symbol": "Casual"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7801",
+"CompanyName": "華芸科技股份有限公司",
+"CompanyAbbreviation": "華芸科技",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "30",
+"DateOfListing": "20241125",
+"Symbol": "ASUSTOR"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7806",
+"CompanyName": "精華生醫股份有限公司",
+"CompanyAbbreviation": "精華生醫",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "02",
+"DateOfListing": "20241212",
+"Symbol": "Gin Hwa"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7815",
+"CompanyName": "新特系統股份有限公司",
+"CompanyAbbreviation": "新特",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "24",
+"DateOfListing": "20250115",
+"Symbol": "Sync-Tech"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7837",
+"CompanyName": "啟新生物科技股份有限公司",
+"CompanyAbbreviation": "啟新生",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "22",
+"DateOfListing": "20250528",
+"Symbol": "Creative"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7843",
+"CompanyName": "英柏得科技股份有限公司",
+"CompanyAbbreviation": "英柏得",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "24",
+"DateOfListing": "20250717",
+"Symbol": "EmBestor"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7848",
+"CompanyName": "騏億鑫科技股份有限公司",
+"CompanyAbbreviation": "騏億鑫",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "31",
+"DateOfListing": "20250729",
+"Symbol": "CYH"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7861",
+"CompanyName": "貝爾威勒電子股份有限公司",
+"CompanyAbbreviation": "貝爾威勒",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "28",
+"DateOfListing": "20251112",
+"Symbol": "BellWether"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7867",
+"CompanyName": "特力屋股份有限公司",
+"CompanyAbbreviation": "特力屋",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "38",
+"DateOfListing": "20251016",
+"Symbol": "TLW"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7868",
+"CompanyName": "聖育科技股份有限公司",
+"CompanyAbbreviation": "聖育",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "30",
+"DateOfListing": "20251021",
+"Symbol": "INFORCOM"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7869",
+"CompanyName": "宏于電機股份有限公司",
+"CompanyAbbreviation": "宏于電機",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "05",
+"DateOfListing": "20251222",
+"Symbol": "HYEC"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7872",
+"CompanyName": "登豐微電子股份有限公司",
+"CompanyAbbreviation": "登豐",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "24",
+"DateOfListing": "20251222",
+"Symbol": "GS"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7881",
+"CompanyName": "科明儀器股份有限公司",
+"CompanyAbbreviation": "科明",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "22",
+"DateOfListing": "20251126",
+"Symbol": "EYECARE"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7883",
+"CompanyName": "饗賓餐旅事業股份有限公司",
+"CompanyAbbreviation": "饗賓",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "16",
+"DateOfListing": "20260123",
+"Symbol": "FEASTOGETHER"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7889",
+"CompanyName": "騰勢股份有限公司",
+"CompanyAbbreviation": "騰勢",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "02",
+"DateOfListing": "20260113",
+"Symbol": "TSA"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7893",
+"CompanyName": "睿信電子股份有限公司",
+"CompanyAbbreviation": "睿信",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "28",
+"DateOfListing": "20260115",
+"Symbol": "Radbon"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7895",
+"CompanyName": "元進莊企業股份有限公司",
+"CompanyAbbreviation": "元進莊",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "33",
+"DateOfListing": "20260122",
+"Symbol": "YJC"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7901",
+"CompanyName": "大大寬頻股份有限公司",
+"CompanyAbbreviation": "大大寬頻",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "27",
+"DateOfListing": "20260121",
+"Symbol": "DADA Broadband"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7909",
+"CompanyName": "鈺祥企業股份有限公司",
+"CompanyAbbreviation": "鈺祥",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "24",
+"DateOfListing": "20260325",
+"Symbol": "YE SIANG"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "7918",
+"CompanyName": "創鉅先進材料股份有限公司",
+"CompanyAbbreviation": "創鉅材料",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "24",
+"DateOfListing": "20260511",
+"Symbol": "XALLOY"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "8058",
+"CompanyName": "耐特科技材料股份有限公司",
+"CompanyAbbreviation": "耐特",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "31",
+"DateOfListing": "20250715",
+"Symbol": "Nytex"
+},
+{
+"Date": "1151012",
+"SecuritiesCompanyCode": "8345",
+"CompanyName": "超秦企業股份有限公司",
+"CompanyAbbreviation": "超秦",
+"Registration": "－ ",
+"SecuritiesIndustryCode": "33",
+"DateOfListing": "20250618",
+"Symbol": "SUPER QIN"
+}
+]

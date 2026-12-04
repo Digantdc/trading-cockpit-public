@@ -1,0 +1,72 @@
+[
+ {
+  "Date": "20241129",
+  "SecuritiesCompanyCode": "6597",
+  "CompanyName": "立誠",
+  "Chairman": "周萬順",
+  "CapitalWhileApplying": "263422500",
+  "TPExListingScreeningCommitteeDate": "20250122",
+  "TPExSanctionedDate": "20250221",
+  "TPExApprovedTradingDate": "20250226",
+  "ListingDate": "20250508",
+  "LeadUnderwriter": "福邦",
+  "OfferingPrice": "86.57",
+  "Note": ""
+ },
+ {
+  "Date": "20240925",
+  "SecuritiesCompanyCode": "7717",
+  "CompanyName": "萊德光電-KY",
+  "Chairman": "歐正明",
+  "CapitalWhileApplying": "215817680",
+  "TPExListingScreeningCommitteeDate": "20250703",
+  "TPExSanctionedDate": "20250725",
+  "TPExApprovedTradingDate": "20250730",
+  "ListingDate": "20251117",
+  "LeadUnderwriter": "中國信託",
+  "OfferingPrice": "77",
+  "Note": ""
+ },
+ {
+  "Date": "20240731",
+  "SecuritiesCompanyCode": "7715",
+  "CompanyName": "裕山",
+  "Chairman": "劉原宏",
+  "CapitalWhileApplying": "290000000",
+  "TPExListingScreeningCommitteeDate": "20240918",
+  "TPExSanctionedDate": "20241025",
+  "TPExApprovedTradingDate": "20241030",
+  "ListingDate": "20250115",
+  "LeadUnderwriter": "永豐金",
+  "OfferingPrice": "39.6",
+  "Note": ""
+ },
+ {
+  "Date": "20210730",
+  "SecuritiesCompanyCode": "2756",
+  "CompanyName": "聯發國際",
+  "Chairman": "鄭凱隆",
+  "CapitalWhileApplying": "131250000",
+  "TPExListingScreeningCommitteeDate": "20210914",
+  "TPExSanctionedDate": "20210924",
+  "TPExApprovedTradingDate": "20210930",
+  "ListingDate": "20220114",
+  "LeadUnderwriter": "凱基",
+  "OfferingPrice": "78.80",
+  "Note": ""
+ },
+ {
+  "Date": "20210324",
+  "SecuritiesCompanyCode": "5236",
+  "CompanyName": "凌陽創新",
+  "Chairman": "黃洲杰",
+  "CapitalWhileApplying": "524500940",
+  "TPExListingScreeningCommitteeDate": "20210506",
+  "TPExSanctionedDate": "20210521",
+  "TPExApprovedTradingDate": "20210527",
+  "ListingDate": "20210729",
+  "LeadUnderwriter": "福邦",
+  "OfferingPrice": "160",
+  "Note": ""
+ }
+]

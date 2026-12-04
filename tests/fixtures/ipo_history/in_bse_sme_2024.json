@@ -1,0 +1,48 @@
+{
+ "Table": [
+  {
+   "CompanyName": "Gabriel Pet Straps Limited",
+   "IssuePrice": 101.0,
+   "ListedOn": "2024-02-07T00:00:00",
+   "ListingDayClose": 120.75,
+   "ListingDayGain": 19.75,
+   "CurrentPrice": 76.1,
+   "GainLoss": -24.9,
+   "Time": "2024-12-31T00:00:00",
+   "IMAGE": "https://www.bseindia.com/stock-share-price/gabriel-pet-straps-ltd/gpsl/544108/"
+  },
+  {
+   "CompanyName": "Kizi Apparels Limited",
+   "IssuePrice": 21.0,
+   "ListedOn": "2024-08-06T00:00:00",
+   "ListingDayClose": 24.3,
+   "ListingDayGain": 3.3,
+   "CurrentPrice": 15.37,
+   "GainLoss": -5.63,
+   "Time": "2024-12-31T00:00:00",
+   "IMAGE": "https://www.bseindia.com/stock-share-price/kizi-apparels-ltd/kizi/544221/"
+  },
+  {
+   "CompanyName": "Resourceful Automobile Limited",
+   "IssuePrice": 117.0,
+   "ListedOn": "2024-08-29T00:00:00",
+   "ListingDayClose": 122.85,
+   "ListingDayGain": 5.85,
+   "CurrentPrice": 57.6,
+   "GainLoss": -59.4,
+   "Time": "2024-12-31T00:00:00",
+   "IMAGE": "https://www.bseindia.com/stock-share-price/resourceful-automobile-ltd/ral/544236/"
+  },
+  {
+   "CompanyName": "TRAFIKSOL ITS TECHNOLOGIES LIMITED",
+   "IssuePrice": 70.0,
+   "ListedOn": "2024-09-17T00:00:00",
+   "ListingDayClose": null,
+   "ListingDayGain": null,
+   "CurrentPrice": null,
+   "GainLoss": null,
+   "Time": "2024-12-31T00:00:00",
+   "IMAGE": null
+  }
+ ]
+}

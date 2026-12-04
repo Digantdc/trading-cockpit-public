@@ -1,0 +1,93 @@
+{
+  "as_of": "2026-07-01",
+  "method": "MOCK DATA for frontend development. 100d/250d/all-time high-low retests: active when the close sits within ±1 ATR(14) of a prior extreme today (level set ≥10 sessions ago). 'test' = first approach, 'retest' = return after a prior break. Strength is a standardized logistic model's continuation probability trained on the full event history (features: duration class, direction, retest kind, regime, RVOL, prior touches, 10-bar range in ATRs, vol vs 60d ago, dist_atr, days since level set; coefficients: rvol +0.41, touches +0.22, retest_kind -0.18, dist_atr -0.15, regime_risk_on +0.12, others |coef|<0.1). Pool rate is the plain duration × direction × kind × regime base rate, EB-blended (M=20).",
+  "rows": [
+    {
+      "symbol": "NVDA", "name": "NVIDIA Corp", "sector": "Information Technology",
+      "close": 171.44, "avg_vol20": 188420000, "avg_val20": 32304000000, "days_to_earnings": 55,
+      "level_type": "ath_high", "level_price": 174.02, "dist_atr": -0.58,
+      "retest_kind": "retest", "rvol": 1.83, "touches": 4,
+      "strength": 71.2, "pool_rate": 63.5,
+      "top_drivers": [
+        { "feature": "rvol", "contrib": 0.42 },
+        { "feature": "touches", "contrib": 0.18 },
+        { "feature": "dist_atr", "contrib": -0.11 }
+      ],
+      "hold10_regime": 68.9, "regime": "risk_on"
+    },
+    {
+      "symbol": "AAPL", "name": "Apple Inc", "sector": "Information Technology",
+      "close": 228.63, "avg_vol20": 54210000, "avg_val20": 12395000000, "days_to_earnings": 28,
+      "level_type": "250d_high", "level_price": 231.15, "dist_atr": -0.49,
+      "retest_kind": "test", "rvol": 1.05, "touches": 2,
+      "strength": 58.7, "pool_rate": 55.1,
+      "top_drivers": [
+        { "feature": "regime_risk_on", "contrib": 0.14 },
+        { "feature": "touches", "contrib": 0.09 },
+        { "feature": "rvol", "contrib": 0.04 }
+      ],
+      "hold10_regime": 57.3, "regime": "risk_on"
+    },
+    {
+      "symbol": "WMT", "name": "Walmart Inc", "sector": "Consumer Staples",
+      "close": 112.90, "avg_vol20": 16780000, "avg_val20": 1894500000, "days_to_earnings": 43,
+      "level_type": "ath_high", "level_price": 114.28, "dist_atr": -0.71,
+      "retest_kind": "test", "rvol": 1.36, "touches": 1,
+      "strength": 62.4, "pool_rate": 58.9,
+      "top_drivers": [
+        { "feature": "rvol", "contrib": 0.21 },
+        { "feature": "duration_ath", "contrib": 0.13 },
+        { "feature": "dist_atr", "contrib": -0.07 }
+      ],
+      "hold10_regime": 61.0, "regime": "risk_on"
+    },
+    {
+      "symbol": "CVX", "name": "Chevron Corp", "sector": "Energy",
+      "close": 148.16, "avg_vol20": 8460000, "avg_val20": 1253400000, "days_to_earnings": 31,
+      "level_type": "100d_low", "level_price": 146.55, "dist_atr": 0.53,
+      "retest_kind": "test", "rvol": 1.94, "touches": 3,
+      "strength": 64.8, "pool_rate": 59.6,
+      "top_drivers": [
+        { "feature": "rvol", "contrib": 0.38 },
+        { "feature": "touches", "contrib": 0.15 },
+        { "feature": "range10_atr", "contrib": -0.09 }
+      ],
+      "hold10_regime": 62.5, "regime": "risk_on"
+    },
+    {
+      "symbol": "PFE", "name": "Pfizer Inc", "sector": "Health Care",
+      "close": 23.41, "avg_vol20": 42350000, "avg_val20": 991400000, "days_to_earnings": 27,
+      "level_type": "250d_low", "level_price": 23.89, "dist_atr": -0.62,
+      "retest_kind": "retest", "rvol": 1.48, "touches": 5,
+      "strength": 55.9, "pool_rate": 52.7,
+      "top_drivers": [
+        { "feature": "touches", "contrib": 0.24 },
+        { "feature": "retest_kind", "contrib": -0.17 },
+        { "feature": "rvol", "contrib": 0.12 }
+      ],
+      "hold10_regime": 53.8, "regime": "risk_on"
+    },
+    {
+      "symbol": "PFE", "name": "Pfizer Inc", "sector": "Health Care",
+      "close": 23.41, "avg_vol20": 42350000, "avg_val20": 991400000, "days_to_earnings": 27,
+      "level_type": "ath_low", "level_price": 22.96, "dist_atr": 0.58,
+      "retest_kind": "test", "rvol": 1.48, "touches": 2,
+      "strength": 60.3, "pool_rate": 57.2,
+      "top_drivers": [
+        { "feature": "duration_ath", "contrib": 0.19 },
+        { "feature": "rvol", "contrib": 0.11 },
+        { "feature": "days_since_set", "contrib": -0.06 }
+      ],
+      "hold10_regime": 58.6, "regime": "risk_on"
+    },
+    {
+      "symbol": "BA", "name": "Boeing Co", "sector": "Industrials",
+      "close": 219.74, "avg_vol20": 6890000, "avg_val20": 1513900000, "days_to_earnings": null,
+      "level_type": "100d_high", "level_price": 222.31, "dist_atr": -0.44,
+      "retest_kind": "test", "rvol": null, "touches": 1,
+      "strength": 52.1, "pool_rate": 54.4,
+      "top_drivers": null,
+      "hold10_regime": null, "regime": "risk_on"
+    }
+  ]
+}

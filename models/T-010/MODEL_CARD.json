@@ -1,0 +1,208 @@
+{
+ "id": "T-010",
+ "name": "Macro Gauges",
+ "slug": "macro-gauges",
+ "category": "Market data pipeline · risk gauges, regime ratios, rates, futures, per-country blocks",
+ "asset_class": "Global macro (US + Korea + Taiwan + Japan + Hong Kong + India)",
+ "perf_class": "tool",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US",
+   "Korea",
+   "Taiwan",
+   "Japan",
+   "Hong Kong",
+   "India",
+   "Global"
+  ],
+  "scope": "multi-region macro board",
+  "problem": "Is the tape risk-on or risk-off right now, across futures, vol, credit, rates and per-country FX/index blocks, on one board?",
+  "method": "Data aggregation + deterministic ratios (VIX/VIX3M, SOX/NDX, HYG/LQD, SMH/SPY) over ~30 tracked instruments and 5 country blocks; no fitted model",
+  "inputs": "TradingView real-time/delayed feed (primary); Yahoo gated behind ALLOW_YF=1, off by default (\"never-Yahoo policy: emergency only\")",
+  "output": "Per-instrument level/change plus 4 regime ratios; India Index/Sector blocks (Nifty cap ladder, Bank Nifty, India VIX, Sensex, 12 NSE sector indices, leadership ratios)",
+  "method_name": "Deterministic risk-ratio board",
+  "inputs_short": "TradingView real-time/delayed feed",
+  "features": [
+   "Futures, ETF and index prices",
+   "Volatility and credit (VIX, HYG/LQD)",
+   "US Treasury yields, 13W to 30Y",
+   "Oil, gold, dollar, bitcoin",
+   "FX, index and India sector blocks"
+  ],
+  "output_short": "Levels + 4 regime ratios, India blocks",
+  "horizon": "n/a — current-level board, no forward horizon",
+  "universe": "~30 tracked instruments (futures/ETF/index/vol/credit/rates/commodity/crypto) + 5 per-country FX/index blocks",
+  "used_for": [
+   "Macro tab — regime/risk gauges",
+   "Risk-free rate input to M-009's option pricer (r = US13W -> US02Y -> 0)"
+  ],
+  "perf": [
+   [
+    "Design",
+    "TradingView primary; Yahoo emergency-only, gated off by default"
+   ],
+   [
+    "Coverage gap",
+    "no free daily source for foreign (non-US) 10Y government yields (disclosed in-code)"
+   ],
+   [
+    "Status",
+    "data pipeline — restates observed levels, no prediction"
+   ]
+  ],
+  "surface": {
+   "tab": "Macro",
+   "face": "Gauges"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "tool",
+  "subtype": "data",
+  "tests": {
+   "complex": false,
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T0/T1 fail: aggregates and ratios OBSERVED market levels (rates, futures, FX/index blocks) into gauges — a data pipeline restating current data, not an estimate of an unknown quantity. Feeds M-009's risk-free rate input.",
+  "feeds": [
+   "M-009"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Feeds M-009's risk-free rate input (a low-sensitivity parameter for short-dated option pricing) and displays regime context for discretionary reading; not itself sized or auto-traded."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "A data aggregation and simple-ratio pipeline across ~30 instruments and 5 country blocks; no ML fit; TradingView primary, Yahoo gated behind ALLOW_YF=1 as an emergency-only fallback (off by default)."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "outputs": null,
+ "outputs_note": "A macro/regime board (instrument levels, 4 regime ratios, per-country FX/index blocks) — descriptive current-state data, not a ranked list.",
+ "links": {
+  "code": "pipeline/engine_macro.py",
+  "dev_doc_md": "data/mrm_docs/T-010/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-010/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_macro.py"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-010"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView (tv_source), scanner + real-time layer",
+   "use": "primary source for instrument levels and India-specific NSE sector indices",
+   "pit": false,
+   "caveat": "India sector indices come from a patched history step (tv_ws_history.py --patch-india-macro) run before this engine in run_all.sh, since the scanner API does not serve most NSE sector indices."
+  },
+  {
+   "name": "Yahoo Finance (yfinance), gated behind ALLOW_YF=1",
+   "use": "emergency-only fallback; off by default per the engine's own \"never-Yahoo policy\" comment",
+   "pit": false,
+   "caveat": "No visible UI flag distinguishes a TV-sourced value from a Yahoo-emergency-sourced one if the switch is left on."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "A straightforward, well-governed aggregation pipeline (TradingView primary, Yahoo explicitly gated off by default) with one disclosed coverage gap (foreign 10Y yields) and one silent-fallback risk in the risk-free rate it feeds to M-009.",
+   "evidence": [
+    {
+     "label": "Yahoo gating",
+     "value": "ALLOW_YF=1 required, off by default",
+     "vs": "an always-on Yahoo dependency",
+     "note": "engine comment: \"never-Yahoo policy: emergency only\""
+    },
+    {
+     "label": "Foreign 10Y yield coverage",
+     "value": "no free daily source",
+     "vs": "US treasuries (covered via US13W/02Y/05Y/10Y/30Y)",
+     "note": "disclosed in the engine's own method footnote"
+    },
+    {
+     "label": "India blocks",
+     "value": "dedicated Index/Sector blocks added 2026-07-21",
+     "vs": "the original US-centric board",
+     "note": "Nifty cap ladder, Bank Nifty, India VIX, Sensex, 12 NSE sector indices"
+    }
+   ],
+   "caveats": [
+    "M-009 falls back US13W -> US02Y -> 0 for its risk-free rate; a silent drop to r=0 has no visible flag on either tab.",
+    "No visible UI indicator would distinguish TV-sourced from Yahoo-emergency-sourced values if ALLOW_YF were accidentally left on."
+   ]
+  },
+  "purpose": "Give a one-board read of risk-on/risk-off across futures, vol, credit, rates and 5 per-country FX/index blocks, and supply M-009's option pricer with a risk-free rate.",
+  "use": "Macro tab context for discretionary regime reading; the US13W rate feeds M-009's BSM/BAW/CRR risk-free input. Not a screen, not sized on its own.",
+  "data_inputs": "~30 instruments (INSTRUMENTS list: ES/NQ/RTY/ZN futures; SPY/QQQ/SMH/IWM/SOX/SPX/NDX/DJI/IXIC/RUT; VIX/VIX3M/VVIX/MOVE; HYG/LQD; US13W/02Y/05Y/10Y/30Y; CL/GOLD/DXY/BTC) plus per-country FX+index blocks (Korea, Taiwan, Japan, Hong Kong, India) and dedicated India Index/Sector blocks (added 2026-07-21).",
+  "methodology": "Direct level/change per instrument; 4 regime ratios (VIX/VIX3M, SOX/NDX, HYG/LQD, SMH/SPY) computed as simple divisions. India NSE sector indices are pre-patched into a stored series (tv_ws_history.py --patch-india-macro) since the TradingView scanner API does not serve most of them directly.",
+  "how_built": "pipeline/engine_macro.py: fetch each INSTRUMENTS row via tv_source (TradingView), with a yfinance path gated by `os.environ.get('ALLOW_YF') == '1'` (else status shows \"off\"); compute the 4 regime ratios; assemble per-country blocks; write web/data/macro.json.",
+  "assumptions": [
+   "TradingView's levels for each mapped instrument are accurate and sufficiently timely for a regime read (not tick-precision).",
+   "The 4 chosen ratios (VIX/VIX3M, SOX/NDX, HYG/LQD, SMH/SPY) are adequate regime proxies; not benchmarked against alternative ratio sets."
+  ],
+  "limitations": [
+   "No free daily source for foreign (non-US) 10Y government yields — disclosed in-code, not silently missing, but a real coverage gap for Korea/Taiwan/Japan/HK/India rate context.",
+   "M-009's risk-free input falls back US13W -> US02Y -> 0 with no visible flag if both are stale — see VALIDATION.md M-1.",
+   "Yahoo fallback, while off by default, carries no visible UI distinction from the TradingView primary if enabled."
+  ],
+  "testing": "No dedicated backtest applies — a data-restatement pipeline, not a fitted model. Correctness checks available: the ALLOW_YF gate and the regime-ratio formulas were read against the code.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Primary source",
+     "TradingView"
+    ],
+    [
+     "Fallback",
+     "Yahoo, gated behind ALLOW_YF=1, off by default"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "n/a",
+  "note": "tool — reviewed for correctness, not validated for predictive use (a data-restatement and ratio pipeline, not a forecast)",
+  "date": "2026-09-03",
+  "findings": [
+   "Medium — M-009 reads this engine's US13W as its risk-free input, falling back to US02Y then to 0; a silent drop to r=0 (both sources stale/missing) carries no visible flag on either the Macro or Option Pricer tab, understating longer-dated option value with no warning.",
+   "Low — Foreign (non-US) 10Y government yields have no free daily source, disclosed in the engine's own method footnote; per-country rate context is incomplete for Korea/Taiwan/Japan/HK/India.",
+   "Low — Yahoo is correctly gated behind ALLOW_YF=1 (off by default) but no visible UI flag would distinguish TV-sourced from Yahoo-emergency-sourced values if the switch were left on after an emergency use."
+  ]
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "id": "T-001",
+ "name": "Fundamentals pipeline & composites",
+ "slug": "fundamentals-pipeline",
+ "category": "Equity data pipeline · ratios, within-sector percentiles, blended scores",
+ "asset_class": "Global listed equities",
+ "perf_class": "tool",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US",
+   "India",
+   "Japan",
+   "Korea",
+   "Hong Kong",
+   "Taiwan",
+   "Canada",
+   "Singapore",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "scope": "multi-market (20)",
+  "problem": "Serve one internally consistent fundamentals tape for every market the dashboard tracks, when the vendor's quarterly fields are 1-12% populated outside the US and the tax rate, cap floor and sector taxonomy all change at the border.",
+  "method": "One TradingView scanner call per market; every balance-sheet and cash-flow field requested in TTM and FY bases with the basis recorded; ratios, sector x market percentiles, six blended 0-100 scores.",
+  "inputs": "TradingView scanner (1 POST/market), universe.csv, markets.py, SEC XBRL frames",
+  "output": "fundamentals.json — ~120 fields/name incl. _p and _g percentiles and 6 scores",
+  "method_name": "Scanner call + composites",
+  "inputs_short": "TradingView scanner + SEC XBRL",
+  "features": [
+   "Financial statements (TTM and FY)",
+   "Valuation multiples and betas",
+   "Sector labels and market-cap floors",
+   "Per-market statutory tax rates",
+   "SEC filings for US-only extras"
+  ],
+  "output_short": "~120 fundamentals fields + 6 composite scores",
+  "horizon": "n/a — a snapshot tape, no forward horizon",
+  "universe": "~10,400 symbols above each market's own USD cap floor, 20 markets",
+  "used_for": [
+   "Companies tab ▦ Fundamentals and ▦ Metrics faces",
+   "Upstream input to M-002 (Capital), M-003 (Lens Suite) and M-011 (Daily Picks)",
+   "70% value sleeve screening context"
+  ],
+  "perf": [
+   [
+    "qa_checks full run 2026-09-01",
+    "1 RED · 6 AMBER · 12 OK across 26 datasets"
+   ],
+   [
+    "Composite null rule",
+    "a score needs >=2 live inputs or stays null"
+   ],
+   [
+    "Percentile pool floor",
+    "MIN_SECTOR_N = 8; below it, no percentile at all"
+   ]
+  ],
+  "surface": {
+   "tab": "Companies",
+   "face": "▦ Fundamentals"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-23",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-23",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "tool",
+  "subtype": "data",
+  "tests": {
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "fitted_parameters": "none",
+  "rationale": "T1 fails: every field restates reported inputs as a ratio, a within-sector percentile or an average of percentiles. A data tool, but it feeds three models, so review_as_model = true (DQM, PRA SS1/23; owner decision D-002).",
+  "feeds": [
+   "M-002",
+   "M-003",
+   "M-011"
+  ],
+  "review_as_model": true,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT (all markets) + run_close_refresh.sh 06:15-09:15 SGT settled-close ladder + run_india_morning.sh 12:00 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "Nothing is estimated. Constants (MIN_SECTOR_N, MIN_GLOBAL_N, MIN_IC_ASSETS, MAX_ROIC, winsorisation floors, per-market cap floors) are design choices reviewed on a re-audit, not parameters.",
+  "revalidation": "24m",
+  "monitoring": "qa_checks.py C2 envelope, C3 null-rate drift vs a frozen baseline, C5 key uniqueness and symbol drift, C6 unit traps, C7 percentile monotonicity, C12 GICS coverage — every night (run_all.sh + run_close_refresh.sh publish gate); a quarterly check of that record (tier 3, D-002)"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "base_rating": "High",
+  "human_reviewed": true,
+  "rationale": "Read as for a model since review_as_model = true (owner decision D-002, 2026-10-26): §1 returns High because it feeds three models (M-002, M-003, M-011). Policy 1.5 structural discount (D-001): a deterministic data tool with no fitted parameters whose every consumer is human-reviewed (nothing auto-sized or auto-exited, equity only) → Medium. With Low complexity that is Tier 3: a 24-month dated correctness review plus a quarterly check of the nightly QA record."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "One scanner call per market, a dual-basis (TTM/FY) fallback ladder, per-market tax and cap floors, within-pool percentiles and six blended scores. No solver, no iteration, no fitted parameter."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-10-26"
+ },
+ "outputs": null,
+ "outputs_note": "n/a — a tool. It publishes a tape/board consumed by other faces, not a ranked recommendation list.",
+ "links": {
+  "code": "pipeline/fetch_fundamentals.py",
+  "dev_doc_md": "data/mrm_docs/T-001/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-001/VALIDATION.md",
+  "evidence": [
+   "FUNDAMENTALS_ASSESSMENT.md",
+   "DATA_CONSISTENCY_FINDINGS.md",
+   "pipeline/qa_checks.py",
+   "web/data/qa_report.json"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-001"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView scanner (one POST per market, flat subscription)",
+   "use": "income statement, balance sheet, cash flow, multiples, betas, sector strings",
+   "pit": false,
+   "caveat": "A throttled reply returns HTTP 200 with nulls; guarded by MIN_SCAN_ROWS and MIN_KEEP_FRAC. Quarterly fields are 1.3-12% populated for Indian issuers, 27.6% for Japanese FCF."
+  },
+  {
+   "name": "universe.csv (fetch_intl_universe)",
+   "use": "the authoritative symbol list, region strings, is_primary dedupe and per-market cap floors",
+   "pit": false,
+   "caveat": "market_floor_usd() reads the SAME floor the universe was built at; a mismatch silently empties fundamentals for names between the two floors (48 Singapore names, 2026-08-24)."
+  },
+  {
+   "name": "pipeline/markets.py (T-002)",
+   "use": "per-market statutory tax rate for NOPAT and the risk-free / ERP table",
+   "pit": false,
+   "caveat": "Statutory marginal, not effective."
+  },
+  {
+   "name": "SEC XBRL frames",
+   "use": "US-only extras: SBC, debt raised, interest, equity/goodwill/intangibles",
+   "pit": true,
+   "caveat": "~40% coverage baseline; the family blacked out for a week in 2026-08 on a NameError."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Correct as a data tool. The multi-market rewrite fixed four real border failures, the null and percentile rules are conservative, and a nightly suite covers it — but nothing here is validated for predictive use, because nothing predicts.",
+   "evidence": [
+    {
+     "label": "Dual-basis fallback",
+     "value": "TTM preferred, FY fallback, basis recorded",
+     "vs": "India quarterly fields 7-12% populated, FCF 1.3%",
+     "note": "bs_basis / cf_basis markers instead of a silent blend"
+    },
+    {
+     "label": "Per-market tax in NOPAT",
+     "value": "US 21% · India 25.17% · Japan 30.62% · HK 16.5%",
+     "vs": "a flat 21% US constant",
+     "note": "a flat rate overstated Japanese ROIC by ~12%"
+    },
+    {
+     "label": "Percentiles never pool across markets",
+     "value": "sector x market (_p) and a separately labelled global (_g)",
+     "vs": "MIN_SECTOR_N = 8 / MIN_GLOBAL_N",
+     "note": "the two are never blended"
+    }
+   ],
+   "caveats": [
+    "Snapshot only — no point-in-time history, so nothing built on this tape can be backtested without a rebuild.",
+    "405 valuation rows with no TTM revenue growth are handed a 5% default with no flag."
+   ]
+  },
+  "purpose": "One internally consistent fundamentals tape for 20 markets, feeding every Companies face and three models.",
+  "use": "Companies tab ▦ Fundamentals / ▦ Metrics; upstream of M-002, M-003 and M-011.",
+  "business_need": "Four things break at the border and each was measured rather than assumed: empty quarterly fields outside the US, the tax rate inside NOPAT, percentile pools that cannot cross markets, and sector taxonomies that are not GICS.",
+  "methodology": "Scan -> normalise -> join to universe.csv -> ratios -> sector x market percentiles (and a separate global percentile) -> six blended composites -> mask the fields that are meaningless for Financials and Real Estate.",
+  "how_built": "pipeline/fetch_fundamentals.py (1,373 lines): _local_per_usd, market_floor_usd, scan, joins, norm_us, sector_map, roic_net, pct_ranks, composites, f_score. Constants MIN_SECTOR_N = 8, MASK_SECTORS = {Financials, Real Estate}, MASKED_FIELDS / MASKED_LEVELS.",
+  "assumptions": "Statutory marginal tax is the right rate for NOPAT; a name is best compared with its domestic sector peers; a composite built on fewer than 2 live inputs is not worth publishing; invested capital is net of cash.",
+  "limitations": "No point-in-time history. Survivorship-biased universe. India's non-GICS taxonomy required a separate fix. EV-based ratios are nulled rather than shown for Financials and Real Estate. Composites are averages of integer percentiles, so they are ordinal, not cardinal.",
+  "testing": "Correctness only: the 13-check qa_checks.py suite (C1 session alignment, C2 envelope, C3 null drift vs a frozen baseline, C5 key uniqueness and symbol drift <=5%, C6 unit traps incl. the GBX pence check, C7 percentile monotonicity within 596 (US, sector) groups, C12 GICS coverage) plus three archived breakage fixtures that must go RED.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-09-01"
+  },
+  "performance": {
+   "headline": [
+    [
+     "qa_checks 2026-09-01",
+     "1 RED (known SEC blackout) · 6 AMBER · 12 OK"
+    ],
+    [
+     "Self-test gate",
+     "all three archived breakage fixtures go RED — PASS"
+    ],
+    [
+     "Suite runtime",
+     "~5 s, read-only, pandas + stdlib"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "reviewed",
+  "note": "tool with review_as_model = true (DQM, PRA SS1/23; owner decision D-002, 2026-10-26): a dated correctness review on the tier clock (24 months at tier 3) plus a quarterly check of the nightly QA record. Not validated for predictive use, because it makes no prediction.",
+  "summary": {
+   "verdict": "FIT FOR PURPOSE WITH CONDITIONS. The 2026-10-23 tape passes every structural QA check (envelopes, keys, units, percentile bounds); two AMBER watch items (Finland null-rate rise, India sector strings) and no point-in-time history.",
+   "may_use": [
+    "The tape as an internally consistent, within-market snapshot for screening, display and as the input to M-002, M-003 and M-011.",
+    "The bs_basis / cf_basis markers to tell TTM rows from FY rows."
+   ],
+   "must_not": [
+    "Backtest anything on it: there is no point-in-time history.",
+    "Read composites as cardinal scores or difference them across pools.",
+    "Use a column C3 flags (Finland surprise / payout on 2026-10-23) or India's sector grouping without checking the QA report first."
+   ],
+   "top_findings": [
+    "MEDIUM (carried) — no point-in-time history: every field is today's snapshot, still the binding constraint on validating M-002 and M-011.",
+    "AMBER (2026-10-23) — C3: 6 fundamentals.json column-market null-rate rises, all Finland (surprise / rev_surp / eps_surp 10%→17%, payout 4%→11%).",
+    "AMBER (watch) — C12: 943 of 1,117 India rows on rotation.json carry a non-GICS-11 sector string and drop off GICS-grouped boards."
+   ]
+  },
+  "date": "2026-10-26",
+  "validator": "Internal correctness review from the nightly QA record — web/data/qa_report.json as_of 2026-10-23 (generated 2026-10-24 17:21 SGT), checks C2/C3/C5/C6/C7/C12 — plus a re-measure of the fundamentals.json tape (15,632 rows, 22 markets, as_of 2026-10-23)",
+  "rating": "FIT FOR PURPOSE — WITH CONDITIONS",
+  "reliance": "CAN rely on the tape as an internally consistent snapshot for screening and display, on the basis markers, and on percentile pools being within-market. CANNOT rely on it for any backtest, on composites as cardinal quantities, or on a column C3 flags without checking its null rate first.",
+  "evidence": {
+   "qa_report": "web/data/qa_report.json",
+   "qa_as_of": "2026-10-23",
+   "checks": {
+    "C2": "OK — 29/29 file envelopes",
+    "C3": "AMBER — fundamentals.json 6 column-market rises, all Finland",
+    "C5": "OK — 24/24 uniqueness/drift",
+    "C6": "OK — 45/45 unit-scale",
+    "C7": "OK — 7/7 percentile groups",
+    "C12": "AMBER — India 943/1,117 non-GICS-11 sector strings (rotation.json); 23 market checks OK"
+   },
+   "tape": "15,632 rows, 22 markets; rev_g null on 481 rows (3.1%); 0 percentile cells outside 0–100; bs_basis Q 14,654 / FY 978"
+  },
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Explain or clear the fundamentals.json C3 AMBER (6 Finland column-market null-rate rises on the 2026-10-23 report); re-seed the C3 baseline only with a written reason.",
+    "status": "open",
+    "owner": "Digant",
+    "due": "2027-01-26"
+   },
+   {
+    "id": "C2",
+    "text": "India sector axis: map or document the 943 of 1,117 India rows whose sector string is not GICS-11 (C12 AMBER), so they stop falling off GICS-grouped boards.",
+    "status": "open",
+    "owner": "Digant",
+    "due": "2027-01-26"
+   },
+   {
+    "id": "C3",
+    "text": "Quarterly check of the nightly QA record for this tape (C2/C3/C5/C6/C7/C12); C3 RED on two consecutive nights, or any RED on C5/C6/C7, pulls the 24-month review forward.",
+    "status": "standing",
+    "owner": "Digant"
+   },
+   {
+    "id": "C4",
+    "text": "On every market addition re-check floor alignment (market_floor_usd), sector taxonomy and the statutory tax rate.",
+    "status": "standing",
+    "owner": "Digant"
+   }
+  ],
+  "next_review": "2028-10-26 (24 months, tier 3) or earlier on a trigger; first quarterly QA-record check 2027-01-26",
+  "findings": [
+   "MEDIUM (carried) — no point-in-time history: every field is today's snapshot, so no downstream backtest can be run on it without rebuilding a panel. Still the binding constraint on validating M-002 and M-011.",
+   "CLOSED — the 2026-08 SEC-family blackout went unnoticed because qa_checks C3 was not in the nightly path. It now runs every night as the publish gate in run_all.sh and run_close_refresh.sh.",
+   "AMBER (2026-10-23 report) — C3: 6 fundamentals.json column-market null-rate regressions, all Finland (surprise / rev_surp / eps_surp 10%→17%, payout 4%→11%). Every other structural check on the tape is OK: C2 29/29 envelopes, C5 24/24, C6 45/45, C7 7/7.",
+   "AMBER (watch) — C12: 943 of 1,117 India rows on rotation.json carry a non-GICS-11 sector string and fall off every board that groups by the 11 GICS names.",
+   "LOW (re-measured) — 481 of 15,632 rows (3.1%) have no revenue growth (rev_g null) and receive a 5% default downstream with no flag on the row (405 on 2026-09-01).",
+   "LOW (carried) — composites are means of integer percentiles rounded to whole points: ordinal, never cardinal or differenced across pools. 0 percentile cells sit outside 0–100 on the 2026-10-23 tape.",
+   "LOW (carried) — the cap floor must match the universe's own floor per market (the 2026-08 Singapore case); market_floor_usd() reads one source of truth and is re-checked on each market addition.",
+   "RESOLVED — the review_as_model open question: owner decision D-002 (2026-10-26) flags the tool; it is tiered as base High (feeds three models), discounted to Medium by policy 1.5 (D-001), Tier 3."
+  ],
+  "history": [
+   {
+    "date": "2026-09-01",
+    "status": "n/a",
+    "rating": "FIT FOR PURPOSE (tool)",
+    "note": "tool — reviewed for correctness, not validated for predictive use"
+   }
+  ]
+ }
+}

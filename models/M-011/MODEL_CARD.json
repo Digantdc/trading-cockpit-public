@@ -1,0 +1,451 @@
+{
+ "id": "M-011",
+ "name": "Daily Picks — Two-Track Screen",
+ "slug": "daily-picks-two-track-screen",
+ "category": "Equity screening · rule-based long picks (quality dip + momentum)",
+ "asset_class": "US + India listed equities",
+ "summary": {
+  "region": [
+   "US",
+   "India"
+  ],
+  "scope": "two-market (US, India)",
+  "problem": "Which liquid long names deserve a tracked daily pick, across a mean-reversion track and a momentum track, when an unaided list of ~12 names/week lands 0.29 top-10 hits/week — about 2.4x luck?",
+  "method": "Two-track rule cascade (liquidity/earnings/sector/cooldown gates, per-track score, RS-rank, ATR floor, one H&L veto); frozen thesis logged at pick time, re-scored forward daily off real prices",
+  "inputs": "TradingView scanner + local OHLCV panel technicals (RS, ATR%, BBW percentile, volume accumulation, 200/50-DMA), M-012 Highs & Lows edge, VIX/regime",
+  "output": "quality_dip (3 US + 2 India/day) and momentum (2 US + 1 India/day) picks, ranked within each track, with a frozen one-paragraph rationale",
+  "method_name": "Two-track rule screen",
+  "inputs_short": "TV scanner + OHLCV technicals, RS, ATR%, regime",
+  "features": [
+   "Relative strength rank (1–6m)",
+   "ATR% volatility floor",
+   "Near 52-week high",
+   "Above 50/200-day average",
+   "Bollinger-width percentile"
+  ],
+  "output_short": "Ranked daily picks, 2 tracks, US+India",
+  "horizon": "10 sessions — measured as both the score's own fit horizon and the +10% target window",
+  "universe": "~1,500 liquid US names (≥$50M/day, >$3) plus the NSE India pool the scanner covers",
+  "used_for": [
+   "Companies/Picks tab — Daily Picks (Quality dip + Momentum tracks)",
+   "25% momentum/swing sleeve — 10-session tactical longs; not part of the 70% value core"
+  ],
+  "perf": [
+   [
+    "Top-50 hits/week, 2018-08→2026-08 replay",
+    "1.95 vs 0.24 pre-rebuild screen"
+   ],
+   [
+    "+10% touch rate, 10 sessions",
+    "38-47% vs 13-18% unconditional base rate"
+   ],
+   [
+    "SPY-relative alpha, any of 8 tested designs",
+    "none clears 2 standard errors"
+   ]
+  ],
+  "surface": {
+   "tab": "Daily Picks",
+   "face": "Picks"
+  }
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 10,
+ "benchmark": "SPY (India track: NIFTY 50)",
+ "target_return": 0.1,
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-15",
+ "version": "v1.3",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-15",
+   "summary": "See DEVELOPMENT.md change log."
+  },
+  {
+   "v": "v1.1",
+   "date": "2026-10-26",
+   "summary": "D-010 (owner-approved 2026-10-26): FINRA days-to-cover decile-10 veto added as a SHADOW variant, not a live change. Two paired arms screen every settled US night on the live files — base (the live rules) and si_veto (+ drop si_decile 10, both tracks) — each with its own log and cooldown (data/picks_variant_log.json -> web/data/picks_variants.json, engine_picks VARIANTS). Live tracks unchanged (use_si_veto False); the frozen pick snapshot now also records si_decile/si_dtc/si_date. First shadow night 2026-10-23 bar (pick 2026-10-26); 60th night 2027-01-20, its W2 window closes 2027-02-04."
+  },
+  {
+   "v": "v1.2",
+   "date": "2026-10-26",
+   "summary": "Live US list dating fix (owner OK 2026-10-26, condition C5): a run after the US close (16:00 ET + 60 min settle grace) now dates its list for the NEXT US session, rolling weekends/holidays forward — the date the D-010 shadow arms already use. Before the fix every 06:15/08:15 SGT close-job run dated the list for the session that had just settled, freshness() read that settled bar as live and stopped (RC_LATE, exit 0, no alert): 4 US lists in the 34 sessions 2026-09-08..10-23, all hand runs. Screen rules, tracks, cooldown and entry rule unchanged; pre-open runs unchanged; India unchanged. Verified: a simulated 2026-10-24 08:39 SGT run on the real panel passes freshness and picks KOD, BRZE (quality_dip, 57 candidates) and SLN (momentum, 4) — identical to the shadow base arm for the same night. Tests: tests/test_picks_market_today.py."
+  },
+  {
+   "v": "v1.3",
+   "date": "2026-10-26",
+   "summary": "Reward/Risk fields on every Daily Picks row — DISPLAY ONLY, selection unchanged (dry-run output identical before/after; live and shadow arms share the same snapshot). Each row carries stop_rule, risk_pct, stop_px, target_pct, target_px, rr, the measured p_target_first / p_stop_first / exp_r of its track x ATR-quintile bucket (US only), and its own realized first_hit / r_realized over the 10 sessions after entry. New picks freeze the block at pick time; past rows are backfilled from pick-time ATR and close (rr_basis). Rule kept at 1.5xATR stop / +10% target on both tracks after an in-sample/out-of-sample test of 18 stop/target rules; picks.json extra.rr_meta carries the basis and the verdict: R/R is NOT informative (inverse volatility; flat expected R across R/R quintiles), so P(target first) beside the risk should lead. Evidence: pipeline/measure_picks_rr.py -> state/picks_rr_measure.json, models/M-011/rr_calibration.json. Tests: tests/test_picks_rr.py."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0 a multi-gate two-track cascade, not arithmetic; T1 each pick implies future outperformance; T2 thresholds were tuned on the 2026-08-15 gap audit (fitted_to_data); T3 it names today's tracked picks. Rule MODEL per state-file rule (b).",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_picks.sh 21:00 SGT US / 10:45 SGT India Mon-Fri + a 30-min ladder",
+  "data_refresh": "daily",
+  "retrain": "semi-annual",
+  "retrain_note": "No persisted coefficients — thresholds are re-tuned only on a re-audit (last: PICKS_GAP_ANALYSIS.md, 2026-08-15), targeted at semi-annual, not a calendar refit.",
+  "revalidation": "12m",
+  "monitoring": "monthly PSI + outcome loop (tier 2: Medium materiality × Medium complexity)"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "Feeds one dedicated tactical slice of the 25% momentum/swing sleeve; every pick carries a frozen, human-reviewed rationale — nothing is auto-sized or auto-executed — and positions are ordinary long equity, reversible within days."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "A multi-gate rule cascade (liquidity, earnings, sector cap, cooldown, per-track score/RS/ATR, one cross-model veto) across two tracks and two markets, but no ML, no calibration layer, and one primary data source."
+ },
+ "cadence": {
+  "last_retrain": "2026-08-15",
+  "last_validation": "2026-08-15"
+ },
+ "outputs": {
+  "source": "outputs.csv",
+  "ranking_column": "rank_score",
+  "screen_column": "screen",
+  "thesis_column": "thesis",
+  "top_n": 20,
+  "basket_k": 20,
+  "columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol"
+   },
+   {
+    "key": "track_label",
+    "label": "Track"
+   },
+   {
+    "key": "rank",
+    "label": "# in track"
+   },
+   {
+    "key": "sector",
+    "label": "Sector"
+   },
+   {
+    "key": "thesis",
+    "label": "Why"
+   }
+  ],
+  "full_columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol",
+    "fmt": null
+   },
+   {
+    "key": "name",
+    "label": "Name",
+    "fmt": null
+   },
+   {
+    "key": "sector",
+    "label": "Sector",
+    "fmt": null
+   },
+   {
+    "key": "track",
+    "label": "Track (raw)",
+    "fmt": null
+   },
+   {
+    "key": "track_label",
+    "label": "Track",
+    "fmt": null
+   },
+   {
+    "key": "rank",
+    "label": "# in track",
+    "fmt": null
+   },
+   {
+    "key": "rank_score",
+    "label": "Rank score",
+    "fmt": "0.00"
+   },
+   {
+    "key": "screen",
+    "label": "Screen",
+    "fmt": null
+   },
+   {
+    "key": "thesis",
+    "label": "Why",
+    "fmt": null
+   }
+  ],
+  "stamp": {
+   "files": [
+    "web/data/picks.json"
+   ],
+   "key": "as_of"
+  },
+  "full_url": "https://github.com/Digantdc/trading-cockpit/blob/main/models/M-011/outputs.csv"
+ },
+ "links": {
+  "code": "pipeline/engine_picks.py",
+  "dev_doc_md": "data/mrm_docs/M-011/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-011/VALIDATION.md",
+  "evidence": [
+   "PICKS_GAP_ANALYSIS.md",
+   "PICKS_STATE.md",
+   "SHORT_INTEREST_ASSESSMENT.md",
+   "pipeline/measure_si_veto.py",
+   "pipeline/measure_picks_rr.py",
+   "pipeline/picks_rr.py",
+   "state/picks_rr_measure.json",
+   "models/M-011/rr_calibration.json"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-011"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView scanner + local OHLCV panel (data/ohlcv.parquet)",
+   "use": "RS ranks, ATR%, Bollinger-width percentile, volume accumulation, 200/50-DMA position",
+   "pit": false,
+   "caveat": "The ~1,700-name panel (S&P 500 + Nifty + Digant's own watchlists), not the 10k+-name scanner universe Fundamentals/Capital use — a name outside the panel cannot be picked even if the live scanner would rank it highly."
+  },
+  {
+   "name": "M-012 Highs & Lows engine (web/data/highlow.json)",
+   "use": "hl_edge / hl_up10 / hl_pool veto gate for the quality_dip track only",
+   "pit": false,
+   "caveat": "Veto uses whatever Highs & Lows level is active that day; a name with no active level passes by default."
+  },
+  {
+   "name": "engine_ibd.score_entry (shared with the IBD and Paper tabs)",
+   "use": "forward W1-W4 / alpha / MFE-MAE scoring off real closes, entry = first session on/after the pick, no lookahead",
+   "pit": true
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "The 2026-08-15 two-track rebuild lifts replayed top-50 hits ~6-8x over the pre-rebuild screen, but no tested design clears 2 standard errors of SPY alpha; the one stable finding is right-tail TOUCH frequency, not direction.",
+   "evidence": [
+    {
+     "label": "Top-50 hits/week",
+     "value": "1.95",
+     "vs": "0.24 pre-rebuild screen",
+     "note": "2018-08→2026-08 replay of the shipped rules"
+    },
+    {
+     "label": "+10% touch rate, 10 sessions",
+     "value": "38-47%",
+     "vs": "13-18% unconditional liquid-universe base rate",
+     "note": "the actionable finding — reach, not direction"
+    },
+    {
+     "label": "Per-trade alpha vs SPY, best of 8 tested designs",
+     "value": "≈+0.4%/trade (E)",
+     "vs": "0 designs clear 2 s.e. in all 4 regime blocks",
+     "note": "PICKS_GAP_ANALYSIS.md §5; current screen alone runs −0.22% to +0.02%"
+    },
+    {
+     "label": "Reconstruction fidelity",
+     "value": "exact RS/BBW/score/tag match",
+     "vs": "live swing.json",
+     "note": "earnings-date and H&L gates not reconstructible pre-rebuild; the replay is an upper bound on live performance"
+    }
+   ],
+   "caveats": [
+    "The 1.95-vs-0.24 and touch-rate figures are an in-sample replay over the same 2018-2026 window used to choose the shipped thresholds, not an out-of-sample or live confirmation — live history since 2026-08-15 is a few weeks.",
+    "No screen tested, including the shipped one, is a directional edge; every pick should be read as a volatility/reach selection."
+   ]
+  },
+  "purpose": "Produce a small, tracked daily longlist of names likely to have an unusually WIDE (not necessarily up) 10-session outcome distribution, split into a mean-reversion track (quality_dip) and a trend-continuation track (momentum), for the 25% momentum/swing sleeve.",
+  "use": "Human-reviewed daily shortlist. Every pick's rationale is frozen at the 21:00 SGT / 10:45 SGT pick time and never re-read live, so the Thesis view always shows the reasoning that existed on the pick date; the Track view scores the same pick forward off real prices. Out of scope: position sizing, exits, and any claim of directional edge.",
+  "business_need": "An unaided ~12-name/week list lands 0.29 top-10 hits/week (2.4x luck) per the 2026-08-15 audit of the first 9 live pick dates (140 top-20 winners that week, zero reached the ranking stage). The rebuilt screen reaches ~1.7-1.95 top-10/top-50 hits/week in replay — not a directional edge, but a real improvement in which names are shown.",
+  "data_inputs": "picks_log.json snapshots every metric that justified a pick at pick time (frozen); picks.json re-scores every logged pick against data/ohlcv.parquet and data/ibd_ohlcv.parquet. Inputs: RS 1m/3m/6m, ATR%, Bollinger-width percentile, volume accumulation/OBV slope, distance to 52w high, 200/50-DMA position, sector, days-to-earnings, VIX/regime, and (quality_dip only) the Highs & Lows hl_edge/hl_up10/hl_pool triple.",
+  "methodology": "Shared gates (both tracks): market liquidity floor, earnings >14 sessions away, one name per sector, 10-session cooldown spanning both tracks. quality_dip: best score_up10 bucket in-market, ATR%≥4, above the 200-DMA, Highs & Lows up10 not below its matched pool_rate, ranked on mean(RS1m,RS3m) — or mean(RS3m,RS6m) for the oversold_reversal setup, whose defining low 1m RS made the old floor unsatisfiable — no setup-tag requirement (removed 2026-08-15: it contradicted the score gate). momentum: within 8% of the 52w high, above the 50-DMA, ATR%≥5, ranked on 1-month RS percentile; no score gate, no H&L veto (both would test a directional up-rate, which is the OTHER track's thesis).",
+  "how_built": "pipeline/engine_picks.py: PICK mode runs the two-track screen against the latest scanner output and appends the day's picks (with a frozen snapshot) to data/picks_log.json; SCORE mode re-scores every logged pick off real prices into web/data/picks.json via engine_ibd.score_entry (shared with engine_paper.py so W1-W4/alpha/MFE-MAE line up across tabs). Both run from one invocation (python3 pipeline/engine_picks.py); --dry shows the screen without logging, --score re-scores only.",
+  "assumptions": [
+   "A 10-session horizon is the right holding period — measured explicitly: 5 sessions is a 2-sigma ask, 7-10 sessions trade target-hit probability against stop-out probability roughly evenly (PICKS_GAP_ANALYSIS.md §4).",
+   "The quality_dip and momentum thresholds (ATR floors, RS ranking, the 52w-high band) transfer from the 2018-2026 US-heavy backtest to India and to future regimes untested in that window.",
+   "One name per sector and a 10-session cooldown do not materially cost hit rate — tested: dropping both moves top-10 hits from 0.29 to only 0.35/week (screen A2).",
+   "R/R trade convention (v1.3): stop and target are % distances off the entry close fixed from the signal night's ATR14%; daily bars cannot order a same-session touch of both, so it counts as the stop (conservative); a gap through the stop fills at the open, a gap through the target only at the target."
+  ],
+  "limitations": [
+   "Not a directional edge: the current screen ran −0.22% to +0.02% alpha vs SPY across 4 independent 2-year regimes (2018-2026); no tested variant clears 2 standard errors in either direction.",
+   "The headline improvement (1.95 vs 0.24 top-50 hits/week, 38-47% vs 13-18% touch rate) is an in-sample replay over the same window used to pick the thresholds — not yet confirmed out-of-sample or live.",
+   "Hard arithmetic ceiling: at ~12-15 distinct names/week out of ~1,500+ liquid names, expecting 3-4 of a specific top-10 is a ~30% precision demand against a 0.67% base rate — top-20 (not top-10) is the realistic weekly KPI.",
+   "10.7% of top-20 historical winners were rejected for having no 200-DMA history (recent listings); no substitute trend test has been confirmed shipped.",
+   "35% of top-10 historical winners sat below their 200-DMA — the momentum track's 52w-high/50-DMA rule was built to capture this, quality_dip still requires the 200-DMA.",
+   "The measured R/R odds (p_target_first, p_stop_first, exp_r) are base rates of the US replay of the STRUCTURAL gates (earnings gate, H&L veto and score gate not rebuilt); India rows get the arithmetic fields only. Expected R is about 0 in every bucket: the fields describe the shape of the bet, not an edge."
+  ],
+  "testing": "PICKS_GAP_ANALYSIS.md: 2018-08→2026-08 replay of the live screen and 7 alternatives (A/A2/B/C/E/G/H) against ~1,500 liquid US names/day, reconstructing RS/BBW/score/setup-tag exactly against the live swing.json; forward 5/7/10-session outcomes at both close-return and intra-window-touch definitions; a real trade-plan backtest (buy next open, exit at +10%/-1.5xATR/N sessions) by screen and horizon; alpha vs SPY split into 4 independent 2-year regime blocks. 2026-10-26 (D-010): point-in-time replay of the screen's structural gates over 2021-09-15→2026-10-23 (1,282 US nights, 128 FINRA settlements, entry next close, W2 exit; earnings gate and H&L veto not rebuilt) — pipeline/measure_si_veto.py, output state/si_veto_measure.json. Inside the candidate pools, decile-10 names: quality_dip W2 alpha −0.62pp vs the rest of the night (t −3.4, worse in 5 of 6 years), +10% touch −3.5pp (t −5.2); momentum alpha −0.13pp (t −0.2), touch −8.5pp (t −4.3). Pick level (2+1/night, live rules): veto arm minus base +0.08pp/night (t 0.44), touch 45.0% vs 45.0%; 5.9% of base picks are decile 10. 2026-10-26 (v1.3, Reward/Risk): the same point-in-time replay (builder factored into pipeline/picks_replay.py; reproduces the D-010 base arm exactly: 2,485 / 751 picks, W2 alpha -0.48 / +0.31pp, touch 44.7 / 45.8%) traded with 18 stop/target rules (stop 1-3xATR or the 10-session swing low; target +10%, 2R, 3R; first touch over 10 sessions from the entry close, a session touching both = stop, stop filled at min(stop, open)). Rule chosen on 2021-09-15..2024-06-28 picks only, reported on 2024-07-01..2026-10-23 (pipeline/measure_picks_rr.py, pre-registered in models/M-011/experiments.log EXP-RR-01). 1.5xATR / +10%: quality_dip mean R -0.03 in sample [-0.12, +0.05] and -0.03 out of sample [-0.11, +0.05] (1,321 / 1,152 picks); momentum -0.12 [-0.27, +0.02] and +0.04 [-0.07, +0.15] (259 / 487). Every one of the 18 rules has mean R within noise of zero in both periods. Naive R/R (10 / risk%) is inverse volatility: rank IC vs target-first -0.22 / -0.25 out of sample, and top-minus-bottom R/R quintile mean R z = 1.08 / 0.65 on the out-of-sample candidates (0.35 / -0.06 in sample) — not informative. P(target first) by ATR quintile spans 25-55% (quality_dip) and 30-59% (momentum) with out-of-sample Brier skill +6.5% / +4.6% vs a flat rate.",
+  "period": {
+   "train": "2018-08→2026-08",
+   "test": "2018-08→2026-08",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Top-50 hits/week (replay of shipped rules)",
+     "1.95 vs 0.24 pre-rebuild"
+    ],
+    [
+     "Top-10 hits/week, best of 8 tested designs",
+     "1.70-1.73 vs 0.29 current-screen expectation"
+    ],
+    [
+     "+10% touch rate, 10 sessions",
+     "38-47% vs 13-18% base"
+    ],
+    [
+     "SPY-relative alpha, current screen, 2024-08→2026-08",
+     "−0.11% ± 0.53%/trade — indistinguishable from zero"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "rank_ic",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-011/DEVELOPMENT.md §6",
+     "measurable": false,
+     "reason": "rule screen; IC not measured"
+    },
+    {
+     "key": "excess_h",
+     "value": null,
+     "unit": "pp",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-011/DEVELOPMENT.md §6; PICKS_GAP_ANALYSIS.md §5",
+     "measurable": false,
+     "reason": "only pre-rebuild screen measured"
+    },
+    {
+     "key": "hit_h",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "PICKS_GAP_ANALYSIS.md §5",
+     "measurable": false,
+     "reason": "share beating SPY not recorded"
+    },
+    {
+     "key": "precision_k",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-011/DEVELOPMENT.md §5–6; PICKS_GAP_ANALYSIS.md §5",
+     "measurable": false,
+     "reason": "touch rate given as a range (38–47%)"
+    },
+    {
+     "key": "n_obs",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-011/DEVELOPMENT.md §5",
+     "measurable": false,
+     "reason": "no point metric for shipped rules"
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR LIMITED USE as a reach/volatility selector for the 25% sleeve: the rebuild is a real, evidenced improvement in which names get shown, but it is not a directional edge and its lift is still an in-sample replay.",
+   "may_use": [
+    "As a daily longlist of names with wider-than-average measured 10-session outcome distributions, for human-reviewed tactical entries inside the 25% sleeve.",
+    "The frozen per-pick rationale as a point-in-time record of why a name was picked (RS, ATR, H&L context) — it is not re-read live.",
+    "The Track scoreboard (W1-W4, alpha, MFE/MAE) as a forward performance record of picks actually logged."
+   ],
+   "must_not": [
+    "Read a pick as a directional forecast — no tested design clears 2 standard errors of SPY alpha in any of 4 regime blocks.",
+    "Expect 3-4 of a specific week's top-10 — top-20 (~2.4-2.5/week) is the realistic KPI; top-10 is 1.5-1.8/week even on the best tested design.",
+    "Treat the 1.95-vs-0.24 or 38-47%-touch figures as out-of-sample or live-confirmed — both come from a replay over the window used to choose the thresholds."
+   ],
+   "top_findings": [
+    "M-1 headline lift figures (1.95 vs 0.24; 38-47% touch) are in-sample replay statistics over the same window used to select the shipped thresholds, not out-of-sample or live evidence; live history is only a few weeks.",
+    "M-2 two of the gap audit's seven recommendations (recent-listing trend substitute; scoreboard redefinition to top-20-hits/touch-rate) are not confirmably shipped — the live scoreboard still reports W1-W4 hit-rate/alpha, not the recommended metrics.",
+    "L-1 India thresholds are the same as the US-fit thresholds; no separate India backtest exists."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (lane S) — evidence review (PICKS_GAP_ANALYSIS.md, PICKS_STATE.md), code read of pipeline/engine_picks.py, and a live re-run of the exporter against today's picks.json; the 2018-2026 replay itself was not independently recomputed.",
+  "rating": "FIT FOR LIMITED USE",
+  "reliance": "Relies on PICKS_GAP_ANALYSIS.md's own replay (scripts were scratch, not re-run) and on the live picks.json/picks_log.json for today's pick set and forward scores, both spot-checked against the code rather than independently rebuilt.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Track live (post-2026-08-15) top-20 hits/week and +10%-touch rate separately from the backtest replay once enough pick dates accrue, to confirm the improvement out-of-sample.",
+    "status": "open"
+   },
+   {
+    "id": "C2",
+    "text": "Confirm or ship the recent-listing trend substitute and the top-20/touch-rate scoreboard recommended in PICKS_GAP_ANALYSIS.md §6 items 5-6.",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "Never present a pick as a directional call in the UI; keep the reach/volatility framing explicit.",
+    "status": "done (rationale text says so on the momentum track)"
+   },
+   {
+    "id": "C4",
+    "text": "D-010 shadow variant: no switch to the SI decile-10 veto before 60 shadow sessions with SI data (60th night 2027-01-20; read once its W2 window closes, ~2027-02-04). Rule pre-registered 2026-10-26 in engine_picks VARIANTS['si_veto']['rule'] and applied mechanically (picks_variants.json rule_check): switch only if >=15 non-shared picks per arm (else NOT MEASURABLE, extend to 120), paired by-night W2 alpha difference above -1.6pp, veto-arm +10% touch rate no more than 5pp below base, and base matching the live US list on every night both ran. It is a harm test: the replayed night-level s.e. at 60 sessions is 0.82pp against a ~+0.1pp expected effect.",
+    "status": "open — waiting on forward data (shadow running since 2026-10-26)"
+   },
+   {
+    "id": "C5",
+    "text": "Live US list dark since the 2026-09-05 move into the 06:15 SGT close job: 4 US pick nights in the 34 US sessions 2026-09-08..10-23, all hand runs. freshness() reads the post-close run's settled bar as 'inputs went intraday' (RC_LATE, exit 0, no alert). Repair proposed (date a post-close run for the next US session) in sp500-dashboard/state/LANE_dec-picks_handoff.md; needs owner/main approval as a live-track change.",
+    "status": "closed 2026-10-26 — fixed in v1.2 (market_today dates a post-close US run for the next session); live list resumes from the 2026-10-27 06:15 SGT run"
+   },
+   {
+    "id": "C6",
+    "text": "R/R odds monitoring (v1.3): picks.json rr_meta.live compares each track's observed target-first rate with the bucket prediction. At 2026-10-26 (US, resolved): quality_dip 26.5% observed vs 36.1% predicted (n 49), momentum 29.4% vs 40.0% (n 17), mean R -0.01 / -0.19 — inside noise at this n. Recalibrate (re-run pipeline/measure_picks_rr.py) when a track has >= 100 resolved US picks and the gap exceeds 15pp, after any gate change, and at least every 6 months; never change the shown rule without a fresh in-sample/out-of-sample run.",
+    "status": "open — monitoring (first review at 100 resolved US picks per track)"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Correctly reframed after the 2026-08-15 audit from an implied directional screen to an explicit reach/touch-frequency selector; the momentum-track rationale text says so. quality_dip's methodology (best score bucket, RS, ATR floor, H&L veto) is coherent with that framing; momentum's is simpler and equally coherent.",
+   "data_quality": "Frozen-snapshot design is sound (avoids the IBD 'stale state' defect by construction). The panel is ~1,700 names, not the full scanner universe — a real coverage limitation, not a data-quality defect.",
+   "implementation": "engine_picks.py PICK/SCORE split and the shared engine_ibd.score_entry reuse were read and are internally consistent with picks.json's live schema (rank, track, track_label, rationale, W1-W4 fields all present and populated as documented).",
+   "backtesting": "PICKS_GAP_ANALYSIS.md's replay is a serious, multi-cut backtest (97 weeks, 4 regime blocks, a real trade-plan simulation) but it is also the SAME study that selected the shipped thresholds — the improvement it reports is not an independent out-of-sample check.",
+   "monitoring": "No monitoring layer beyond the tab's own forward scoreboard exists yet; the tier-2 default (monthly PSI + outcome loop) is not evidenced as running for this card specifically.",
+   "governance": "Solo owner/developer; the gap audit and its fixes are unusually well documented (PICKS_STATE.md is a proper resume file) — better governance hygiene than most of the dashboard's rule engines."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 2,
+   "Low": 1
+  }
+ },
+ "monitoring": {
+  "psi_max": 5.9041,
+  "status": "breach",
+  "as_of": "2026-11-30",
+  "source": "web/data/model_monitor.json"
+ }
+}

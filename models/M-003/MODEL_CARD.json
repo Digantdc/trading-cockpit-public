@@ -1,0 +1,477 @@
+{
+ "id": "M-003",
+ "name": "Valuation Lens Suite (8 lenses + 19 fair-value context models)",
+ "slug": "valuation-lens-suite",
+ "category": "Equity · structural valuation lenses (price inversion, routed by business type)",
+ "asset_class": "Global listed equities",
+ "summary": {
+  "region": [
+   "US",
+   "India",
+   "Japan",
+   "Korea",
+   "Hong Kong",
+   "Taiwan",
+   "Canada",
+   "Singapore",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "scope": "multi-market (20)",
+  "problem": "Beyond the DCF, what does today's price imply under each of eight valuation lenses — dividend, book, cycle, peers, earnings power, Graham, advantage period, asset floor — versus what the company has delivered?",
+  "method": "Each lens inverts price into an implied number; implied − delivered = a Hurdle. Routes get a primary/secondary lens by measured IC; heat renders only where a chronological split earned it.",
+  "inputs": "valuation.json + fundamentals.json + TradingView scanner (one POST per market)",
+  "output": "Per-lens Implied · Delivered · Hurdle · H %ile, 5 cross-lens columns, one Read",
+  "method_name": "8 inverted valuation lenses",
+  "inputs_short": "Valuation + fundamentals + TV scanner data",
+  "features": [
+   "Dividends & 5y DPS growth",
+   "Book & tangible book",
+   "Mid-cycle (7y median) EPS",
+   "Peer-relative multiples",
+   "M-002 WACC & ROIC"
+  ],
+  "output_short": "Per-lens hurdle, %ile + one Read",
+  "horizon": "no forward horizon is claimed by the face; the split test behind the heat uses a 1-year forward window on fiscal-year panels",
+  "universe": "10,619 listed names / 20 markets; lens K excluded on the 7 financial routes by spec, lens F untestable on this panel",
+  "used_for": [
+   "Companies tab ◇ Models face — Route / Read / Lens / Cross-lens bands and the model dropdown",
+   "70% value sleeve (3-6m+): a second and third opinion beside ◆ Capital, as research context, never a screen"
+  ],
+  "perf": [
+   [
+    "Primary-lens hurdles keeping test-half edge",
+    "0 of 16 scored (5 weak · 11 none)"
+   ],
+   [
+    "Only 2 edge cells in the grid",
+    "lens C norm_prem, banks t 10.23 / utilities t 16.27"
+   ],
+   [
+    "Broadest cross-lens field (gvm)",
+    "Q5−Q1 positive 14/14 routes, +10.4pp/yr, none clears BH"
+   ]
+  ],
+  "surface": {
+   "tab": "Companies",
+   "face": "◇ Valuation Models"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-09-02",
+ "version": "v2",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-02",
+   "summary": "◇ Models built as the comparison surface beside ◆ Capital: 19 buildable fair-value models run on every name, per-route evidence tiers from the August full-sample study, consensus/agreement/dispersion columns."
+  },
+  {
+   "v": "v2",
+   "date": "2026-09-02",
+   "summary": "Owner rejected fair values and consensus columns outright. Every model re-expressed Capital-style — implied vs delivered → hurdle — as 8 lenses (D/B/C/P/E/G/K/F) with auto-routing per business type; consensus columns deleted; evidence tiers re-derived from the pre-registered chronological split (split_results_v2.json); fair values survive only as a grey context column for the row's own lens model.",
+   "metrics": {
+    "rows": 10619,
+    "lenses": 8,
+    "routes": 18,
+    "split_cells": 106,
+    "edge_cells": 2
+   }
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "structural",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0 not arithmetic: 8 theory inversions over 10,619 names. T1 each output is an unobservable implied number. T2 Gordon/RIM/EPV/Graham/CAP assumptions. Fitted: route→lens map and heat gate come from a split. T3 sets the Read.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "descriptive",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT (all markets) + run_close_refresh.sh 06:15-09:15 SGT settled-close ladder + run_india_morning.sh 12:00 SGT; scanner cache reused if under RAW_MAX_AGE_H = 12h",
+  "data_refresh": "daily",
+  "retrain": "annual",
+  "retrain_note": "No coefficients are estimated. The two fitted objects — the route→lens assignment and the per-(route, lens) evidence tier — are re-derived by re-running the pre-registered chronological split when a new fiscal year lands on the panel, i.e. annually. Re-running the split on the same panel after reading the test half is explicitly out of bounds.",
+  "revalidation": "12m",
+  "monitoring": "coverage per lens and route counts on every build; the split grid is the validation artefact and is only re-run on a new pre-registration"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "Context face for the 70% value sleeve: descriptive Reads, nothing auto-sized, auto-screened or auto-exited, and heat renders on 2 of 82 lens cells. It consumes M-002 and T-001/T-002 but feeds no other model, so no propagation trigger fires."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "No trained model, but 8 inversions, 19 fair-value models, an 18-route routing table with two overlays, per-route × per-lens evidence tiers loaded from a split grid, peer medians gated at MIN_PEER_N = 8, and a hard dependency on two upstream tapes plus the imported ◆ Capital DCF machinery."
+ },
+ "cadence": {
+  "last_retrain": "2026-09-02",
+  "last_validation": "2026-09-02"
+ },
+ "outputs": null,
+ "outputs_note": "Empty by design — the face publishes a per-row Read (Demanding / In line / Priced low / Turnaround bet / Below IC / Peak earnings / Trough / Floor) and per-lens hurdle columns, not a ranked list. Ranking would imply an ordering the split test refuses: 0 of 16 scored primary-lens hurdles kept edge on the test half, so there is no column the engine is entitled to sort on.",
+ "links": {
+  "code": "pipeline/engine_valuation_models.py",
+  "dev_doc_md": "data/mrm_docs/M-003/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-003/VALIDATION.md",
+  "evidence": [
+   "valuation-models/SPLIT_VALIDATION_V2.md",
+   "valuation-models/split_results_v2.json",
+   "valuation-models/SPLIT_VALIDATION.md",
+   "valuation-models/LENS_SPEC.md",
+   "valuation-models/VALUATION_MODELS_ASSESSMENT.md",
+   "VALUATION_MODEL_ASSESSMENT.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-003"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView scanner (one POST per market, flat subscription)",
+   "use": "price, EV, market cap, TTM and fiscal-history revenue/EPS/EBITDA/DPS, book and tangible book, gross profit, CFO, FCF, beta, sector",
+   "pit": false,
+   "caveat": "Snapshot only; today's listings with history attached, so the panel is survivorship-biased. Cached up to RAW_MAX_AGE_H = 12h; HIST_KEEP = 8 fiscal entries."
+  },
+  {
+   "name": "web/data/valuation.json (M-002 ◆ Capital)",
+   "use": "wacc, roic, implied_x, req_cagr, hurdle copied as reference fields; forward_ev / _fade_path / terminal_value / terminal_g imported directly so the forward DCF cannot drift from the reverse solve",
+   "pit": false,
+   "caveat": "Inherits every M-002 limitation, including the ±8-11pp level band and the Financials / Real Estate mask."
+  },
+  {
+   "name": "web/data/fundamentals.json (T-001)",
+   "use": "composites, margins, growth, percentiles and the sector/route inputs",
+   "pit": false,
+   "caveat": "TTM-preferred with FY fallback; bs_basis / cf_basis markers carry the mixed vintage."
+  },
+  {
+   "name": "valuation-models/split_results_v2.json",
+   "use": "lens_tier[route][lens] evidence tier that gates all heat and the verdict",
+   "pit": true,
+   "caveat": "US-only panel, fy2017-2024, 22,282 company-years; the tiers are applied to all 20 markets without a non-US test."
+  }
+ ],
+ "components": [
+  {
+   "name": "D · Dividend — ddm_g_impl vs 5y DPS CAGR (div_hurdle)",
+   "subtype": "structural",
+   "evidence": "0 edge · 0 weak · 3 none",
+   "note": "Exact Gordon inversion; covers 41% of company-years by construction (payers, yield ≥0.5%). Communications' hurdle went t 5.85 (train) → 0.28 (test) — the clearest death in the grid."
+  },
+  {
+   "name": "B · Book — roe_impl / rote_impl vs delivered ROE / ROTCE (roe_hurdle)",
+   "subtype": "structural",
+   "evidence": "0 edge · 0 weak · 2 none · 1 untested",
+   "note": "Banks/insurers/lenders use P/TBV + ROTCE. Banks' ROTE hurdle t 3.82 → 0.59 across the split."
+  },
+  {
+   "name": "C · Cycle — pe_norm vs peer median (norm_prem, n5_prem, cycle_pos)",
+   "subtype": "structural",
+   "evidence": "2 edge · 5 weak · 7 none · 4 untested",
+   "note": "The only lens with edge: banks test IC 0.228 t 10.23 (+17.3pp/yr) and utilities IC 0.235 t 16.27 (+19.2pp/yr). Both are v1's normalised-multiple finding re-labelled (rank ρ = 1.000 with P / median-7y-EPS), and C is the SECONDARY lens on both routes."
+  },
+  {
+   "name": "P · Peers — own multiple vs route median (mult_prem, gvm, peg_hurdle)",
+   "subtype": "structural",
+   "evidence": "0 edge · 8 weak · 6 none · 4 untested",
+   "note": "Best primary anywhere: insurer P/CFO premium test IC 0.226, t 3.33, +24.6pp/yr — fails BH at q0.10 against 75 tests. gvm (growth %ile − multiple %ile) is the one genuinely two-dimensional field and the only one that never points the wrong way."
+  },
+  {
+   "name": "E · Earnings power — EPV/EV → growth_share",
+   "subtype": "structural",
+   "evidence": "0 edge · 2 weak · 12 none · 4 untested",
+   "note": "Actively backwards in PM units: Q5−Q1 negative in 14 of 14 routes (mean −10.7pp/yr). Ships as a descriptor of what the price is made of; must never be heat-shaded low-is-good. 29.4% of company-years sit clipped at 100, 99.9% of them loss-makers."
+  },
+  {
+   "name": "G · Graham — graham_g_impl vs 5y EPS CAGR (graham_hurdle)",
+   "subtype": "structural",
+   "evidence": "0 edge · 2 weak",
+   "note": "Consumer discretionary is the only primary that survives the crossing roughly intact (train t 1.95 → test 1.37); lenders 1.33."
+  },
+  {
+   "name": "K · CAP — market-implied competitive-advantage period (MVA/EVA in years)",
+   "subtype": "structural",
+   "evidence": "0 edge · 1 weak · 6 none · 11 untested",
+   "note": "Defined only where EVA>0 and MVA>0 — 22% of company-years; not built on the 7 financial routes by spec. Fails where it is primary (industrials t −1.44, IT +0.52)."
+  },
+  {
+   "name": "F · Floor — max(NCAV/sh, net cash/sh) ÷ price",
+   "subtype": "structural",
+   "evidence": "untested (2 cells, no panel)",
+   "note": "No NCAV or net-cash history exists in any feed, so the lens cannot be tested at all. Guide-only, exactly as v1 concluded for ncav."
+  },
+  {
+   "name": "FV group · discounted cash flow (dcf_fv, epv)",
+   "subtype": "structural",
+   "evidence": "context only",
+   "note": "dcf_fv imports M-002's own machinery so it cannot disagree with ◆ Capital; epv is the no-growth capitalisation. Rendered grey, never in a Read."
+  },
+  {
+   "name": "FV group · dividend & residual income (ddm, rim, eva)",
+   "subtype": "structural",
+   "evidence": "context only",
+   "note": "Gordon DDM, book residual income and firm-level economic value added; the FV companions of lenses D, B and K."
+  },
+  {
+   "name": "FV group · rule of thumb (graham, peg)",
+   "subtype": "structural",
+   "evidence": "context only",
+   "note": "Graham's formula bounded at max(rf+1pp, 4.4%), and peer PEG. Convention, not evidence."
+  },
+  {
+   "name": "FV group · normalised earnings multiples (pe_n7, cca_ebitda_n5)",
+   "subtype": "structural",
+   "evidence": "the source of both edge cells",
+   "note": "The 7-year median EPS and 5-year median EBITDA multiples are where every surviving result in v1 and v2 actually lives — banks P/TBV+P/E n7 IC +0.246 t 3.41 (+12.5pp/yr, full-sample) and utilities EV/EBITDA n5 test IC 0.326 t 9.17 (+30.5pp/yr)."
+  },
+  {
+   "name": "FV group · peer comparables (cca_ebitda, cca_sales, cca_gp, cca_pe, cca_pb, cca_cfo, cca_fcf)",
+   "subtype": "structural",
+   "evidence": "context only; peer medians gated at MIN_PEER_N = 8",
+   "note": "EV/Gross Profit is the best model nobody named — wins consumer staples (IC 0.133) and health care (0.108) in the full-sample study and is computable on 91-100% of every sector."
+  },
+  {
+   "name": "FV group · warranted multiple (ptbv)",
+   "subtype": "structural",
+   "evidence": "context only",
+   "note": "Warranted P/TBV from ROTE and cost of equity; the FV companion of lens B on the financial routes."
+  },
+  {
+   "name": "FV group · asset & liquidation floor (pnav, ncav)",
+   "subtype": "structural",
+   "evidence": "untested — no NCAV history on any feed",
+   "note": "Price-to-NAV and Graham net current asset value. The biotech below-net-cash flag is neither confirmed nor refuted."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Honest but nearly empty of evidence: 8 lenses on 10,619 names, and a pre-registered chronological split that lets exactly 2 of 82 lens cells render heat. Inverting a model into a hurdle created no new predictive content.",
+   "evidence": [
+    {
+     "label": "Split grid",
+     "value": "106 cells, 75 scored",
+     "vs": "pre-registered before any IC was computed",
+     "note": "22,282 US company-years, fy2017-24, 3,183 symbols, 18 routes; train fy2017-20 / test fy2021-24"
+    },
+    {
+     "label": "Primary-lens hurdles with test-half edge",
+     "value": "0 of 16",
+     "vs": "16 scored primaries",
+     "note": "5 weak · 11 none · 0 investigate"
+    },
+    {
+     "label": "Best primary — insurer P/CFO premium",
+     "value": "test IC 0.226, t 3.33, +24.6pp/yr",
+     "vs": "fails BH at q = 0.10 over 75 tests"
+    },
+    {
+     "label": "The two edge cells (lens C, norm_prem)",
+     "value": "banks IC 0.228 t 10.23; utilities IC 0.235 t 16.27",
+     "vs": "t ≥ 2 and BH q0.10",
+     "note": "monotone transform of P / median-7y-EPS — v1's finding relabelled, not a new one"
+    },
+    {
+     "label": "Train-half survivorship",
+     "value": "4 of 5 best train hurdles died",
+     "vs": "comms 5.85→0.28, banks 3.82→0.59, utilities 1.86→0.84, energy 1.39→0.42",
+     "note": "on the full sample all four would have shipped as evidence"
+    },
+    {
+     "label": "Lens coverage (all markets / US)",
+     "value": "P 93.0/90.7 · B 84.5/88.5 · C 83.2/71.7 · G 71.1/56.8 · E 68.0/54.1 · D 59.4/42.8 · F 45.5/35.7 · K 32.2/30.2 %",
+     "vs": "10,619 rows"
+    }
+   ],
+   "caveats": [
+    "The split panel is US-only; the tiers it produces gate heat on all 20 markets with no non-US test.",
+    "Peer-relative metrics are monotone transforms of the raw multiple inside a scoring cell — the premium framing adds no information over 'cheap versus its peers this year'."
+   ]
+  },
+  "purpose": "Give every name a second and third read on valuation beside ◆ Capital's reverse DCF, expressed in the same grammar — implied versus delivered, difference = a Hurdle — so a dividend payer, a bank, a cyclical and a loss-making growth name are each judged by a lens that suits them rather than by one DCF that half of them break.",
+  "use": "Companies tab ◇ Models face, as research context inside the 70% value sleeve. The Read is descriptive. Heat renders on Hurdle and H %ile only where lenses[].evidence[route] == 'edge', which today means lens C on banks and utilities and nowhere else. Fair values and Upside are grey context columns, never part of a verdict.",
+  "business_need": "◆ Capital's reverse DCF is undefined without positive free cash flow and structurally invalid where borrowing is the business, so it silently thins out sector by sector — Financials 0% covered, Real Estate 0%, Utilities 24.7%, Health Care 33.4%. The owner asked for the best model per business type behind one dropdown, localhost first.",
+  "data_inputs": "One TradingView scanner POST per market (cached under 12h) plus the dashboard's own valuation.json and fundamentals.json. No Yahoo, no per-use-billed feed. The DCF functions are imported from fetch_valuation rather than re-implemented, so a forward DCF here can never drift from the reverse solve on ◆ Capital.",
+  "methodology": "Per lens: invert price into the implied quantity, subtract the delivered quantity, report the difference as a Hurdle plus its within-route percentile. D exact Gordon inversion; B implied ROE/ROTE from P/B or P/TBV; C price over median 7y EPS versus the route × market peer median; P own route multiple versus peer median, plus gvm = growth percentile − multiple percentile; E earnings-power value over EV → growth share of price; G Graham's formula inverted for growth; K MVA/EVA as an implied advantage period in years; F NCAV or net cash over price. Each route gets a primary and a secondary lens (18 routes), with two overlays: high revenue volatility forces C first, high growth forces E first with P second. ONE_SIDED = {E, K}.",
+  "how_built": "pipeline/engine_valuation_models.py (1,738 lines) → web/data/valuation_models.json (13.7 MB, 178s cold / 8s cached). Constants: MIN_PEER_N = 8, HIST_KEEP = 8, RAW_MAX_AGE_H = 12, UP_CLIP = (−95, 500). Blocks: ROUTES (18 business routes), LENSES / LENS_H / LENS_FV, ROUTE_LENS, ROUTE_MULT, ONE_SIDED, MODELS (19 fair-value models). Tiers are read from valuation-models/split_results_v2.json via lens_tier[route][lens].",
+  "assumptions": "Peer medians are meaningful at 8 names within a route × market cell. A business route is a better unit than a GICS sector. A lens that inverts a valuation identity says something about expectations even where no forward test exists. On the validation panel specifically: COE = 10Y UST + 5% × beta with beta held constant per name, WACC ≈ COE (no cost-of-debt history), EBIT ≈ net income grossed up at 21% so NOPAT collapses to net income, g = 3% flat, EV = mcap + total debt with no cash netted.",
+  "limitations": "No forward-return claim of any kind. Lens F is untestable on this panel and lens K is undefined for 78% of company-years and absent on financial routes. growth_share is backwards as an attractiveness ranking. cycle_pos goes negative in a loss year and those names sort to the top as 'deepest trough'. The FV columns are context only after the owner rejected fair-value and consensus columns on 2026-09-02. The four routes bdc, spac, biotech_loss and developer never reach the 25-name cell minimum, so every cell on them is untested.",
+  "testing": "A grid of 106 cells was frozen in split_validate_v2.py and written to split_results_v2.json before a single IC was computed. Scoring: metric × orient so a positive IC always means the lens ranks the way LENS_SPEC claims; heat requires test-half t ≥ 2 AND Benjamini-Hochberg q = 0.10 across the whole grid. Train fy2017-20 / test fy2021-24, 25-name cell minimum, 75 tests scored, runtime 1.5s. A significantly negative t is an 'investigate', never a sign flip; nothing reached one.",
+  "period": {
+   "train": "2018-06→2021-06",
+   "test": "2022-06→2025-06",
+   "oos": "holdout",
+   "as_of": "2026-09-02"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Primary-lens hurdles with test-half edge",
+     "0 of 16 scored (5 weak · 11 none)"
+    ],
+    [
+     "Edge cells in the whole grid",
+     "2 of 82 lens_tier cells — lens C on banks and utilities"
+    ],
+    [
+     "Best primary (insurer P/CFO premium)",
+     "test IC 0.226, t 3.33, +24.6pp/yr — fails BH"
+    ],
+    [
+     "gvm consistency",
+     "Q5−Q1 positive in 14/14 routes, mean +10.4pp/yr, 0 clear BH"
+    ],
+    [
+     "growth_share as a ranking",
+     "Q5−Q1 negative in 14/14 routes, mean −10.7pp/yr"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "coverage_pct",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-003/DEVELOPMENT.md §7 (coverage per lens only)",
+     "measurable": false,
+     "reason": "per-lens only (32–93%)"
+    },
+    {
+     "key": "cells_surviving",
+     "value": 2,
+     "unit": "",
+     "ci": null,
+     "vs": "75 tested",
+     "window": "holdout FY2021–24 · BH q0.10",
+     "source": "models/M-003/DEVELOPMENT.md §10–11; valuation-models/split_results_v2.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "edge_pp",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-003/DEVELOPMENT.md §10 (IC and Q5−Q1 spreads, no control arm)",
+     "measurable": false,
+     "reason": "no matched control"
+    },
+    {
+     "key": "cells_tested",
+     "value": 75,
+     "unit": "",
+     "ci": null,
+     "vs": "106 pre-registered",
+     "window": "FY2017–24 split grid",
+     "source": "valuation-models/split_results_v2.json (n_tests_scored); models/M-003/DEVELOPMENT.md §10",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 22282,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "US company-years FY2017–24",
+     "source": "models/M-003/DEVELOPMENT.md §10",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR LIMITED USE as context. The lens arithmetic and routing are sound and the split was run the right way round; what it returned is that 0 of 16 primary hurdles predict, and the 2 edge cells are v1's finding relabelled.",
+   "may_use": [
+    "Reading what a price implies under a lens that suits the business — a dividend payer judged on dividends, a bank on book, a cyclical on mid-cycle earnings.",
+    "Lens C norm_prem on banks and utilities, the only two cells that cleared t ≥ 2 and BH out of sample.",
+    "gvm as a consistency read (grows faster than its multiple rank) — descriptive across routes, not significant in any."
+   ],
+   "must_not": [
+    "Ranking or screening on any Hurdle: not one primary-lens hurdle kept edge on the test half.",
+    "Reading growth_share as attractiveness — it is backwards in PM units, −10.7pp/yr across 14 of 14 routes.",
+    "Treating the fair-value or Upside columns as a valuation opinion; they are grey context by owner amendment.",
+    "Applying the US-derived evidence tiers to a non-US name as if they had been tested there.",
+    "Swapping a primary lens for its better-performing secondary — that is the overfit the split exists to prevent."
+   ],
+   "top_findings": [
+    "HIGH — the face's central claim (a lens hurdle ranks forward returns) fails: 0 of 16 scored primaries clear the pre-registered gate, and 4 of the 5 best train-half hurdles died in the test half.",
+    "MEDIUM — the 2 edge cells are numerically v1's normalised-multiple finding (rank ρ = 1.000), and lens C is the SECONDARY lens on both routes, so the shipping primary carries none of the evidence.",
+    "MEDIUM — the split panel is US-only and leans on five stated proxies (constant beta, WACC ≈ COE, EBIT ≈ grossed-up net income, g = 3%, EV with no cash netted) that bias lens K and lens E systematically."
+   ]
+  },
+  "date": "2026-09-02",
+  "validator": "Internal review — pre-registered chronological split (split_validate_v2.py, 106 cells frozen before scoring), the v1 split as a cross-check, and a code read of the routing and tier plumbing",
+  "rating": "FIT FOR LIMITED USE — CONTEXT ONLY",
+  "reliance": "CAN rely on the lenses as descriptions of embedded expectations, on the coverage and routing being what LENS_SPEC says, and on the two lens-C cells that cleared the gate. CANNOT rely on any hurdle as a ranking or screening signal, on growth_share as attractiveness, on the fair-value columns as an opinion, or on the US-derived tiers outside the US. The validator relied on the developer's own frozen grid rather than re-running it, and re-derived only the tier counts from split_results_v2.json.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Heat renders only where lenses[].evidence[route] == 'edge'; no leaderboard column shades unless the route's PRIMARY lens earned the tier.",
+    "status": "done — verified on the shipped face (JPM shades on forced C; energy names shade nothing)"
+   },
+   {
+    "id": "C2",
+    "text": "The Growth share column must not be heat-shaded low-is-good, and lens E ships as a descriptor only.",
+    "status": "done"
+   },
+   {
+    "id": "C3",
+    "text": "A pooled cross-route gvm test is pre-registered before any pooled number is quoted; this run is not entitled to score one.",
+    "status": "open — the obvious next pre-registration"
+   },
+   {
+    "id": "C4",
+    "text": "Do not reorder a route's primary/secondary lens on the strength of test-half numbers; any change needs its own pre-registration or forward evidence.",
+    "status": "open — utilities' and banks' secondaries both out-perform their primaries and have deliberately not been swapped"
+   },
+   {
+    "id": "C5",
+    "text": "Re-run the split on a non-US panel, or state on the face that the tiers are US-derived.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Expressing every model in one grammar — implied versus delivered — is the right idea and makes 19 incompatible fair-value models comparable for the first time. Routing by business type rather than GICS sector is also right: 'Financials' is 40% banks, 20% BDCs and SPACs, 16% insurance, 13% asset managers and 9% leasing, and one model for all of them is indefensible. The honest conceptual finding is negative: inverting a multiple into a hurdle is, inside a scoring cell, a monotone transform of the multiple itself, so the inversion adds presentation and not information.",
+   "data_quality": "Coverage is measured per lens and per route and published on the face. It is thin exactly where it matters: K at 32.2% of rows, F at 45.5%, D at 59.4%. dps_g5 is a real DPS CAGR on 5,797 rows with 510 falling back to EPS under a dps_g_basis marker. The validation panel carries five stated proxies (proxies block in split_results_v2.json) that bias lens K down on levered names and lens E up on cash-rich ones.",
+   "implementation": "The engine imports forward_ev, _fade_path, terminal_value and terminal_g from fetch_valuation rather than re-deriving them, so ◇ Models cannot disagree with ◆ Capital on the DCF — a deliberate and correct choice. Three shipped deviations from LENS_SPEC are documented in valuation-models/STATE.md (P's hurdle is mult_prem so Peer prem carries the heat; the K band shows a State chip because MVA/IC is not shipped; the F band drops NCAV/sh and Net cash/sh). Cross-lens columns are deduped against the lens band so a forced lens never prints its own column twice.",
+   "replication": "The tier counts in this report were re-derived independently from split_results_v2.json (lens_tier: 2 edge · 18 weak · 36 none · 26 untested across 82 cells) and match the document. The claim that norm_prem is a monotone transform of P / median-7y-EPS was verified in the source run at rank ρ = 1.000.",
+   "backtesting": "Chronological split, pre-registered: 106 cells frozen before scoring, train fy2017-20 / test fy2021-24, 22,282 US company-years, 3,183 symbols, 25-name cell minimum, heat = test-half t ≥ 2 AND BH q = 0.10 over 75 tests. Result: 0 edge · 5 weak · 11 none among the 16 scored primaries; 2 edge cells in the whole grid, both cross-lens norm_prem. bh_pass_normal is reported per record as a sensitivity — five cells pass under it and not under the gate, and all five stay weak.",
+   "benchmarking": "v1's own grid is the benchmark and it agrees: one route (banks) survived there, on the pair P/TBV + 7y-normalised P/E, and consensus across models lost 13 routes to 2 against the best single model. The August full-sample study is retained in the JSON as evidence_aug for reference only, and is exactly what the split was built to discount.",
+   "sensitivity": "Four yearly ICs give the test-half t three degrees of freedom, which makes BH over 75 tests punishing; the normal-reference sensitivity is reported rather than substituted. Peer-relative metrics are provably rank-identical to their raw multiple within a cell. growth_share's negative spread is partly a loss-maker-versus-profitable effect: 29.4% of company-years sit clipped at 100 and 99.9% of those are loss-makers.",
+   "monitoring": "Per-lens coverage, auto-lens counts (P 2546 · C 2453 · E 1548 · K 1132 · B 888 · G 775 · D 695 · F 473 · none 109) and vdict counts are recomputed every build and are the drift signal. There is no outcome loop, because there is no claimed outcome.",
+   "governance": "Deploy hold (.deploy-hold) stands; the face is localhost-only. The owner amendment of 2026-09-02 — fair values and consensus columns are context, never a verdict — is implemented in code, not just documented. The v1 face was deleted wholesale rather than commented out."
+  },
+  "counts": {
+   "high": 1,
+   "medium": 2,
+   "low": 3
+  }
+ }
+}

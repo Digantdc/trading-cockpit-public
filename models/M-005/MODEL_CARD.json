@@ -1,0 +1,542 @@
+{
+ "id": "M-005",
+ "name": "Options Picks structure selector",
+ "slug": "options-picks",
+ "category": "Options · structure selection rule",
+ "asset_class": "US single-stock options",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Not which stock — which OPTION. Given a name whose vol is cheap or rich, which structure, expiry and strikes express the view, and what does it cost?",
+  "method": "Gates → vol regime (iv_pctile, vrp) → direction lean (SMA50/200) → structure table → delta-targeted strikes snapped to the gamma peak → quote-or-theo pricing.",
+  "inputs": "options.json vol fields, oi.json gamma, options_wings.json, live chain quotes",
+  "output": "≤6 structures/session: legs, strikes, expiry, cost, breakeven, R:R, px_src",
+  "method_name": "Gated structure cascade",
+  "inputs_short": "Options vol fields, OI gamma, wings, live chain",
+  "features": [
+   "IV percentile (cheap / rich)",
+   "Volatility risk premium (VRP)",
+   "Trend lean: SMA 50/200",
+   "OI gamma-peak strike",
+   "Wing edge (skew)"
+  ],
+  "output_short": "Up to 6 priced structures per session",
+  "horizon": "14-70 DTE; the scoreboard marks each structure at expiry intrinsic",
+  "universe": "US optionable names passing OI ≥5,000, ATM spread ≤12%, ≥$10M/day",
+  "used_for": [
+   "Options Picks tab",
+   "5% options sleeve",
+   "Models · Outputs (ranked)"
+  ],
+  "perf": [
+   [
+    "Structures tested vs forward P&L",
+    "0"
+   ],
+   [
+    "Live scoreboard hit rate",
+    "33.3% (n=6 matured)"
+   ],
+   [
+    "Vol-regime legs (audited)",
+    "+0.55 to +1.91 vol pts"
+   ]
+  ],
+  "surface": {
+   "tab": "Options Picks",
+   "face": "Thesis"
+  }
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 30,
+ "benchmark": "matched vol-regime control",
+ "target_return": null,
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-14",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-14",
+   "summary": "Six-step decision order shipped with the audit's thresholds (CHEAP_PCTILE 10 / RICH_PCTILE 90, CHEAP_VRP 2 / RICH_VRP 8), the seven-structure table, wing and gamma adjustments, one-per-sector and a 10-session cooldown; append-only log and a self-tracking scoreboard because no structure has been tested.",
+   "metrics": {
+    "max_picks": 6,
+    "min_dte": 14,
+    "max_dte": 70,
+    "cooldown_sessions": 10
+   }
+  }
+ ],
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "It is the only engine that proposes an actual leveraged position — structure, strikes, expiry and price — for the 5% options sleeve. Loss per structure is capped and defined for every template but one (long_straddle), and every pick is hand-placed."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "A deterministic decision cascade with roughly a dozen thresholds and seven structure templates, plus Black-Scholes pricing and delta-targeted strike solving; no fitting happens here, but three upstream feeds (vol, gamma, wings) and real chain books make the path long."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-08-14"
+ },
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0 a multi-stage cascade, not arithmetic; T1 it asserts which structure will pay given uncertain future vol and direction; T2 its vol thresholds are audit-fitted and its structure map is an untested theory; T3 it names the trade.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_options.sh phase-gated ladder 21:35-05:05 SGT, plus a kickstart from every run_picks.sh rung; --score re-marks existing picks without opening new ones.",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters here — the vol thresholds are inherited from the M-004/T-006 audit)",
+  "revalidation": "12m",
+  "monitoring": "the tab's own forward scoreboard (hit rate, median P&L at expiry intrinsic, by structure); re-read at ≥30 matured picks"
+ },
+ "development": {
+  "summary": {
+   "verdict": "The vol-regime step is the only part with measured support; the direction lean, the structure map, the strike choice and the wing/gamma adjustments are reasoned, not measured. No structure has ever been tested against forward P&L.",
+   "evidence": [
+    {
+     "label": "iv_pctile ≤10 buy premium",
+     "value": "+1.91 vol pts",
+     "vs": "+1.65 always-sell baseline",
+     "note": "audit harness T-006, run as_of 2026-09-24, 175,722 symbol-days; CI [+0.16, +4.03] (was [+1.57, +4.53] as_of 2026-07-31)"
+    },
+    {
+     "label": "vrp > 8 sell premium",
+     "value": "+1.28 vol pts",
+     "vs": "same baseline",
+     "note": "CI [+0.54, +1.98] — the leg the rich-vol structures rest on"
+    },
+    {
+     "label": "vrp < 2 buy premium",
+     "value": "+0.55 vol pts",
+     "vs": "same baseline",
+     "note": "CI [+0.10, +0.92] — the cheap-vol leg"
+    },
+    {
+     "label": "Direction lean (close vs SMA50/200)",
+     "value": "not measured",
+     "vs": "edge-lab re-validation",
+     "note": "momentum and MA-stack inputs were flat or sign-flipping out of sample; the engine labels the lean as a lean"
+    },
+    {
+     "label": "Structures vs forward P&L",
+     "value": "0 tested",
+     "vs": "7 templates shipped",
+     "note": "the tab tracks itself forward instead; scoreboard n=6 matured, hit 33.3%, median P&L -62"
+    }
+   ],
+   "caveats": [
+    "R:R is reported as a consequence and never ranks: sorting spreads by payout surfaces the widest, least likely trades.",
+    "Prices are Black-Scholes theo whenever no quote book exists (px_src says which) — the cost, breakeven and R:R columns inherit that."
+   ]
+  },
+  "purpose": "Convert a vol read into a concrete, priced structure so the options sleeve starts from 'which trade' rather than 'which stock', and so the structure choice is recorded and tracked rather than improvised.",
+  "use": "Up to six live proposals per session on the Options Picks tab, one per sector, with a 10-session per-name cooldown. Every pick is reviewed and placed by hand; nothing is auto-executed and no size is implied.",
+  "business_need": "The same bullish view is a long call when vol is cheap and a bull put spread when vol is rich, and getting that backwards costs more than picking the wrong name. Nothing else on the dashboard chooses a structure, and the ad-hoc alternative left no record to score.",
+  "data_inputs": "web/data/options.json (T-005/M-004: iv30, iv_pctile, iv_rank, vrp, straddle_edge, atm_spread_pct, oi_total, days_to_earnings, earnings_inside), web/data/oi.json (gamma_peak_strike, gex_regime — M-010), web/data/options_wings.json (wing_edge, call_wing — M-007), the per-strike quote book for real bid/ask, and the OHLCV panel for close/SMA50/SMA200 and emp_move_mean. Everything is on disk at pick time: no network call, no billed request.",
+  "methodology": "1 GATES: oi_total ≥ MIN_OI 5,000, atm_spread_pct ≤ MAX_SPREAD 12.0, ≥ MIN_VAL $10M/day, an expiry in MIN_DTE..MAX_DTE 14-70. 2 VOL REGIME: cheap if iv_pctile ≤ CHEAP_PCTILE 10 or vrp < CHEAP_VRP 2; rich if iv_pctile ≥ RICH_PCTILE 90 or vrp > RICH_VRP 8; else fair. 3 DIRECTION: bull/bear/neutral from close vs SMA50/SMA200 — a lean, explicitly not a measured signal. 4 STRUCTURE: cheap+bull long_call · cheap+neutral long_straddle (only if straddle_edge > 1) · cheap+bear long_put · fair+bull bull_call_spread · rich+bull bull_put_spread · rich+neutral iron_condor · rich+bear bear_call_spread. Wing/gamma adjustments: wing_edge > 1.3 downgrades a spread toward the outright (the short wing is underpriced), wing_edge < 0.8 upgrades to a spread, call_wing > 0 favours spreads, short_gamma favours long premium. 5 STRIKES: strike_at_delta() against real chain strikes, snapped to gamma_peak_strike when it sits inside the structure's range. 6 PRICING: leg mid from the book when it exists, else the leg's own IV, else Black-Scholes theo — px_src records which. Ranking: conviction = the measured regime edge (cheap: distance below the 10th IV percentile; rich: VRP above 8, capped) with a breakeven-vs-typical-move tie-break; then one per sector to MAX_PICKS 6.",
+  "how_built": "pipeline/engine_options_picks.py (bs_price, bs_delta, strike_at_delta, leg_quote, build_structure, conviction, score_forward, scoreboard) → web/data/options_picks.json, with an append-only history in data/options_picks_log.json. models/M-005/export_outputs.py re-ranks the live feed into outputs.csv for the model hub.",
+  "assumptions": [
+   "The vol regime, not the direction, is the first-order driver of an option P&L — so a measured regime with an unmeasured direction is still worth trading.",
+   "Trend descriptors carry some directional information even though they were not measured on this panel.",
+   "A structure held to expiry is the right accounting unit (the scoreboard marks at expiry intrinsic, no early exit).",
+   "Delta-targeted strikes are the right anchors, and the gamma peak is a magnet worth snapping to.",
+   "Sampled OI and the ATM spread are adequate liquidity proxies for a structure that will be worked as a multi-leg order."
+  ],
+  "limitations": [
+   "No structure has been tested against forward P&L — the mapping from regime × direction to template is judgement.",
+   "Direction is explicitly unmeasured, and it selects half the table (bull vs neutral vs bear).",
+   "Wing and gamma adjustments are Tier B: sound reasoning, no measurement.",
+   "Pricing falls back to Black-Scholes theo when no book exists, so cost/breakeven/R:R can be theoretical rather than fillable, and slippage on a multi-leg order is not modelled.",
+   "The scoreboard is tiny (n=6 matured, hit 33.3%, median -62) and mixes structures; it cannot separate structure choice from vol regime yet.",
+   "Sampled OI (T-005) undercounts the real book, so the liquidity gate is conservative in an unquantified way."
+  ],
+  "testing": "No structure-level backtest exists. The vol-regime legs were measured by engine_options_audit.py (T-006; published run web/data/options_audit.json, as_of 2026-07-31, 141,296 symbol-days, 604 names, +1.33 always-sell baseline, date-clustered block bootstrap): iv_pctile ≤10 buy +2.76 [+1.57,+4.53]; vrp > 8 sell +1.27 [+0.54,+2.07]; vrp < 2 buy +0.72 [+0.35,+1.11]. (OPTIONS_ASSESSMENT.md quotes an earlier, smaller run of the same harness — 134,604 symbol-days, baseline +1.09, +2.57 / +1.18 / +0.71 — same signs, overlapping CIs.) Everything downstream of the regime is tracked forward instead of tested: score_forward() re-marks every open pick each run (underlying move, MFE/MAE, P&L if expiry were today, % of risk) and scoreboard() aggregates by structure. Refreshed 2026-10-26 (D-005): the scheduled T-006 run, re-run and reproduced byte-for-byte on IV history through 2026-10-23 (as_of 2026-09-24 = the last date with a complete 21-session outcome), 175,722 symbol-days, 667 names, always-sell baseline +1.65: iv_pctile <=10 buy +1.91 [+0.16,+4.03], vrp > 8 sell +1.28 [+0.54,+1.98], vrp < 2 buy +0.55 [+0.10,+0.92]. Same signs, but the cheap-vol cell's lower bound fell from +1.57 to +0.16, and the engine's thesis strings still quote the 2026-08-14 run (+2.57 / +1.18 / +0.71).",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Structures tested against forward P&L",
+     "0 of 7"
+    ],
+    [
+     "Scoreboard, matured picks",
+     "n=6, hit rate 33.3%, median P&L -62, median -77.2% of risk"
+    ],
+    [
+     "Live picks in the current feed",
+     "12 across two vintages"
+    ],
+    [
+     "Vol-regime legs (inherited, audited as_of 2026-09-24)",
+     "+0.55 to +1.91 vol pts over baseline"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "rank_ic",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-005/DEVELOPMENT.md §8 (structure level: none)",
+     "measurable": false,
+     "reason": "structures never ranked vs P&L"
+    },
+    {
+     "key": "excess_h",
+     "value": null,
+     "unit": "pp",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-005/DEVELOPMENT.md §8–9",
+     "measurable": false,
+     "reason": "0 of 7 structures tested vs P&L"
+    },
+    {
+     "key": "hit_h",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-005/DEVELOPMENT.md §9; VALIDATION.md M-4",
+     "measurable": false,
+     "reason": "live scoreboard only (n=6)"
+    },
+    {
+     "key": "precision_k",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-005/DEVELOPMENT.md §8",
+     "measurable": false,
+     "reason": "no hit label defined"
+    },
+    {
+     "key": "n_obs",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-005/DEVELOPMENT.md §8",
+     "measurable": false,
+     "reason": "no structure-level test"
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT VALIDATED for structure choice, direction and strikes — nothing here has been tested against forward P&L. FIT FOR LIMITED USE for the vol-regime legs, which carry audited edges and decide only whether to buy or sell premium.",
+   "may_use": [
+    "The buy-premium / sell-premium call implied by the vol regime (iv_pctile and vrp), which is audited.",
+    "The gates (liquidity, spread, DTE) as a hard exclusion list.",
+    "The published structure as a starting proposal for hand review, read together with px_src and the caveats string."
+   ],
+   "must_not": [
+    "Rely on the structure map, the direction lean, the strike choice or the wing/gamma adjustments as measured signals — none has been tested.",
+    "Read R:R as a ranking or as an expectancy; it is a consequence of the structure and the engine never sorts on it.",
+    "Treat theo-priced rows (px_src = theo) as fillable prices.",
+    "Read the scoreboard as evidence in either direction at n=6.",
+    "Assume the hub's forward tracking scores the trade: it follows the UNDERLYING, not the structure."
+   ],
+   "top_findings": [
+    "H-1 Structure selection, the model's whole purpose, has no forward-P&L test — status is self-tracking, not validated.",
+    "M-1 Direction gates half the structure table and is explicitly unmeasured (edge-lab: flat or sign-flipping).",
+    "M-2 Cost, breakeven and R:R inherit Black-Scholes theo prices whenever no quote book exists."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (desk lane O1) — code read, live-feed replication and evidence review; no independent backtest was built.",
+  "rating": "NOT VALIDATED (structure, direction, strikes) — FIT FOR LIMITED USE (vol-regime legs only)",
+  "reliance": "Relies on engine_options_audit.py (T-006) for the vol-regime edges and on the engine's own scoreboard for forward marks; neither was recomputed. Gate values, the structure table, the conviction ranking and the live 12-row feed were verified against the code.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Do not size off this engine; treat published structures as proposals for hand review while the structure map is untested.",
+    "status": "standing"
+   },
+   {
+    "id": "C2",
+    "text": "Re-read the scoreboard at ≥30 matured picks and split it by structure and by vol regime before any claim of edge.",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "Log the fill actually achieved against the published cost so the theo-vs-quote gap is measurable.",
+    "status": "open"
+   },
+   {
+    "id": "C4",
+    "text": "Pre-register a direction test (or drop the lean to neutral-only structures) rather than leaving an unmeasured input selecting half the table.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "The decision order is the right one and is honest about its own evidence: the engine puts the measured step first and labels every later step as reasoning. Refusing to rank on R:R is the single best design choice here. The gap between 'the regime is measured' and 'therefore this structure' is where the model's risk lives, and the code says so in its own docstring.",
+   "data_quality": "Three upstream feeds with known holes: sampled OI (T-005) undercounts the book, wings are a diagnostic (M-007), dealer gamma rests on a sign assumption (M-010). straddle_edge is null on many rows, which silently blocks long_straddle; atm_spread_pct is null on rows that still pass the spread gate.",
+   "implementation": "Clean and self-contained; conviction() matches the documented ranking and was replicated exactly by the exporter. One production nuance: the feed carries more than one vintage, so a symbol can appear twice with different structures (C appears twice in the current 12 rows).",
+   "replication": "12 live picks re-ranked from the feed with an independent implementation of conviction(); order and values reproduce. Scoreboard figures were read from the feed, not recomputed.",
+   "backtesting": "None at structure level. The inherited vol-regime evidence is one regime, ~11 months, overlapping windows, survivorship-filtered IV history. The forward scoreboard has 6 matured picks — 33.3% hit, median -62, median -77.2% of risk — which is far too small to read.",
+   "benchmarking": "No benchmark structure is priced alongside the chosen one (e.g. the same view as an outright vs a spread), so the structure decision has nothing to beat. The obvious benchmark — always express the regime as the simplest structure — is cheap to add and would make the map testable.",
+   "sensitivity": "Untested. The thresholds sit on audited lines (10th/90th percentile, VRP 2/8), but nothing measures how the pick set changes as they move, nor how often a wing/gamma adjustment flips the structure.",
+   "monitoring": "The append-only log plus score_forward()/scoreboard() is the monitoring, and it is the right shape; what is missing is a per-structure breakdown with a minimum-n gate before any number is displayed as a result.",
+   "governance": "Single owner; the tab's own description states 'NOTHING HERE IS VALIDATED: no structure tested against forward P&L', which is the disclosure this rating formalises."
+  },
+  "counts": {
+   "High": 1,
+   "Medium": 4,
+   "Low": 2
+  }
+ },
+ "outputs": {
+  "source": "outputs.csv",
+  "ranking_column": "conviction",
+  "screen_column": "screen",
+  "thesis_column": "thesis",
+  "top_n": 20,
+  "basket_k": 20,
+  "columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol"
+   },
+   {
+    "key": "rank",
+    "label": "#"
+   },
+   {
+    "key": "structure",
+    "label": "Structure"
+   },
+   {
+    "key": "vol_regime",
+    "label": "Vol"
+   },
+   {
+    "key": "expiry",
+    "label": "Expiry"
+   },
+   {
+    "key": "strikes",
+    "label": "Strikes"
+   },
+   {
+    "key": "cost",
+    "label": "Net (− = credit)",
+    "fmt": "0.00"
+   },
+   {
+    "key": "breakeven",
+    "label": "Breakeven"
+   },
+   {
+    "key": "px_src",
+    "label": "Px src"
+   },
+   {
+    "key": "thesis",
+    "label": "Why"
+   }
+  ],
+  "full_columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol",
+    "fmt": null
+   },
+   {
+    "key": "name",
+    "label": "Name",
+    "fmt": null
+   },
+   {
+    "key": "sector",
+    "label": "Sector",
+    "fmt": null
+   },
+   {
+    "key": "rank",
+    "label": "#",
+    "fmt": null
+   },
+   {
+    "key": "conviction",
+    "label": "Conviction",
+    "fmt": "0.000"
+   },
+   {
+    "key": "structure",
+    "label": "Structure",
+    "fmt": null
+   },
+   {
+    "key": "vol_regime",
+    "label": "Vol regime",
+    "fmt": null
+   },
+   {
+    "key": "direction",
+    "label": "Lean",
+    "fmt": null
+   },
+   {
+    "key": "expiry",
+    "label": "Expiry",
+    "fmt": null
+   },
+   {
+    "key": "dte",
+    "label": "DTE",
+    "fmt": "0"
+   },
+   {
+    "key": "strikes",
+    "label": "Strikes",
+    "fmt": null
+   },
+   {
+    "key": "cost",
+    "label": "Net",
+    "fmt": "0.00"
+   },
+   {
+    "key": "debit_credit",
+    "label": "D/C",
+    "fmt": null
+   },
+   {
+    "key": "breakeven",
+    "label": "Breakeven",
+    "fmt": null
+   },
+   {
+    "key": "px_src",
+    "label": "Px src",
+    "fmt": null
+   },
+   {
+    "key": "max_profit",
+    "label": "Max +",
+    "fmt": "0"
+   },
+   {
+    "key": "max_loss",
+    "label": "Max −",
+    "fmt": "0"
+   },
+   {
+    "key": "rr",
+    "label": "R:R",
+    "fmt": "0.00"
+   },
+   {
+    "key": "iv_pctile",
+    "label": "IV %ile",
+    "fmt": "0.0"
+   },
+   {
+    "key": "vrp",
+    "label": "VRP",
+    "fmt": "0.0"
+   },
+   {
+    "key": "wing_edge",
+    "label": "Wing",
+    "fmt": "0.00"
+   },
+   {
+    "key": "gex_regime",
+    "label": "Gamma",
+    "fmt": null
+   },
+   {
+    "key": "tag_now",
+    "label": "M-004 tag",
+    "fmt": null
+   },
+   {
+    "key": "verdict",
+    "label": "Verdict",
+    "fmt": null
+   }
+  ],
+  "stamp": {
+   "files": [
+    "outputs_meta.json"
+   ],
+   "key": "as_of"
+  },
+  "full_url": "https://github.com/Digantdc/trading-cockpit/blob/main/models/M-005/outputs.csv"
+ },
+ "outputs_note": "The ranked list is the live proposals (screen = true for all of them; the engine's gates, one-per-sector rule and 10-session cooldown ARE the screen). Read it as the trade list, not as a tracked P&L: the platform follows the UNDERLYING symbol's forward price, so nothing here scores the structure — its cost, breakeven, expiry and short legs are outside what the tracker sees. Structure P&L lives only in the Options Picks tab's own scoreboard (mark at expiry intrinsic). A symbol can appear twice when two vintages are live with different structures.",
+ "links": {
+  "code": "pipeline/engine_options_picks.py",
+  "dev_doc_md": "data/mrm_docs/M-005/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-005/VALIDATION.md",
+  "evidence": [
+   "OPTIONS_ASSESSMENT.md",
+   "OPTIONS_METRICS_GUIDE.md",
+   "web/data/options_audit.json"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-005"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "web/data/options.json (T-005 + M-004)",
+   "use": "vol regime inputs, liquidity gate, earnings flags",
+   "pit": true,
+   "caveat": "IV present on 614 of 4,021 rows; sampled OI"
+  },
+  {
+   "name": "web/data/oi.json (M-010)",
+   "use": "gamma_peak_strike for strike snapping, gex_regime for the caveats",
+   "pit": true,
+   "caveat": "dealer sign is an assumption; OI is exchange end-of-day"
+  },
+  {
+   "name": "web/data/options_wings.json (M-007)",
+   "use": "wing_edge / call_wing structure adjustments",
+   "pit": true,
+   "caveat": "pricing diagnostic, unvalidated for sizing"
+  },
+  {
+   "name": "Per-strike quote book + OHLCV panel",
+   "use": "real leg mids, delta-targeted strikes, close/SMA50/SMA200, emp_move_mean",
+   "pit": true,
+   "caveat": "book absent for many names → Black-Scholes theo, flagged by px_src"
+  }
+ ],
+ "monitoring": {
+  "psi_max": 0.5367,
+  "status": "breach",
+  "as_of": "2026-11-27",
+  "source": "web/data/model_monitor.json"
+ }
+}

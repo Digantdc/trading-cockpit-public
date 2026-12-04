@@ -1,0 +1,411 @@
+symbol,name,sector,wing_edge,screen,thesis,as_of,verdict,shape_up20,shape_dn20,wing_sym,vol_factor,iv30,rv20,near_dte,horizon,n_obs,wing_strike,wing_strike_pct,oi_total,atm_spread_pct,days_to_earnings
+INSM,Insmed Incorporated,Health Care,8.3,False,SHAPE 3.12 x VOL 2.66 · up wing fatter — drift risk (sym 0.59),2026-12-02,untradeable,3.12,1.84,0.59,2.66,14.66,89.68,22,16,740,183.39,7.5,48263,195.96,85
+MSI,Motorola Solutions,Information Technology,4.33,True,SHAPE 5.15 x VOL 0.84 · up wing fatter — drift risk (sym 0.50),2026-12-02,wing_cheap,5.15,2.58,0.5,0.84,21.91,22.08,44,31,725,651.98,16.4,5361,8.12,71
+ASST,"Strive, Inc.",Financials,4.11,False,SHAPE 3.95 x VOL 1.04 · up wing fatter — drift risk (sym 0.50),2026-12-02,untradeable,3.95,1.99,0.5,1.04,110.5,107.49,22,16,685,25.18,72.0,74177,24.35,113
+QBTS,QBTS,Information Technology,3.76,True,SHAPE 4.13 x VOL 0.91 · up wing fatter — drift risk (sym 0.35),2026-12-02,wing_cheap,4.13,1.46,0.35,0.91,108.11,138.15,22,16,740,15.95,70.0,95010,5.91,128
+USAR,USAR,Materials,3.75,False,SHAPE 3.54 x VOL 1.06 · up wing fatter — drift risk (sym 0.59),2026-12-02,untradeable,3.54,2.08,0.59,1.06,100.62,119.77,22,16,496,13.34,63.9,256125,17.45,124
+INOD,Innodata Inc.,Information Technology,3.63,False,SHAPE 3.42 x VOL 1.06 · up wing fatter — drift risk (sym 0.42),2026-12-02,untradeable,3.42,1.43,0.42,1.06,79.77,93.55,22,16,740,48.97,47.9,10710,19.47,85
+HIMX,"Himax Technologies, Inc.",Information Technology,3.55,True,SHAPE 4.18 x VOL 0.85 · up wing fatter — drift risk (sym 0.35),2026-12-02,wing_cheap,4.18,1.46,0.35,0.85,65.45,134.38,44,31,725,12.74,57.5,30882,11.76,78
+BRUN,Boost Run Inc.,Information Technology,3.4,False,SHAPE 4.25 x VOL 0.8 · up wing fatter — drift risk (sym 0.80),2026-12-02,untradeable,4.25,3.4,0.8,0.8,147.04,182.3,22,16,207,8.87,105.9,34590,152.94,91
+NVMI,NVMI,Information Technology,3.34,False,SHAPE 3.12 x VOL 1.07 · up wing fatter — drift risk (sym 0.33),2026-12-02,untradeable,3.12,1.03,0.33,1.07,50.07,87.47,44,31,725,465.48,41.6,2332,25.39,78
+SPOT,Spotify Technology SA,Communication Services,3.21,True,SHAPE 3.18 x VOL 1.01 · up wing fatter — drift risk (sym 0.40),2026-12-02,wing_cheap,3.18,1.28,0.4,1.01,35.73,31.25,22,16,740,756.68,19.2,6968,9.03,69
+AIS,VistaShares Artificial Intellig,ETF,3.13,False,SHAPE 3.87 x VOL 0.81 · up wing fatter — drift risk (sym 0.49),2026-12-02,untradeable,3.87,1.88,0.49,0.81,61.71,113.64,44,31,210,81.45,53.5,242,47.83,
+CVNA,Carvana,Consumer Discretionary,3.03,False,SHAPE 2.73 x VOL 1.11 · up wing fatter — drift risk (sym 0.51),2026-12-02,untradeable,2.73,1.4,0.51,1.11,54.38,66.26,22,16,740,94.88,30.6,106234,13.17,85
+FFIV,"F5, Inc.",Information Technology,3.03,True,SHAPE 4.52 x VOL 0.67 · up wing fatter — drift risk (sym 0.50),2026-12-02,wing_cheap,4.52,2.24,0.5,0.67,47.08,42.48,44,31,725,460.1,38.7,5213,8.55,55
+OUST,OUST,Information Technology,3.0,False,SHAPE 3.06 x VOL 0.98 · up wing fatter — drift risk (sym 0.37),2026-12-02,untradeable,3.06,1.13,0.37,0.98,91.3,150.11,22,16,740,52.13,56.6,16990,22.95,113
+RKLB,Rocket Lab Corporation,Industrials,3.0,False,SHAPE 2.88 x VOL 1.04 · up wing fatter — drift risk (sym 0.45),2026-12-02,untradeable,2.88,1.31,0.45,1.04,77.82,122.32,22,16,740,85.79,46.5,178976,13.9,92
+APP,AppLovin,Information Technology,2.97,False,SHAPE 3.03 x VOL 0.98 · up wing fatter — drift risk (sym 0.58),2026-12-02,untradeable,3.03,1.75,0.58,0.98,62.93,129.65,22,16,740,575.27,36.2,46339,13.11,77
+P,"Everpure, Inc. Class A",Information Technology,2.96,True,SHAPE 3.36 x VOL 0.88 · up wing fatter — drift risk (sym 0.61),2026-12-02,wing_cheap,3.36,2.06,0.61,0.88,68.13,106.96,44,31,725,179.15,60.5,36026,6.17,91
+GWW,W. W. Grainger,Industrials,2.94,False,SHAPE 3.03 x VOL 0.97 · up wing fatter — drift risk (sym 0.44),2026-12-02,untradeable,3.03,1.33,0.44,0.97,22.37,34.93,44,31,725,1687.84,16.8,2236,14.91,62
+CAH,Cardinal Health,Health Care,2.89,False,SHAPE 3.18 x VOL 0.91 · up wing fatter — drift risk (sym 0.56),2026-12-02,untradeable,3.18,1.78,0.56,0.91,23.97,30.79,22,16,740,302.46,12.5,5732,30.19,64
+MDB,"MongoDB, Inc. Class A",Information Technology,2.89,False,SHAPE 3.18 x VOL 0.91 · up wing fatter — drift risk (sym 0.61),2026-12-02,untradeable,3.18,1.93,0.61,0.91,58.32,93.14,22,16,740,360.81,33.2,18725,13.33,97
+RGTI,RGTI,Information Technology,2.89,False,SHAPE 3.18 x VOL 0.91 · up wing fatter — drift risk (sym 0.34),2026-12-02,untradeable,3.18,1.07,0.34,0.91,105.66,142.0,22,16,740,17.4,68.0,143894,14.47,98
+MCK,McKesson Corporation,Health Care,2.88,False,SHAPE 2.94 x VOL 0.98 · up wing fatter — drift risk (sym 0.55),2026-12-02,untradeable,2.94,1.61,0.55,0.98,24.53,34.05,44,31,725,1251.54,18.6,2545,13.29,70
+CRL,Charles River Laboratories,Health Care,2.85,False,SHAPE 3.24 x VOL 0.88 · up wing fatter — drift risk (sym 0.68),2026-12-02,untradeable,3.24,2.21,0.68,0.88,46.95,60.52,44,31,725,502.13,38.5,4822,7.84,84
+TRV,Travelers Companies (The),Financials,2.85,False,SHAPE 3.0 x VOL 0.95 · up wing fatter — drift risk (sym 0.39),2026-12-02,untradeable,3.0,1.18,0.39,0.95,21.41,21.79,44,31,725,473.33,16.0,8123,12.73,56
+CRS,Carpenter Technology Corporation,Materials,2.84,False,SHAPE 3.46 x VOL 0.82 · up wing fatter — drift risk (sym 0.51),2026-12-02,untradeable,3.46,1.76,0.51,0.82,54.03,70.77,44,31,725,432.56,45.5,6553,16.4,57
+ABBV,AbbVie,Health Care,2.82,False,SHAPE 3.24 x VOL 0.87 · up wing fatter — drift risk (sym 0.51),2026-12-02,untradeable,3.24,1.66,0.51,0.87,26.04,25.92,22,16,740,325.12,13.6,69170,21.75,63
+ASTS,"AST SpaceMobile, Inc. Class A",Communication Services,2.76,True,SHAPE 2.82 x VOL 0.98 · up wing fatter — drift risk (sym 0.50),2026-12-02,wing_cheap,2.82,1.4,0.5,0.98,102.86,133.69,22,16,740,49.93,65.7,177902,10.53,114
+FAST,Fastenal,Industrials,2.73,True,SHAPE 2.97 x VOL 0.92 · up wing fatter — drift risk (sym 0.43),2026-12-02,wing_cheap,2.97,1.27,0.43,0.92,24.56,25.99,44,31,725,63.17,18.6,50238,11.76,48
+IREN,IREN LIMITED,Financials,2.73,True,SHAPE 2.97 x VOL 0.92 · up wing fatter — drift risk (sym 0.46),2026-12-02,wing_cheap,2.97,1.37,0.46,0.92,112.7,174.65,22,16,740,28.28,73.9,306938,7.82,77
+FIX,Comfort Systems USA,Industrials,2.72,False,SHAPE 3.06 x VOL 0.89 · up wing fatter — drift risk (sym 0.42),2026-12-02,untradeable,3.06,1.27,0.42,0.89,57.42,104.25,44,31,725,1852.8,49.0,3950,11.11,85
+WM,Waste Management,Industrials,2.71,False,SHAPE 2.82 x VOL 0.96 · up wing fatter — drift risk (sym 0.50),2026-12-02,untradeable,2.82,1.42,0.5,0.96,19.5,16.57,44,31,725,279.9,14.5,11762,12.82,63
+ATOM,Atomera Incorporated,Information Technology,2.7,True,SHAPE 3.7 x VOL 0.73 · wings balanced (sym 0.93),2026-12-02,wing_cheap,3.7,3.43,0.93,0.73,121.2,141.66,44,31,725,5.8,132.0,13254,,76
+NOC,Northrop Grumman,Industrials,2.7,False,SHAPE 3.46 x VOL 0.78 · up wing fatter — drift risk (sym 0.38),2026-12-02,untradeable,3.46,1.33,0.38,0.78,29.91,25.77,44,31,725,696.27,23.1,5843,18.46,57
+ALNY,"Alnylam Pharmaceuticals, Inc",Health Care,2.69,False,SHAPE 3.49 x VOL 0.77 · wings balanced (sym 0.96),2026-12-02,untradeable,3.49,3.36,0.96,0.77,51.0,55.01,44,31,725,234.64,42.5,17821,18.03,78
+BRK-B,Berkshire Hathaway,Financials,2.67,False,SHAPE 3.0 x VOL 0.89 · up wing fatter — drift risk (sym 0.34),2026-12-02,untradeable,3.0,1.01,0.34,0.89,15.14,19.37,22,16,740,620.31,7.7,83507,27.98,82
+U,"Unity Software, Inc.",Information Technology,2.62,False,SHAPE 2.38 x VOL 1.1 · up wing fatter — drift risk (sym 0.54),2026-12-02,untradeable,2.38,1.28,0.54,1.1,53.85,73.91,22,16,740,69.14,30.3,114377,35.86,64
+COR,Cencora,Health Care,2.6,False,SHAPE 3.06 x VOL 0.85 · up wing fatter — drift risk (sym 0.62),2026-12-02,untradeable,3.06,1.91,0.62,0.85,24.76,33.5,44,31,725,414.48,18.8,10361,12.95,63
+NVTS,NVTS,Information Technology,2.59,True,SHAPE 2.64 x VOL 0.98 · up wing fatter — drift risk (sym 0.45),2026-12-02,wing_cheap,2.64,1.19,0.45,0.98,95.4,156.1,22,16,740,13.18,59.7,69708,9.4,91
+GD,General Dynamics,Industrials,2.58,False,SHAPE 3.0 x VOL 0.86 · up wing fatter — drift risk (sym 0.41),2026-12-02,untradeable,3.0,1.22,0.41,0.86,21.34,24.06,22,16,740,412.34,11.0,3701,12.21,56
+PLTR,Palantir Technologies,Information Technology,2.55,True,SHAPE 2.32 x VOL 1.1 · up wing fatter — drift risk (sym 0.77),2026-12-02,wing_cheap,2.32,1.78,0.77,1.1,48.94,76.02,22,16,740,233.84,27.2,311259,3.82,77
+C,Citigroup,Financials,2.54,True,SHAPE 2.73 x VOL 0.93 · up wing fatter — drift risk (sym 0.67),2026-12-02,wing_cheap,2.73,1.84,0.67,0.93,27.96,34.0,22,16,740,136.69,14.7,130136,6.22,43
+BE,Bloom Energy Corporation,Industrials,2.53,True,SHAPE 2.64 x VOL 0.96 · up wing fatter — drift risk (sym 0.48),2026-12-02,wing_cheap,2.64,1.28,0.48,0.96,88.83,165.01,22,16,740,349.3,54.7,115291,6.5,71
+QTUM,QTUM,ETF,2.51,False,SHAPE 3.58 x VOL 0.7 · up wing fatter — drift risk (sym 0.48),2026-12-02,untradeable,3.58,1.73,0.48,0.7,38.22,67.36,44,31,725,166.06,30.4,2778,19.72,
+CAT,Caterpillar Inc.,Industrials,2.48,False,SHAPE 3.59 x VOL 0.69 · up wing fatter — drift risk (sym 0.45),2026-12-02,untradeable,3.59,1.63,0.45,0.69,41.28,61.06,22,16,740,718.05,22.5,24816,18.0,64
+PBR,Petroleo Brasileiro SA Sponsored ADR,Energy,2.48,False,SHAPE 3.18 x VOL 0.78 · up wing fatter — drift risk (sym 0.73),2026-12-02,untradeable,3.18,2.32,0.73,0.78,37.94,44.07,22,16,740,20.24,20.5,498273,23.38,84
+XEL,Xcel Energy,Utilities,2.48,False,SHAPE 2.64 x VOL 0.94 · up wing fatter — drift risk (sym 0.68),2026-12-02,untradeable,2.64,1.79,0.68,0.94,19.7,13.97,44,31,725,94.08,14.7,30050,38.89,57
+CLS,Celestica Inc.,Information Technology,2.47,False,SHAPE 3.09 x VOL 0.8 · up wing fatter — drift risk (sym 0.36),2026-12-02,untradeable,3.09,1.1,0.36,0.8,80.56,110.98,22,16,740,341.37,48.5,17521,19.95,56
+MMM,3M,Industrials,2.47,True,SHAPE 2.52 x VOL 0.98 · up wing fatter — drift risk (sym 0.67),2026-12-02,wing_cheap,2.52,1.69,0.67,0.98,23.31,41.41,22,16,740,215.14,12.1,26077,8.37,55
+RTX,RTX Corporation,Industrials,2.46,True,SHAPE 2.76 x VOL 0.89 · up wing fatter — drift risk (sym 0.47),2026-12-02,wing_cheap,2.76,1.31,0.47,0.89,24.22,28.64,22,16,740,229.43,12.6,16124,7.55,55
+SOFI,SOFI,Financials,2.45,True,SHAPE 2.29 x VOL 1.07 · up wing fatter — drift risk (sym 0.62),2026-12-02,wing_cheap,2.29,1.43,0.62,1.07,50.03,56.57,22,16,740,17.61,27.8,522920,5.88,61
+IDXX,Idexx Laboratories,Health Care,2.43,False,SHAPE 2.43 x VOL 1.0 · wings balanced (sym 0.87),2026-12-02,untradeable,2.43,2.12,0.87,1.0,29.45,33.63,44,31,725,884.57,22.7,1744,23.02,68
+FTAI,FTAI Aviation Ltd.,Industrials,2.4,False,SHAPE 2.82 x VOL 0.85 · up wing fatter — drift risk (sym 0.49),2026-12-02,untradeable,2.82,1.37,0.49,0.85,63.09,100.81,22,16,740,242.44,36.3,15752,14.63,85
+GE,GE Aerospace,Industrials,2.4,True,SHAPE 2.61 x VOL 0.92 · up wing fatter — drift risk (sym 0.48),2026-12-02,wing_cheap,2.61,1.25,0.48,0.92,29.94,38.37,22,16,740,391.59,15.8,77988,4.85,50
+LYV,Live Nation Entertainment,Communication Services,2.4,False,SHAPE 2.58 x VOL 0.93 · up wing fatter — drift risk (sym 0.61),2026-12-02,untradeable,2.58,1.57,0.61,0.93,27.57,28.34,22,16,740,218.13,14.5,11957,23.08,85
+VLO,Valero Energy,Energy,2.4,True,SHAPE 3.33 x VOL 0.72 · up wing fatter — drift risk (sym 0.39),2026-12-02,wing_cheap,3.33,1.31,0.39,0.72,45.77,46.08,22,16,740,446.61,25.2,34634,6.63,57
+AXON,Axon Enterprise,Industrials,2.39,False,SHAPE 3.15 x VOL 0.76 · up wing fatter — drift risk (sym 0.66),2026-12-02,untradeable,3.15,2.08,0.66,0.76,62.16,94.03,22,16,740,481.67,35.7,7389,19.69,90
+TT,Trane Technologies,Industrials,2.39,True,SHAPE 2.88 x VOL 0.83 · up wing fatter — drift risk (sym 0.36),2026-12-02,wing_cheap,2.88,1.03,0.36,0.83,31.42,40.46,44,31,725,532.82,24.4,5525,11.18,64
+ALAB,"Astera Labs, Inc.",Information Technology,2.38,True,SHAPE 2.51 x VOL 0.95 · up wing fatter — drift risk (sym 0.52),2026-12-02,wing_cheap,2.51,1.31,0.52,0.95,94.14,160.17,22,16,403,329.57,58.8,35961,10.4,76
+NTRA,"Natera, Inc.",Health Care,2.38,False,SHAPE 3.09 x VOL 0.77 · up wing fatter — drift risk (sym 0.60),2026-12-02,untradeable,3.09,1.85,0.6,0.77,55.27,80.18,44,31,725,476.34,46.8,10655,12.32,92
+MP,MP Materials Corp.,Materials,2.37,True,SHAPE 2.47 x VOL 0.96 · up wing fatter — drift risk (sym 0.46),2026-12-02,wing_cheap,2.47,1.13,0.46,0.96,65.82,70.0,22,16,740,56.25,38.2,136054,4.59,85
+NDAQ,"Nasdaq, Inc.",Financials,2.37,False,SHAPE 2.76 x VOL 0.86 · wings balanced (sym 0.81),2026-12-02,untradeable,2.76,2.23,0.81,0.86,22.84,24.74,22,16,740,126.28,11.9,8697,48.42,63
+NTAP,NetApp,Information Technology,2.37,True,SHAPE 3.76 x VOL 0.63 · up wing fatter — drift risk (sym 0.56),2026-12-02,wing_cheap,3.76,2.09,0.56,0.63,49.56,74.34,44,31,725,236.41,41.1,14850,8.82,92
+FDX,FedEx,Industrials,2.34,False,SHAPE 2.49 x VOL 0.94 · wings balanced (sym 0.81),2026-12-02,untradeable,2.49,2.02,0.81,0.94,26.49,33.27,22,16,740,369.02,13.9,8360,26.33,62
+COST,Costco,Consumer Staples,2.32,False,SHAPE 3.27 x VOL 0.71 · up wing fatter — drift risk (sym 0.37),2026-12-02,earnings_inside,3.27,1.22,0.37,0.71,26.14,18.34,22,16,740,1239.66,13.7,15711,6.22,8
+EMR,Emerson Electric,Industrials,2.32,False,SHAPE 2.58 x VOL 0.9 · wings balanced (sym 0.81),2026-12-02,untradeable,2.58,2.08,0.81,0.9,28.66,44.22,22,16,740,193.14,15.1,16265,16.13,70
+INTC,Intel,Information Technology,2.32,True,SHAPE 3.18 x VOL 0.73 · up wing fatter — drift risk (sym 0.43),2026-12-02,wing_cheap,3.18,1.37,0.43,0.73,73.93,103.9,22,16,740,87.0,43.8,875078,4.02,57
+KMI,Kinder Morgan,Energy,2.32,True,SHAPE 2.61 x VOL 0.89 · up wing fatter — drift risk (sym 0.41),2026-12-02,wing_cheap,2.61,1.07,0.41,0.89,22.62,31.86,22,16,740,37.42,11.7,87683,11.64,49
+CMI,Cummins,Industrials,2.31,True,SHAPE 3.0 x VOL 0.77 · up wing fatter — drift risk (sym 0.42),2026-12-02,wing_cheap,3.0,1.27,0.42,0.77,35.48,50.67,44,31,725,574.55,27.9,6734,8.41,69
+PENG,PENG,Information Technology,2.31,False,SHAPE 3.91 x VOL 0.59 · up wing fatter — drift risk (sym 0.50),2026-12-02,earnings_inside,3.91,1.94,0.5,0.59,94.25,155.73,44,31,725,86.98,92.4,27552,9.79,34
+EW,Edwards Lifesciences,Health Care,2.3,False,SHAPE 2.15 x VOL 1.07 · up wing fatter — drift risk (sym 0.65),2026-12-02,untradeable,2.15,1.39,0.65,1.07,23.47,25.96,44,31,725,123.48,17.7,21344,14.08,56
+FISV,Fiserv,Financials,2.29,True,SHAPE 3.27 x VOL 0.7 · up wing fatter — drift risk (sym 0.72),2026-12-02,wing_cheap,3.27,2.35,0.72,0.7,37.76,48.07,22,16,740,68.87,20.4,60394,10.0,69
+MO,Altria,Consumer Staples,2.29,True,SHAPE 2.7 x VOL 0.85 · up wing fatter — drift risk (sym 0.52),2026-12-02,wing_cheap,2.7,1.4,0.52,0.85,22.49,21.45,22,16,740,86.39,11.7,72237,5.85,64
+MPC,Marathon Petroleum,Energy,2.29,True,SHAPE 2.94 x VOL 0.78 · up wing fatter — drift risk (sym 0.51),2026-12-02,wing_cheap,2.94,1.49,0.51,0.78,41.49,52.12,44,31,725,505.24,33.4,32809,11.09,62
+PM,Philip Morris International,Consumer Staples,2.29,True,SHAPE 2.79 x VOL 0.82 · up wing fatter — drift risk (sym 0.47),2026-12-02,wing_cheap,2.79,1.31,0.47,0.82,27.22,30.62,22,16,740,212.08,14.3,38873,7.41,71
+GOOGL,Alphabet Inc. (Class A),Communication Services,2.28,True,SHAPE 2.88 x VOL 0.79 · up wing fatter — drift risk (sym 0.62),2026-12-02,wing_cheap,2.88,1.78,0.62,0.79,34.82,47.93,22,16,740,345.87,18.6,462371,5.03,62
+BABA,Alibaba Group Holding Limited Sponsored ADR,Consumer Discretionary,2.27,True,SHAPE 2.49 x VOL 0.91 · up wing fatter — drift risk (sym 0.69),2026-12-02,wing_cheap,2.49,1.72,0.69,0.91,42.42,52.7,22,16,740,108.71,23.2,324309,2.67,78
+IQV,IQVIA,Health Care,2.27,False,SHAPE 2.52 x VOL 0.9 · wings balanced (sym 1.07),2026-12-02,untradeable,2.52,2.7,1.07,0.9,35.36,29.39,44,31,725,333.75,27.8,8521,20.64,71
+PH,Parker Hannifin,Industrials,2.27,False,SHAPE 2.55 x VOL 0.89 · up wing fatter — drift risk (sym 0.42),2026-12-02,untradeable,2.55,1.06,0.42,0.89,28.59,39.23,44,31,725,1165.31,22.0,1657,9.96,64
+AMGN,Amgen,Health Care,2.24,True,SHAPE 2.52 x VOL 0.89 · up wing fatter — drift risk (sym 0.75),2026-12-02,wing_cheap,2.52,1.9,0.75,0.89,29.2,35.99,22,16,740,556.69,15.4,23491,7.32,69
+BKR,Baker Hughes,Energy,2.24,False,SHAPE 2.61 x VOL 0.86 · up wing fatter — drift risk (sym 0.71),2026-12-02,untradeable,2.61,1.85,0.71,0.86,34.89,47.34,44,31,725,62.68,27.4,870,11.54,56
+FOXA,Fox Corporation (Class A),Communication Services,2.24,False,SHAPE 3.15 x VOL 0.71 · up wing fatter — drift risk (sym 0.78),2026-12-02,untradeable,3.15,2.46,0.78,0.71,36.36,34.44,44,31,725,87.5,28.7,29458,26.67,70
+EWH,iShares MSCI Hong Kong Index Fu,ETF,2.22,False,SHAPE 2.52 x VOL 0.88 · up wing fatter — drift risk (sym 0.65),2026-12-02,untradeable,2.52,1.64,0.65,0.88,20.0,20.47,44,31,725,26.05,14.9,1631,,
+IBKR,Interactive Brokers,Financials,2.22,True,SHAPE 2.85 x VOL 0.78 · up wing fatter — drift risk (sym 0.36),2026-12-02,wing_cheap,2.85,1.04,0.36,0.78,43.55,59.55,22,16,740,94.84,23.8,20668,8.7,48
+MSCI,MSCI Inc.,Financials,2.22,False,SHAPE 2.18 x VOL 1.02 · up wing fatter — drift risk (sym 0.79),2026-12-02,untradeable,2.18,1.73,0.79,1.02,25.32,36.05,44,31,725,796.14,19.2,3082,19.33,55
+MAR,Marriott International,Consumer Discretionary,2.21,False,SHAPE 2.17 x VOL 1.02 · up wing fatter — drift risk (sym 0.65),2026-12-02,untradeable,2.17,1.4,0.65,1.02,22.84,22.09,22,16,740,477.99,11.9,4712,18.36,76
+EL,Estée Lauder Companies (The),Consumer Staples,2.18,True,SHAPE 2.02 x VOL 1.08 · down wing fatter (sym 1.25),2026-12-02,wing_cheap,2.02,2.52,1.25,1.08,35.38,44.76,22,16,740,140.09,19.0,33719,9.76,63
+HPE,Hewlett Packard Enterprise,Information Technology,2.18,False,SHAPE 3.12 x VOL 0.7 · up wing fatter — drift risk (sym 0.66),2026-12-02,untradeable,3.12,2.05,0.66,0.7,60.02,114.98,22,16,740,61.95,34.3,82790,13.59,90
+AON,Aon plc,Financials,2.17,False,SHAPE 2.49 x VOL 0.87 · down wing fatter (sym 1.29),2026-12-02,untradeable,2.49,3.21,1.29,0.87,25.02,27.07,44,31,725,404.64,19.0,5559,16.9,58
+GOOG,Alphabet Inc. (Class C),Communication Services,2.17,True,SHAPE 2.82 x VOL 0.77 · up wing fatter — drift risk (sym 0.60),2026-12-02,wing_cheap,2.82,1.69,0.6,0.77,35.02,45.34,22,16,740,342.73,18.8,265941,4.93,62
+LITE,Lumentum,Information Technology,2.17,True,SHAPE 2.58 x VOL 0.84 · up wing fatter — drift risk (sym 0.75),2026-12-02,wing_cheap,2.58,1.93,0.75,0.84,78.93,144.7,22,16,740,865.12,47.3,18130,7.94,71
+ACMR,"ACM Research, Inc.",Information Technology,2.14,False,SHAPE 2.52 x VOL 0.85 · wings balanced (sym 0.81),2026-12-02,untradeable,2.52,2.05,0.81,0.85,84.1,126.47,22,16,740,68.21,51.1,8615,21.62,79
+HWM,Howmet Aerospace,Industrials,2.14,False,SHAPE 2.85 x VOL 0.75 · up wing fatter — drift risk (sym 0.47),2026-12-02,untradeable,2.85,1.34,0.47,0.75,36.76,48.04,22,16,740,273.06,19.8,7665,20.13,76
+NEE,NextEra Energy,Utilities,2.13,True,SHAPE 1.87 x VOL 1.14 · up wing fatter — drift risk (sym 0.64),2026-12-02,wing_cheap,1.87,1.19,0.64,1.14,20.05,21.98,22,16,740,96.48,10.3,101820,7.18,55
+RCL,Royal Caribbean Group,Consumer Discretionary,2.13,False,SHAPE 2.29 x VOL 0.93 · up wing fatter — drift risk (sym 0.76),2026-12-02,untradeable,2.29,1.75,0.76,0.93,39.18,49.64,22,16,740,400.75,21.2,27624,12.64,64
+URI,United Rentals,Industrials,2.13,False,SHAPE 2.7 x VOL 0.79 · up wing fatter — drift risk (sym 0.68),2026-12-02,untradeable,2.7,1.84,0.68,0.79,41.77,64.05,22,16,740,1382.24,22.8,4584,21.63,56
+MRNA,Moderna,Health Care,2.12,True,SHAPE 2.79 x VOL 0.76 · up wing fatter — drift risk (sym 0.48),2026-12-02,wing_cheap,2.79,1.34,0.48,0.76,84.88,93.99,22,16,740,383.3,51.7,59784,8.82,85
+MU,Micron Technology,Information Technology,2.11,False,SHAPE 2.97 x VOL 0.71 · up wing fatter — drift risk (sym 0.55),2026-12-02,earnings_inside,2.97,1.63,0.55,0.71,79.28,139.56,22,16,740,1062.0,47.6,172324,2.47,15
+PCAR,Paccar,Industrials,2.1,False,SHAPE 2.39 x VOL 0.88 · wings balanced (sym 0.82),2026-12-02,untradeable,2.39,1.97,0.82,0.88,29.11,33.54,44,31,725,133.64,22.4,3626,12.77,55
+AOSL,Alpha and Omega Semiconductor L,Information Technology,2.08,False,SHAPE 2.36 x VOL 0.88 · down wing fatter (sym 1.27),2026-12-02,untradeable,2.36,3.0,1.27,0.88,77.24,187.19,44,31,725,46.87,71.0,6821,24.24,68
+FORM,"FormFactor, Inc.",Information Technology,2.08,False,SHAPE 2.7 x VOL 0.77 · wings balanced (sym 0.97),2026-12-02,untradeable,2.7,2.61,0.97,0.77,77.79,129.39,44,31,725,139.41,71.6,15527,13.5,70
+KDP,Keurig Dr Pepper,Consumer Staples,2.08,True,SHAPE 2.7 x VOL 0.77 · up wing fatter — drift risk (sym 0.71),2026-12-02,wing_cheap,2.7,1.91,0.71,0.77,27.75,43.34,44,31,725,42.6,21.3,36093,11.76,85
+EBAY,eBay Inc.,Consumer Discretionary,2.07,True,SHAPE 2.91 x VOL 0.71 · up wing fatter — drift risk (sym 0.52),2026-12-02,wing_cheap,2.91,1.51,0.52,0.71,37.59,35.8,22,16,740,131.19,20.3,33452,11.13,84
+LLY,Lilly (Eli),Health Care,2.07,False,SHAPE 2.35 x VOL 0.88 · wings balanced (sym 0.86),2026-12-02,untradeable,2.35,2.02,0.86,0.88,34.6,30.54,22,16,740,1671.5,18.5,14902,13.65,70
+MOD,Modine Manufacturing Company,Consumer Discretionary,2.07,True,SHAPE 2.46 x VOL 0.84 · up wing fatter — drift risk (sym 0.49),2026-12-02,wing_cheap,2.46,1.21,0.49,0.84,78.09,149.69,44,31,725,246.08,72.0,21763,10.91,63
+ONTO,ONTO,Information Technology,2.07,False,SHAPE 2.49 x VOL 0.83 · up wing fatter — drift risk (sym 0.55),2026-12-02,untradeable,2.49,1.36,0.55,0.83,71.54,125.24,44,31,725,319.91,64.3,4918,9.12,71
+SE,Sea Limited Sponsored ADR Class A,Consumer Discretionary,2.07,False,SHAPE 2.41 x VOL 0.86 · wings balanced (sym 0.90),2026-12-02,untradeable,2.41,2.17,0.9,0.86,47.76,51.02,22,16,740,88.38,26.4,34592,18.44,97
+AXP,American Express,Financials,2.05,True,SHAPE 2.2 x VOL 0.93 · wings balanced (sym 0.84),2026-12-02,wing_cheap,2.2,1.84,0.84,0.93,25.27,22.48,22,16,740,362.73,13.2,37309,10.1,51
+HOOD,Robinhood Markets,Financials,2.05,True,SHAPE 2.14 x VOL 0.96 · up wing fatter — drift risk (sym 0.80),2026-12-02,wing_cheap,2.14,1.72,0.8,0.96,63.64,79.67,22,16,740,103.1,36.7,243515,4.94,76
+CDE,"Coeur Mining, Inc.",Materials,2.03,False,SHAPE 2.05 x VOL 0.99 · up wing fatter — drift risk (sym 0.70),2026-12-02,untradeable,2.05,1.43,0.7,0.99,66.57,87.5,22,16,740,17.89,38.7,119719,19.35,84
+TE,TE,Information Technology,2.03,False,SHAPE 2.82 x VOL 0.72 · up wing fatter — drift risk (sym 0.75),2026-12-02,untradeable,2.82,2.11,0.75,0.72,138.31,163.56,22,16,740,3.1,97.2,78587,50.0,92
+AMD,Advanced Micro Devices,Information Technology,2.02,True,SHAPE 2.73 x VOL 0.74 · up wing fatter — drift risk (sym 0.59),2026-12-02,wing_cheap,2.73,1.6,0.59,0.74,68.15,130.26,22,16,740,639.48,39.7,209510,6.16,62
+AUR,"Aurora Innovation, Inc.",Consumer Discretionary,2.02,False,SHAPE 2.2 x VOL 0.92 · up wing fatter — drift risk (sym 0.47),2026-12-02,untradeable,2.2,1.04,0.47,0.92,74.99,74.79,22,16,740,5.82,44.5,69620,28.57,77
+DXJ,WisdomTree Japan Hedged Equity ,ETF,2.02,False,SHAPE 2.3 x VOL 0.88 · wings balanced (sym 0.87),2026-12-02,untradeable,2.3,2.0,0.87,0.88,19.35,36.12,44,31,725,67.92,14.4,988,91.89,
+RIOT,RIOT,Information Technology,2.02,True,SHAPE 2.02 x VOL 1.0 · wings balanced (sym 0.90),2026-12-02,wing_cheap,2.02,1.81,0.9,1.0,83.7,86.56,22,16,740,31.23,50.8,601402,9.0,91
+WFC,Wells Fargo,Financials,2.02,True,SHAPE 2.2 x VOL 0.92 · up wing fatter — drift risk (sym 0.80),2026-12-02,wing_cheap,2.2,1.75,0.8,0.92,26.65,24.84,22,16,740,93.32,14.0,199799,6.74,43
+RBLX,Roblox Corp. Class A,Communication Services,2.01,False,SHAPE 2.55 x VOL 0.79 · wings balanced (sym 1.04),2026-12-02,untradeable,2.55,2.64,1.04,0.79,61.14,73.04,22,16,740,78.26,35.0,51402,17.32,71
+JPM,JPMorgan Chase,Financials,2.0,True,SHAPE 2.32 x VOL 0.86 · wings balanced (sym 0.88),2026-12-02,wing_cheap,2.32,2.05,0.88,0.86,23.26,31.38,22,16,740,364.44,12.1,82713,5.08,43
+MS,Morgan Stanley,Financials,2.0,True,SHAPE 2.32 x VOL 0.86 · up wing fatter — drift risk (sym 0.64),2026-12-02,wing_cheap,2.32,1.48,0.64,0.86,29.98,43.92,22,16,740,202.58,15.9,70865,5.94,43
+TEAM,Atlassian Corp Class A,Information Technology,2.0,True,SHAPE 2.35 x VOL 0.85 · wings balanced (sym 1.19),2026-12-02,wing_cheap,2.35,2.79,1.19,0.85,57.52,67.89,22,16,740,191.97,32.6,21768,9.41,64
+FLEX,Flex Ltd.,Information Technology,1.99,True,SHAPE 3.21 x VOL 0.62 · up wing fatter — drift risk (sym 0.50),2026-12-02,wing_cheap,3.21,1.61,0.5,0.62,69.12,117.67,44,31,725,127.74,61.6,40926,7.91,56
+LMT,Lockheed Martin,Industrials,1.99,False,SHAPE 2.52 x VOL 0.79 · up wing fatter — drift risk (sym 0.75),2026-12-02,untradeable,2.52,1.9,0.75,0.79,27.35,38.79,22,16,740,694.01,14.4,9104,25.07,55
+TMC,TMC,Materials,1.99,False,SHAPE 2.73 x VOL 0.73 · up wing fatter — drift risk (sym 0.76),2026-12-02,untradeable,2.73,2.08,0.76,0.73,114.45,144.69,22,16,740,4.12,75.4,80601,13.79,120
+BX,Blackstone Inc.,Financials,1.98,False,SHAPE 2.2 x VOL 0.9 · wings balanced (sym 0.85),2026-12-02,untradeable,2.2,1.87,0.85,0.9,35.34,44.9,22,16,740,145.64,18.9,43315,20.69,57
+ARM,Arm Holdings plc,Information Technology,1.97,False,SHAPE 2.52 x VOL 0.78 · up wing fatter — drift risk (sym 0.49),2026-12-02,untradeable,2.52,1.24,0.49,0.78,77.11,122.84,22,16,532,253.78,46.0,119729,24.07,63
+WDC,Western Digital,Information Technology,1.96,False,SHAPE 3.27 x VOL 0.6 · up wing fatter — drift risk (sym 0.45),2026-12-02,untradeable,3.27,1.48,0.45,0.6,75.19,124.64,22,16,740,467.67,44.7,49685,14.56,63
+EXPE,Expedia Group,Consumer Discretionary,1.95,True,SHAPE 2.35 x VOL 0.83 · wings balanced (sym 0.97),2026-12-02,wing_cheap,2.35,2.29,0.97,0.83,42.82,70.59,22,16,740,313.97,23.4,11759,6.45,71
+MRK,Merck & Co.,Health Care,1.95,False,SHAPE 2.47 x VOL 0.79 · up wing fatter — drift risk (sym 0.76),2026-12-02,untradeable,2.47,1.87,0.76,0.79,29.29,33.23,22,16,740,164.84,15.5,62672,27.85,62
+RBRK,"Rubrik, Inc. Class A",Information Technology,1.95,False,SHAPE 2.44 x VOL 0.8 · up wing fatter — drift risk (sym 0.62),2026-12-02,untradeable,2.44,1.51,0.62,0.8,71.61,90.36,22,16,378,144.96,42.1,11144,33.13,106
+ECL,Ecolab,Materials,1.94,False,SHAPE 2.36 x VOL 0.82 · wings balanced (sym 0.91),2026-12-02,untradeable,2.36,2.15,0.91,0.82,22.27,26.83,44,31,725,362.27,16.7,8001,15.25,76
+REGN,Regeneron Pharmaceuticals,Health Care,1.94,False,SHAPE 2.23 x VOL 0.87 · wings balanced (sym 0.97),2026-12-02,untradeable,2.23,2.17,0.97,0.87,32.18,36.73,22,16,740,1169.37,17.1,3378,17.08,58
+CMG,Chipotle Mexican Grill,Consumer Discretionary,1.93,True,SHAPE 1.93 x VOL 1.0 · wings balanced (sym 0.94),2026-12-02,wing_cheap,1.93,1.81,0.94,1.0,32.11,37.74,22,16,740,44.51,17.1,99074,5.71,69
+CRH,CRH plc,Materials,1.93,False,SHAPE 2.41 x VOL 0.8 · up wing fatter — drift risk (sym 0.53),2026-12-02,untradeable,2.41,1.28,0.53,0.8,35.37,41.63,22,16,740,111.69,19.0,6970,22.22,92
+XYZ,"Block, Inc.",Financials,1.93,True,SHAPE 1.84 x VOL 1.05 · wings balanced (sym 0.97),2026-12-02,wing_cheap,1.84,1.78,0.97,1.05,42.33,77.08,22,16,740,98.25,23.1,62006,11.24,85
+AAPL,Apple Inc.,Information Technology,1.92,True,SHAPE 1.9 x VOL 1.01 · down wing fatter (sym 1.45),2026-12-02,wing_cheap,1.9,2.76,1.45,1.01,22.86,26.76,22,16,740,392.71,11.9,753635,3.61,64
+BNY,BNY Mellon,Financials,1.92,False,SHAPE 2.82 x VOL 0.68 · up wing fatter — drift risk (sym 0.35),2026-12-02,untradeable,2.82,1.0,0.35,0.68,27.03,27.77,44,31,725,181.35,20.6,60822,18.52,44
+NEM,Newmont,Materials,1.92,True,SHAPE 2.29 x VOL 0.84 · up wing fatter — drift risk (sym 0.52),2026-12-02,wing_cheap,2.29,1.19,0.52,0.84,44.8,65.81,22,16,740,134.89,24.6,68077,7.25,85
+ORCL,Oracle Corporation,Information Technology,1.92,False,SHAPE 3.56 x VOL 0.54 · up wing fatter — drift risk (sym 0.51),2026-12-02,earnings_inside,3.56,1.81,0.51,0.54,85.72,78.96,22,16,740,163.25,52.3,424503,9.63,12
+CIFR,Cipher Digital Inc.,Information Technology,1.91,True,SHAPE 2.2 x VOL 0.87 · up wing fatter — drift risk (sym 0.51),2026-12-02,wing_cheap,2.2,1.13,0.51,0.87,124.82,158.34,22,16,740,13.0,84.6,363830,8.33,90
+HLT,Hilton Worldwide,Consumer Discretionary,1.91,False,SHAPE 2.2 x VOL 0.87 · up wing fatter — drift risk (sym 0.53),2026-12-02,untradeable,2.2,1.16,0.53,0.87,24.2,23.46,22,16,740,420.66,12.6,3801,16.56,77
+ASX,"ASE Technology Holding Co., Ltd",Information Technology,1.9,True,SHAPE 3.12 x VOL 0.61 · up wing fatter — drift risk (sym 0.61),2026-12-02,wing_cheap,3.12,1.91,0.61,0.61,69.13,145.24,44,31,725,54.88,61.6,120764,11.11,71
+CRDO,Credo Technology Group Holding ,Information Technology,1.9,True,SHAPE 2.35 x VOL 0.81 · up wing fatter — drift risk (sym 0.69),2026-12-02,wing_cheap,2.35,1.63,0.69,0.81,96.01,153.54,22,16,740,181.06,60.2,40514,11.98,97
+GS,Goldman Sachs,Financials,1.9,False,SHAPE 2.35 x VOL 0.81 · up wing fatter — drift risk (sym 0.71),2026-12-02,untradeable,2.35,1.66,0.71,0.81,31.91,48.53,22,16,740,990.93,17.0,22361,18.05,48
+HLIT,Harmonic Inc.,Information Technology,1.9,False,SHAPE 2.18 x VOL 0.87 · down wing fatter (sym 1.44),2026-12-02,untradeable,2.18,3.15,1.44,0.87,50.05,79.83,44,31,725,15.09,41.6,7248,33.96,61
+KKR,KKR & Co.,Financials,1.9,False,SHAPE 2.02 x VOL 0.94 · wings balanced (sym 1.00),2026-12-02,untradeable,2.02,2.02,1.0,0.94,35.63,39.34,22,16,740,114.53,19.1,73336,16.22,69
+ABNB,Airbnb,Consumer Discretionary,1.89,True,SHAPE 2.05 x VOL 0.92 · wings balanced (sym 0.81),2026-12-02,wing_cheap,2.05,1.66,0.81,0.92,32.78,58.61,22,16,740,216.58,17.5,41918,5.76,76
+ECHO,EchoStar,Communication Services,1.89,True,SHAPE 1.63 x VOL 1.16 · wings balanced (sym 0.98),2026-12-02,wing_cheap,1.63,1.6,0.98,1.16,50.18,69.1,22,16,740,121.34,27.9,74699,10.99,85
+NSC,Norfolk Southern,Industrials,1.88,False,SHAPE 2.0 x VOL 0.94 · up wing fatter — drift risk (sym 0.50),2026-12-02,untradeable,2.0,1.0,0.5,0.94,23.56,30.16,44,31,725,398.47,17.8,9957,19.18,56
+RIVN,"Rivian Automotive, Inc. Class A",Consumer Discretionary,1.88,False,SHAPE 2.32 x VOL 0.81 · up wing fatter — drift risk (sym 0.72),2026-12-02,untradeable,2.32,1.66,0.72,0.81,70.98,66.97,22,16,740,17.4,41.7,518502,13.46,85
+TWLO,"Twilio, Inc. Class A",Information Technology,1.88,False,SHAPE 2.41 x VOL 0.78 · wings balanced (sym 0.86),2026-12-02,untradeable,2.41,2.08,0.86,0.78,55.51,59.55,22,16,740,254.85,31.3,16916,17.14,77
+VIK,Viking Holdings Ltd,Consumer Discretionary,1.88,False,SHAPE 1.84 x VOL 1.02 · up wing fatter — drift risk (sym 0.57),2026-12-02,untradeable,1.84,1.04,0.57,1.02,33.42,52.67,44,31,359,127.05,26.1,17814,14.88,104
+WMB,Williams Companies,Energy,1.88,True,SHAPE 2.26 x VOL 0.83 · up wing fatter — drift risk (sym 0.50),2026-12-02,wing_cheap,2.26,1.13,0.5,0.83,26.98,42.32,22,16,740,82.56,14.2,67353,6.9,82
+AEHR,Aehr Test Systems,Information Technology,1.87,False,SHAPE 2.2 x VOL 0.85 · up wing fatter — drift risk (sym 0.74),2026-12-02,untradeable,2.2,1.63,0.74,0.85,109.71,172.51,22,16,740,92.26,71.4,17116,27.12,43
+NLR,NLR,ETF,1.87,False,SHAPE 1.91 x VOL 0.98 · up wing fatter — drift risk (sym 0.52),2026-12-02,untradeable,1.91,1.0,0.52,0.98,37.56,53.71,44,31,725,110.28,29.8,2190,60.36,
+APLD,Applied Digital Corporation,Information Technology,1.83,False,SHAPE 1.78 x VOL 1.03 · wings balanced (sym 0.87),2026-12-02,untradeable,1.78,1.54,0.87,1.03,98.22,149.08,22,16,740,25.42,62.0,302462,20.41,41
+HL,Hecla Mining Company,Materials,1.83,False,SHAPE 1.99 x VOL 0.92 · up wing fatter — drift risk (sym 0.74),2026-12-02,untradeable,1.99,1.48,0.74,0.92,63.64,86.72,22,16,740,17.18,36.7,164413,16.87,77
+LNG,"Cheniere Energy, Inc.",Energy,1.83,False,SHAPE 2.82 x VOL 0.65 · up wing fatter — drift risk (sym 0.62),2026-12-02,untradeable,2.82,1.75,0.62,0.65,35.44,38.9,22,16,740,388.05,19.0,17837,19.82,85
+VRTX,Vertex Pharmaceuticals,Health Care,1.83,False,SHAPE 2.26 x VOL 0.81 · wings balanced (sym 0.95),2026-12-02,untradeable,2.26,2.14,0.95,0.81,29.25,40.19,22,16,740,623.01,15.4,8616,29.09,69
+DOCN,"DigitalOcean Holdings, Inc.",Information Technology,1.82,False,SHAPE 2.64 x VOL 0.69 · up wing fatter — drift risk (sym 0.59),2026-12-02,untradeable,2.64,1.57,0.59,0.69,85.58,129.41,22,16,740,126.22,52.2,13843,21.92,85
+AXTI,"AXT, Inc.",Information Technology,1.81,False,SHAPE 2.29 x VOL 0.79 · up wing fatter — drift risk (sym 0.61),2026-12-02,untradeable,2.29,1.4,0.61,0.79,126.96,186.02,22,16,740,71.77,86.5,34357,17.14,78
+B,Barrick Mining Corporation,Materials,1.81,False,SHAPE 2.26 x VOL 0.8 · up wing fatter — drift risk (sym 0.47),2026-12-02,untradeable,2.26,1.07,0.47,0.8,44.71,65.96,22,16,740,45.21,24.5,337909,12.12,77
+DDOG,Datadog,Information Technology,1.81,False,SHAPE 2.55 x VOL 0.71 · up wing fatter — drift risk (sym 0.79),2026-12-02,untradeable,2.55,2.02,0.79,0.71,61.0,84.82,22,16,740,253.61,34.9,22125,35.68,78
+ICE,Intercontinental Exchange,Financials,1.81,False,SHAPE 2.38 x VOL 0.76 · wings balanced (sym 1.17),2026-12-02,untradeable,2.38,2.79,1.17,0.76,23.35,21.89,22,16,740,201.62,12.1,10880,12.24,71
+SMCI,Supermicro,Information Technology,1.81,True,SHAPE 1.63 x VOL 1.11 · down wing fatter (sym 1.52),2026-12-02,wing_cheap,1.63,2.47,1.52,1.11,75.37,104.1,22,16,740,37.04,44.8,330680,5.28,62
+UNP,Union Pacific Corporation,Industrials,1.81,False,SHAPE 2.35 x VOL 0.77 · up wing fatter — drift risk (sym 0.47),2026-12-02,untradeable,2.35,1.1,0.47,0.77,23.8,27.84,22,16,740,341.18,12.4,16448,18.49,57
+ARKX,ARK Space & Defense Innovation ,ETF,1.8,False,SHAPE 2.43 x VOL 0.74 · up wing fatter — drift risk (sym 0.77),2026-12-02,untradeable,2.43,1.88,0.77,0.74,38.82,59.65,44,31,725,36.99,30.9,1335,77.55,
+PNC,PNC Financial Services,Financials,1.79,False,SHAPE 2.26 x VOL 0.79 · wings balanced (sym 0.97),2026-12-02,untradeable,2.26,2.2,0.97,0.79,26.91,23.63,22,16,740,250.52,14.1,4484,17.24,44
+CART,Maplebear Inc.,Consumer Staples,1.78,True,SHAPE 1.33 x VOL 1.34 · down wing fatter (sym 1.62),2026-12-02,wing_cheap,1.33,2.16,1.62,1.34,30.25,15.17,22,16,529,66.25,16.0,21152,,77
+CVS,CVS Health,Health Care,1.78,False,SHAPE 1.93 x VOL 0.92 · down wing fatter (sym 2.03),2026-12-02,untradeable,1.93,3.92,2.03,0.92,30.04,58.5,22,16,740,97.59,15.9,52904,16.12,77
+HUM,Humana,Health Care,1.78,False,SHAPE 2.2 x VOL 0.81 · down wing fatter (sym 1.51),2026-12-02,untradeable,2.2,3.33,1.51,0.81,47.36,64.31,22,16,740,545.45,26.2,11502,27.72,70
+LOW,Lowe's,Consumer Discretionary,1.78,True,SHAPE 2.05 x VOL 0.87 · up wing fatter — drift risk (sym 0.78),2026-12-02,wing_cheap,2.05,1.6,0.78,0.87,27.74,34.87,22,16,740,270.99,14.6,15578,11.46,84
+VEEV,Veeva Systems,Health Care,1.78,False,SHAPE 2.58 x VOL 0.69 · wings balanced (sym 0.99),2026-12-02,earnings_inside,2.58,2.55,0.99,0.69,48.5,32.65,44,31,725,381.08,40.0,13867,9.42,1
+TMUS,T-Mobile US,Communication Services,1.77,False,SHAPE 2.61 x VOL 0.68 · up wing fatter — drift risk (sym 0.58),2026-12-02,untradeable,2.61,1.51,0.58,0.68,33.46,25.15,22,16,740,204.7,17.9,31841,12.77,63
+AMBA,"Ambarella, Inc.",Information Technology,1.76,False,SHAPE 2.52 x VOL 0.7 · wings balanced (sym 0.96),2026-12-02,untradeable,2.52,2.41,0.96,0.7,72.9,125.38,22,16,740,54.01,43.0,5855,14.55,90
+CCI,Crown Castle,Real Estate,1.76,True,SHAPE 2.15 x VOL 0.82 · wings balanced (sym 1.00),2026-12-02,wing_cheap,2.15,2.15,1.0,0.82,29.45,37.86,44,31,725,102.68,22.7,37600,11.43,56
+DIS,Walt Disney Company (The),Communication Services,1.76,False,SHAPE 1.93 x VOL 0.91 · down wing fatter (sym 1.29),2026-12-02,untradeable,1.93,2.49,1.29,0.91,23.31,29.51,22,16,740,147.24,12.1,87570,13.97,70
+SNOW,SNOW,Information Technology,1.76,False,SHAPE 2.17 x VOL 0.81 · wings balanced (sym 1.20),2026-12-02,untradeable,2.17,2.61,1.2,0.81,52.48,59.09,22,16,740,386.58,29.4,55344,13.08,91
+F,Ford Motor Company,Consumer Discretionary,1.75,True,SHAPE 2.08 x VOL 0.84 · up wing fatter — drift risk (sym 0.53),2026-12-02,wing_cheap,2.08,1.1,0.53,0.84,34.65,38.41,22,16,740,13.59,18.5,300144,7.55,64
+DASH,DoorDash,Consumer Discretionary,1.74,False,SHAPE 2.29 x VOL 0.76 · wings balanced (sym 0.82),2026-12-02,untradeable,2.29,1.87,0.82,0.76,46.48,61.81,22,16,740,220.67,25.6,24352,15.0,78
+CSX,CSX Corporation,Industrials,1.73,False,SHAPE 2.14 x VOL 0.81 · up wing fatter — drift risk (sym 0.63),2026-12-02,untradeable,2.14,1.34,0.63,0.81,24.3,28.19,22,16,740,59.26,12.7,65325,26.09,56
+CIEN,Ciena,Information Technology,1.72,False,SHAPE 3.12 x VOL 0.55 · up wing fatter — drift risk (sym 0.42),2026-12-02,earnings_inside,3.12,1.31,0.42,0.55,99.27,124.13,22,16,740,474.3,62.8,12730,5.83,8
+AMZN,Amazon,Consumer Discretionary,1.71,True,SHAPE 2.11 x VOL 0.81 · wings balanced (sym 1.14),2026-12-02,wing_cheap,2.11,2.41,1.14,0.81,34.23,45.63,22,16,740,310.5,18.3,746545,3.88,64
+ONON,On Holding AG Class A,Consumer Discretionary,1.71,False,SHAPE 1.84 x VOL 0.93 · down wing fatter (sym 1.28),2026-12-02,untradeable,1.84,2.35,1.28,0.93,42.59,49.84,22,16,740,37.9,23.3,82210,25.53,106
+META,Meta Platforms,Communication Services,1.69,True,SHAPE 2.23 x VOL 0.76 · wings balanced (sym 1.12),2026-12-02,wing_cheap,2.23,2.49,1.12,0.76,40.64,49.05,22,16,740,789.13,22.1,188649,4.33,63
+O,Realty Income,Real Estate,1.69,True,SHAPE 1.64 x VOL 1.03 · wings balanced (sym 1.18),2026-12-02,wing_cheap,1.64,1.94,1.18,1.03,16.6,17.69,44,31,725,66.58,12.2,89871,11.11,83
+ADEA,Adeia Inc.,Information Technology,1.68,False,SHAPE 2.33 x VOL 0.72 · wings balanced (sym 0.90),2026-12-02,untradeable,2.33,2.09,0.9,0.72,63.76,97.62,44,31,725,24.62,55.7,7848,55.07,83
+AME,Ametek,Industrials,1.68,False,SHAPE 2.03 x VOL 0.83 · wings balanced (sym 1.18),2026-12-02,untradeable,2.03,2.39,1.18,0.83,26.14,42.68,44,31,725,290.34,19.9,8982,15.13,64
+MLM,Martin Marietta Materials,Materials,1.68,False,SHAPE 2.0 x VOL 0.84 · up wing fatter — drift risk (sym 0.50),2026-12-02,untradeable,2.0,1.0,0.5,0.84,28.32,33.51,44,31,725,659.13,21.7,4404,17.25,77
+PFE,Pfizer,Health Care,1.68,False,SHAPE 1.93 x VOL 0.87 · up wing fatter — drift risk (sym 0.77),2026-12-02,untradeable,1.93,1.48,0.77,0.87,25.48,25.17,22,16,740,32.42,13.3,610332,16.15,62
+SHW,Sherwin-Williams,Materials,1.68,True,SHAPE 1.85 x VOL 0.91 · up wing fatter — drift risk (sym 0.79),2026-12-02,wing_cheap,1.85,1.46,0.79,0.91,24.92,37.18,44,31,725,426.17,18.9,10853,11.67,57
+VZ,Verizon,Communication Services,1.68,True,SHAPE 2.05 x VOL 0.82 · wings balanced (sym 1.18),2026-12-02,wing_cheap,2.05,2.41,1.18,0.82,22.95,15.62,22,16,740,53.51,11.9,241613,5.76,55
+UMC,UMC,Information Technology,1.67,True,SHAPE 3.15 x VOL 0.53 · up wing fatter — drift risk (sym 0.46),2026-12-02,wing_cheap,3.15,1.46,0.46,0.53,60.82,119.18,44,31,725,21.3,52.6,94135,10.53,55
+HCA,HCA Healthcare,Health Care,1.66,False,SHAPE 1.82 x VOL 0.91 · down wing fatter (sym 1.37),2026-12-02,untradeable,1.82,2.49,1.37,0.91,29.15,53.78,44,31,725,559.27,22.4,9036,12.06,62
+NXPI,NXP Semiconductors,Information Technology,1.66,True,SHAPE 2.0 x VOL 0.83 · up wing fatter — drift risk (sym 0.53),2026-12-02,wing_cheap,2.0,1.06,0.53,0.83,44.56,65.52,44,31,725,359.16,36.3,62382,5.77,61
+CAMT,Camtek Ltd.,Information Technology,1.65,False,SHAPE 1.97 x VOL 0.84 · wings balanced (sym 0.88),2026-12-02,untradeable,1.97,1.73,0.88,0.84,71.02,100.21,44,31,725,171.48,63.7,10761,26.8,70
+LIN,Linde plc,Materials,1.65,True,SHAPE 2.06 x VOL 0.8 · down wing fatter (sym 1.27),2026-12-02,wing_cheap,2.06,2.61,1.27,0.8,19.84,20.18,44,31,725,600.59,14.8,13034,8.87,71
+SBUX,Starbucks,Consumer Discretionary,1.65,False,SHAPE 1.6 x VOL 1.03 · down wing fatter (sym 1.49),2026-12-02,untradeable,1.6,2.38,1.49,1.03,25.33,35.22,22,16,740,124.53,13.2,117884,17.93,62
+EQIX,Equinix,Real Estate,1.64,False,SHAPE 1.97 x VOL 0.83 · wings balanced (sym 0.97),2026-12-02,untradeable,1.97,1.91,0.97,0.83,28.65,39.92,44,31,725,1232.36,22.0,4156,12.6,77
+IBM,IBM,Information Technology,1.64,True,SHAPE 3.15 x VOL 0.52 · up wing fatter — drift risk (sym 0.64),2026-12-02,wing_cheap,3.15,2.02,0.64,0.52,50.26,33.95,22,16,740,323.4,28.0,64116,7.43,56
+MNST,Monster Beverage,Consumer Staples,1.64,True,SHAPE 1.88 x VOL 0.87 · up wing fatter — drift risk (sym 0.76),2026-12-02,wing_cheap,1.88,1.42,0.76,0.87,25.63,30.67,44,31,725,52.19,19.5,23479,6.25,92
+MSTR,Strategy Inc Class A,Information Technology,1.64,True,SHAPE 2.38 x VOL 0.69 · wings balanced (sym 1.12),2026-12-02,wing_cheap,2.38,2.67,1.12,0.69,110.86,85.57,22,16,740,144.68,72.3,200201,7.58,70
+UAL,United Airlines Holdings,Industrials,1.64,False,SHAPE 1.69 x VOL 0.97 · wings balanced (sym 1.14),2026-12-02,untradeable,1.69,1.93,1.14,0.97,45.93,62.97,22,16,740,134.06,25.3,98374,31.5,49
+NVO,Novo Nordisk A/S Sponsored ADR Class B,Health Care,1.62,False,SHAPE 1.43 x VOL 1.13 · down wing fatter (sym 2.18),2026-12-02,untradeable,1.43,3.12,2.18,1.13,31.83,38.38,22,16,740,48.17,16.9,271512,23.87,63
+PDD,PDD Holdings Inc. Sponsored ADR Class A,Consumer Discretionary,1.62,False,SHAPE 1.46 x VOL 1.11 · down wing fatter (sym 1.83),2026-12-02,untradeable,1.46,2.67,1.83,1.11,31.67,48.97,22,16,740,101.48,16.8,192435,13.14,110
+QCOM,Qualcomm,Information Technology,1.62,False,SHAPE 2.35 x VOL 0.69 · up wing fatter — drift risk (sym 0.77),2026-12-02,untradeable,2.35,1.81,0.77,0.69,50.41,75.81,22,16,740,213.41,28.1,155143,22.38,63
+CORZ,"Core Scientific, Inc.",Information Technology,1.61,False,SHAPE 2.04 x VOL 0.79 · up wing fatter — drift risk (sym 0.80),2026-12-02,untradeable,2.04,1.64,0.8,0.79,84.44,118.72,22,16,442,19.55,51.4,220957,21.69,118
+NOK,NOK,Information Technology,1.61,True,SHAPE 2.47 x VOL 0.65 · up wing fatter — drift risk (sym 0.46),2026-12-02,wing_cheap,2.47,1.13,0.46,0.65,53.18,73.94,22,16,740,10.36,29.8,515024,8.96,57
+AAOI,"Applied Optoelectronics, Inc.",Information Technology,1.6,True,SHAPE 1.57 x VOL 1.02 · up wing fatter — drift risk (sym 0.78),2026-12-02,wing_cheap,1.57,1.22,0.78,1.02,113.06,154.23,22,16,740,74.91,74.2,87947,11.11,85
+JNJ,Johnson & Johnson,Health Care,1.6,False,SHAPE 2.58 x VOL 0.62 · up wing fatter — drift risk (sym 0.59),2026-12-02,untradeable,2.58,1.51,0.59,0.62,25.77,26.34,22,16,740,303.65,13.5,58607,18.47,55
+V,Visa Inc.,Financials,1.6,True,SHAPE 1.93 x VOL 0.83 · up wing fatter — drift risk (sym 0.73),2026-12-02,wing_cheap,1.93,1.4,0.73,0.83,22.01,27.91,22,16,740,482.48,11.4,47791,10.76,57
+ZBRA,Zebra Technologies,Information Technology,1.6,False,SHAPE 1.76 x VOL 0.91 · down wing fatter (sym 1.52),2026-12-02,untradeable,1.76,2.67,1.52,0.91,39.56,40.3,44,31,725,433.54,31.6,1910,27.91,78
+CLSK,"CleanSpark, Inc.",Financials,1.58,False,SHAPE 2.08 x VOL 0.76 · wings balanced (sym 1.04),2026-12-02,untradeable,2.08,2.17,1.04,0.76,118.14,138.63,22,16,740,10.38,78.6,160011,32.48,71
+DAL,Delta Air Lines,Industrials,1.58,False,SHAPE 1.63 x VOL 0.97 · wings balanced (sym 0.88),2026-12-02,untradeable,1.63,1.43,0.88,0.97,37.45,51.07,22,16,740,99.42,20.2,120193,15.53,37
+NIO,NIO,Consumer Discretionary,1.58,True,SHAPE 1.78 x VOL 0.89 · up wing fatter — drift risk (sym 0.79),2026-12-02,wing_cheap,1.78,1.4,0.79,0.89,67.03,73.39,22,16,740,3.5,39.0,809869,6.45,90
+STX,Seagate Technology,Information Technology,1.58,False,SHAPE 3.09 x VOL 0.51 · up wing fatter — drift risk (sym 0.73),2026-12-02,untradeable,3.09,2.26,0.73,0.51,78.3,125.5,22,16,740,848.17,46.9,11566,17.71,56
+AMKR,"Amkor Technology, Inc.",Information Technology,1.56,False,SHAPE 2.11 x VOL 0.74 · wings balanced (sym 0.97),2026-12-02,untradeable,2.11,2.05,0.97,0.74,70.91,119.38,22,16,740,49.09,41.6,21032,34.48,75
+T,AT&T,Communication Services,1.56,True,SHAPE 1.75 x VOL 0.89 · wings balanced (sym 1.15),2026-12-02,wing_cheap,1.75,2.02,1.15,0.89,24.22,18.17,22,16,740,25.95,12.6,299839,9.71,56
+TMO,Thermo Fisher Scientific,Health Care,1.56,False,SHAPE 2.05 x VOL 0.76 · wings balanced (sym 1.09),2026-12-02,untradeable,2.05,2.23,1.09,0.76,32.17,33.82,22,16,740,822.63,17.1,4236,17.81,64
+COF,Capital One,Financials,1.55,True,SHAPE 1.78 x VOL 0.87 · wings balanced (sym 0.88),2026-12-02,wing_cheap,1.78,1.57,0.88,0.87,30.39,18.82,22,16,740,212.32,16.1,31287,7.84,55
+NVT,NVT,Information Technology,1.55,False,SHAPE 2.24 x VOL 0.69 · wings balanced (sym 0.88),2026-12-02,untradeable,2.24,1.97,0.88,0.69,61.46,98.55,44,31,725,178.57,53.2,11063,14.29,69
+SERV,SERV,Consumer Discretionary,1.55,False,SHAPE 1.82 x VOL 0.85 · wings balanced (sym 0.97),2026-12-02,untradeable,1.82,1.76,0.97,0.85,95.47,173.64,22,16,411,4.14,59.8,30976,46.15,99
+FCEL,"FuelCell Energy, Inc.",Industrials,1.54,False,SHAPE 1.9 x VOL 0.81 · wings balanced (sym 0.91),2026-12-02,untradeable,1.9,1.72,0.91,0.81,121.6,161.75,22,16,740,19.99,81.7,34047,14.81,15
+GFS,GlobalFoundries Inc.,Information Technology,1.54,True,SHAPE 2.0 x VOL 0.77 · up wing fatter — drift risk (sym 0.71),2026-12-02,wing_cheap,2.0,1.42,0.71,0.77,57.74,83.84,44,31,725,59.47,49.3,33367,5.13,76
+MITK,"Mitek Systems, Inc.",Information Technology,1.54,False,SHAPE 2.91 x VOL 0.53 · up wing fatter — drift risk (sym 0.50),2026-12-02,earnings_inside,2.91,1.46,0.5,0.53,78.13,80.84,44,31,725,32.15,72.0,26877,11.43,8
+MRVL,Marvell Technology,Information Technology,1.54,True,SHAPE 2.08 x VOL 0.74 · up wing fatter — drift risk (sym 0.64),2026-12-02,wing_cheap,2.08,1.34,0.64,0.74,78.47,131.36,22,16,740,226.26,47.0,227337,5.97,99
+TEM,"Tempus AI, Inc. Class A",Information Technology,1.54,True,SHAPE 1.67 x VOL 0.92 · up wing fatter — drift risk (sym 0.77),2026-12-02,wing_cheap,1.67,1.28,0.77,0.92,73.82,92.01,22,16,343,90.73,43.7,63558,10.81,90
+VRT,Vertiv,Industrials,1.54,True,SHAPE 1.81 x VOL 0.85 · up wing fatter — drift risk (sym 0.67),2026-12-02,wing_cheap,1.81,1.22,0.67,0.85,64.88,114.79,22,16,740,279.08,37.5,39959,6.84,84
+UPS,United Parcel Service,Industrials,1.53,False,SHAPE 1.46 x VOL 1.05 · down wing fatter (sym 2.28),2026-12-02,untradeable,1.46,3.33,2.28,1.05,22.74,32.24,22,16,740,131.66,11.8,15192,13.46,62
+GKOS,Glaukos Corp,Health Care,1.51,True,SHAPE 1.91 x VOL 0.79 · wings balanced (sym 0.89),2026-12-02,wing_cheap,1.91,1.7,0.89,0.79,49.19,60.19,44,31,725,373.43,40.7,7991,10.26,85
+ADTN,"ADTRAN Holdings, Inc.",Information Technology,1.5,False,SHAPE 2.18 x VOL 0.69 · wings balanced (sym 0.99),2026-12-02,untradeable,2.18,2.15,0.99,0.69,83.31,94.91,44,31,725,9.16,78.3,26775,16.67,91
+AMAT,Applied Materials,Information Technology,1.5,True,SHAPE 2.08 x VOL 0.72 · up wing fatter — drift risk (sym 0.80),2026-12-02,wing_cheap,2.08,1.66,0.8,0.72,62.52,108.25,22,16,740,450.14,35.9,64990,5.33,78
+HSAI,Hesai Group,Consumer Discretionary,1.5,False,SHAPE 1.25 x VOL 1.2 · wings balanced (sym 0.90),2026-12-02,untradeable,1.25,1.12,0.9,1.2,63.45,81.01,44,31,666,20.61,55.4,8858,40.0,103
+IONQ,"IonQ, Inc.",Information Technology,1.5,True,SHAPE 2.38 x VOL 0.63 · up wing fatter — drift risk (sym 0.47),2026-12-02,wing_cheap,2.38,1.13,0.47,0.63,132.99,136.66,22,16,740,55.31,92.1,139624,6.45,91
+TSM,TSM,Information Technology,1.5,True,SHAPE 1.69 x VOL 0.89 · up wing fatter — drift risk (sym 0.79),2026-12-02,wing_cheap,1.69,1.34,0.79,0.89,42.21,89.43,22,16,740,455.85,23.0,230289,4.88,50
+XPEV,XPEV,Consumer Discretionary,1.5,True,SHAPE 1.46 x VOL 1.03 · up wing fatter — drift risk (sym 0.57),2026-12-02,wing_cheap,1.46,0.83,0.57,1.03,57.13,75.82,22,16,740,11.03,32.4,83786,5.61,111
+COIN,Coinbase,Financials,1.49,False,SHAPE 1.69 x VOL 0.88 · down wing fatter (sym 1.46),2026-12-02,fair,1.69,2.47,1.46,0.88,80.47,69.11,22,16,740,160.53,48.5,97576,3.87,78
+DE,Deere & Company,Industrials,1.49,False,SHAPE 1.69 x VOL 0.88 · up wing fatter — drift risk (sym 0.69),2026-12-02,untradeable,1.69,1.16,0.69,0.88,30.64,35.91,22,16,740,750.08,16.2,6655,14.68,78
+NFLX,Netflix,Communication Services,1.49,False,SHAPE 1.96 x VOL 0.76 · wings balanced (sym 1.24),2026-12-02,fair,1.96,2.44,1.24,0.76,35.14,34.35,22,16,740,71.52,18.8,454746,3.36,55
+SHOP,"Shopify, Inc. Class A",Information Technology,1.49,False,SHAPE 1.6 x VOL 0.93 · down wing fatter (sym 1.67),2026-12-02,untradeable,1.6,2.67,1.67,0.93,52.67,68.25,22,16,740,184.62,29.5,39895,26.95,77
+SYM,SYM,Industrials,1.49,False,SHAPE 1.19 x VOL 1.25 · wings balanced (sym 0.92),2026-12-02,untradeable,1.19,1.1,0.92,1.25,55.57,72.21,22,16,740,55.9,31.4,11487,20.51,70
+XOM,ExxonMobil,Energy,1.49,False,SHAPE 1.96 x VOL 0.76 · up wing fatter — drift risk (sym 0.62),2026-12-02,fair,1.96,1.22,0.62,0.76,27.81,27.97,22,16,740,186.87,14.6,183128,11.16,62
+CRM,Salesforce,Information Technology,1.48,False,SHAPE 1.9 x VOL 0.78 · down wing fatter (sym 1.31),2026-12-02,untradeable,1.9,2.49,1.31,0.78,42.09,47.31,22,16,740,236.62,23.0,103709,12.33,91
+KWEB,KraneShares CSI China Internet ,ETF,1.48,False,SHAPE 1.63 x VOL 0.91 · up wing fatter — drift risk (sym 0.62),2026-12-02,untradeable,1.63,1.01,0.62,0.91,31.56,35.67,22,16,740,25.4,16.8,441281,18.52,
+MA,Mastercard,Financials,1.48,False,SHAPE 1.72 x VOL 0.86 · up wing fatter — drift risk (sym 0.67),2026-12-02,untradeable,1.72,1.16,0.67,0.86,21.92,26.11,22,16,740,748.82,11.4,10731,32.12,57
+MELI,"MercadoLibre, Inc.",Consumer Discretionary,1.47,False,SHAPE 1.6 x VOL 0.92 · down wing fatter (sym 1.45),2026-12-02,untradeable,1.6,2.32,1.45,0.92,37.57,59.92,22,16,740,1833.42,20.3,5414,24.88,85
+PSX,Phillips 66,Energy,1.47,False,SHAPE 1.93 x VOL 0.76 · wings balanced (sym 0.86),2026-12-02,untradeable,1.93,1.66,0.86,0.76,37.58,38.03,22,16,740,304.11,20.3,6424,19.88,64
+SRE,Sempra,Utilities,1.47,False,SHAPE 1.73 x VOL 0.85 · up wing fatter — drift risk (sym 0.79),2026-12-02,untradeable,1.73,1.36,0.79,0.85,23.04,23.46,44,31,725,94.5,17.3,12006,12.9,90
+TJX,TJX Companies,Consumer Discretionary,1.47,False,SHAPE 2.2 x VOL 0.67 · up wing fatter — drift risk (sym 0.65),2026-12-02,untradeable,2.2,1.43,0.65,0.67,25.13,46.17,22,16,740,154.52,13.1,21430,26.32,84
+HON,Honeywell Technologies,Industrials,1.46,False,SHAPE 2.11 x VOL 0.69 · wings balanced (sym 1.07),2026-12-02,untradeable,2.11,2.26,1.07,0.69,27.15,37.39,22,16,740,270.07,14.3,6969,13.33,64
+IPX,IperionX Limited,Materials,1.46,False,SHAPE 2.36 x VOL 0.62 · wings balanced (sym 1.01),2026-12-02,untradeable,2.36,2.39,1.01,0.62,111.62,123.92,44,31,725,30.74,117.1,748,129.41,104
+NTNX,NTNX,Information Technology,1.46,False,SHAPE 1.55 x VOL 0.94 · down wing fatter (sym 1.94),2026-12-02,fair,1.55,3.0,1.94,0.94,43.03,70.98,44,31,725,63.23,34.8,12340,11.57,91
+CMCSA,Comcast,Communication Services,1.45,False,SHAPE 1.96 x VOL 0.74 · down wing fatter (sym 1.44),2026-12-02,untradeable,1.96,2.82,1.44,0.74,31.98,27.12,22,16,740,29.59,17.0,285724,56.88,57
+SPGI,S&P Global,Financials,1.45,False,SHAPE 1.84 x VOL 0.79 · down wing fatter (sym 1.35),2026-12-02,untradeable,1.84,2.49,1.35,0.79,24.49,26.3,22,16,740,527.9,12.8,3551,28.57,69
+CCL,Carnival Corporation,Consumer Discretionary,1.44,False,SHAPE 1.57 x VOL 0.92 · wings balanced (sym 0.98),2026-12-02,untradeable,1.57,1.54,0.98,0.92,47.23,55.28,22,16,740,36.82,26.1,204460,16.67,16
+FTNT,Fortinet,Information Technology,1.44,False,SHAPE 2.32 x VOL 0.62 · wings balanced (sym 0.82),2026-12-02,fair,2.32,1.9,0.82,0.62,52.98,49.72,22,16,740,191.75,29.7,19708,8.59,69
+PYPL,PayPal,Financials,1.44,False,SHAPE 1.4 x VOL 1.03 · down wing fatter (sym 1.34),2026-12-02,fair,1.4,1.87,1.34,1.03,31.49,36.67,22,16,740,68.84,16.7,169618,11.05,69
+RMBS,RMBS,Information Technology,1.44,False,SHAPE 1.52 x VOL 0.95 · wings balanced (sym 0.86),2026-12-02,untradeable,1.52,1.3,0.86,0.95,68.13,115.79,44,31,725,125.69,60.5,9525,14.77,68
+SCHW,Charles Schwab Corporation,Financials,1.44,False,SHAPE 1.78 x VOL 0.81 · wings balanced (sym 1.20),2026-12-02,fair,1.78,2.14,1.2,0.81,27.14,24.41,22,16,740,105.57,14.3,107698,6.62,48
+APO,Apollo Global Management,Financials,1.43,False,SHAPE 1.72 x VOL 0.83 · down wing fatter (sym 1.48),2026-12-02,untradeable,1.72,2.55,1.48,0.83,37.24,48.69,22,16,740,147.47,20.1,52657,14.74,71
+CTAS,Cintas,Industrials,1.43,False,SHAPE 2.47 x VOL 0.58 · up wing fatter — drift risk (sym 0.54),2026-12-02,untradeable,2.47,1.34,0.54,0.58,31.26,17.31,22,16,740,260.78,16.6,5940,44.74,15
+SHEL,Shell Plc Sponsored ADR,Energy,1.43,False,SHAPE 1.75 x VOL 0.82 · wings balanced (sym 1.09),2026-12-02,untradeable,1.75,1.9,1.09,0.82,22.71,20.64,22,16,740,110.7,11.8,30035,15.38,64
+KMB,Kimberly-Clark,Consumer Staples,1.42,False,SHAPE 1.78 x VOL 0.8 · wings balanced (sym 0.82),2026-12-02,untradeable,1.78,1.46,0.82,0.8,24.24,29.79,22,16,740,123.04,12.6,27581,23.87,56
+ROK,Rockwell Automation,Industrials,1.42,False,SHAPE 1.49 x VOL 0.95 · down wing fatter (sym 1.52),2026-12-02,untradeable,1.49,2.27,1.52,0.95,29.94,66.79,44,31,725,493.11,23.1,3212,11.98,57
+TGT,Target Corporation,Consumer Staples,1.42,False,SHAPE 1.46 x VOL 0.97 · down wing fatter (sym 1.42),2026-12-02,untradeable,1.46,2.08,1.42,0.97,30.34,39.65,22,16,740,204.64,16.1,43626,12.24,90
+UNH,UnitedHealth Group,Health Care,1.42,False,SHAPE 1.75 x VOL 0.81 · down wing fatter (sym 2.26),2026-12-02,fair,1.75,3.95,2.26,0.81,34.38,51.88,22,16,740,425.35,18.4,100386,7.69,49
+CVX,Chevron Corporation,Energy,1.41,False,SHAPE 1.78 x VOL 0.79 · wings balanced (sym 0.97),2026-12-02,untradeable,1.78,1.72,0.97,0.79,25.43,26.71,22,16,740,244.35,13.3,85959,14.89,51
+EQT,EQT Corporation,Energy,1.41,False,SHAPE 1.48 x VOL 0.95 · wings balanced (sym 1.00),2026-12-02,untradeable,1.48,1.48,1.0,0.95,31.58,35.76,22,16,740,61.68,16.8,114314,23.81,77
+FCX,Freeport-McMoRan,Materials,1.41,False,SHAPE 1.78 x VOL 0.79 · down wing fatter (sym 1.32),2026-12-02,fair,1.78,2.35,1.32,0.79,49.52,71.52,22,16,740,67.69,27.5,159125,4.51,56
+ROST,Ross Stores,Consumer Discretionary,1.41,False,SHAPE 2.11 x VOL 0.67 · up wing fatter — drift risk (sym 0.69),2026-12-02,untradeable,2.11,1.46,0.69,0.67,31.1,45.95,22,16,740,241.88,16.5,5897,14.4,97
+TFC,Truist Financial,Financials,1.41,False,SHAPE 1.42 x VOL 0.99 · down wing fatter (sym 1.28),2026-12-02,fair,1.42,1.82,1.28,0.99,24.86,24.89,44,31,725,56.17,18.8,74426,7.84,49
+TSLA,"Tesla, Inc.",Consumer Discretionary,1.39,False,SHAPE 1.25 x VOL 1.11 · down wing fatter (sym 1.50),2026-12-02,fair,1.25,1.87,1.5,1.11,45.68,76.21,22,16,740,531.16,25.1,348456,2.35,63
+CDNS,Cadence Design Systems,Information Technology,1.38,False,SHAPE 1.87 x VOL 0.74 · wings balanced (sym 0.89),2026-12-02,untradeable,1.87,1.66,0.89,0.74,45.35,56.88,22,16,740,383.57,24.9,16307,16.72,83
+BDX,Becton Dickinson,Health Care,1.37,False,SHAPE 1.73 x VOL 0.79 · up wing fatter — drift risk (sym 0.80),2026-12-02,untradeable,1.73,1.39,0.8,0.79,26.91,26.7,44,31,725,260.1,20.5,10524,26.6,64
+DHI,D. R. Horton,Consumer Discretionary,1.37,False,SHAPE 1.51 x VOL 0.91 · wings balanced (sym 1.08),2026-12-02,untradeable,1.51,1.63,1.08,0.91,36.5,44.43,22,16,740,176.69,19.6,2499,10.53,48
+NUE,Nucor,Materials,1.37,False,SHAPE 1.61 x VOL 0.85 · wings balanced (sym 0.96),2026-12-02,fair,1.61,1.55,0.96,0.85,36.91,46.75,44,31,725,334.28,29.2,20034,4.62,61
+TER,Teradyne,Information Technology,1.37,False,SHAPE 2.05 x VOL 0.67 · wings balanced (sym 1.09),2026-12-02,untradeable,2.05,2.23,1.09,0.67,77.08,119.54,22,16,740,351.86,46.0,11020,18.5,56
+COHR,Coherent Corp.,Information Technology,1.36,False,SHAPE 1.84 x VOL 0.74 · up wing fatter — drift risk (sym 0.80),2026-12-02,untradeable,1.84,1.48,0.8,0.74,88.62,148.98,22,16,740,402.69,54.5,39111,13.68,70
+HD,Home Depot (The),Consumer Discretionary,1.35,False,SHAPE 1.48 x VOL 0.91 · down wing fatter (sym 1.32),2026-12-02,untradeable,1.48,1.96,1.32,0.91,24.29,32.55,22,16,740,401.58,12.7,19533,12.58,83
+SN,"SharkNinja, Inc.",Consumer Discretionary,1.35,False,SHAPE 1.52 x VOL 0.89 · down wing fatter (sym 2.89),2026-12-02,fair,1.52,4.4,2.89,0.89,47.19,49.38,44,31,549,355.4,38.8,8741,6.45,78
+FN,Fabrinet,Information Technology,1.34,False,SHAPE 1.46 x VOL 0.92 · wings balanced (sym 1.00),2026-12-02,untradeable,1.46,1.46,1.0,0.92,72.02,133.24,44,31,725,579.69,64.9,7107,25.51,68
+MARA,"MARA Holdings, Inc.",Financials,1.34,False,SHAPE 1.6 x VOL 0.84 · wings balanced (sym 1.21),2026-12-02,fair,1.6,1.93,1.21,0.84,101.42,119.65,22,16,740,10.51,64.5,479898,4.72,91
+SLB,Schlumberger,Energy,1.34,False,SHAPE 1.54 x VOL 0.87 · down wing fatter (sym 1.43),2026-12-02,fair,1.54,2.2,1.43,0.87,34.51,32.09,22,16,740,59.14,18.5,79824,5.44,44
+AAL,American Airlines Group Inc.,Industrials,1.33,False,SHAPE 1.34 x VOL 0.99 · down wing fatter (sym 1.80),2026-12-02,fair,1.34,2.41,1.8,0.99,45.09,59.67,22,16,740,15.54,24.8,454394,9.01,57
+AJG,Arthur J. Gallagher & Co.,Financials,1.33,False,SHAPE 1.73 x VOL 0.77 · down wing fatter (sym 1.46),2026-12-02,fair,1.73,2.52,1.46,0.77,29.18,34.03,44,31,725,353.03,22.5,6332,11.11,57
+HPQ,HP Inc.,Information Technology,1.33,False,SHAPE 1.96 x VOL 0.68 · wings balanced (sym 1.11),2026-12-02,untradeable,1.96,2.17,1.11,0.68,43.1,59.55,22,16,740,39.28,23.6,72586,23.53,90
+UBER,Uber,Industrials,1.33,False,SHAPE 1.4 x VOL 0.95 · wings balanced (sym 1.12),2026-12-02,fair,1.4,1.57,1.12,0.95,35.86,35.36,22,16,740,78.89,19.3,263667,10.56,70
+ADI,Analog Devices,Information Technology,1.32,False,SHAPE 1.84 x VOL 0.72 · up wing fatter — drift risk (sym 0.79),2026-12-02,untradeable,1.84,1.46,0.79,0.72,43.24,103.52,22,16,740,435.14,23.7,15315,12.32,77
+MKSI,MKS Inc.,Information Technology,1.32,False,SHAPE 1.76 x VOL 0.75 · down wing fatter (sym 1.26),2026-12-02,untradeable,1.76,2.21,1.26,0.75,67.64,98.42,44,31,725,336.75,60.0,4565,10.07,56
+PGR,Progressive Corporation,Financials,1.32,False,SHAPE 1.43 x VOL 0.92 · wings balanced (sym 0.83),2026-12-02,untradeable,1.43,1.19,0.83,0.92,23.8,25.67,22,16,740,257.81,12.4,9803,17.91,56
+ETN,Eaton Corporation,Industrials,1.31,False,SHAPE 1.75 x VOL 0.75 · wings balanced (sym 1.03),2026-12-02,fair,1.75,1.81,1.03,0.75,42.35,73.02,22,16,740,433.45,23.1,13641,7.95,58
+NVDA,Nvidia,Information Technology,1.31,False,SHAPE 1.9 x VOL 0.69 · up wing fatter — drift risk (sym 0.59),2026-12-02,fair,1.9,1.13,0.59,0.69,56.89,138.52,22,16,740,200.57,32.2,1873228,2.74,84
+ANET,Arista Networks,Information Technology,1.29,False,SHAPE 1.43 x VOL 0.9 · wings balanced (sym 1.12),2026-12-02,untradeable,1.43,1.6,1.12,0.9,53.94,97.94,22,16,740,259.14,30.3,44527,14.23,75
+CNC,Centene Corporation,Health Care,1.29,False,SHAPE 1.57 x VOL 0.82 · down wing fatter (sym 1.52),2026-12-02,untradeable,1.57,2.38,1.52,0.82,43.43,66.7,22,16,740,80.04,23.8,60084,26.46,69
+ARGX,argenx SE Sponsored ADR,Health Care,1.28,False,SHAPE 1.49 x VOL 0.86 · down wing fatter (sym 1.48),2026-12-02,untradeable,1.49,2.21,1.48,0.86,37.21,65.05,44,31,725,1483.64,29.5,1660,10.33,85
+TDG,TransDigm Group,Industrials,1.28,False,SHAPE 1.42 x VOL 0.9 · wings balanced (sym 0.96),2026-12-02,untradeable,1.42,1.36,0.96,0.9,26.97,27.08,44,31,725,1451.16,20.6,1761,15.77,69
+BLK,BlackRock,Financials,1.27,False,SHAPE 1.57 x VOL 0.81 · wings balanced (sym 0.98),2026-12-02,untradeable,1.57,1.54,0.98,0.81,26.93,37.2,22,16,740,1332.24,14.1,9698,20.63,50
+KEYS,Keysight Technologies,Information Technology,1.27,False,SHAPE 1.7 x VOL 0.75 · down wing fatter (sym 1.39),2026-12-02,untradeable,1.7,2.36,1.39,0.75,43.79,79.5,44,31,725,404.97,35.5,13935,14.32,83
+POWI,POWI,Information Technology,1.27,False,SHAPE 1.7 x VOL 0.75 · wings balanced (sym 1.16),2026-12-02,untradeable,1.7,1.97,1.16,0.75,59.16,106.85,44,31,725,64.74,50.8,1318,124.81,71
+TEL,TE Connectivity,Information Technology,1.27,False,SHAPE 1.7 x VOL 0.75 · up wing fatter — drift risk (sym 0.66),2026-12-02,untradeable,1.7,1.12,0.66,0.75,34.65,49.72,44,31,725,270.91,27.2,14251,17.65,56
+TTWO,Take-Two Interactive,Communication Services,1.27,False,SHAPE 2.11 x VOL 0.6 · wings balanced (sym 0.94),2026-12-02,untradeable,2.11,1.99,0.94,0.6,44.14,61.84,22,16,740,298.44,24.2,54646,18.52,68
+GRID,First Trust NASDAQ Clean Edge S,ETF,1.26,False,SHAPE 1.88 x VOL 0.67 · up wing fatter — drift risk (sym 0.55),2026-12-02,untradeable,1.88,1.03,0.55,0.67,25.64,47.2,44,31,725,193.32,19.5,504,41.44,
+MTSI,"MACOM Technology Solutions Holdings, Inc.",Information Technology,1.26,False,SHAPE 1.97 x VOL 0.64 · wings balanced (sym 0.83),2026-12-02,untradeable,1.97,1.64,0.83,0.64,77.61,140.09,44,31,725,401.8,71.4,3592,8.52,57
+BMNR,BitMine Immersion Technologies Inc,Financials,1.25,False,SHAPE 0.77 x VOL 1.62 · down wing fatter (sym 2.04),2026-12-02,untradeable,0.77,1.57,2.04,1.62,89.2,99.48,22,16,740,21.76,55.0,191184,14.0,63
+CHTR,Charter Communications,Communication Services,1.25,False,SHAPE 1.96 x VOL 0.64 · down wing fatter (sym 1.62),2026-12-02,untradeable,1.96,3.18,1.62,0.64,53.56,70.62,22,16,740,198.14,30.1,25950,12.87,58
+HBAN,Huntington Bancshares,Financials,1.25,False,SHAPE 1.42 x VOL 0.88 · down wing fatter (sym 1.88),2026-12-02,untradeable,1.42,2.67,1.88,0.88,28.41,26.83,44,31,725,17.87,21.8,40227,28.57,57
+MSFT,Microsoft,Information Technology,1.25,False,SHAPE 1.87 x VOL 0.67 · wings balanced (sym 1.05),2026-12-02,fair,1.87,1.96,1.05,0.67,32.16,36.96,22,16,740,558.03,17.1,270903,4.12,55
+AKAM,Akamai Technologies,Information Technology,1.24,False,SHAPE 2.29 x VOL 0.54 · wings balanced (sym 1.24),2026-12-02,untradeable,2.29,2.85,1.24,0.54,58.81,68.01,22,16,740,126.78,33.5,50299,14.4,76
+TSEM,Tower Semiconductor Ltd,Information Technology,1.24,False,SHAPE 2.11 x VOL 0.59 · up wing fatter — drift risk (sym 0.76),2026-12-02,untradeable,2.11,1.6,0.76,0.59,81.44,131.65,22,16,740,210.97,49.2,2054,17.09,77
+DLR,Digital Realty,Real Estate,1.23,False,SHAPE 1.69 x VOL 0.73 · up wing fatter — drift risk (sym 0.65),2026-12-02,untradeable,1.69,1.1,0.65,0.73,33.53,42.17,22,16,740,201.92,17.9,6609,26.23,78
+NET,Cloudflare Inc Class A,Information Technology,1.23,False,SHAPE 1.9 x VOL 0.65 · wings balanced (sym 0.94),2026-12-02,fair,1.9,1.78,0.94,0.65,69.55,91.15,22,16,740,464.28,40.7,16069,10.94,71
+TXN,Texas Instruments,Information Technology,1.23,False,SHAPE 1.84 x VOL 0.67 · wings balanced (sym 0.85),2026-12-02,untradeable,1.84,1.57,0.85,0.67,44.37,85.7,22,16,740,354.07,24.3,24105,17.02,55
+MCHP,Microchip Technology,Information Technology,1.21,False,SHAPE 1.66 x VOL 0.73 · down wing fatter (sym 1.38),2026-12-02,untradeable,1.66,2.29,1.38,0.73,55.16,90.89,22,16,740,81.06,31.1,94114,16.22,64
+URNM,URNM,ETF,1.21,False,SHAPE 1.27 x VOL 0.95 · wings balanced (sym 1.00),2026-12-02,untradeable,1.27,1.27,1.0,0.95,47.26,59.75,44,31,725,53.66,38.8,6468,38.46,
+VECO,VECO,Information Technology,1.21,False,SHAPE 1.76 x VOL 0.69 · wings balanced (sym 0.81),2026-12-02,untradeable,1.76,1.42,0.81,0.69,66.57,87.87,44,31,725,62.6,58.8,216,89.23,77
+ITA,iShares U.S. Aerospace & Defens,ETF,1.2,False,SHAPE 1.67 x VOL 0.72 · up wing fatter — drift risk (sym 0.80),2026-12-02,untradeable,1.67,1.33,0.8,0.72,25.8,33.05,44,31,725,86.96,19.6,15039,22.22,
+KHC,Kraft Heinz,Consumer Staples,1.2,False,SHAPE 1.54 x VOL 0.78 · wings balanced (sym 1.00),2026-12-02,untradeable,1.54,1.54,1.0,0.78,29.99,34.44,22,16,740,29.61,15.9,125702,16.22,77
+BSX,Boston Scientific,Health Care,1.19,False,SHAPE 2.08 x VOL 0.57 · down wing fatter (sym 1.40),2026-12-02,untradeable,2.08,2.91,1.4,0.57,36.57,38.12,22,16,740,52.78,19.7,291309,15.38,63
+PEP,PepsiCo,Consumer Staples,1.19,False,SHAPE 1.43 x VOL 0.83 · wings balanced (sym 0.92),2026-12-02,fair,1.43,1.31,0.92,0.83,22.7,24.37,22,16,740,158.05,11.8,78456,7.02,71
+RDDT,"Reddit, Inc. Class A",Communication Services,1.19,False,SHAPE 1.04 x VOL 1.14 · down wing fatter (sym 2.32),2026-12-02,untradeable,1.04,2.41,2.32,1.14,58.89,68.22,22,16,402,129.74,33.5,35025,24.47,77
+DVN,Devon Energy,Energy,1.18,False,SHAPE 1.34 x VOL 0.88 · down wing fatter (sym 1.64),2026-12-02,fair,1.34,2.2,1.64,0.88,33.09,44.74,22,16,740,52.64,17.6,90633,5.84,76
+MDT,Medtronic,Health Care,1.17,False,SHAPE 1.63 x VOL 0.72 · wings balanced (sym 0.90),2026-12-02,fair,1.63,1.46,0.9,0.72,26.78,33.07,22,16,740,107.89,14.1,49815,8.35,83
+ORLY,O’Reilly Automotive,Consumer Discretionary,1.17,False,SHAPE 1.27 x VOL 0.92 · wings balanced (sym 0.93),2026-12-02,untradeable,1.27,1.18,0.93,0.92,22.99,19.78,44,31,725,109.18,17.3,20555,13.08,70
+INDI,"indie Semiconductor, Inc.",Information Technology,1.16,False,SHAPE 1.52 x VOL 0.76 · down wing fatter (sym 2.17),2026-12-02,untradeable,1.52,3.3,2.17,0.76,103.12,177.04,44,31,725,3.85,104.6,21241,50.0,85
+JCI,Johnson Controls,Industrials,1.16,False,SHAPE 1.81 x VOL 0.64 · up wing fatter — drift risk (sym 0.79),2026-12-02,untradeable,1.81,1.43,0.79,0.64,41.97,51.23,22,16,740,176.64,22.9,6860,19.88,63
+OXY,Occidental Petroleum,Energy,1.16,False,SHAPE 1.22 x VOL 0.95 · down wing fatter (sym 1.73),2026-12-02,fair,1.22,2.11,1.73,0.95,29.86,32.88,22,16,740,64.94,15.8,119073,5.19,84
+COP,ConocoPhillips,Energy,1.15,False,SHAPE 1.25 x VOL 0.92 · down wing fatter (sym 1.74),2026-12-02,untradeable,1.25,2.17,1.74,0.92,28.26,30.69,22,16,740,161.64,14.9,39613,21.48,71
+NU,Nu Holdings Ltd. Class A,Financials,1.15,False,SHAPE 1.37 x VOL 0.84 · down wing fatter (sym 1.54),2026-12-02,untradeable,1.37,2.11,1.54,0.84,46.16,64.81,22,16,740,15.68,25.4,534197,13.95,85
+SAP,SAP SE Sponsored ADR,Information Technology,1.15,False,SHAPE 1.46 x VOL 0.79 · down wing fatter (sym 1.30),2026-12-02,untradeable,1.46,1.9,1.3,0.79,33.13,41.79,22,16,740,241.8,17.7,8040,19.11,57
+WAT,Waters Corporation,Health Care,1.15,False,SHAPE 1.21 x VOL 0.95 · down wing fatter (sym 2.33),2026-12-02,untradeable,1.21,2.82,2.33,0.95,32.48,35.2,44,31,725,602.19,25.3,2884,22.32,77
+ADP,Automatic Data Processing,Industrials,1.14,False,SHAPE 1.6 x VOL 0.71 · wings balanced (sym 1.11),2026-12-02,untradeable,1.6,1.78,1.11,0.71,24.68,21.05,22,16,740,358.07,12.9,7863,20.69,56
+DELL,Dell Technologies,Information Technology,1.14,False,SHAPE 1.87 x VOL 0.61 · wings balanced (sym 1.19),2026-12-02,fair,1.87,2.23,1.19,0.61,82.35,136.11,22,16,740,535.01,49.8,49322,7.43,92
+EOG,EOG Resources,Energy,1.14,False,SHAPE 1.43 x VOL 0.8 · wings balanced (sym 1.10),2026-12-02,untradeable,1.43,1.57,1.1,0.8,30.84,30.5,22,16,740,178.43,16.3,14517,20.0,85
+CARR,Carrier Global,Industrials,1.13,False,SHAPE 1.31 x VOL 0.86 · down wing fatter (sym 1.54),2026-12-02,fair,1.31,2.02,1.54,0.86,34.45,37.24,22,16,740,64.68,18.4,16112,9.17,69
+EWY,iShares MSCI South Korea ETF,ETF,1.12,False,SHAPE 2.2 x VOL 0.51 · wings balanced (sym 0.81),2026-12-02,untradeable,2.2,1.78,0.81,0.51,51.83,85.68,22,16,740,191.31,29.0,185371,21.65,
+FICO,Fair Isaac,Information Technology,1.12,False,SHAPE 1.63 x VOL 0.69 · down wing fatter (sym 1.55),2026-12-02,untradeable,1.63,2.52,1.55,0.69,53.61,34.9,22,16,740,890.6,30.1,2200,51.11,57
+ILMN,"Illumina, Inc.",Health Care,1.12,False,SHAPE 1.52 x VOL 0.74 · wings balanced (sym 0.88),2026-12-02,untradeable,1.52,1.33,0.88,0.74,54.9,60.18,44,31,725,315.54,46.4,11153,13.73,71
+ITW,Illinois Tool Works,Industrials,1.12,False,SHAPE 1.36 x VOL 0.82 · wings balanced (sym 0.93),2026-12-02,untradeable,1.36,1.27,0.93,0.82,22.52,22.14,44,31,725,332.6,16.9,9749,20.75,64
+KLAC,KLA Corporation,Information Technology,1.12,False,SHAPE 1.69 x VOL 0.66 · up wing fatter — drift risk (sym 0.76),2026-12-02,fair,1.69,1.28,0.76,0.66,63.94,108.0,22,16,740,201.19,36.9,49369,11.28,64
+ISRG,Intuitive Surgical,Health Care,1.11,False,SHAPE 1.46 x VOL 0.76 · wings balanced (sym 1.14),2026-12-02,untradeable,1.46,1.66,1.14,0.76,33.73,50.77,22,16,740,496.18,18.0,10440,26.21,55
+KLIC,"Kulicke and Soffa Industries, I",Information Technology,1.11,False,SHAPE 1.61 x VOL 0.69 · down wing fatter (sym 1.71),2026-12-02,untradeable,1.61,2.76,1.71,0.69,60.37,103.51,44,31,725,95.53,52.1,2301,26.42,64
+PG,Procter & Gamble,Consumer Staples,1.11,False,SHAPE 1.22 x VOL 0.91 · wings balanced (sym 0.98),2026-12-02,fair,1.22,1.19,0.98,0.91,18.49,18.72,22,16,740,190.88,9.5,54378,6.22,51
+URA,URA,ETF,1.11,False,SHAPE 1.22 x VOL 0.91 · wings balanced (sym 0.90),2026-12-02,untradeable,1.22,1.1,0.9,0.91,45.38,59.94,22,16,740,38.33,25.0,30745,22.22,
+BURL,"Burlington Stores, Inc.",Consumer Discretionary,1.1,False,SHAPE 1.37 x VOL 0.8 · down wing fatter (sym 1.39),2026-12-02,fair,1.37,1.9,1.39,0.8,39.63,54.71,22,16,740,279.19,21.5,19316,8.25,99
+CRWD,CrowdStrike,Information Technology,1.1,False,SHAPE 1.72 x VOL 0.64 · wings balanced (sym 0.86),2026-12-02,untradeable,1.72,1.48,0.86,0.64,66.38,74.24,22,16,740,331.36,38.5,53403,13.05,97
+CTVA,Corteva,Materials,1.1,False,SHAPE 2.24 x VOL 0.49 · wings balanced (sym 1.01),2026-12-02,untradeable,2.24,2.27,1.01,0.49,48.6,92.26,44,31,725,11.43,40.1,12173,24.39,63
+MDLZ,Mondelez International,Consumer Staples,1.1,False,SHAPE 1.31 x VOL 0.84 · wings balanced (sym 1.15),2026-12-02,untradeable,1.31,1.51,1.15,0.84,23.71,18.39,22,16,740,75.2,12.3,18654,21.54,57
+ROP,Roper Technologies,Information Technology,1.1,False,SHAPE 1.55 x VOL 0.71 · down wing fatter (sym 1.94),2026-12-02,untradeable,1.55,3.0,1.94,0.71,27.35,27.09,44,31,725,590.6,20.9,1481,23.76,63
+SYK,Stryker Corporation,Health Care,1.1,False,SHAPE 1.55 x VOL 0.71 · wings balanced (sym 1.02),2026-12-02,untradeable,1.55,1.58,1.02,0.71,29.24,44.28,44,31,725,387.06,22.5,21247,13.53,62
+CI,Cigna,Health Care,1.09,False,SHAPE 1.22 x VOL 0.89 · down wing fatter (sym 1.88),2026-12-02,untradeable,1.22,2.29,1.88,0.89,29.29,29.78,22,16,740,311.38,15.5,14054,19.35,64
+CTSH,Cognizant,Information Technology,1.09,False,SHAPE 1.85 x VOL 0.59 · down wing fatter (sym 2.00),2026-12-02,untradeable,1.85,3.7,2.0,0.59,39.58,38.29,44,31,725,84.07,31.6,27463,13.7,70
+ASML,ASML Holding N.V. - New York Re,Information Technology,1.08,False,SHAPE 1.37 x VOL 0.79 · wings balanced (sym 0.82),2026-12-02,fair,1.37,1.13,0.82,0.79,50.37,69.48,22,16,740,1679.97,28.1,13929,10.2,56
+BMY,Bristol Myers Squibb,Health Care,1.08,False,SHAPE 1.63 x VOL 0.66 · wings balanced (sym 0.91),2026-12-02,untradeable,1.63,1.48,0.91,0.66,37.98,31.01,22,16,740,76.01,20.5,306670,16.41,64
+STM,STM,Information Technology,1.07,False,SHAPE 1.31 x VOL 0.82 · down wing fatter (sym 1.79),2026-12-02,untradeable,1.31,2.35,1.79,0.82,52.22,92.71,22,16,740,54.74,29.2,40847,20.69,57
+AMT,American Tower,Real Estate,1.06,False,SHAPE 1.03 x VOL 1.03 · down wing fatter (sym 1.77),2026-12-02,untradeable,1.03,1.82,1.77,1.03,24.0,28.8,44,31,725,215.99,18.1,22887,15.38,85
+MCD,McDonald's,Consumer Discretionary,1.06,False,SHAPE 1.22 x VOL 0.87 · down wing fatter (sym 1.53),2026-12-02,fair,1.22,1.87,1.53,0.87,20.18,31.17,22,16,740,307.57,10.4,60583,8.08,57
+OKTA,"Okta, Inc. Class A",Information Technology,1.06,False,SHAPE 2.52 x VOL 0.42 · up wing fatter — drift risk (sym 0.73),2026-12-02,fair,2.52,1.84,0.73,0.42,90.49,82.23,22,16,740,327.92,55.9,22857,10.05,91
+ADSK,Autodesk,Information Technology,1.05,False,SHAPE 1.34 x VOL 0.78 · down wing fatter (sym 1.93),2026-12-02,untradeable,1.34,2.58,1.93,0.78,36.83,45.0,22,16,740,295.75,19.8,7476,22.22,85
+EWT,iShares MSCI Taiwan ETF,ETF,1.05,False,SHAPE 1.94 x VOL 0.54 · wings balanced (sym 1.15),2026-12-02,untradeable,1.94,2.24,1.15,0.54,43.03,105.91,44,31,725,122.96,34.8,31511,21.36,
+COHU,"Cohu, Inc.",Information Technology,1.03,False,SHAPE 1.64 x VOL 0.63 · down wing fatter (sym 1.48),2026-12-02,untradeable,1.64,2.43,1.48,0.63,76.02,135.66,44,31,725,75.94,69.5,7467,37.84,78
+ABT,Abbott Laboratories,Health Care,1.02,False,SHAPE 1.28 x VOL 0.8 · down wing fatter (sym 1.65),2026-12-02,untradeable,1.28,2.11,1.65,0.8,24.81,31.55,22,16,740,119.87,13.0,41145,86.79,56
+IPGP,IPG Photonics Corporation,Information Technology,1.02,False,SHAPE 1.46 x VOL 0.7 · down wing fatter (sym 1.53),2026-12-02,untradeable,1.46,2.24,1.53,0.7,56.75,94.1,44,31,725,104.09,48.3,857,40.86,76
+PLD,Prologis,Real Estate,1.02,False,SHAPE 1.0 x VOL 1.02 · down wing fatter (sym 1.94),2026-12-02,untradeable,1.0,1.94,1.94,1.02,22.53,21.14,44,31,725,149.62,16.9,27897,12.24,56
+LRCX,Lam Research,Information Technology,1.01,False,SHAPE 1.48 x VOL 0.68 · wings balanced (sym 0.99),2026-12-02,fair,1.48,1.46,0.99,0.68,67.2,115.65,22,16,740,276.96,39.1,62929,11.76,56
+BAC,Bank of America,Financials,0.99,False,SHAPE 1.25 x VOL 0.79 · down wing fatter (sym 2.23),2026-12-02,fair,1.25,2.79,2.23,0.79,26.47,28.11,22,16,740,55.24,13.9,490807,10.2,44
+BA,Boeing,Industrials,0.98,False,SHAPE 1.01 x VOL 0.97 · down wing fatter (sym 2.42),2026-12-02,fair,1.01,2.44,2.42,0.97,32.15,30.18,22,16,740,202.47,17.1,220804,6.02,56
+MRSH,Marsh McLennan,Financials,0.98,False,SHAPE 1.33 x VOL 0.74 · down wing fatter (sym 1.44),2026-12-02,untradeable,1.33,1.91,1.44,0.74,22.27,23.84,44,31,725,250.22,16.7,7609,32.5,57
+SNDK,Sandisk,Information Technology,0.98,False,SHAPE 0.99 x VOL 0.99 · down wing fatter (sym 2.38),2026-12-02,untradeable,0.99,2.36,2.38,0.99,100.94,151.34,22,16,177,147.89,64.2,294576,13.82,64
+SMH,SMH,ETF,0.97,False,SHAPE 1.4 x VOL 0.69 · wings balanced (sym 1.19),2026-12-02,untradeable,1.4,1.66,1.19,0.69,47.84,94.27,22,16,740,576.11,26.5,235696,12.24,
+BP,BP PLC Sponsored ADR,Energy,0.96,False,SHAPE 1.19 x VOL 0.81 · wings balanced (sym 1.13),2026-12-02,untradeable,1.19,1.34,1.13,0.81,31.04,25.3,22,16,740,52.38,16.5,141884,28.57,69
+FANG,Diamondback Energy,Energy,0.95,False,SHAPE 0.94 x VOL 1.01 · down wing fatter (sym 1.26),2026-12-02,untradeable,0.94,1.18,1.26,1.01,30.85,30.62,44,31,725,232.65,23.9,25400,13.56,83
+ITUB,Itau Unibanco Holding S.A. Sponsored ADR Pfd,Financials,0.95,False,SHAPE 1.3 x VOL 0.73 · wings balanced (sym 0.86),2026-12-02,untradeable,1.3,1.12,0.86,0.73,40.36,57.45,44,31,725,9.72,32.3,44312,100.0,63
+DHR,Danaher Corporation,Health Care,0.92,False,SHAPE 1.04 x VOL 0.88 · down wing fatter (sym 2.12),2026-12-02,untradeable,1.04,2.2,2.12,0.88,29.2,28.14,22,16,740,263.9,15.4,21462,24.14,56
+INTU,Intuit,Information Technology,0.9,False,SHAPE 1.4 x VOL 0.64 · down wing fatter (sym 1.82),2026-12-02,untradeable,1.4,2.55,1.82,0.64,46.16,57.08,22,16,740,346.77,25.4,23460,16.77,85
+MBLY,Mobileye Global Inc.,Consumer Discretionary,0.89,False,SHAPE 1.13 x VOL 0.79 · down wing fatter (sym 1.92),2026-12-02,untradeable,1.13,2.17,1.92,0.79,69.95,76.54,22,16,740,6.84,41.0,28084,43.24,57
+PCG,PG&E Corporation,Utilities,0.89,False,SHAPE 1.37 x VOL 0.65 · down wing fatter (sym 1.45),2026-12-02,untradeable,1.37,1.99,1.45,0.65,36.29,22.41,22,16,740,17.49,19.5,984644,18.56,85
+AGNC,AGNC Investment Corp.,Real Estate,0.87,False,SHAPE 1.4 x VOL 0.62 · down wing fatter (sym 1.64),2026-12-02,untradeable,1.4,2.29,1.64,0.62,29.82,34.89,22,16,740,9.1,15.8,347956,24.0,61
+INVZ,Innoviz Technologies Ltd.,Consumer Discretionary,0.86,False,SHAPE 2.33 x VOL 0.37 · down wing fatter (sym 1.54),2026-12-02,fair,2.33,3.58,1.54,0.37,230.25,159.2,44,31,725,0.74,394.7,41231,,91
+IGV,iShares Expanded Tech-Software ,ETF,0.85,False,SHAPE 1.16 x VOL 0.73 · down wing fatter (sym 2.22),2026-12-02,untradeable,1.16,2.58,2.22,0.73,31.58,35.87,22,16,740,117.27,16.8,202908,13.14,
+WDAY,"Workday, Inc.",Information Technology,0.84,False,SHAPE 1.1 x VOL 0.76 · down wing fatter (sym 2.67),2026-12-02,untradeable,1.1,2.94,2.67,0.76,45.04,35.33,22,16,740,219.84,24.8,27469,20.25,89
+NKE,"Nike, Inc.",Consumer Discretionary,0.81,False,SHAPE 1.4 x VOL 0.58 · down wing fatter (sym 1.89),2026-12-02,earnings_inside,1.4,2.64,1.89,0.58,52.07,53.14,22,16,740,45.78,29.1,253612,5.81,15
+SOXX,SOXX,ETF,0.79,False,SHAPE 1.19 x VOL 0.66 · down wing fatter (sym 1.42),2026-12-02,untradeable,1.19,1.69,1.42,0.66,51.82,99.03,22,16,740,182.1,29.0,134997,15.83,
+APTV,Aptiv,Consumer Discretionary,0.77,False,SHAPE 0.88 x VOL 0.88 · down wing fatter (sym 4.17),2026-12-02,untradeable,0.88,3.67,4.17,0.88,40.4,49.17,44,31,725,49.27,32.4,17814,13.95,70
+EWJ,iShares MSCI Japan Index Fund,ETF,0.77,False,SHAPE 1.13 x VOL 0.68 · down wing fatter (sym 1.27),2026-12-02,untradeable,1.13,1.43,1.27,0.68,24.46,37.44,22,16,740,102.9,12.8,5106,163.64,
+ZS,"Zscaler, Inc.",Information Technology,0.77,False,SHAPE 1.28 x VOL 0.6 · down wing fatter (sym 2.51),2026-12-02,untradeable,1.28,3.21,2.51,0.6,66.02,88.66,22,16,740,366.41,38.3,5256,12.07,92
+ALB,Albemarle Corporation,Materials,0.76,False,SHAPE 0.74 x VOL 1.03 · down wing fatter (sym 2.36),2026-12-02,untradeable,0.74,1.75,2.36,1.03,50.89,44.67,22,16,740,107.48,28.4,35419,44.59,77
+CSCO,Cisco,Information Technology,0.76,False,SHAPE 2.11 x VOL 0.36 · up wing fatter — drift risk (sym 0.52),2026-12-02,untradeable,2.11,1.1,0.52,0.36,56.19,57.09,22,16,740,133.7,31.8,115696,22.54,77
+VALE,Vale S.A. Sponsored ADR,Materials,0.76,False,SHAPE 1.19 x VOL 0.64 · down wing fatter (sym 1.72),2026-12-02,untradeable,1.19,2.05,1.72,0.64,44.72,51.13,22,16,740,12.71,24.6,257438,93.98,85
+QQQ,QQQ,ETF,0.73,False,SHAPE 0.98 x VOL 0.75 · down wing fatter (sym 2.18),2026-12-02,wing_rich,0.98,2.14,2.18,0.75,23.03,48.16,22,16,740,746.21,12.0,690418,0.67,
+ELV,Elevance Health,Health Care,0.72,False,SHAPE 0.82 x VOL 0.88 · down wing fatter (sym 2.62),2026-12-02,wing_rich,0.82,2.15,2.62,0.88,31.61,46.86,44,31,725,478.23,24.5,8180,6.38,56
+SNPS,Synopsys,Information Technology,0.72,False,SHAPE 1.1 x VOL 0.65 · down wing fatter (sym 2.48),2026-12-02,untradeable,1.1,2.73,2.48,0.65,58.03,54.11,22,16,740,568.38,33.0,11774,13.92,6
+A,Agilent Technologies,Health Care,0.71,False,SHAPE 0.76 x VOL 0.93 · down wing fatter (sym 2.79),2026-12-02,untradeable,0.76,2.12,2.79,0.93,29.22,34.75,44,31,725,225.3,22.5,11802,13.48,90
+LULU,Lululemon Athletica,Consumer Discretionary,0.71,False,SHAPE 1.25 x VOL 0.57 · down wing fatter (sym 3.50),2026-12-02,untradeable,1.25,4.37,3.5,0.57,65.21,48.16,22,16,740,143.08,37.7,46519,14.84,6
+ON,ON Semiconductor,Information Technology,0.71,False,SHAPE 0.89 x VOL 0.8 · down wing fatter (sym 1.40),2026-12-02,wing_rich,0.89,1.25,1.4,0.8,60.05,89.78,22,16,740,93.69,34.3,33451,7.73,68
+AZO,AutoZone,Consumer Discretionary,0.69,False,SHAPE 0.97 x VOL 0.71 · down wing fatter (sym 1.54),2026-12-02,untradeable,0.97,1.49,1.54,0.71,32.3,27.14,44,31,725,3972.09,25.1,899,13.5,6
+ACN,Accenture,Information Technology,0.68,False,SHAPE 1.28 x VOL 0.53 · down wing fatter (sym 2.62),2026-12-02,untradeable,1.28,3.36,2.62,0.53,56.13,44.63,22,16,740,310.06,31.7,32244,14.63,15
+PANW,Palo Alto Networks,Information Technology,0.68,False,SHAPE 1.25 x VOL 0.54 · down wing fatter (sym 1.83),2026-12-02,wing_rich,1.25,2.29,1.83,0.54,63.91,75.42,22,16,740,553.87,36.9,26768,4.75,83
+JHX,James Hardie Industries PLC,Materials,0.66,False,SHAPE 0.76 x VOL 0.87 · down wing fatter (sym 3.87),2026-12-02,untradeable,0.76,2.94,3.87,0.87,47.19,54.26,44,31,725,39.17,38.8,10296,116.05,75
+MCO,Moody's Corporation,Financials,0.64,False,SHAPE 0.73 x VOL 0.88 · down wing fatter (sym 2.82),2026-12-02,untradeable,0.73,2.06,2.82,0.88,26.56,31.82,44,31,725,586.97,20.3,7024,21.54,65
+LEN,Lennar,Consumer Discretionary,0.61,False,SHAPE 0.89 x VOL 0.69 · down wing fatter (sym 1.51),2026-12-02,untradeable,0.89,1.34,1.51,0.69,48.88,47.94,22,16,740,101.06,27.1,22426,44.16,14
+AZN,AstraZeneca PLC,Health Care,0.59,False,SHAPE 0.42 x VOL 1.4 · up wing fatter — drift risk (sym 0.50),2026-12-02,wing_rich,0.42,0.21,0.5,1.4,25.38,24.71,44,31,725,222.39,19.3,49716,5.13,69
+CRWV,"CoreWeave, Inc.",Information Technology,0.57,False,SHAPE 0.6 x VOL 0.95 · down wing fatter (sym 3.98),2026-12-02,wing_rich,0.6,2.39,3.98,0.95,97.51,161.52,22,16,147,84.11,61.4,357999,7.86,92
+GPN,Global Payments,Financials,0.57,False,SHAPE 0.7 x VOL 0.81 · down wing fatter (sym 4.37),2026-12-02,untradeable,0.7,3.06,4.37,0.81,41.52,68.23,44,31,725,127.18,33.4,75694,29.17,71
+ENTG,"Entegris, Inc.",Information Technology,0.55,False,SHAPE 0.79 x VOL 0.7 · down wing fatter (sym 2.27),2026-12-02,wing_rich,0.79,1.79,2.27,0.7,74.84,115.87,44,31,725,258.47,68.2,7816,10.34,76
+DT,"Dynatrace, Inc.",Information Technology,0.53,False,SHAPE 0.73 x VOL 0.73 · down wing fatter (sym 3.78),2026-12-02,untradeable,0.73,2.76,3.78,0.73,43.99,47.09,44,31,725,67.19,35.7,24318,15.38,63
+DXCM,Dexcom,Health Care,0.53,False,SHAPE 1.16 x VOL 0.46 · down wing fatter (sym 1.48),2026-12-02,wing_rich,1.16,1.72,1.48,0.46,76.31,47.24,22,16,740,123.81,45.5,24691,,71
+NBIS,NBIS,Information Technology,0.49,False,SHAPE 0.62 x VOL 0.79 · down wing fatter (sym 3.85),2026-12-02,wing_rich,0.62,2.39,3.85,0.79,129.37,167.14,22,16,248,193.08,88.7,90310,4.08,76
+NOW,ServiceNow,Information Technology,0.48,False,SHAPE 0.74 x VOL 0.65 · down wing fatter (sym 3.14),2026-12-02,wing_rich,0.74,2.32,3.14,0.65,51.08,42.26,22,16,740,115.7,28.5,109194,10.42,56
+ZTS,Zoetis,Health Care,0.42,False,SHAPE 0.52 x VOL 0.8 · down wing fatter (sym 5.54),2026-12-02,wing_rich,0.52,2.88,5.54,0.8,33.4,52.18,44,31,725,98.36,26.1,62275,6.67,76
+ADBE,Adobe Inc.,Information Technology,0.38,False,SHAPE 0.74 x VOL 0.52 · down wing fatter (sym 4.46),2026-12-02,earnings_inside,0.74,3.3,4.46,0.52,61.16,34.47,22,16,740,300.79,35.0,82534,6.92,7
+BOTZ,Global X Robotics & Artificial ,ETF,0.31,False,SHAPE 0.39 x VOL 0.79 · down wing fatter (sym 6.23),2026-12-02,untradeable,0.39,2.43,6.23,0.79,29.11,51.48,44,31,725,38.15,22.4,3729,55.17,
+PONY,PONY,Information Technology,0.21,False,SHAPE 0.29 x VOL 0.73 · down wing fatter (sym 13.62),2026-12-02,untradeable,0.29,3.95,13.62,0.73,81.82,68.87,22,16,228,4.81,49.4,45811,17.14,119

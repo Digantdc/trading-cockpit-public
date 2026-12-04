@@ -1,0 +1,235 @@
+{
+ "id": "T-003",
+ "name": "Countries board (macro, GDP and world-cap dedupe)",
+ "slug": "countries-board",
+ "category": "Cross-market aggregation · country and sector roll-ups",
+ "asset_class": "Global listed equities + sovereign macro",
+ "perf_class": "tool",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US",
+   "India",
+   "Japan",
+   "Korea",
+   "Hong Kong",
+   "Taiwan",
+   "Canada",
+   "Singapore",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "scope": "multi-market (20)",
+  "problem": "How does one market compare with another on valuation, profitability, growth and macro backdrop, once cross-listings are deduped and each country's sector mix is held constant?",
+  "method": "Per market x sector cells are built two ways — the sector solved as one company (Sum/Sum) and the median company — then recombined into country rows on cap weights or on the world sector mix.",
+  "inputs": "rotation.json, fundamentals.json, TradingView ECONOMICS series, World Bank GDP",
+  "output": "country_macro.json, gdp.json, world_cap.json + the 🌐 Countries board",
+  "method_name": "Sum/Sum vs median sector cells",
+  "inputs_short": "Rotation, fundamentals, TV macro, World Bank GDP",
+  "features": [
+   "Sector-rotation company rows (T-004)",
+   "Fundamentals tape (T-001)",
+   "Policy rate, yields, inflation",
+   "World Bank GDP",
+   "Logo IDs to dedupe cross-listings"
+  ],
+  "output_short": "Country macro/cap board across markets",
+  "horizon": "n/a — a comparison board, no forward horizon",
+  "universe": "20 markets, ~10,600 deduped primary listings; 217 market x sector cells",
+  "used_for": [
+   "Companies tab 🌐 Countries board — country ranking, own-mix vs world-mix standardisation, USD toggle, per-market discount-rate columns",
+   "Context for the 70% value sleeve: where a market sits before a name is chosen"
+  ],
+  "perf": [
+   [
+    "Replication of the shipped board",
+    "20 of 20 markets matched an independent Python rebuild"
+   ],
+   [
+    "Weighted-family bias",
+    "US op margin 20.2% vs a true 17.0%; world RoC 13.9% vs 10.2%"
+   ],
+   [
+    "Rank damage",
+    "19% of market pairs flip on Op Margin, 16% on Return"
+   ]
+  ],
+  "surface": {
+   "tab": "Companies",
+   "face": "🌐 Countries"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-30",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-30",
+   "summary": "🌐 Countries board on the Companies tab: own-mix vs world-mix standardisation, USD toggle, per-market discount-rate columns, cross-listing dedupe via world_cap.json, World Bank GDP for Cap/GDP."
+  }
+ ],
+ "classification": {
+  "class": "tool",
+  "subtype": "report",
+  "tests": {
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T1 fails: every cell is an aggregation of observed company data or a published macro series. Nothing unobservable is estimated and nothing is fitted — a reporting tool, and its open defect is an estimator-choice bug, not model risk.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "gdp.py and fetch_world_cap.py run inside run_all.sh 22:30 SGT; fetch_country_macro.py on the same run; the board itself is aggregated client-side on every load",
+  "data_refresh": "daily for cap and market data; World Bank GDP is annual and cached",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "No estimation anywhere. The open finding is a choice of weighting scheme, corrected by changing the estimator, not by refitting.",
+  "revalidation": "24m",
+  "monitoring": "qa_checks.py C12 GICS coverage per market; the is_primary dedupe is re-checked whenever a market is added"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A comparison board read before a market is chosen. It sizes nothing, screens nothing and feeds no engine; the country row is context around a decision made on single names."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "Two-stage aggregation (cell then country) with two estimator families, a cross-listing dedupe on logoid within a 1% cap window, and three published macro feeds. No solver, no iteration, no fitted parameter."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-08-31"
+ },
+ "outputs": null,
+ "outputs_note": "n/a — a tool. The board is a ranked comparison of markets, not a ranked list of investable names, and there is no security-level recommendation to export.",
+ "links": {
+  "code": "pipeline/fetch_country_macro.py + pipeline/gdp.py + pipeline/fetch_world_cap.py",
+  "dev_doc_md": "data/mrm_docs/T-003/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-003/VALIDATION.md",
+  "evidence": [
+   "COUNTRY_METRICS_AUDIT.md",
+   "COUNTRIES_EXPANSION_SPEC.md",
+   "MARKET_WEIGHT_SPEC.md",
+   "DATA_CONSISTENCY_FINDINGS.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-003"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "web/data/rotation.json (T-004) + web/data/fundamentals.json (T-001)",
+   "use": "the company rows every market x sector cell is built from",
+   "pit": false,
+   "caveat": "Snapshot; inherits both upstream tapes' limitations."
+  },
+  {
+   "name": "TradingView ECONOMICS series",
+   "use": "policy rate, sovereign curve, inflation, GDP-adjacent macro per country",
+   "pit": false,
+   "caveat": "Symbol traps documented in-file: xxGDPD is the DEFLATOR not debt; the sovereign curve starts at 1Y because 03M is quoted as a price, not a yield; external-debt series mix currencies. Every macro symbol must be checked against a published figure."
+  },
+  {
+   "name": "World Bank GDP (pipeline/gdp.py)",
+   "use": "Cap/GDP and per-capita context",
+   "pit": true,
+   "caveat": "Annual, revised, and lagged one to two years against a live market cap."
+  },
+  {
+   "name": "fetch_world_cap.py (is_primary dedupe)",
+   "use": "world_cap.json — World % and Coverage after removing double-counted cross-listings",
+   "pit": false,
+   "caveat": "Dedupe matches on TradingView logoid within a 1% cap window; is_primary traps recovered ~$18T of double-counted cap."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Correct where it is a ratio of sums, wrong where it is not. The four price multiples reproduce to the decimal; op margin, return on capital, revenue growth and EPS growth use the wrong weight and are biased up in 19 of 20 markets.",
+   "evidence": [
+    {
+     "label": "Independent replication",
+     "value": "20 of 20 markets matched",
+     "vs": "board US 21.4 / India 22.2 / Korea 10.5 / Japan 15.7",
+     "note": "rebuilt in Python from rotation.json + fundamentals.json, 10,593 merged rows, 217 cells"
+    },
+    {
+     "label": "Weighted-family bias",
+     "value": "US op margin 20.2% vs 17.0% true; world RoC 13.9% vs 10.2%",
+     "vs": "correct weights are revenue and invested capital",
+     "note": "upward-biased in 19 of 20 markets"
+    },
+    {
+     "label": "Ranking consequence",
+     "value": "19% of pairs flip on Op Margin, 16% on Return, 13% on EPS G, 10% on Rev G",
+     "vs": "—",
+     "note": "Korea #5→#15 on margin; India #4→#1 on revenue growth"
+    }
+   ],
+   "caveats": [
+    "The legend says median while the default ⚖ family shows a cap-weighted ratio of sums — applyAgg overwrites every med_* key before anything downstream sees it.",
+    "Cap/GDP compares a live market cap with a lagged, revised annual GDP figure."
+   ]
+  },
+  "purpose": "Let one market be compared with another on the same basis, with the sector mix either left alone or standardised to the world mix, so 'India is expensive' can be checked rather than asserted.",
+  "use": "Companies tab 🌐 Countries board; context for market selection inside the 70% value sleeve.",
+  "business_need": "The dashboard grew to 20 markets and had no way to say which of them was cheap, profitable or growing without confusing a country's sector mix with its valuation.",
+  "methodology": "Two estimator families chosen by a chip. ⚖ Weighted: each market x sector cell is the sector solved as ONE company (Σ market cap ÷ Σ earnings), recombined into a country row as a cap-weighted harmonic mean for the four price multiples and a cap-weighted arithmetic mean for everything else. ≈ Typical: each cell is the median company, recombined as a count-weighted arithmetic mean of medians. A separate world-mix mode holds the sector weights constant across countries so mix and level can be separated.",
+  "how_built": "pipeline/fetch_country_macro.py (217 lines) → country_macro.json; pipeline/gdp.py (166 lines, World Bank) → gdp.json; pipeline/fetch_world_cap.py (270 lines, is_primary dedupe) → world_cap.json. The country roll-up itself is computed client-side in web/app.js (countryAgg / applyAgg).",
+  "assumptions": "A sector cell is a fair unit of comparison across borders; market cap is an acceptable weight for combining price multiples (true) and for combining operating ratios (false — this is the open finding); a cross-listing can be identified by logoid within a 1% cap window.",
+  "limitations": "The ⚖ family mislabels itself as medians. Four operating metrics use the wrong recombination weight. cov_pb does not exist, so P/B is weighted by full sector cap including names with negative or missing book. Free-float weights apply to Wt % but not to Mkt Cap. Macro series carry documented symbol traps that must be verified against a published figure before use.",
+  "testing": "Correctness only, and thorough: the entire aggregation chain was rebuilt independently in Python from rotation.json + fundamentals.json (10,593 merged rows, 217 market x sector cells) and reproduced the shipped board for all 20 markets, which is why the audit's findings are statements about what the code does rather than about what it might do.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-08-31"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Replication",
+     "20/20 markets matched, all-markets row 19.0× board vs 19.04× rebuild"
+    ],
+    [
+     "Correct today",
+     "the four price multiples, verified to the decimal"
+    ],
+    [
+     "Wrong today",
+     "op margin, return on capital, revenue growth, EPS growth"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "n/a",
+  "note": "tool — reviewed for correctness, not validated for predictive use; the review is a full independent replication of the aggregation chain (COUNTRY_METRICS_AUDIT.md)",
+  "date": "2026-08-31",
+  "findings": [
+   "HIGH (correctness) — Tier 1: countryAgg recombines sector cells with a cap-weighted arithmetic mean for every metric that is not a price multiple. Correct weights are revenue (op margin), invested capital (return), prior-period revenue (Rev G) and prior-period net income (EPS G). Measured: US op margin 20.2 vs 17.0, Korea 17.7 vs 12.1; US return 15.9 vs 12.2, Korea 12.6 vs 6.8; Germany Rev G flips sign +2.2 vs −0.7. Upward-biased in 19 of 20 markets; the All-markets row prints Op Mgn 18.35% against a pooled truth of 15.48% and Return 13.91% against 10.19%.",
+   "MEDIUM — Tier 2: EV/S recombines on cap when the correct weight is revenue (errors to +22%); cod_eff, dso, capex_int and accruals all take cap-weighted means of ratios whose denominators are debt, revenue, revenue and total assets; med_roic and med_roic_cap sit on the same board computed by two different estimators with no tooltip saying why they disagree.",
+   "MEDIUM — the same estimator family is used by the client-side sector aggregate that feeds the Capital face's aggregate DCF (wt_roic_cap preferred over the Sum/Sum form), so the upward bias reappears there. That is tracked as condition C4 on M-002, not as a dependency of this tool.",
+   "MEDIUM — the board's own legend says median while the default ⚖ family shows a cap-weighted ratio of sums; applyAgg overwrites every med_* key with the wt_* aggregate before anything downstream reads it. The headline consequence: India's weighted P/E is 22.2× against the US 21.4×, but the MEDIAN Indian company is 33.4× against a US median of 22.9× — two different facts, and the board answers the first while the legend promises the second.",
+   "LOW — Tier 3: cov_pb does not exist, so P/B alone is weighted by full sector cap including names with negative or missing book value.",
+   "LOW — macro symbol traps are real and documented in-file: ECONOMICS xxGDG is not xxGDPD (the deflator), the sovereign curve starts at 1Y because the 3M instrument is quoted as a price, and external-debt series mix currencies. Every macro symbol must be verified against a published figure before it is displayed.",
+   "REVIEW SCOPE — no predictive claim is made by this board and none was tested; the review is a replication and estimator audit."
+  ]
+ }
+}

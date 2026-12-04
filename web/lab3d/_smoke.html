@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../styles.css"><style>body{background:var(--bg);color:var(--text);padding:16px;font-family:sans-serif} .c{max-width:760px;border:1px solid var(--border);background:var(--panel);padding:8px;margin:8px 0}</style></head>
+<body><div class="c" id="a"></div><div class="c" id="b"></div><pre id="out"></pre>
+<script src="../surface3d.js"></script><script>
+const x=[], y=[7,14,30,60,90,180,365]; for(let m=0.7;m<=1.301;m+=0.05) x.push(+m.toFixed(2));
+const z=y.map(d=>x.map(m=> (m<0.8&&d>100)?null: 22+ 30*Math.pow(Math.max(0,1-m),1.2)*Math.sqrt(30/d)*3 + 4*Math.pow(m-1,2)*10 + (d>90?2:0)));
+const s=S3D.surface(document.getElementById('a'),{x,y,z,xLabel:'Strike / spot',yLabel:'Days to expiry',zLabel:'IV %',yScale:'sqrt',yTicks:[7,30,90,180,365],xFmt:v=>v.toFixed(2),viewNames:{front:'Smiles',side:'Term',top:'Heat map'},points:[{x:0.9,y:30,z:30}]});
+const pts='NVDA AMD AVGO QCOM INTC MU TXN ADI MRVL ARM'.split(' ').map((l,i)=>({label:l,x:Math.random()*60,y:Math.random()*40,z:Math.random()*30,self:i===0}));
+const t=S3D.scatter(document.getElementById('b'),{pts,xLabel:'Rev growth %',yLabel:'Op margin %',zLabel:'EV/Sales'});
+document.getElementById('out').textContent=JSON.stringify({occ_iso:s.occlusion('iso'),occ_top:s.occlusion('top'),mis_iso:t.misread('iso').pct,mis_top:t.misread('top')});
+</script></body></html>

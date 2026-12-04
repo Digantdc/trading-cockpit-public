@@ -1,0 +1,21 @@
+name = "cockpit-deadman"
+main = "worker.js"
+compatibility_date = "2026-09-25"
+
+# Every 2 hours, every day. Cheap, and the staleness math itself is what
+# decides whether a session is actually overdue (weekday US sessions only,
+# grace built in) — no need to be clever with the cron expression.
+[triggers]
+crons = ["0 */2 * * *"]
+
+[vars]
+# Base URL for the ntfy push API. Point this at a self-hosted ntfy server if
+# the owner ever runs one; https://ntfy.sh is the public default and matches
+# what cockpit/notify.py already uses.
+NTFY_SERVER = "https://ntfy.sh"
+
+# NTFY_TOPIC is NOT set here — it's a secret, not a var (ntfy topics are
+# unauthenticated and readable by anyone who knows the name, so it must not
+# land in this file or in git). Set it after deploy with:
+#   wrangler secret put NTFY_TOPIC
+# See README.md for where to read the value from.

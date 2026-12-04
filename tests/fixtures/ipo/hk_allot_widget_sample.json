@@ -1,0 +1,7 @@
+{"display":1,"icon":"/ncms/media/HKEXnews/Homepage/Images_Documents/Widget-Icon/Homepage/icon_ipo2.png","iconbg":"41748D","title":"LATEST IPO ALLOTMENT RESULTS (2)","newtag":1,
+ "_fixture_note":"SYNTHETIC: the live widget (hk_allot_widget_empty.json) had an empty ipo[] on 2026-10-13; item keys are guessed from the HKEXnews document conventions and are logged by parse_allotment_widget the first time the live array is non-empty.",
+ "ipo":[
+  {"stockCode":"02636","stockName":"SHENZHEN TRANSSION HOLDINGS CO., LTD.","url":"/listedco/listconews/sehk/2026/1014/2026101400011.pdf","date":"14/10/2026"},
+  {"stockCode":"06700","stockName":"SHENZHEN FORMS SYNTRON INFORMATION CO., LTD.","url":"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1019/2026101900009.pdf","date":"19/10/2026"},
+  {"note":"item without a code is kept with code null"}
+ ]}

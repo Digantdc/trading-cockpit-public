@@ -1,0 +1,49 @@
+{
+ "built_at": "2026-10-19T02:10:26Z",
+ "runtime_s": 18.8,
+ "waterfall": {
+  "ledger_rows": 154936,
+  "primary_edgar_reported": 138286,
+  "after_dedupe_symbol_event_date": 138286,
+  "session_known": 122542,
+  "session_known_from_start": 82340,
+  "symbols_with_bars": 2869,
+  "measurable_rows (bars on R and T-1, NYSE session)": 82445,
+  "abs_ret_lt_1.5": 82442,
+  "volume_on_R_gt_0": 82442,
+  "R_from_2016-10-03": 80946,
+  "price_ge_5": 76552,
+  "adv63_ge_2M (= population)": 66493
+ },
+ "population": {
+  "rows": 66493,
+  "symbols": 2676,
+  "span": [
+   "2016-10-05",
+   "2026-10-16"
+  ],
+  "with_iv_target": 4519,
+  "with_B1x": 4467,
+  "by_year": {
+   "2016": 1200,
+   "2017": 5231,
+   "2018": 5540,
+   "2019": 5695,
+   "2020": 5911,
+   "2021": 6855,
+   "2022": 7032,
+   "2023": 6985,
+   "2024": 7457,
+   "2025": 7983,
+   "2026": 6604
+  }
+ },
+ "snapshot": {
+  "ledger_md5": "9b4621371eb95818fd00d51211f8309b",
+  "ledger_rows": 154936,
+  "bars_last_date": "2026-10-16",
+  "iv_last_date": "2026-10-16",
+  "universe_md5": "61f01d386d544419270538b2e5923c2d",
+  "code_md5": "b60d1829fc971d24a65545e5fc9855a5"
+ }
+}

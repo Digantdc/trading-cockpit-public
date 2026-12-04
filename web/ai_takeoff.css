@@ -1,0 +1,160 @@
+/* ai_takeoff.css — All companies ▸ "AI takeoff" (ai_takeoff.js). Every colour is a site token, so all skins and both themes read.
+   2027 = --accent with a circle, 2028 = --cvc-orange with a diamond: shape and label back up the colour. */
+.tko { --ta: var(--accent); --tb: var(--cvc-orange, var(--amber)); --tg: color-mix(in srgb, var(--muted) 52%, var(--panel)); --trk: color-mix(in srgb, var(--muted) 16%, var(--panel)); font-size: 13px; line-height: 1.45; color: var(--text); }
+.tko h4 { margin: 0 0 2px; font-size: 16px; }
+.tko-def { margin: 0 0 10px; max-width: 90ch; color: var(--muted); }
+.tko-mu, .tko-cap { color: var(--muted); }
+.tko-cap { margin-top: 8px; font-size: 12px; }
+.tko-c { text-align: center; }
+.tko-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tko-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 10px; color: var(--muted); }
+.tko-views { margin-top: 12px; }
+.tko-dot { display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.tko-g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 10px; }
+.tko-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 28px; align-items: start; }
+.tko-split { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 0 28px; align-items: start; }
+.tko-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--panel); }
+.tko-card p { margin: 8px 0 0; }
+.tko-hd { display: flex; flex-wrap: wrap; gap: 2px 10px; justify-content: space-between; align-items: center; font-size: 12px; }
+.tko-big { margin: 4px 0 2px; font-size: 17px; font-weight: 650; }
+.tko-lg { display: inline-flex; align-items: center; gap: 6px; }
+.tko-lg b { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.tko-k { display: inline-block; flex: none; width: 9px; height: 9px; margin-right: 1px; }
+.tko-why .tko-k, .tko-tb .tko-k { margin-right: 6px; }
+.tko-k.a { border-radius: 50%; background: var(--ta); }
+.tko-k.b { background: var(--tb); transform: rotate(45deg) scale(.88); }
+.tko-sw { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; box-sizing: border-box; }
+.tko-tag { display: inline-block; min-width: 42px; margin-right: 8px; padding: 0 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; font-weight: 600; text-align: center; }
+.tko-tag.up { color: var(--bull); }
+.tko-tag.dn { color: var(--bear); }
+.tko-lb { display: flex; flex-wrap: wrap; gap: 3px 14px; align-items: center; margin: 18px 0 6px; font-size: 12px; color: var(--muted); }
+.tko-lb > b { font-size: 13.5px; color: var(--text); }
+.tko-lb.sub { margin: 0 0 4px; }
+
+.tko-rw { display: grid; grid-template-columns: minmax(0, 1.15fr) repeat(var(--n), minmax(0, 1fr)); gap: 14px; align-items: center; min-height: 30px; border-bottom: 1px solid var(--row-border, var(--border)); }
+.tko-cl { display: flex; align-items: center; gap: 8px; }
+.tko-cl b, .tko-vl { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tko-cl b { min-width: 70px; }
+.tko-tr { position: relative; display: block; flex: 1; height: 8px; border-radius: 4px; background: var(--trk); overflow: hidden; }
+.tko-tr i, .tko-tr u { position: absolute; top: 0; bottom: 0; left: 0; }
+.tko-tr u { opacity: .45; }
+.tko-fx { flex: 1; }
+.tko-gauge { margin: 4px 0; overflow: visible; }
+.tko-gauge i { border-radius: 4px; }
+.tko-gauge s { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+
+.tko details { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.tko summary { display: grid; gap: 12px; align-items: center; min-height: 32px; margin: 0; padding: 2px 0; border-bottom: 1px solid var(--row-border, var(--border)); background: none; color: inherit; font: inherit; cursor: pointer; list-style: none; }
+.tko summary::-webkit-details-marker { display: none; }
+.tko summary::before, .tko summary::after { content: none; }
+.tko summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.tko summary small, .tko-steps small, .tko-tiles small, .tko-loop small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+.tko-d3 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) 96px; }
+.tko-axr { display: grid; gap: 12px; }
+.tko-ax { position: relative; height: 16px; font-size: 11px; color: var(--muted); }
+.tko-ax span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.tko-vl em { margin-left: 6px; font-style: normal; font-weight: 400; color: var(--muted); }
+.tko details[open] > summary .tko-vl em { display: inline-block; transform: rotate(180deg); }
+.tko-tk { position: relative; height: 20px; }
+.tko-tk::before { content: ""; position: absolute; top: 9.5px; left: 0; right: 0; border-top: 1px solid var(--border); }
+.tko-cn { position: absolute; top: 8.5px; height: 3px; background: var(--tg); }
+.tko-m { position: absolute; top: 4px; width: 12px; height: 12px; margin-left: -6px; }
+.tko-m.a { border-radius: 50%; background: var(--ta); }
+.tko-m.b { background: var(--tb); transform: rotate(45deg) scale(.85); }
+.tko-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 6px 18px; padding: 8px 0 12px; font-size: 12.5px; color: var(--muted); }
+.tko-why b { color: var(--text); }
+.tko-why a, .tko-nt a, .tko-mem a { color: var(--accent); text-decoration: none; cursor: pointer; }
+.tko-why a:hover, .tko-nt a:hover, .tko-mem a:hover { text-decoration: underline; }
+.tko-co.me { font-weight: 700; }
+
+.tko-loop { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; gap: 6px; }
+.tko-loop > div { padding: 10px 8px; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+.tko-loop > div.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tko-loop > i { font-style: normal; text-align: center; color: var(--muted); }
+.tko-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.tko-steps > div { padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 12px; color: var(--muted); }
+.tko-steps > div.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tko-steps b { display: block; margin: 2px 0; font-size: 13px; color: var(--text); }
+.tko-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; margin-top: 10px; }
+.tko-tiles.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); margin-top: 0; }
+.tko-tiles > div { padding: 9px 12px; border-radius: 8px; background: var(--trk); color: var(--text); }
+.tko-tiles b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.tko-tiles small, .tko-tiles small.tko-lg { color: var(--text); }
+.tko-tiles small.tko-lg { display: inline-flex; }
+.tko-sl { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.tko-sl input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.tko-sl b { min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.tko svg { display: block; }
+.tko-lg svg { flex: none; }
+.tko-t, .tko-tt { font-size: 12px; fill: var(--muted); }
+.tko-tt { font-weight: 600; fill: var(--text); }
+.tko-axl { stroke: var(--border); stroke-width: 1; }
+.tko-axl.hi { stroke: var(--muted); }
+.tko-axl.dash { stroke-dasharray: 2 3; }
+.tko-ln { stroke: var(--text); stroke-width: 2; }
+.tko-ln.thin { stroke-width: 1.5; }
+.tko-pt { fill: var(--text); stroke: var(--panel); stroke-width: 1.5; }
+.tko-mx { stroke: var(--muted); stroke-width: 1; }
+.tko-mc { touch-action: pan-y; }
+.tko-bx { fill: var(--trk); }
+.tko-land { stroke-width: 1.5; stroke-dasharray: 4 3; }
+.tko-wall { stroke: var(--tb); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.tko-gb { fill: color-mix(in srgb, var(--accent) 20%, var(--panel)); stroke: var(--accent); stroke-width: .75; }
+.tko-b0 { fill: var(--tg); }
+.tko-bx0 { fill: none; stroke: var(--muted); stroke-width: .75; stroke-dasharray: 2 2; }
+.tko-bg { fill: var(--bear); opacity: .8; }
+
+.tko-gb3 { grid-template-columns: var(--g); gap: 4px 10px !important; }
+.tko summary.tko-gb3 { min-height: 46px; }
+.tko-axh { display: grid; font-size: 11px; color: var(--muted); }
+.tko-yrs { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
+.tko-r { text-align: right; }
+.tko-st { line-height: 0; }
+.tko summary.me { background: var(--accent-soft); }
+.tko-me { padding: 0 6px; border: 1px solid var(--accent); border-radius: 999px; font-size: 11px; font-style: normal; color: var(--accent); }
+.tko-ts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 6px 0; border-bottom: 1px solid var(--row-border, var(--border)); }
+.tko-ts > span:first-child { font-size: 12.5px; }
+.tko-ts b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tko-ts .tko-tr { grid-column: 1 / -1; height: 6px; }
+
+.tko-dv { position: relative; height: 24px; }
+.tko-dv::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--muted); }
+.tko-dv i { position: absolute; height: 7px; border-radius: 2px; }
+.tko-dv i.a { top: 4px; }
+.tko-dv i.b { top: 13px; }
+.tko-dv i.one { top: 8.5px; }
+.tko-cx { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: end; margin-top: 8px; font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+.tko-cx > div > span, .tko-cx > div > small { display: block; }
+.tko-cx small { font-size: 11px; color: var(--muted); }
+.tko-cx i { display: block; max-width: 24px; margin: 2px auto; border-radius: 4px 4px 0 0; }
+.tko-mem { margin-top: 8px; }
+.tko-mem > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 76px; gap: 10px; align-items: center; min-height: 27px; border-bottom: 1px solid var(--row-border, var(--border)); font-variant-numeric: tabular-nums; }
+.tko-mem > div.tko-mu { font-size: 11px; }
+.tko-mem > div > :last-child { text-align: right; }
+.tko-mem > div > span:nth-child(2) { display: flex; gap: 8px; align-items: center; }
+.tko-mem small { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.tko-tw { overflow-x: auto; }
+.tko table.tko-tb { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; background: none; font-size: 12.5px; }
+.tko .tko-tb th, .tko .tko-tb td { position: static; padding: 6px 10px 6px 0; border: 0; border-bottom: 1px solid var(--row-border, var(--border)); background: none; text-align: left; vertical-align: top; white-space: normal; font-weight: 400; cursor: default; }
+.tko .tko-tb th { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; }
+.tko .tko-nt > summary { display: block; min-height: 0; padding-top: 14px; border: 0; font-size: 12px; color: var(--muted); }
+.tko-nt ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+.tko-nt li { margin: 3px 0; }
+.tko-nt p { margin: 8px 0 0; font-size: 12px; line-height: 1.7; }
+
+@media (max-width: 980px) { .tko-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .tko-d3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 84px; gap: 8px !important; }
+  .tko summary .tko-vl em, .tko details[open] > summary .tko-vl em { display: none; }
+  .tko-cl .tko-tr, .tko-fx { display: none; }
+  .tko-cl b { min-width: 0; text-align: left; white-space: normal; }
+  .tko-gb3 { grid-template-columns: minmax(0, 1fr) 66px; }
+  .tko-gb3 > span:first-child { grid-column: 1 / -1; }
+  .tko-axh > span:nth-child(n+4) { display: none; }
+  .tko-loop { grid-template-columns: minmax(0, 1fr); }
+  .tko-loop > i { transform: rotate(90deg); }
+  .tko-scr { overflow-x: auto; }
+  .tko-scr svg { min-width: 520px; }
+  .tko .tko-tb { min-width: 520px; }
+}

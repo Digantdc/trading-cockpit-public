@@ -1,0 +1,39 @@
+{
+  "file": "ma.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:51+00:00",
+  "shape": "columnar",
+  "required_keys": [
+    "as_of",
+    "cols",
+    "expired_count",
+    "meta",
+    "method",
+    "new_count",
+    "rows"
+  ],
+  "columns": {
+    "active": "bool",
+    "dist_atr": "number",
+    "exp10": "mixed|null",
+    "exp20": "mixed|null",
+    "exp_r10": "mixed|null",
+    "hold10": "mixed|null",
+    "hold20": "mixed|null",
+    "ma": "int",
+    "ma_price": "number",
+    "ma_type": "str",
+    "n_tests": "mixed|null",
+    "new": "mixed|null",
+    "pos": "str",
+    "side": "mixed|null",
+    "slope_20d": "number",
+    "streak_d": "int",
+    "symbol": "str",
+    "testing_d": "int",
+    "testing_start": "mixed|null",
+    "tests_own": "int",
+    "up10": "mixed|null",
+    "up20": "mixed|null"
+  }
+}

@@ -1,0 +1,306 @@
+{
+ "id": "T-002",
+ "name": "Cost-of-capital calculator (WACC / ROIC / cost of debt)",
+ "slug": "cost-of-capital-calculator",
+ "category": "Corporate finance calculator · CAPM WACC, NOPAT ROIC, quarterly cost of debt",
+ "asset_class": "Global listed equities",
+ "perf_class": "tool",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US",
+   "India",
+   "Japan",
+   "Korea",
+   "Hong Kong",
+   "Taiwan",
+   "Canada",
+   "Singapore",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "scope": "multi-market (20)",
+  "problem": "What discount rate and what return on capital should be applied to a name in each of 20 markets, when the risk-free rate, equity risk premium and statutory tax rate are all local and the vendor's cost-of-debt field is thin?",
+  "method": "CAPM cost of equity, market-value-weighted WACC with an after-tax cost of debt, NOPAT over cash-netted invested capital, and effective/marginal cost of debt from a quarterly SEC interest ladder.",
+  "inputs": "beta5/beta1, local 10Y, markets.py ERP+tax, debt, equity, EBIT, SEC interest",
+  "output": "wacc, wacc_alt, coe, cod_eff, cod_marg, cod_spread, roic, roic_spread",
+  "method_name": "CAPM WACC / NOPAT ROIC",
+  "inputs_short": "Beta, local 10Y, ERP/tax, debt, equity, EBIT",
+  "features": [
+   "5-year and 1-year beta",
+   "Local 10-year government yield",
+   "Equity risk premium and tax rate",
+   "Market cap, debt, equity, cash, EBIT",
+   "SEC quarterly interest expense"
+  ],
+  "output_short": "WACC, cost of debt, ROIC per name",
+  "horizon": "n/a — a per-row rate, not a forecast",
+  "universe": "every name on the Companies tape; Financials and Real Estate have ROIC masked",
+  "used_for": [
+   "Discount rate and terminal fade inside M-002's reverse DCF",
+   "Cost of equity for M-003's D, B and K lenses",
+   "Companies tab ◆ Capital columns WACC, ROIC−WACC, CoD, CoD New, Spread"
+  ],
+  "perf": [
+   [
+    "WACC clip",
+    "0.05-0.20 by construction"
+   ],
+   [
+    "beta5 vs beta1 disagreement",
+    "corr +0.33; >0.5 apart on 45% of names; 8% of verdicts move"
+   ],
+   [
+    "cod_spread coverage",
+    "2.3% of the tape"
+   ]
+  ],
+  "surface": {
+   "tab": "Companies",
+   "face": "◆ Capital columns"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-23",
+ "version": "v2",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-22",
+   "summary": "US-only: hardcoded rf (^TNX), ERP 5%, terminal bar 4%, tax 21% inside roic_net."
+  },
+  {
+   "v": "v2",
+   "date": "2026-08-23",
+   "summary": "markets.py assumption table keyed by the universe's own region string: per-market rf symbol, ERP, statutory tax and tax_note; roic_net takes tax as a required argument; cost_of_debt_q gains the debt_scale correction and the marginal/effective split."
+  }
+ ],
+ "classification": {
+  "class": "tool",
+  "subtype": "calculator",
+  "tests": {
+   "estimates_unknown": false,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T1 fails: given beta, ERP, tax and the debt book, every output is deterministic arithmetic on supplied inputs. Rule (a): the estimation step is the beta/ERP feed, not this. Material and input-sensitive → review_as_model = true.",
+  "feeds": [
+   "M-002",
+   "M-003"
+  ],
+  "review_as_model": true,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "computed inside fetch_valuation on run_all.sh 22:30 SGT and the 06:15-09:15 SGT close ladder; the markets.py sovereign-yield cache is stale beyond RF_MAX_AGE_DAYS = 7",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "No estimation. The assumption table (per-market ERP, statutory tax, rf symbol) is a documented convention — Damodaran mature-market 5.00% plus the sovereign rating's default spread — reviewed on a re-audit, not fitted.",
+  "revalidation": "12m",
+  "monitoring": "qa_checks.py C8 asserts wacc in [0.05, 0.20] every night; C3 watches the SEC interest family's null rate"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "It sets the discount rate and the return hurdle for every valuation number on the Companies tab. It decides nothing itself, but a 1pp WACC error moves M-002's implied growth by roughly 7.7pp, so an error here is not contained."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "CAPM plus a market-value-weighted average and a NOPAT/invested-capital ratio — closed-form arithmetic with clips. The only non-trivial piece is the quarterly cost-of-debt ladder with its debt-base scaling."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-01"
+ },
+ "outputs": null,
+ "outputs_note": "n/a — a tool. It publishes a tape/board consumed by other faces, not a ranked recommendation list.",
+ "links": {
+  "code": "pipeline/fetch_valuation.py + pipeline/markets.py",
+  "dev_doc_md": "data/mrm_docs/T-002/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-002/VALIDATION.md",
+  "evidence": [
+   "CAPITAL_METRICS_AUDIT.md",
+   "HURDLE_BASE_ANALYSIS.md",
+   "FUNDAMENTALS_ASSESSMENT.md",
+   "DATA_CONSISTENCY_FINDINGS.md"
+  ],
+  "code_note": "WACC/CoE block ~L740-800, cost_of_debt_q ~L1030 in fetch_valuation.py; roic_net imported from fetch_fundamentals.py; the per-market ERP/tax/rf table is markets.py MARKETS.",
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-002"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView scanner",
+   "use": "5-year and 1-year beta, market cap, total debt, equity, EBIT, effective interest rate on debt (non-US)",
+   "pit": false,
+   "caveat": "One beta per name, no history. The vendor's effective rate is accepted only inside [1%, 30%] and only where the debt book is not thin."
+  },
+  {
+   "name": "TradingView sovereign 10Y per market (markets.py rf_sym)",
+   "use": "the local risk-free rate; all seven original symbols verified live 2026-08-23",
+   "pit": false,
+   "caveat": "Cached in data/sovereign_yields.json; beyond RF_MAX_AGE_DAYS = 7 the cache is stale, not a fallback. RF_FALLBACK = 4.71% is used only if the live fetch fails."
+  },
+  {
+   "name": "SEC XBRL quarterly interest expense and debt balances",
+   "use": "effective and marginal cost of debt",
+   "pit": true,
+   "caveat": "US filers only; ~40% coverage baseline; the marginal rate is nulled and flagged cod_pending until a full post-raise quarter has been filed."
+  },
+  {
+   "name": "pipeline/markets.py assumption table",
+   "use": "per-market ERP and statutory marginal tax rate with a stated tax_note",
+   "pit": false,
+   "caveat": "ERP is a convention (Damodaran mature-market plus rating default spread), not a measurement."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Arithmetically correct and unusually well documented for a calculator, with one real definitional defect found and corrected (the debt base behind the effective cost of debt) and one column too thin to headline.",
+   "evidence": [
+    {
+     "label": "Per-market assumption table",
+     "value": "ERP 5.00% US/Canada .. 7.20% India; tax 16.5% HK .. 30.62% Japan",
+     "vs": "four hardcoded US constants",
+     "note": "each rf symbol verified live 2026-08-23; every tax rate carries a tax_note"
+    },
+    {
+     "label": "Debt-base correction (debt_scale)",
+     "value": "full book is 1.13x the tagged long-term figure at the median, 2.35x at the 90th percentile",
+     "vs": "1,785 filers measured",
+     "note": "Microsoft printed 7.73% against a real coupon near 3% before the fix"
+    },
+    {
+     "label": "Beta window chosen on evidence",
+     "value": "beta5 kept; beta1 surfaced as a disagreement badge",
+     "vs": "corr +0.33, negative for KO (-0.04) and T (-0.45)",
+     "note": "a 1-year beta breaks CAPM outright for defensive names"
+    }
+   ],
+   "caveats": [
+    "cod_spread — the sharpest credit read — covers 2.3% of the tape and should be a badge, not a column.",
+    "WACC is clipped to [5%, 20%]; a row at a bound is a censored answer, not a measured one."
+   ]
+  },
+  "purpose": "Supply one defensible discount rate and one defensible return-on-capital figure per name, per market, to every valuation surface on the dashboard.",
+  "use": "Consumed by M-002 and M-003; displayed directly as the WACC, ROIC−WACC, CoD, CoD New and Spread columns on ◆ Capital.",
+  "business_need": "Both valuation layers were written for one market and hardcoded four US constants — the risk-free rate, a 5% ERP, a 4% terminal growth bar and a 21% tax rate inside roic_net. None survives a border crossing: an INR cash flow discounted at the UST yield is wrong by ~2pp before any company input is read.",
+  "methodology": "coe = rf + beta5.clip(0.3, 3.0) x erp. cod = cod_eff where it sits in [1%, 25%], else rf + 2pp so a missing filing cannot silently produce an all-equity WACC on a levered company. wacc = (coe x mcap + cod x (1 - tax) x debt) / (mcap + debt), clipped to [0.05, 0.20]. wacc_alt is the same on beta1, published only to say how unstable the discount rate is. roic_net = 100 x EBIT x (1 - tax) / (debt + equity - cash), with a floor on the capital base and a cap on the result. cost_of_debt_q annualises one stable quarter's interest for the effective rate and compares run-rates either side of a debt jump for the marginal rate.",
+  "how_built": "pipeline/fetch_valuation.py lines ~740-800 (WACC block), roic_net imported from fetch_fundamentals, cost_of_debt_q at ~1030; pipeline/markets.py holds the table (region, scan slug, ccy, suffixes, exchanges, rf_sym, erp, tax, tax_note) plus the sovereign-yield cache.",
+  "assumptions": "CAPM holds well enough to rank; a 5-year beta is the better estimation window; the statutory marginal rate is the right tax for NOPAT and for the after-tax cost of debt; invested capital is net of cash; ERP by convention rather than measurement; interest accrues on at least the tagged long-term debt (debt_scale floored at 1.0).",
+  "limitations": "One beta per name with no history, so the discount rate carries no confidence interval. The WACC clip censors both tails. Cost of debt is SEC-only outside the vendor's field, so non-US rows lean on the vendor or on rf + 2pp. ROIC is masked for Financials and Real Estate because invested capital is not a capital base when debt is the raw material.",
+  "testing": "Correctness review only. Independent re-derivation of the WACC weights and of roic_net's cash-netting; the debt-base ratio measured across 1,785 filers; beta-window comparison measured on the live tape and out of sample in HURDLE_BASE_ANALYSIS; nightly qa_checks C8 identity assertion.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-09-01"
+  },
+  "performance": {
+   "headline": [
+    [
+     "WACC identity check (qa_checks C8)",
+     "passes nightly; wacc in [0.05, 0.20] on every row"
+    ],
+    [
+     "Sensitivity carried downstream",
+     "1pp of WACC moves M-002's implied growth ~7.7pp"
+    ],
+    [
+     "Verdict instability from the beta window",
+     "8% of ◆ Capital verdicts move between beta5 and beta1"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "reviewed",
+  "note": "tool with review_as_model = true (PRA SS1/23 deterministic quantitative method) — reviewed for correctness AND rated, because it is material and feeds two models",
+  "summary": {
+   "verdict": "FIT FOR PURPOSE WITH CONDITIONS. The arithmetic is correct and the per-market table is verified; the defects are a corrected debt-base definition, two columns too thin to headline, and a discount rate published with no uncertainty.",
+   "may_use": [
+    "WACC and ROIC as the discount rate and return hurdle behind ◆ Capital and the ◇ Models lenses.",
+    "ROIC − WACC as a value-creation gate, remembering it is masked for Financials and Real Estate.",
+    "The beta5 / beta1 disagreement badge as a warning that a row's discount rate is unstable."
+   ],
+   "must_not": [
+    "Reading a WACC sitting at 5% or 20% as a measured rate — it is censored by the clip.",
+    "Treating credit_warn as a credit opinion; it is a decile threshold with an absolute label.",
+    "Quoting cod_spread or cod_marg as a market-wide read at 2.3% coverage.",
+    "Assuming the ERP is measured — it is a convention applied uniformly within a market."
+   ],
+   "top_findings": [
+    "HIGH (corrected) — the effective cost of debt divided interest accruing on ALL indebtedness by the SEC LongTermDebt family alone; a per-row debt_scale (median 1.13×, 2.35× at the 90th percentile across 1,785 filers) is implemented, but the metric audit still lists the item as open.",
+    "MEDIUM — the discount rate carries no uncertainty: one beta per name, clipped, and a clipped WACC; the beta window alone moves 8% of ◆ Capital verdicts.",
+    "MEDIUM — cod_spread / cod_marg cover 2.3% of the tape and credit_warn is a decile in disguise; both should be badges, not columns."
+   ]
+  },
+  "date": "2026-09-01",
+  "validator": "Internal correctness review — independent re-derivation of the WACC weights and roic_net's cash-netting, the debt-base ratio measured across 1,785 filers, the beta-window comparison from HURDLE_BASE_ANALYSIS, and the nightly qa_checks C8 identity",
+  "rating": "FIT FOR PURPOSE — WITH CONDITIONS",
+  "reliance": "CAN rely on WACC, ROIC and ROIC − WACC as ranking-grade inputs within a market, and on the per-market assumption table being what markets.py documents. CANNOT rely on a clipped WACC as a level, on cod_spread / cod_marg as coverage-wide reads, on credit_warn as a credit opinion, or on any single-name rate having a stated confidence interval.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Resolve the status disagreement: cost_of_debt_q implements debt_scale, while CAPITAL_METRICS_AUDIT §4.1 still lists the fix as not done. Update the audit, do not touch the code.",
+    "status": "open"
+   },
+   {
+    "id": "C2",
+    "text": "Demote cod_spread and cod_marg to badges while coverage stays near 2.3%.",
+    "status": "open (audit §4.2/4.3)"
+   },
+   {
+    "id": "C3",
+    "text": "Mark rows whose WACC sits at either clip bound, so a censored rate is visible as censored.",
+    "status": "open"
+   },
+   {
+    "id": "C4",
+    "text": "Keep qa_checks C8 (wacc in [0.05, 0.20], DCF identities) in the nightly path.",
+    "status": "check written; run_all.sh wiring open"
+   },
+   {
+    "id": "C5",
+    "text": "Re-verify every rf_sym and the ERP/tax table on each market addition; all original symbols were verified live 2026-08-23.",
+    "status": "standing"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "CAPM plus a market-value-weighted average is the standard construction and is applied correctly, including the after-tax treatment of debt and the statutory-marginal choice for NOPAT. The substantive judgement — invested capital net of cash, because a treasury portfolio is not at work in the business — is right and is documented in place.",
+   "data_quality": "One beta per name with no history; the vendor's effective interest rate accepted only inside [1%, 30%] and only where the debt book is not thin; SEC interest available for US filers at a ~40% coverage baseline. The sovereign-yield cache is treated as stale rather than as a fallback beyond 7 days.",
+   "implementation": "Guards behave as blanks rather than as bounded answers wherever possible, and the marginal rate is nulled with a cod_pending flag until a full post-raise quarter exists rather than being computed on a partial accrual. debt_scale is floored at 1.0 because interest accrues on at least the tagged long-term debt.",
+   "sensitivity": "The dominant sensitivity is downstream: 1pp of WACC moves M-002's implied growth by roughly 7.7pp, and the beta5/beta1 choice alone moves 8% of Capital verdicts. That is why this tool is flagged review_as_model despite being deterministic.",
+   "governance": "Inventoried as a tool with review_as_model = true, so it is tiered like a model. The per-market table carries a tax_note per row explaining each rate, which is the reason the assumption set is auditable at all."
+  },
+  "counts": {
+   "high": 1,
+   "medium": 3,
+   "low": 2
+  },
+  "findings": [
+   "HIGH (correctness, corrected) — the effective cost of debt divided interest that accrues on ALL indebtedness by the SEC LongTermDebt family alone, overstating every filer whose debt is not mostly bonds (Microsoft 7.73% against a real coupon near 3%). A per-row debt_scale, floored at 1.0 and measured across 1,785 filers, is implemented in cost_of_debt_q. The metric audit's own status block still lists item 4.1 as open, so the code and the audit disagree — resolve the status, not the code.",
+   "MEDIUM — cod_spread and cod_marg cover 2.3% of the tape. At that coverage the column reads as absent for almost everyone and should be demoted to a badge (audit 4.2/4.3).",
+   "MEDIUM — credit_warn is a decile threshold wearing an absolute label; it is not a credit opinion and must not be read as one.",
+   "MEDIUM — the discount rate carries no uncertainty. One beta per name, clipped to [0.3, 3.0], and a WACC clipped to [0.05, 0.20]; rows sitting at either bound are censored. The beta5/beta1 badge is the only visible signal that the rate is unstable, and it moves 8% of verdicts.",
+   "LOW — ERP is a convention (mature-market 5.00% plus the sovereign rating's default spread), not a measurement, and is applied uniformly within a market regardless of where the company earns its revenue.",
+   "LOW — the sovereign-yield cache goes stale after 7 days by design; RF_FALLBACK = 4.71% is a US number and would be wrong for any other market if it were ever reached.",
+   "NOTE — review_as_model = true. This is a deterministic calculator, but it is material and input-sensitive and it feeds two models, which is exactly the PRA SS1/23 deterministic-quantitative-method condition. It is therefore tiered like a model even though it is classified as a tool."
+  ]
+ }
+}

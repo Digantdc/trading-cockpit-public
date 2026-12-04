@@ -1,0 +1,643 @@
+{
+ "id": "M-019",
+ "name": "Realized-Volatility Forecaster",
+ "slug": "realized-volatility-forecaster",
+ "category": "Volatility forecasting \u00b7 options-input model",
+ "asset_class": "US equities (liquid sample) + broad/sector index ETFs",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "300 liquid US single names + 6 indices",
+  "problem": "Forecast annualised realised volatility over the next 5/21/63 trading days per symbol, to replace the trailing-20-day proxy several options numbers currently use as if it were a forecast.",
+  "method": "Four candidates raced chronologically: trailing-20d naive, RiskMetrics EWMA(0.94), pooled HAR-RV fit on log RV with Duan smearing; GARCH(1,1) skipped (arch not installed).",
+  "inputs": "Daily close-to-close log returns (data/ohlcv.parquet); IV where available (data/iv_history.parquet) used only as a post-hoc plausibility check, not a model input.",
+  "inputs_short": "Daily OHLCV close-to-close returns",
+  "features": [
+   "Trailing 20-day realised vol",
+   "EWMA variance (\u03bb 0.94)",
+   "HAR daily/weekly/monthly RV",
+   "Close-to-close log returns"
+  ],
+  "output": "Per-symbol, per-horizon annualised RV forecast in vol points (same units as `iv`/`hv`), by model",
+  "output_short": "RV forecast (vol pts) by horizon x model",
+  "method_name": "HAR-RV vs EWMA vs naive RV20",
+  "horizon": "5, 21, 63 trading days",
+  "universe": "top-300 US-region single-name equities by trailing 730d median dollar volume (close*volume); >= 2000 daily bars and last print within 30d of 2026-09-03; index ETFs excluded from ranking and supplied separately",
+  "used_for": [
+   "Shadow columns for the Options Scanner via web/data/rv_forecast.json (RV fcst 21d, VRP model = iv30 - fcst_21, Exp Move model), beside the rv20-based columns -- not an input to any decision yet"
+  ],
+  "perf": [
+   [
+    "h=5d winner (QLIKE)",
+    "ewma, 0.867x naive QLIKE, DM p(BH)=0"
+   ],
+   [
+    "h=21d winner (QLIKE)",
+    "har, 0.745x naive QLIKE, DM p(BH)=0"
+   ],
+   [
+    "h=63d winner (QLIKE)",
+    "har, 0.635x naive QLIKE, DM p(BH)=2.244e-08"
+   ]
+  ],
+  "surface": {
+   "tab": "Model Hub",
+   "face": "Models"
+  }
+ },
+ "status": "deployed (shadow columns)",
+ "owner": "Digant",
+ "created": "2026-09-04",
+ "version": "v1.2",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-04",
+   "summary": "Initial build and walk-forward validation, Wave 4 lane H."
+  },
+  {
+   "v": "v1.1",
+   "date": "2026-10-16",
+   "summary": "Deployed as shadow columns (owner-approved). New `model_rv.py --deploy` (pipeline/model_rv_deploy.py): nightly refit of the pooled HAR on the validated pool; forecasts for the pool plus every options.json name (pool=false rows, fcst_21 = EWMA there after an out-of-population check); web/data/rv_forecast.json for the Options Scanner; an as-issued forecast log and a rolling-60-session QLIKE monitor (data/rv_forecast_monitor.csv). Target, spec and walk-forward record unchanged."
+  },
+  {
+   "v": "v1.2",
+   "date": "2026-10-26",
+   "summary": "Decision D-008 (owner-approved 2026-10-26): stays SHADOW; promotion to the production VRP / Exp Move / Strategy Board basis waits for a pre-registered gate on the first 60 matured LIVE sessions. New pipeline/rv_promotion_monitor.py, run by --deploy: append-only per-session record data/rv_promotion_sessions.csv (issued forecast means; once matured, realised RV21, QLIKE of fcst_21 and naive rv20, the loss differential, pool/extension split) and data/rv_promotion_status.json (count, interim read, gate verdict, card series). Forecasts, outputs and every production number unchanged.",
+   "decision": "D-008"
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": false,
+   "fitted_to_data": true
+  },
+  "rationale": "T0-T3: fitted HAR-RV coefficients estimating an unknown forward quantity. Deployed 2026-10-16 as shadow Scanner columns only; no strategy tag, pick or price consumes it (decision_use=False).",
+  "feeds": [],
+  "review_as_model": true,
+  "override": {
+   "class": "model",
+   "by": "Digant",
+   "date": "2026-09-15",
+   "why": "decision_use is false only because the forecaster is validated-not-deployed; it is a fitted estimator of an unknown (future realized vol), so it stays a model in the inventory."
+  }
+ },
+ "perf_class": "forecaster",
+ "horizon_sessions": 21,
+ "benchmark": "naive trailing RV",
+ "target_return": null,
+ "frequency": {
+  "scoring": "nightly",
+  "scoring_note": "python3 pipeline/model_rv.py --deploy (no race; ~6 s measured 2026-10-16); the schedule lives in pipeline.toml [groups.model_rv]",
+  "data_refresh": "daily (data/ohlcv.parquet)",
+  "retrain": "annual",
+  "retrain_note": "HAR coefficients are refit nightly by --deploy on the same pooled spec (all matured pool history); the spec itself is re-raced annually, or on a monitor breach",
+  "revalidation": "12m",
+  "monitoring": "nightly rolling-60-session QLIKE of issued har_21 vs matured RV21, ratio to naive (ok <= 0.845, breach >= 1.000) -> data/rv_forecast_monitor.csv. Promotion gate (D-008): the first 60 matured live sessions must show fcst_21 QLIKE < naive (one-sided DM p < 0.05, both segments < 1) -> data/rv_promotion_status.json; see `monitoring.promotion`"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "Shadow columns only since 2026-10-16: shown beside rv20/vrp on the Options Scanner and consumed by no strategy tag, pick, wing price or Strategy Board number. Would become Medium-High if adopted into VRP/wing pricing, which already show measured edges."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "Pooled OLS in log space with a smearing correction and a proper walk-forward + DM test harness; no ML, but the validation machinery (date-clustered NW, BH) is more involved than a simple regression."
+ },
+ "cadence": {
+  "last_retrain": "2026-09-04",
+  "last_validation": "2026-09-04"
+ },
+ "outputs": null,
+ "outputs_note": "data/rv_forecast.parquet: symbol, asof, horizon, forecast, model -- trailing ~400 calendar days of as-of forecasts per model/horizon from the deployed (full-history) fit, not the backtest record; --deploy extends it to every options.json name. web/data/rv_forecast.json (--deploy): one row per symbol -- har_5/21/63, naive_21, ewma_21, fcst_21, pool, asof (1 dp). data/rv_forecast_log.parquet: issued forecasts; data/rv_forecast_monitor.csv: the rolling QLIKE monitor.",
+ "links": {
+  "code": "pipeline/model_rv.py",
+  "dev_doc_md": "data/mrm_docs/M-019/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-019/VALIDATION.md",
+  "evidence": [
+   "ROADMAP_2026H2.md \u00a75",
+   "state/LANE_W4_H.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-019-rv-forecaster",
+  "deploy_code": "pipeline/model_rv_deploy.py",
+  "deploy_json": "web/data/rv_forecast.json",
+  "monitor_csv": "data/rv_forecast_monitor.csv"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "Local OHLCV panel (data/ohlcv.parquet)",
+   "use": "close-to-close log returns; HAR regressors; naive/EWMA baselines; forward RV target",
+   "pit": true,
+   "caveat": "Adjusted close (verified split-continuous across NVDA 2024-06-10 10:1 and AAPL 2020-08-31 4:1); no dividend-adjustment defect found in spot checks."
+  },
+  {
+   "name": "data/benchmarks.parquet",
+   "use": "index/sector-ETF prices for the 6-symbol index sample",
+   "pit": true,
+   "caveat": null
+  },
+  {
+   "name": "data/iv_history.parquet",
+   "use": "post-hoc VRP plausibility check only, not a model input (only 621 symbols, ~2y history since 2024-08 \u2014 too short to use as a training regressor without shrinking the walk-forward window)",
+   "pit": true,
+   "caveat": "US options-liquid names only"
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Walk-forward vs naive RV20 (6 folds, 2021-26): EWMA(0.94) wins h=5d on QLIKE (0.567 vs 0.654); HAR-RV wins h=21d (0.306 vs 0.411) and h=63d (0.206 vs 0.325). DM p(BH) < 0.05 at every horizon. MSE ranks winners differently per horizon.",
+   "evidence": [
+    {
+     "label": "h=5d QLIKE",
+     "value": "0.567 (EWMA 0.94)",
+     "vs": "naive RV20 0.654",
+     "note": "DM p(BH) = 0.00"
+    },
+    {
+     "label": "h=21d QLIKE",
+     "value": "0.306 (HAR-RV)",
+     "vs": "naive RV20 0.411",
+     "note": "DM p(BH) = 0.00"
+    },
+    {
+     "label": "h=63d QLIKE",
+     "value": "0.206 (HAR-RV)",
+     "vs": "naive RV20 0.325",
+     "note": "DM p(BH) = 2.2e-08"
+    },
+    {
+     "label": "Walk-forward folds",
+     "value": "6 (2021-2026)",
+     "vs": "pooled, chronological",
+     "note": "full scoreboard in development.performance"
+    }
+   ],
+   "caveats": [
+    "Sample is 300 liquid US names + 6 indices, not the full universe \u2014 see Limitations.",
+    "GARCH(1,1) not raced (arch not installed)."
+   ]
+  },
+  "purpose": "Replace the platform's implicit trailing-20-day RV assumption with a validated, horizon-aware forecast, or state plainly that nothing beats it yet.",
+  "use": "Deployed 2026-10-16 as SHADOW columns: the nightly `model_rv.py --deploy` writes web/data/rv_forecast.json for the Options Scanner (RV fcst 21d, VRP model = iv30 - fcst_21, Exp Move model) beside the existing rv20-based columns. Not an input to any strategy tag, pick, wing price or Strategy Board P(model) yet.",
+  "business_need": "Several options numbers already assume a forecast that was never built or tested; this closes that gap or documents that it cannot be closed with the current sample.",
+  "data_inputs": "data/ohlcv.parquet close series, US-region symbols per data/universe.csv, ranked by trailing 2y median dollar volume.",
+  "methodology": "See module docstring in pipeline/model_rv.py (frozen target, per-model spec, walk-forward + DM protocol) \u2014 reproduced in full there rather than restated here to avoid drift between the code and this card.",
+  "how_built": "pipeline/model_rv.py: select_universe() -> build_panel() -> walk_forward() -> scoreboard() -> deployed_forecasts() -> write_model_card() (this file, generated programmatically from the same run).",
+  "assumptions": [
+   "Close-to-close log returns with zero-mean realised variance (no window de-meaning) is the right target scale for QLIKE.",
+   "Pooled (not per-symbol) HAR-RV coefficients are appropriate given ~300 names and finite per-symbol history.",
+   "Liquidity-ranked US large/mid-caps generalise to the full options-eligible universe \u2014 untested here."
+  ],
+  "limitations": [
+   "Sample = 300 liquid US equities + 6 indices, not all 20 markets or the full options-eligible list; do not apply these coefficients to illiquid or non-US names without re-validating.",
+   "GARCH(1,1) skipped \u2014 arch not installed; see garch_status() in the module for what re-enabling it needs.",
+   "\"h trading days\" are PRINTED bars, not calendar days \u2014 a halted or thinly-traded name's forward window can span more calendar time than usual with no explicit flag.",
+   "IV cross-check uses only the 621-symbol, ~2-year iv_history panel and is context, not a validated input or a fifth model.",
+   "QLIKE and MSE disagree on the ranking at every horizon (at h=5, EWMA wins QLIKE but HAR wins MSE; at h=21/63 it flips \u2014 HAR wins QLIKE but EWMA wins MSE): at the longer horizons this is traced to a small number of extreme-volatility outliers in erratic, event-driven names (e.g. BMNR during its 2022 and 2024 spikes, where realised vol pinned at the RV_CAP=300 vol-pt ceiling) that HAR's log-space mean reversion undershoots harder than EWMA's direct variance tracking does \u2014 trimming the worst 1% of HAR errors flips HAR to also winning on MSE at h=63, confirming tail behaviour on a handful of names rather than a broad mis-specification. Report both metrics; do not silently pick whichever flatters a given model.",
+   "Monitoring (designed 2026-10-16, see `monitoring`): rolling-60-session QLIKE of the forecasts as issued. The thresholds are judgement-set, not calibrated, and 60 sessions of overlapping 21-session windows hold only ~3 independent periods -- act on the persistence rules, not on one line.",
+   "Extension (2026-10-16): --deploy also applies the pooled coefficients to every options.json name outside the pool (pool=false rows). Holdout 2025-01..2026-10 (fit on targets matured before 2025), h=21: HAR/naive QLIKE 0.82 on 167 US names and 0.99 on 53 non-US names, but EWMA beat HAR there (HAR/EWMA 1.18 US, 1.21 non-US vs 0.94 in the pool) -- so fcst_21 = ewma_21 outside the pool. Rerun: python3 pipeline/model_rv_deploy.py --oop-check.",
+   "Index level bias (2026-10-16): on the 6 index ETFs the pooled HAR over-forecasts the level (2025-26 holdout mean 22.4 vs realised 18.8 vol pts) yet still wins on QLIKE (0.81x naive, 0.80x EWMA), which forgives over-forecasts; a VRP-model reading (iv30 - fcst_21) on index ETFs therefore runs ~3-4 vol pts low.",
+   "Promotion gate (D-008, registered 2026-10-26): shadow until the FIRST 60 matured live sessions (as-issued, on-time rows only; the backfill never counts) show fcst_21 beating naive rv20 on QLIKE over the whole Scanner universe -- pooled ratio < 1, one-sided date-clustered DM (NW L=20, HLN) p < 0.05, pool and extension ratios each < 1, no recent monitor breach; else one extension to 120, then fail. First live session 2026-10-15; the 60th matures ~2027-02-10 if no night is missed. data/rv_promotion_status.json."
+  ],
+  "testing": "Walk-forward out-of-sample scoreboard below, independently re-derivable by rerunning pipeline/model_rv.py (same code computes the card).",
+  "period": {
+   "train": "not stated",
+   "test": "2021-01\u21922026-09",
+   "oos": "walk-forward yearly",
+   "as_of": "2026-09-04"
+  },
+  "performance": {
+   "headline": [
+    [
+     "h=5d winner (QLIKE)",
+     "ewma, 0.867x naive QLIKE, DM p(BH)=0"
+    ],
+    [
+     "h=21d winner (QLIKE)",
+     "har, 0.745x naive QLIKE, DM p(BH)=0"
+    ],
+    [
+     "h=63d winner (QLIKE)",
+     "har, 0.635x naive QLIKE, DM p(BH)=2.244e-08"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "loss_ratio",
+     "value": 0.7449,
+     "unit": "x",
+     "ci": null,
+     "vs": 1.0,
+     "window": "WF 2021\u201326 \u00b7 h=21 \u00b7 HAR",
+     "source": "models/M-019-rv-forecaster/MODEL_CARD.json development.performance.scoreboard (h=21, har, QLIKE)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "dm_p",
+     "value": 0.0,
+     "unit": "",
+     "ci": null,
+     "vs": 0.05,
+     "window": "BH-adj. \u00b7 h=21 \u00b7 1,403 dates",
+     "source": "models/M-019-rv-forecaster/MODEL_CARD.json development.performance.diebold_mariano (h=21, naive vs har)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "bias",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-019-rv-forecaster/MODEL_CARD.json development.performance (no bias metric)",
+     "measurable": false,
+     "reason": "not recorded"
+    },
+    {
+     "key": "n_obs",
+     "value": 428632,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "h=21 \u00b7 306 symbols",
+     "source": "models/M-019-rv-forecaster/MODEL_CARD.json development.performance.scoreboard (h=21)",
+     "measurable": true,
+     "reason": null
+    }
+   ],
+   "scoreboard": [
+    {
+     "horizon": 5,
+     "model": "naive",
+     "n": 433528,
+     "n_symbols": 306,
+     "n_dates": 1419,
+     "qlike": 0.65386,
+     "mse_var": 0.16731696,
+     "rmse_vol_pts": 21.262,
+     "qlike_ratio_to_naive": 1.0
+    },
+    {
+     "horizon": 5,
+     "model": "ewma",
+     "n": 433528,
+     "n_symbols": 306,
+     "n_dates": 1419,
+     "qlike": 0.5669,
+     "mse_var": 0.15745531,
+     "rmse_vol_pts": 20.347,
+     "qlike_ratio_to_naive": 0.867
+    },
+    {
+     "horizon": 5,
+     "model": "har",
+     "n": 433528,
+     "n_symbols": 306,
+     "n_dates": 1419,
+     "qlike": 0.60249,
+     "mse_var": 0.15404101,
+     "rmse_vol_pts": 19.572,
+     "qlike_ratio_to_naive": 0.9214
+    },
+    {
+     "horizon": 21,
+     "model": "naive",
+     "n": 428632,
+     "n_symbols": 306,
+     "n_dates": 1403,
+     "qlike": 0.41117,
+     "mse_var": 0.1000034,
+     "rmse_vol_pts": 17.117,
+     "qlike_ratio_to_naive": 1.0
+    },
+    {
+     "horizon": 21,
+     "model": "ewma",
+     "n": 428632,
+     "n_symbols": 306,
+     "n_dates": 1403,
+     "qlike": 0.31746,
+     "mse_var": 0.08825178,
+     "rmse_vol_pts": 15.788,
+     "qlike_ratio_to_naive": 0.7721
+    },
+    {
+     "horizon": 21,
+     "model": "har",
+     "n": 428632,
+     "n_symbols": 306,
+     "n_dates": 1403,
+     "qlike": 0.30629,
+     "mse_var": 0.11656888,
+     "rmse_vol_pts": 16.02,
+     "qlike_ratio_to_naive": 0.7449
+    },
+    {
+     "horizon": 63,
+     "model": "naive",
+     "n": 415780,
+     "n_symbols": 306,
+     "n_dates": 1361,
+     "qlike": 0.32469,
+     "mse_var": 0.08392771,
+     "rmse_vol_pts": 15.202,
+     "qlike_ratio_to_naive": 1.0
+    },
+    {
+     "horizon": 63,
+     "model": "ewma",
+     "n": 415780,
+     "n_symbols": 306,
+     "n_dates": 1361,
+     "qlike": 0.22527,
+     "mse_var": 0.07212698,
+     "rmse_vol_pts": 13.623,
+     "qlike_ratio_to_naive": 0.6938
+    },
+    {
+     "horizon": 63,
+     "model": "har",
+     "n": 415780,
+     "n_symbols": 306,
+     "n_dates": 1361,
+     "qlike": 0.20609,
+     "mse_var": 0.11578471,
+     "rmse_vol_pts": 14.593,
+     "qlike_ratio_to_naive": 0.6347
+    }
+   ],
+   "diebold_mariano": [
+    {
+     "horizon": 5,
+     "comparison": "naive vs ewma",
+     "dm_stat": 16.2633,
+     "p_value": 0.0,
+     "p_value_bh": 0.0,
+     "significant_bh_05": true,
+     "n_dates": 1419,
+     "mean_loss_diff": 0.08691204229581584
+    },
+    {
+     "horizon": 5,
+     "comparison": "naive vs har",
+     "dm_stat": 11.2099,
+     "p_value": 0.0,
+     "p_value_bh": 0.0,
+     "significant_bh_05": true,
+     "n_dates": 1419,
+     "mean_loss_diff": 0.05130109239337866
+    },
+    {
+     "horizon": 21,
+     "comparison": "naive vs ewma",
+     "dm_stat": 11.7078,
+     "p_value": 0.0,
+     "p_value_bh": 0.0,
+     "significant_bh_05": true,
+     "n_dates": 1403,
+     "mean_loss_diff": 0.09376759001473516
+    },
+    {
+     "horizon": 21,
+     "comparison": "naive vs har",
+     "dm_stat": 9.1987,
+     "p_value": 0.0,
+     "p_value_bh": 0.0,
+     "significant_bh_05": true,
+     "n_dates": 1403,
+     "mean_loss_diff": 0.10480213425932587
+    },
+    {
+     "horizon": 63,
+     "comparison": "naive vs ewma",
+     "dm_stat": 11.1618,
+     "p_value": 0.0,
+     "p_value_bh": 0.0,
+     "significant_bh_05": true,
+     "n_dates": 1361,
+     "mean_loss_diff": 0.09936270097998673
+    },
+    {
+     "horizon": 63,
+     "comparison": "naive vs har",
+     "dm_stat": 5.6254,
+     "p_value": 2.244370311821342e-08,
+     "p_value_bh": 2.244370311821342e-08,
+     "significant_bh_05": true,
+     "n_dates": 1361,
+     "mean_loss_diff": 0.11853118534367134
+    }
+   ],
+   "fold_diagnostics": {
+    "2021": {
+     "5": {
+      "n_train": 336321,
+      "n_test": 77051
+     },
+     "21": {
+      "n_train": 331425,
+      "n_test": 77051
+     },
+     "63": {
+      "n_train": 318573,
+      "n_test": 77051
+     }
+    },
+    "2022": {
+     "5": {
+      "n_train": 413372,
+      "n_test": 76713
+     },
+     "21": {
+      "n_train": 408476,
+      "n_test": 76713
+     },
+     "63": {
+      "n_train": 395624,
+      "n_test": 76713
+     }
+    },
+    "2023": {
+     "5": {
+      "n_train": 490085,
+      "n_test": 76431
+     },
+     "21": {
+      "n_train": 485189,
+      "n_test": 76431
+     },
+     "63": {
+      "n_train": 472337,
+      "n_test": 76431
+     }
+    },
+    "2024": {
+     "5": {
+      "n_train": 566516,
+      "n_test": 77032
+     },
+     "21": {
+      "n_train": 561620,
+      "n_test": 77032
+     },
+     "63": {
+      "n_train": 548768,
+      "n_test": 77032
+     }
+    },
+    "2025": {
+     "5": {
+      "n_train": 643548,
+      "n_test": 76476
+     },
+     "21": {
+      "n_train": 638652,
+      "n_test": 76476
+     },
+     "63": {
+      "n_train": 625800,
+      "n_test": 76476
+     }
+    },
+    "2026": {
+     "5": {
+      "n_train": 720024,
+      "n_test": 49825
+     },
+     "21": {
+      "n_train": 715128,
+      "n_test": 44929
+     },
+     "63": {
+      "n_train": 702276,
+      "n_test": 32077
+     }
+    }
+   },
+   "iv_context": {
+    "n_symbols": 275,
+    "median_iv": 29.06,
+    "median_har_rv21_forecast": 30.73,
+    "median_vrp_implied": -0.56,
+    "pct_positive_vrp": 45.1
+   },
+   "runtime_seconds": 5.1
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT WITH CONDITIONS: EWMA(0.94) beats naive RV20 at h=5d and HAR-RV at h=21d/63d on QLIKE, DM p(BH) < 0.05 at every horizon. QLIKE and MSE disagree on the winner per horizon, so use the QLIKE pick for each. Validated, not deployed.",
+   "may_use": [
+    "The scoreboard and DM results as an honest out-of-sample comparison on the stated 300-name US sample.",
+    "The winning model per horizon, IF the DM test is significant after BH adjustment, as a candidate to wire into VRP/wing pricing."
+   ],
+   "must_not": [
+    "Use the model columns for sizing or pricing before the D-008 promotion gate reads eligible (data/rv_promotion_status.json) or while the monitor reads breach, or read har_* on pool=false rows as validated (use fcst_21).",
+    "Extrapolate coefficients fit on this liquid US sample to illiquid names or other markets.",
+    "Treat a non-significant DM result as a win \u2014 report it as not-beating-naive, per horizon."
+   ],
+   "top_findings": [
+    "No High findings. Deployed 2026-10-16 as shadow columns only (nightly --deploy, as-issued QLIKE monitor); live use in VRP/wing pricing remains a separate, un-taken decision, and C1-C3 stay open."
+   ]
+  },
+  "date": "2026-09-04",
+  "validator": "Self-validated during build (lane H, single-session) \u2014 independence is by role/session separation per the build-validate-models playbook, not a separate reviewer. Numbers are reproducible by rerunning the module; no independent re-implementation was done.",
+  "rating": "FIT WITH CONDITIONS",
+  "reliance": "May be relied on for the out-of-sample QLIKE/MSE/DM comparison as reported. Must not be relied on for live sizing or pricing until wired in with monitoring, and re-validated if/when the sample is widened beyond the 300 liquid US names.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Design and document a monitoring plan (drift, coverage, rolling QLIKE) before any live wiring.",
+    "status": "open -- plan designed and implemented 2026-10-16 (`monitoring`; --deploy writes data/rv_forecast_monitor.csv); close after 60 live sessions of lines"
+   },
+   {
+    "id": "C2",
+    "text": "Independent replication by a separate session/role, not just self-validation.",
+    "status": "open"
+   },
+   {
+    "id": "C3",
+    "text": "If adopted, extend the sample beyond 300 liquid US names before using outside that population.",
+    "status": "open -- 2026-10-16 out-of-population holdout (development.limitations, Extension): the pooled HAR does not transfer cleanly outside the pool, so fcst_21 uses EWMA there"
+   },
+   {
+    "id": "C4",
+    "text": "D-008: promote fcst_21 into the production VRP / Exp Move / Strategy Board P(model) only after the first 60 matured live sessions pass the pre-registered QLIKE gate (monitoring.promotion).",
+    "status": "open -- accruing since 2026-10-15; rv_promotion_status.json carries the count"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Standard Corsi HAR-RV in log space with a proper Duan smearing correction; QLIKE/MSE on the variance scale is the literature-standard pairing; DM+Newey-West with horizon-implied bandwidth and HLN small-sample correction is textbook for overlapping h-step forecasts.",
+   "data_quality": "Adjusted-close continuity spot-checked across two known splits (no defect found); target requires full h-bar forward windows (no imputation).",
+   "backtesting": "Anchored walk-forward, one fold per calendar year 2021-2026, embargoed per-symbol against label leakage across the fold boundary \u2014 see scoreboard/DM tables in development.performance.",
+   "governance": "Deployed 2026-10-16 as shadow columns on owner approval: nightly --deploy with an as-issued forecast log and a rolling-60-session QLIKE monitor; no decision rule consumes the forecast; C1-C3 remain open. D-008 (2026-10-26): stays shadow behind a pre-registered 60-session promotion gate (C4)."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 3,
+   "Low": 2
+  }
+ },
+ "monitoring": {
+  "designed": "2026-10-16",
+  "metric": "QLIKE (variance scale, Patton 2011) of the issued har_21 against realised RV21, pooled over (symbol, as-of date); headline = its ratio to naive rv20 QLIKE on the same rows",
+  "population": "validated pool (top-300 liquid US + 6 index ETFs); options.json names outside the pool are scored separately on fcst_21 (ext_* columns)",
+  "window": "latest 60 matured as-of sessions; an as-of date matures 21 trading sessions after issue",
+  "point_in_time": "scores forecasts as issued (data/rv_forecast_log.parquet, one row per symbol per run), never a refit; the first run seeded the log with an embargoed backfill (src=backfill)",
+  "writer": "python3 pipeline/model_rv.py --deploy -> data/rv_forecast_monitor.csv, one line per data date",
+  "reference_ratio": 0.7449,
+  "thresholds": {
+   "ok": "ratio <= 0.845 (validated 0.745 + 0.1)",
+   "watch": "0.845 < ratio < 1.000",
+   "breach": "ratio >= 1.000: HAR no better than naive rv20 over the window"
+  },
+  "actions": [
+   "5 consecutive breach lines: take the model columns off the Scanner (back to the rv20-based VRP) and open a revalidation",
+   "20 consecutive watch lines: rerun the full race (python3 pipeline/model_rv.py) and compare with this card",
+   "coverage below 0.90 of options.json symbols, or no new line for 3 weekdays: check the --deploy job"
+  ],
+  "caveat": "60 sessions of overlapping 21-session windows hold only ~3 independent periods; act on the persistence rules, not on one line",
+  "promotion": {
+   "decision": "D-008",
+   "registered": "2026-10-26",
+   "population": "every options.json name the nightly --deploy issues (the Scanner universe): pool rows score har_21, extension rows score fcst_21 = ewma_21; naive = trailing 20-session RV (what rv20 assumes)",
+   "session": "a live as-of date with >= 100 scoreable pool rows, scored only on rows issued by the run whose data date is that as-of date; matures 21 trading sessions after issue",
+   "evaluate_at": "the first 60 counted matured sessions (in as-of order); one extension to the first 120",
+   "eligible": "(a) pooled QLIKE ratio fcst_21/naive_21 < 1.00; (b) one-sided Diebold-Mariano p < 0.05 (date-clustered, Newey-West L=20, HLN) that fcst_21 has the lower QLIKE; (c) pool har_21 and extension fcst_21 ratios both < 1.00; (d) no breach in the last 5 rolling-monitor lines",
+   "fail": "ratio >= 1.00, or one-sided p < 0.05 that naive is better",
+   "extend": "anything else -> one more evaluation at 120, where extend becomes fail",
+   "on_eligible": "open the promotion change (M-019 v2.0; VRP / Exp Move / Strategy Board P(model) switch to fcst_21) through the normal change path",
+   "on_fail": "stay shadow; rerun the full race (python3 pipeline/model_rv.py) and revalidate the spec",
+   "record": "data/rv_promotion_sessions.csv (append-only: one issued + one matured row per live session)",
+   "status_file": "data/rv_promotion_status.json (rebuilt nightly by --deploy)",
+   "writer": "python3 pipeline/model_rv.py --deploy -> rv_promotion_monitor.update()",
+   "test": "model_rv.dm_test on the per-session loss differential QLIKE(naive) - QLIKE(fcst_21), one-sided; the rolling-60 line above is a drift alarm, not this test",
+   "first_live_session": "2026-10-15",
+   "est_60th_matures": "2027-02-10 (NYSE calendar, no missed nights)"
+  }
+ },
+ "monitoring_series": [
+  {
+   "name": "M-019 gate: live sessions issued (cumulative; each matures 21 sessions later)",
+   "file": "../../data/rv_promotion_status.json",
+   "key": "series.issued_live_sessions"
+  },
+  {
+   "name": "M-019 gate: matured live sessions (need 60)",
+   "file": "../../data/rv_promotion_status.json",
+   "key": "series.matured_live_sessions"
+  },
+  {
+   "name": "M-019 gate: QLIKE fcst_21 / naive per matured session (< 1 = model better)",
+   "file": "../../data/rv_promotion_status.json",
+   "key": "series.session_qlike_ratio"
+  }
+ ]
+}

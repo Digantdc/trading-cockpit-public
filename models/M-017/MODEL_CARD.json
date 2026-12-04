@@ -1,0 +1,260 @@
+{
+ "id": "M-017",
+ "name": "Moving-Average Support/Resistance Episodes",
+ "slug": "ma-support-resistance-episodes",
+ "category": "Equity technical · MA test episodes and alignment descriptor (stack signal retired)",
+ "asset_class": "US + India + watchlist equities (panel universe)",
+ "summary": {
+  "region": [
+   "US",
+   "India"
+  ],
+  "scope": "multi-market (panel universe)",
+  "problem": "Which names are currently testing an EMA 8/21/50 or SMA 100/200 as support or resistance, how long has the test run, and does the whole-stack alignment (bull/bear order) actually predict anything?",
+  "method": "Band-test episode (close within +-1 ATR of the MA after >=15 of prior 20 closes on one side) + held-rate EB pooling by MA x side, blended with the symbol's record; separate stack-alignment classifier",
+  "inputs": "EMA 8/21/50, SMA 100/200, ATR(14), 20-session side history, 8x21 EMA cross state",
+  "output": "Per-symbol MA-test episode (side, testing_d, new-flag) with EB-blended Hold/Up/Exp odds; stack-alignment bucket (descriptive only)",
+  "method_name": "MA band-test + EB pooling",
+  "inputs_short": "EMA/SMA stack, ATR(14), 20-session side history",
+  "features": [
+   "EMA 8/21/50, SMA 100/200",
+   "±1 ATR band test",
+   "15 of 20 closes on one side",
+   "MA stack order (7 buckets)",
+   "8×21 EMA cross state"
+  ],
+  "output_short": "MA-test episode + EB-blended Hold/Up odds",
+  "horizon": "10-session held/break outcome per episode",
+  "universe": "~1,700-name panel (S&P 500 + Nifty + Digant's own watchlists)",
+  "used_for": [
+   "Moving Averages tab — trend-structure context",
+   "No sleeve relies on the stack-alignment classifier — retired as a signal (no edge)"
+  ],
+  "perf": [
+   [
+    "Stack-alignment forward-return gradient (~1.2M symbol-day backtest)",
+    "none; slightly inverse"
+   ],
+   [
+    "Bear-stack vs bull-stack continuation",
+    "bear stacks bounced harder than bull stacks continued"
+   ],
+   [
+    "Status",
+    "retired as a signal; descriptive episode odds still shown"
+   ]
+  ],
+  "surface": {
+   "tab": "Moving Averages",
+   "face": "Episodes"
+  }
+ },
+ "status": "retired",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0-T2 pass: EB-blended Hold/Up/Exp odds per episode imply forward probability. T3 weak for the stack classifier specifically: a ~1.2M symbol-day backtest found no forward-return gradient (slightly inverse) — RETIRED as a signal.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "descriptive",
+ "horizon_sessions": 10,
+ "benchmark": null,
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT (+ close refresh, India morning)",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "MA set (8/21/50/100/200) and the +-1 ATR band/15-of-20 test definition were set once by design; EB-blended held-rate odds recompute automatically from the full trailing history every run. No retrain is planned for the retired stack classifier.",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Descriptive trend-structure context; the stack-alignment classifier was measured to have no predictive edge and was retired as a signal, so no screen or sleeve relies on this engine for decisions."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "A deterministic band-test/episode definition across 5 MAs x 2 sides with EB pooling blended against each symbol's own record; no ML fit, one data source."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "outputs": null,
+ "outputs_note": "Per-symbol MA-test episodes (side, duration, EB-blended Hold/Up/Exp odds) and a descriptive stack-alignment bucket; not a ranked list, and the stack classifier is retired as a signal.",
+ "links": {
+  "code": "pipeline/engine_ma.py",
+  "dev_doc_md": "data/mrm_docs/M-017/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-017/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_ma.py",
+   "web/app.js (Moving Averages tab description, stack backtest)"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-017"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "Local OHLCV panel (data/ohlcv.parquet)",
+   "use": "MA/ATR computation, 20-session side history for the band-test episode definition",
+   "pit": false,
+   "caveat": "Same ~1,700-name panel as the other technical engines; requires >=260 bars of history per symbol."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "The band-test episode/held-rate design is a reasonable EB-pooled base rate, but the stack-alignment classifier was measured on ~1.2M symbol-days to have no forward-return gradient — slightly inverse — and was retired as a signal.",
+   "evidence": [
+    {
+     "label": "Stack-alignment forward-return gradient",
+     "value": "none",
+     "vs": "an implied trend-continuation edge",
+     "note": "~1.2M symbol-day backtest"
+    },
+    {
+     "label": "Bear-stack vs bull-stack continuation",
+     "value": "bear stacks bounced harder",
+     "vs": "bull stacks continuing",
+     "note": "the small gradient present runs inverse to the naive expectation"
+    },
+    {
+     "label": "8x21 EMA cross fold-in",
+     "value": "cross direction + days since flip",
+     "vs": "the retired standalone EMA 8/21 tab",
+     "note": "folded in as a column, not re-tested independently here"
+    }
+   ],
+   "caveats": [
+    "The episode-level Hold/Up/Exp odds (per MA x side) are descriptive EB base rates, not independently re-validated in this review beyond the stack-classifier finding.",
+    "The 1.2M-symbol-day stack backtest is cited without a stated date in the reviewed evidence."
+   ]
+  },
+  "purpose": "Flag when a name is testing an EMA 8/21/50 or SMA 100/200 as support/resistance, for how long, with an EB-blended empirical held-rate; and classify each name's whole MA stack into one of 7 alignment buckets as a trend-structure descriptor.",
+  "use": "Moving Averages tab context. The stack-alignment bucket is explicitly a descriptor, not an entry edge, per the tab's own copy; it should not screen or rank names.",
+  "business_need": "A quick per-name read of 'is the trend intact, and where is a test happening' is useful context; measuring whether the intuitive whole-stack ordering (price > EMA8 > EMA21 > ... for a 'bull stack') actually predicts anything, rather than assuming it does, is what this component adds.",
+  "data_inputs": "EMA 8/21/50 (exponential) and SMA 100/200; ATR(14); the prior 20 closes' side (above/below) to define a test episode; the 8x21 EMA cross state (direction + sessions since flip), folded in from the retired standalone EMA 8/21 tab.",
+  "methodology": "Event: close enters the +-1 ATR band around an MA after >=15 of the prior 20 closes sat on one side (above = support test, below = resistance test). Episode stays live while the close remains in the band; `testing_d` = sessions in band; `new` = absent at the prior session. Held = no close beyond 1 ATR past the (moving) MA on the opposite side during the horizon, final close on the original side. Pools: MA x side, EB-blended with the symbol's own record (`tests_own`). Stack: 7 mutually-exclusive alignment buckets (Bull stack = price > EMA8 > EMA21 > EMA50 > SMA100 > SMA200, through Bear stack, the mirror) partition the universe; tested on ~1.2M symbol-days and found to carry almost no forward-return gradient.",
+  "how_built": "pipeline/engine_ma.py: `scan()` computes ATR/rvol/EMA-cross state per symbol, then per MA in `MAS=(8,21,50,100,200)` builds the band-test mask (`in_band`, `was_out`, `sup_mask`/`res_mask` from the 15-of-20 rule) and slope; a separate stack-classification step buckets each symbol's current MA ordering.",
+  "assumptions": [
+   "15 of the prior 20 closes on one side is the right bar for calling a level a genuine 'test' rather than noise.",
+   "EB blending with the symbol's own record (`tests_own`) is the right prior-strength tradeoff for thin-history names.",
+   "The intuitive 'bull stack keeps trending, bear stack keeps falling' story — tested and found false; retained here only as a documented negative result."
+  ],
+  "limitations": [
+   "The stack-alignment classifier has almost no forward-return gradient and what little exists runs slightly inverse (bear stacks bounce harder than bull stacks continue) — retired as a signal.",
+   "Episode-level Hold/Up/Exp odds were not independently re-validated in this review beyond noting they are EB base rates, not a fitted model.",
+   "The 1.2M-symbol-day stack backtest is undated in the evidence reviewed here."
+  ],
+  "testing": "~1.2M symbol-day backtest of stack-order alignment against forward returns (cited in the tab's own UI copy); no separate independent test of the episode-level held-rate odds was found in the reviewed evidence.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "not stated",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Stack-alignment forward-return gradient",
+     "none (slightly inverse)"
+    ],
+    [
+     "Sample size",
+     "~1.2M symbol-days"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "coverage_pct",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-017/DEVELOPMENT.md §3",
+     "measurable": false,
+     "reason": "not recorded"
+    },
+    {
+     "key": "edge_pp",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-017/DEVELOPMENT.md §3; web/app.js ma tab desc (no pp figure)",
+     "measurable": false,
+     "reason": "≈0, slightly inverse"
+    },
+    {
+     "key": "n_obs",
+     "value": 1200000,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "symbol-days · undated",
+     "source": "models/M-017/DEVELOPMENT.md §3 (~1.2M symbol-day stack backtest)",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT RELIABLE as a trend-following signal: the stack classifier was tested on ~1.2M symbol-days with no usable gradient; correctly retired. Episode-level held-rate odds remain a descriptive base rate, not independently re-tested here.",
+   "may_use": [
+    "MA-test episode flags (side, duration) and their EB-blended held-rate odds as descriptive trend-structure context.",
+    "The stack bucket as a partition/filter for browsing the universe by trend structure — not as a forecast."
+   ],
+   "must_not": [
+    "Trade or screen on the stack-alignment bucket as an entry edge — tested and retired; the small gradient present is inverse to the intuitive read.",
+    "Assume bull stacks continue or bear stacks keep falling — measured the opposite direction, weakly."
+   ],
+   "top_findings": [
+    "L-1 the stack-alignment classifier is correctly retired as a signal (~1.2M symbol-day null/inverse result) but is still displayed as a filter — the UI framing (descriptor, not edge) is the control, and should stay explicit.",
+    "L-2 the episode-level Hold/Up/Exp odds have not been independently re-tested in this review; they are taken as EB base rates on trust from the engine's own pooling logic."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (lane S) — read of pipeline/engine_ma.py and the Moving Averages tab's own UI copy describing the stack backtest; the 1.2M-symbol-day test was not independently recomputed.",
+  "rating": "NOT RELIABLE",
+  "reliance": "No reliance for trading decisions on the stack classifier. Episode-level odds may be read as descriptive context; not independently re-validated in this review.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "If the episode-level held-rate odds are ever proposed as a screening input, run an independent out-of-sample test of them specifically (distinct from the already-retired stack classifier).",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Reasonable split: an EB-pooled episode/held-rate descriptor is conceptually modest and appropriately framed; the stack classifier's ambition (predict from whole-stack order) was tested and correctly walked back.",
+   "backtesting": "~1.2M symbol-day test of the stack classifier is cited but undated in reviewed evidence; no separate backtest of the episode-level odds was found.",
+   "governance": "Good governance signal: the inventory explicitly records 'MA-stack RETIRED as a signal (no edge)' rather than leaving a disproven classifier live without comment."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 0,
+   "Low": 2
+  }
+ }
+}

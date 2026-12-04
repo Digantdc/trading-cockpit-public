@@ -1,0 +1,278 @@
+{
+ "id": "M-015",
+ "name": "Chart Pattern Scanner",
+ "slug": "chart-pattern-scanner",
+ "category": "Equity technical · geometric chart-pattern detector (context-only)",
+ "asset_class": "US + India + watchlist equities (panel universe)",
+ "summary": {
+  "region": [
+   "US",
+   "India"
+  ],
+  "scope": "multi-market (panel universe)",
+  "problem": "Which of 9 classic chart geometries (flags, pennants, triangles, cups, doubles) are forming or have just broken out, and does this detector's own measured record support trading them?",
+  "method": "ATR(14)-scaled zigzag pivots -> geometric detection at the formation bar (no lookahead) -> 40-session backtest walk to breakout/failure -> hierarchical EB pooling (pattern x region)",
+  "inputs": "Full daily OHLC history per symbol; ATR(14); zigzag pivot sequence",
+  "output": "Per-symbol pattern flag (forming / breakout) with EB-pooled brk_rate/tgt_rate/up10/up20 odds",
+  "method_name": "Zigzag pattern detector",
+  "inputs_short": "Daily OHLC + ATR(14) zigzag pivots",
+  "features": [
+   "ATR(14) zigzag pivots",
+   "9 chart geometries",
+   "Breakout within 40 sessions",
+   "Pattern × region EB pooling",
+   "Daily OHLC history (300+ bars)"
+  ],
+  "output_short": "Pattern flag + EB-pooled breakout odds",
+  "horizon": "up to 40 sessions to resolve; forward outcomes read at 10/20 sessions from the breakout bar",
+  "universe": "~1,700-name panel (S&P 500 + Nifty + Digant's own watchlists); symbols need >=300 bars",
+  "used_for": [
+   "Chart Patterns tab — pattern context only",
+   "No sleeve currently relies on it for decisions (0 of 36 backtested cells beat matched controls)"
+  ],
+  "perf": [
+   [
+    "Backtested cells beating matched controls",
+    "0 of 36"
+   ],
+   [
+    "Pennants",
+    "inverted (underperform the control)"
+   ],
+   [
+    "Status",
+    "context-only — displayed, not a validated edge"
+   ]
+  ],
+  "surface": {
+   "tab": "Patterns",
+   "face": "Chart patterns"
+  }
+ },
+ "status": "context-only",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0-T2 pass: EB-pooled brk_rate/tgt_rate/up10/up20 per pattern imply forward continuation odds. T3 weak: 0 of 36 backtested cells beat matched controls, so status is context-only, not a validated edge.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "perf_class": "descriptive",
+ "horizon_sessions": 20,
+ "benchmark": "matched control",
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT (+ close refresh, India morning)",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "Zigzag threshold (ZZ_K=1.5) and pattern-geometry constants were set once by design, not fit on a periodic statistical process; EB-pooled odds recompute automatically from the full trailing history every run.",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Context-only pattern odds on their own tab; 0 of 36 backtested cells beat matched controls, so no screen or sleeve relies on it for decisions."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "A deterministic geometric zigzag detector (9 structures) with hierarchical EB pooling (pattern x region), but no ML fit, one data source, and a bounded rule-based backtest walk."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "outputs": null,
+ "outputs_note": "Per-symbol pattern flags (forming/breakout) with EB-pooled odds context; 0 of 36 backtested cells beat matched controls, so no ranked list is published.",
+ "links": {
+  "code": "pipeline/engine_chartpat.py",
+  "dev_doc_md": "data/mrm_docs/M-015/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-015/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_chartpat.py"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-015"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "Local OHLCV panel (data/ohlcv.parquet)",
+   "use": "full daily history per symbol for zigzag pivots and pattern geometry",
+   "pit": false,
+   "caveat": "Symbols need >=300 bars (MIN_BARS); same ~1,700-name panel as the other technical engines, not the full scanner universe."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "A carefully no-lookahead-built detector (formation-bar stamping, EB pooling) whose own 36-cell backtest found 0 cells beating matched controls and pennants inverted — correctly kept context-only rather than presented as an edge.",
+   "evidence": [
+    {
+     "label": "Backtested cells beating matched controls",
+     "value": "0",
+     "vs": "36 tested",
+     "note": "9 patterns x forward outcome cuts"
+    },
+    {
+     "label": "Pennants",
+     "value": "inverted",
+     "vs": "matched control",
+     "note": "underperform rather than confirm the textbook direction"
+    },
+    {
+     "label": "Zigzag threshold",
+     "value": "ZZ_K=1.5 ATR",
+     "vs": "3.0 first tried",
+     "note": "3.0 made a pivot's confirmation move as tall as the pattern itself — untradeable by construction"
+    }
+   ],
+   "caveats": [
+    "No pattern in this detector is shown to beat a matched control; every odds figure displayed is honest but not evidence of an edge.",
+    "Pooling requires >=30 resolved region events (REGION_MIN) before trusting a region-specific rate, else falls back to global."
+   ]
+  },
+  "purpose": "Detect 9 classic chart geometries at their formation bar and attach this detector's OWN measured forward-outcome record, rather than a textbook assumption, so the dashboard never asserts an untested pattern edge.",
+  "use": "Context only on the Chart Patterns tab. Not a screening input, not sized, not fed to any other model.",
+  "business_need": "Chart patterns are widely watched by discretionary traders; measuring this detector's own hit rate against a matched control (rather than repeating textbook lore) is what lets the dashboard say honestly that none of the 36 tested cells clear that bar.",
+  "data_inputs": "Full daily history per symbol (>=300 bars), ATR(14) for the zigzag scale. Backtest: every historical pattern instance, walked forward up to 40 sessions (RES_WIN) from its formation bar to breakout/failure/unresolved.",
+  "methodology": "ATR(14)-scaled zigzag (reversal threshold ZZ_K=1.5xATR) turns bars into alternating pivot highs/lows; each pivot is usable only from its confirmation bar (the bar the zigzag actually confirmed it on) to avoid reading the future into the geometry. 9 detectors (flags, pennants, triangles, cups, doubles) run off the pivot sequence. Breakout = close beyond the trigger in the pattern direction within RES_WIN=40 sessions; failure = close beyond the stop first; neither = unresolved (excluded from brk_rate). Pooling: pattern x region hierarchical EB (region needs >=30 resolved events, REGION_MIN), then the symbol's own handful of instances shrunk toward that — a raw own-count rate is never shown.",
+  "how_built": "pipeline/engine_chartpat.py: zigzag() -> per-pattern detection off the pivot sequence + raw bars inside each leg (never an O(n^2) rescan) -> back-test walk to breakout/failure/unresolved -> hierarchical EB pooling -> live rows (forming, or breakout within LIVE_BRK_DAYS=5 with the stop not yet hit).",
+  "assumptions": [
+   "ATR(14)-scaled geometry (ZZ_K=1.5, pole/consolidation/triangle tolerances) is the right definition of each classic pattern shape; not benchmarked against alternative geometric definitions.",
+   "A matched control (other instances passing the same formation gate) is the right counterfactual for 'did the pattern add anything'."
+  ],
+  "limitations": [
+   "0 of 36 backtested cells beat their matched control; pennants actively invert.",
+   "Context-only status means the tab still displays odds numbers a user could act on despite the null result — the framing (context, not signal) is the control, not a technical restriction.",
+   "No held-out/train-test split is described beyond the matched-control comparison; regime coverage of the backtest is not detailed in the reviewed evidence."
+  ],
+  "testing": "36-cell backtest (9 patterns x forward-outcome cuts) against matched controls (other instances passing the same formation gate); zigzag threshold itself was tuned down from 3.0 to 1.5 ATR after recognising 3.0 made every confirmation move as tall as the pattern.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Cells beating matched control",
+     "0 of 36"
+    ],
+    [
+     "Pennants vs control",
+     "inverted"
+    ],
+    [
+     "Region pooling floor",
+     "30 resolved events (REGION_MIN)"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "coverage_pct",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-015/DEVELOPMENT.md §3",
+     "measurable": false,
+     "reason": "not recorded"
+    },
+    {
+     "key": "cells_surviving",
+     "value": 0,
+     "unit": "",
+     "ci": null,
+     "vs": "36 tested",
+     "window": "2026-07-15 audit · corrected",
+     "source": "models/M-015/DEVELOPMENT.md §3; web/app.js chartpat tab desc",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "edge_pp",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "web/app.js chartpat tab desc (control within ~1pp of every pattern)",
+     "measurable": false,
+     "reason": "≈0 (within ~1pp)"
+    },
+    {
+     "key": "cells_tested",
+     "value": 36,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "9 patterns × outcome cuts",
+     "source": "models/M-015/DEVELOPMENT.md §3",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 181000,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "instances · 2026-07-15 audit",
+     "source": "web/app.js chartpat tab desc (181k instances)",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT RELIABLE as a trading signal — the detector's own 36-cell backtest found no cell beating a matched control — but the no-lookahead construction and honest context-only framing are sound and should be preserved as-is.",
+   "may_use": [
+    "As a descriptive 'what shape printed' read, exactly as labelled on its tab.",
+    "The formation-bar / no-lookahead construction as a template for future pattern-style detectors."
+   ],
+   "must_not": [
+    "Trade any of the 9 patterns on the odds shown — 0 of 36 tested cells beat a matched control.",
+    "Treat pennants as continuation signals — they measured inverted."
+   ],
+   "top_findings": [
+    "L-1 0 of 36 backtested cells beat a matched control; status is correctly context-only, not production.",
+    "L-2 no train/test split beyond the matched-control comparison is documented; regime coverage of the 36-cell backtest is unclear from available evidence."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (lane S) — read of pipeline/engine_chartpat.py and its in-code backtest methodology; the 36-cell result was not independently recomputed.",
+  "rating": "NOT RELIABLE",
+  "reliance": "No reliance for trading decisions. Descriptive display only. The 0-of-36 result is taken from the codebase's own stated record, not independently re-run.",
+  "conditions": [],
+  "sections": {
+   "conceptual_soundness": "Well-designed as an honesty exercise: formation-bar stamping avoids lookahead, and a matched-control comparison is the right counterfactual. The finding (0/36) is taken at face value and correctly drives the context-only status.",
+   "backtesting": "36 cells (9 patterns x outcome cuts) against matched controls; pennants inverted. Regime span and train/test structure of this specific 36-cell result are not detailed in the reviewed evidence.",
+   "governance": "Appropriately labelled context-only rather than removed — preserves the descriptive value ('what shape printed') without implying an edge."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 0,
+   "Low": 2
+  }
+ }
+}

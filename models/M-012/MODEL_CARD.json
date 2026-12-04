@@ -1,0 +1,418 @@
+{
+ "id": "M-012",
+ "name": "High/Low Retest Strength",
+ "slug": "highlow-retest-strength",
+ "category": "Equity technical · per-direction logistic retest model",
+ "asset_class": "US + India + watchlist equities (panel universe)",
+ "summary": {
+  "region": [
+   "US",
+   "India"
+  ],
+  "scope": "multi-market (panel universe)",
+  "problem": "When price re-enters ±1 ATR of a prior 100d/250d/all-time high or low, what is the probability that level breaks (bullish at a high, bearish at a low) within the next 10 sessions?",
+  "method": "Per-direction logistic regression (11 features, StandardScaler) fit on the full retest history; EB-pooled base rates by duration x direction x kind x regime, blended with each symbol's own record",
+  "inputs": "Distance to level, approach side, prior touches, relative volume, 10-bar range, volatility vs 60d ago, market regime, retest vs first test",
+  "output": "Strength (per-direction model probability the level breaks within 10 sessions), pool_rate, up10/up20/exp20 measured drift, region",
+  "method_name": "Per-direction logistic",
+  "inputs_short": "Distance to level, touches, volume, regime",
+  "features": [
+   "Distance to level (in ATRs)",
+   "Approach side (from above / below)",
+   "Prior touches of the level",
+   "Volatility vs 60 days ago",
+   "Market regime (risk-on / off)"
+  ],
+  "output_short": "Break probability + EB-pooled drift odds",
+  "horizon": "10 sessions (label and headline Strength); up20/exp20 also carried at 20 sessions",
+  "universe": "~1,700-name panel (S&P 500 + Nifty + Digant's own watchlists); not the 10k+-name scanner universe",
+  "used_for": [
+   "Highs & Lows tab — per-direction retest Strength (\"Break 10d\")",
+   "Veto gate inside M-011 Daily Picks' quality_dip track",
+   "25% momentum/swing sleeve"
+  ],
+  "perf": [
+   [
+    "Holdout AUC, highs / lows",
+    "0.722 / 0.738"
+   ],
+   [
+    "Base break rate, highs / lows",
+    "62.2% / 52.9%"
+   ],
+   [
+    "Momentum-approach vs true-test break rate",
+    "~85% vs ~coin flip"
+   ]
+  ],
+  "surface": {
+   "tab": "Highs & Lows",
+   "face": "Strength"
+  }
+ },
+ "perf_class": "classifier",
+ "horizon_sessions": 10,
+ "benchmark": "base break rate",
+ "target_return": null,
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1.1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  },
+  {
+   "v": "v1.1",
+   "date": "2026-09-24",
+   "summary": "Coefficient persistence: every run appends one line per direction to models/M-012/coef_history.jsonl (date, n_events, scaler mean/scale, coefficients, intercept, holdout AUC/Brier on the trailing 548 days, sha256 version), and highlow.json carries the latest fit summary under `fit`. Model and features unchanged.",
+   "metrics": {
+    "fit_cutoff": "2026-09-24",
+    "auc_high": 0.7162,
+    "auc_low": 0.7332,
+    "brier_high": 0.2004,
+    "brier_low": 0.2051,
+    "n_events_high": 113075,
+    "n_events_low": 86925
+   }
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0 a fitted classifier, not arithmetic; T1 estimates an unobservable break probability; T2 logistic form + EB pooling are assumptions; T3 vetoes M-011 quality_dip. The dashboard's one confirmed ML edge (holdout AUC 0.72-0.74).",
+  "feeds": [
+   "M-011"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT + run_close_refresh.sh settled-close ladder + run_india_morning.sh 12:00 SGT",
+  "data_refresh": "daily",
+  "retrain": "quarterly",
+  "retrain_note": "Both per-direction models still refit automatically on the full event history every run. Since 2026-09-24 every fit is persisted and versioned: one line per direction per run in models/M-012/coef_history.jsonl (as_of, n_events, StandardScaler mean/scale, coefficients, intercept, holdout AUC/Brier on the trailing 548 days, sha256 of the spec), and the latest summary ships in highlow.json `fit`. cadence.last_retrain is the first persisted fit (2026-09-24); the history file is the per-run record. Quarterly governance checkpoint: read the AUC/Brier series and the coefficient drift in that file and reassess features / holdout design; if drift appears, pin a validated vector with a deploy rule (as M-006 did).",
+  "revalidation": "12m",
+  "monitoring": "monthly PSI + outcome loop; per run: holdout AUC/Brier and the coefficient vector per direction in models/M-012/coef_history.jsonl (a rolling re-evaluation series) and in highlow.json `fit`."
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "Feeds M-011's quality_dip veto and is shown directly on the Highs & Lows tab as the dashboard's one confirmed edge; not auto-sized and not options, but mis-calibration here would propagate into the one screen that relies on it."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "Two independently fitted logistic models (11 features, scaler, an 18-month holdout plus a full refit), EB-pooled base rates blended with each symbol's own record, region-aware drift buckets — no calibration layer, single data source."
+ },
+ "cadence": {
+  "last_retrain": "2026-09-24",
+  "last_validation": "2026-09-01"
+ },
+ "outputs": null,
+ "outputs_note": "Per-row context (Strength, pool_rate, up10/up20/exp20) merged onto the Highs & Lows tab and consumed as a veto inside M-011; not itself a ranked cross-sectional list.",
+ "links": {
+  "code": "pipeline/engine_highlow.py",
+  "dev_doc_md": "data/mrm_docs/M-012/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-012/VALIDATION.md",
+  "evidence": [
+   "data/eng_highlow.log",
+   "models/M-012/coef_history.jsonl"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-012"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "Local OHLCV panel (data/ohlcv.parquet, ~1,700 names)",
+   "use": "event detection (prior high/low levels, ATR, approach side, touches) and all 11 model features",
+   "pit": false,
+   "caveat": "Same panel as M-011/Swing/Volume — S&P 500 + Nifty + watchlists, not the full 10k+-name scanner universe."
+  },
+  {
+   "name": "universe.csv region tag",
+   "use": "US / non-US bucketing for region-aware drift pools (DRIFT_MIN_REGION=100 events)",
+   "pit": false
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Per-direction logistic models separate breaks from holds with holdout AUC 0.72 (highs) / 0.74 (lows) and well-behaved calibration terciles — real, independently-measurable discrimination, not just a descriptive base rate.",
+   "evidence": [
+    {
+     "label": "Holdout AUC, highs",
+     "value": "0.722",
+     "vs": "0.50 chance",
+     "note": "n=123,183, holdout 22,777, 18-month calibration window"
+    },
+    {
+     "label": "Holdout AUC, lows",
+     "value": "0.738",
+     "vs": "0.50 chance",
+     "note": "n=76,817, holdout 11,430"
+    },
+    {
+     "label": "Calibration terciles, highs (pred→real)",
+     "value": "40.9→46.1 | 60.2→60.2 | 85.4→87.6",
+     "vs": "perfect calibration = pred=real",
+     "note": "monotonic, tight"
+    },
+    {
+     "label": "Top coefficient both directions",
+     "value": "Distance to level (ATRs): +0.88 highs / −0.89 lows",
+     "vs": "next-largest coefficient ≤0.12",
+     "note": "the model is overwhelmingly a distance-to-level score"
+    }
+   ],
+   "caveats": [
+    "A single shared model was anti-calibrated on lows before the per-direction split (one dist_atr weight cannot serve both directions); this is a design fix already made, not an open risk.",
+    "Coefficients refit on the full history every run; since 2026-09-24 each fit is persisted and versioned (models/M-012/coef_history.jsonl), but no frozen production vector with a deploy rule exists yet."
+   ]
+  },
+  "purpose": "Estimate, per direction, the probability that a prior 100d/250d/all-time high or low breaks (bullish at a high, bearish at a low) within 10 sessions of price re-entering ±1 ATR of it, and supply the measured base rates the Highs & Lows tab and M-011's veto consume.",
+  "use": "Displayed as Strength/\"Break 10d\" on the Highs & Lows tab; consumed as a veto inside M-011's quality_dip track (a pick is rejected if H&L up10 sits below its matched pool rate). Not used for sizing, stops, or outside the two named consumers.",
+  "business_need": "Highs and lows are watched informally by every discretionary trader; this replaces the eyeball read with a fitted, out-of-time-tested probability plus the measured base rate it is built on, and gives M-011 a cross-checked veto instead of a second, correlated rule.",
+  "data_inputs": "2,450,784 retest events (full panel history). Event: close enters ±1 ATR of a level frozen ≥10 sessions back after being >1 ATR away. Label: a close ≥ level+0.5 ATR (high) or ≤ level−0.5 ATR (low) within 10 sessions. 11 features: level duration (250d/ATH dummies), approach side, retest vs first test, regime (risk-on/off), relative volume, prior touches, 10-bar range (ATRs), volatility vs 60d ago, distance to level (ATRs).",
+  "methodology": "Two independent logistic regressions (one per direction — `is_high` is constant within a direction, `from_above` added as the approach-side fix). Features standardized (StandardScaler). An 18-month (548-day) calibration holdout evaluates AUC and tercile calibration; the production model is then refit on the FULL history (train+holdout) for scoring. Separately: EB-pooled break rates by duration×direction×kind×regime, and region-aware (US/nonUS, ≥100 events) drift buckets for up10/up20/exp20 — descriptive, not from the logistic model.",
+  "how_built": "pipeline/engine_highlow.py: event collection over the full panel → `feat_frame()` builds the 11-feature matrix → per-direction `LogisticRegression(max_iter=1000)` fit on a chronological holdout for AUC/calibration, then refit on all data for production scoring → fit_record() persists scaler + weights + holdout AUC/Brier per direction to models/M-012/coef_history.jsonl and highlow.json `fit` → pool/drift aggregation → active-row assembly (last 2 sessions, dedup ATH>250d>100d per symbol/direction).",
+  "assumptions": [
+   "A logistic link on 11 hand-built features captures the break/hold boundary well enough; only additive terms, no interactions.",
+   "The chronological 548-day holdout is representative of current-regime performance; the model is then refit on all data including that holdout for production, so live AUC is not independently re-measured after the refit.",
+   "EB pooling with the stock's own record (blend weight not restated here) is the right prior-strength tradeoff for thin-history symbols."
+  ],
+  "limitations": [
+   "The model is overwhelmingly a distance-to-level score (coefficient +0.88/−0.89 vs ≤0.12 for every other feature) — most of the AUC is one variable doing the work.",
+   "Coefficients are refit on all data (including the holdout) every run, so the exact weights scoring today's rows were never themselves out-of-time tested. Since 2026-09-24 each production fit is persisted and versioned (models/M-012/coef_history.jsonl), so the weights that scored any day can be audited and later scored on events after that date.",
+   "Base rates differ sharply by approach (momentum approaches break ~85% of the time almost mechanically; true tests are closer to a coin flip) — reading Strength without Approach can mislead.",
+   "Region-aware drift buckets fall back to global below 100 events; thin regions may carry a poorer-fitting base rate."
+  ],
+  "testing": "18-month chronological holdout per direction (AUC, tercile calibration); coefficient-sign audit printed every run (data/eng_highlow.log); break-rate-by-approach audit trail motivating `from_above` as a feature. No walk-forward/rolling re-evaluation and no independent replication have been performed outside the engine's own run log.",
+  "period": {
+   "train": "not stated",
+   "test": "not stated",
+   "oos": "holdout",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Holdout AUC, highs / lows",
+     "0.722 / 0.738"
+    ],
+    [
+     "Base break rate, highs / lows",
+     "62.2% / 52.9%"
+    ],
+    [
+     "Calibration terciles, lows (pred→real)",
+     "32.7→30.8 | 47.5→43.0 | 80.1→79.1"
+    ],
+    [
+     "Events used",
+     "2,450,784 (282s runtime)"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "auc",
+     "value": 0.722,
+     "unit": "",
+     "ci": null,
+     "vs": 0.5,
+     "window": "548d holdout · highs (lows 0.738)",
+     "source": "models/M-012/DEVELOPMENT.md §5–6",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "precision_k",
+     "value": 87.6,
+     "unit": "%",
+     "ci": null,
+     "vs": 62.2,
+     "window": "548d holdout · top tercile, highs",
+     "source": "models/M-012/DEVELOPMENT.md §6 (calibration terciles)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "brier",
+     "value": 0.2004,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "548d holdout · highs · v1.1 fit",
+     "source": "MODEL_CARD.json versions v1.1 metrics; models/M-012/DEVELOPMENT.md change log",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "base_rate",
+     "value": 62.2,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": "all events · highs (lows 52.9%)",
+     "source": "models/M-012/DEVELOPMENT.md §6",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 22777,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "548d holdout · highs",
+     "source": "models/M-012/DEVELOPMENT.md §6 (n holdout)",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR LIMITED USE: the holdout AUC and calibration are genuine, but measured before the production refit folds the holdout back in, so live-model discrimination is not confirmed after that refit.",
+   "may_use": [
+    "Strength/\"Break 10d\" as a directionally meaningful, better-than-chance probability (holdout AUC 0.72-0.74).",
+    "As M-011's quality_dip veto, exactly as built.",
+    "The measured base-rate asymmetry (momentum-approach ~85% vs true-test ~coin-flip) as a qualitative read even without the model score."
+   ],
+   "must_not": [
+    "Treat Strength as calibrated on the CURRENT production model — calibration was measured on a holdout that is no longer held out (it is folded into the refit).",
+    "Rely on Strength alone without Approach — most of its discrimination is one feature (distance to level).",
+    "Extend the veto logic beyond M-011 without re-checking region coverage for the target use."
+   ],
+   "top_findings": [
+    "M-1 the production model refits on all data including the 548-day holdout used to measure AUC/calibration — the exact scoring weights are never themselves out-of-time evaluated.",
+    "L-1 no walk-forward or rolling re-evaluation exists; a single historical holdout stands in for ongoing monitoring.",
+    "L-2 region-aware drift buckets fall back to global below 100 events with no flag surfaced to the consumer of a thin-region row."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (lane S) — read of pipeline/engine_highlow.py and data/eng_highlow.log; AUC/calibration figures taken from the engine's own printed run log, not independently recomputed.",
+  "rating": "FIT FOR LIMITED USE",
+  "reliance": "Relies entirely on the engine's own printed run log (data/eng_highlow.log) for AUC, base rates and calibration; no independent re-fit or replication was performed.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Hold out a genuinely unseen recent window (not folded into the production refit) to confirm AUC/calibration on the model actually scoring today's rows.",
+    "status": "open"
+   },
+   {
+    "id": "C2",
+    "text": "Add a rolling/periodic re-evaluation (e.g. quarterly AUC on the trailing window) rather than relying on one historical holdout indefinitely.",
+    "status": "partly addressed 2026-09-24: holdout AUC/Brier on the trailing 548 days is persisted every run in models/M-012/coef_history.jsonl; no alert threshold yet"
+   },
+   {
+    "id": "C3",
+    "text": "Surface a thin-region flag when a row's drift bucket falls back to global (<100 events).",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Sound: per-direction models fix a real anti-calibration defect in a prior shared-model design (documented in the engine's own docstring), and separating the fitted probability (Strength) from the descriptive pool/drift rates is the right structure.",
+   "data_quality": "Large event base (2.45M) with a sensible frozen-level definition (no lookahead in level choice). Region bucketing depends on universe.csv coverage; not independently audited here.",
+   "implementation": "Read against the code: StandardScaler + LogisticRegression, chronological (not random) holdout, printed coefficient audit — all consistent with the docstring's claims.",
+   "backtesting": "The 18-month holdout is a legitimate out-of-time test, but its result describes a model that is then discarded in favour of a full-data refit for production — see M-1.",
+   "monitoring": "None beyond the per-run printed log; no drift/PSI monitoring on the 11 features or on Strength's realized hit rate is evidenced. Addendum 2026-09-24: each run now persists the per-direction weights, scaler and holdout AUC/Brier (models/M-012/coef_history.jsonl); PSI and a realised hit-rate loop are still absent.",
+   "governance": "Solo owner/developer; the docstring itself documents the anti-calibration fix and its rationale, which is good practice, but no dated validation record existed before this card."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 1,
+   "Low": 2
+  }
+ },
+ "monitoring": {
+  "psi_max": 1.6264,
+  "status": "breach",
+  "as_of": "2026-11-30",
+  "source": "web/data/model_monitor.json"
+ },
+ "explain": {
+  "method": "|coefficient x feature s.d.| of the saved per-direction logistic fits: the coefficients act on StandardScaler inputs whose scale is the training s.d., so the standardised coefficient is that product; direction = coefficient sign (a higher input raises the odds the level breaks)",
+  "as_of": "2026-11-30",
+  "fit": "models/M-012/coef_history.jsonl (sha high 4da04d08146b, low 27650649afe0; refit every run)",
+  "features": [
+   {
+    "name": "dist_atr",
+    "label": "Distance to level (ATRs)",
+    "model": "low",
+    "importance": 0.909762,
+    "direction": "−"
+   },
+   {
+    "name": "dist_atr",
+    "label": "Distance to level (ATRs)",
+    "model": "high",
+    "importance": 0.876742,
+    "direction": "+"
+   },
+   {
+    "name": "vol_vs_60d",
+    "label": "Volatility vs 60d ago",
+    "model": "low",
+    "importance": 0.149726,
+    "direction": "−"
+   },
+   {
+    "name": "vol_vs_60d",
+    "label": "Volatility vs 60d ago",
+    "model": "high",
+    "importance": 0.100343,
+    "direction": "−"
+   },
+   {
+    "name": "touches",
+    "label": "Prior touches",
+    "model": "low",
+    "importance": 0.065953,
+    "direction": "−"
+   },
+   {
+    "name": "from_above",
+    "label": "Approached from above",
+    "model": "high",
+    "importance": 0.064035,
+    "direction": "+"
+   },
+   {
+    "name": "is_retest",
+    "label": "Retest (vs first test)",
+    "model": "low",
+    "importance": 0.058899,
+    "direction": "+"
+   },
+   {
+    "name": "from_above",
+    "label": "Approached from above",
+    "model": "low",
+    "importance": 0.057251,
+    "direction": "−"
+   },
+   {
+    "name": "reg_risk_on",
+    "label": "Market regime (risk-on)",
+    "model": "low",
+    "importance": 0.054541,
+    "direction": "+"
+   },
+   {
+    "name": "reg_risk_off",
+    "label": "Market regime (risk-off)",
+    "model": "low",
+    "importance": 0.044926,
+    "direction": "+"
+   }
+  ]
+ }
+}

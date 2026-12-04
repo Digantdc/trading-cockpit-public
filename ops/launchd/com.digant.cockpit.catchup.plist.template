@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.digant.cockpit.catchup</string>
+
+  <!-- Stranded-feed guardrail (2026-11-12, cockpit/catchup.py): every 30 minutes, find any feed the
+       Home card would list as stranded and run its known fix (writer re-run through serial_job, close
+       job re-run, publish), restart the options watchdog if it died, push the owner only for HIS action
+       (IB Gateway), and leave everything else in state/catchup.json for the Claude task cockpit-catchup.
+       ~1 s and two small HTTPS GETs when all is current. StartInterval, not a calendar: it is immune
+       to the launchd timezone drift (launchd-timezone-drift memory) and catches up after sleep.
+       Install: sed "s#__HOME__#$HOME#g" this > ~/Library/LaunchAgents/com.digant.cockpit.catchup.plist;
+                launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.digant.cockpit.catchup.plist
+       Stop:    launchctl bootout gui/$UID/com.digant.cockpit.catchup -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-c</string>
+    <string>cd "__HOME__/Trading View/sp500-dashboard" &amp;&amp; exec bin/cockpit catchup --act --quiet</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <key>StartInterval</key>
+  <integer>1800</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>LowPriorityIO</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>__HOME__/Trading View/sp500-dashboard/logs/catchup_launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Trading View/sp500-dashboard/logs/catchup_launchd.log</string>
+</dict>
+</plist>

@@ -1,0 +1,351 @@
+{
+ "id": "M-028",
+ "name": "Country Relative-Return Ranker (22 markets)",
+ "slug": "country-relative-return-ranker",
+ "category": "Cross-sectional country ranking · 3–6 months",
+ "asset_class": "22 national equity composites in USD (TradingView price index x FX; iShares ETF for Norway, Australia)",
+ "summary": {
+  "region": [
+   "US",
+   "India",
+   "Japan",
+   "Korea",
+   "Hong Kong",
+   "Taiwan",
+   "Canada",
+   "Singapore",
+   "UK",
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland",
+   "Australia",
+   "China"
+  ],
+  "scope": "22 Cockpit markets, monthly month-ends 2004-09..2026-09; walk-forward 2014-23, hold-out 2024-26",
+  "problem": "Rank the 22 markets by next-quarter / half-year USD return vs the cap-weighted world, to lean toward or away",
+  "method": "Pre-registered z-composites (momentum, carry, real rate, curve, ToT) + walk-forward ridge",
+  "method_name": "Country z-composite vs 12-1 momentum",
+  "inputs": "TradingView index closes, FX_IDC legs, sovereign 2Y/10Y, ECONOMICS CPI, policy rate, terms of trade",
+  "inputs_short": "Index x FX, 2Y/10Y, CPI, policy, ToT",
+  "features": [
+   "12-1 momentum of the USD composite (B1)",
+   "2Y yield differential vs US (B2)",
+   "real policy rate",
+   "curve slope 10Y-2Y",
+   "terms-of-trade 6m change"
+  ],
+  "output": "Shadow rank 1-22 by 12-1 momentum with top-3 z components; NOT shown on any tab",
+  "output_short": "Shadow country rank (not displayed)",
+  "horizon": "63 US sessions (126 secondary), monthly rebalance",
+  "universe": "world_cap.json by_exchange markets; panel 2004-09 on with >= 15 markets per date",
+  "coverage": "Country-sleeve context for a USD investor; never sizes or places a position",
+  "strengths": [
+   "pre-registered, BH-corrected race; independent replication PASS",
+   "23-year USD panel incl. 2008 and 2011-12 (supplementary read)"
+  ],
+  "limitations": [
+   "no rule beats 12-1 momentum, which itself has IC -0.005 (h63)",
+   "low power: minimum detectable IC ~0.111 at 80 % power"
+  ],
+  "data_refresh": "monthly scoring possible from nightly TradingView stores (not scheduled)",
+  "used_for": [
+   "Nothing displayed. Shadow ranking + forward ledger in models/M-028/forward/ for a v2 decision"
+  ],
+  "perf": [
+   [
+    "12-1 momentum rank IC, WF 2014-2023",
+    "-0.005 ± 0.045 (h63), -0.026 (h126)"
+   ],
+   [
+    "Best variant gain over momentum",
+    "V5 +0.031 (h63), BH q 0.56"
+   ],
+   [
+    "Hold-out 2024-26, momentum IC",
+    "+0.024 (h63, 30 dates)"
+   ]
+  ],
+  "surface": {
+   "tab": "Model Hub",
+   "face": "Models"
+  }
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 63,
+ "benchmark": "12-1 momentum of the composites (B1); 2Y carry rank (B2); equal weight (B3)",
+ "target_return": null,
+ "status": "validated — NOT FIT (shadow ranking for forward tracking only)",
+ "owner": "Digant",
+ "created": "2026-10-19",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-10-19",
+   "summary": "Lane E4: spec frozen before data; deep TradingView pull (79 symbols); 5 variants x 2 horizons raced walk-forward vs 3 baselines; one-shot hold-out; NOT FIT."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "statistical",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "Forecasts an unknown forward relative return from data (V4 fitted); would inform the country sleeve by hand."
+ },
+ "frequency": {
+  "scoring": "monthly",
+  "scoring_note": "python3 pipeline/model_country_rr.py --score (~4 s measured 2026-10-19) -> models/M-028/forward/country_rr_shadow.json + ledger.csv; not scheduled",
+  "data_refresh": "nightly stores; deep pull static",
+  "retrain": "annual (January, V4 only)",
+  "revalidation": "only through a new SPEC (v2)",
+  "monitoring": "forward scoreboard in every --score"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Nothing is displayed; shadow output only."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "Equal-weight cross-sectional z-composites and a 5-feature ridge."
+ },
+ "cadence": {
+  "last_retrain": "2026-10-19",
+  "last_validation": "2026-10-19"
+ },
+ "outputs": null,
+ "outputs_note": "models/M-028/forward/country_rr_shadow.json {as_of, horizon, rule, rating, status, rows[{market, rank, score, components(top 3), etf, composite, scores}], scoreboard}; models/M-028/forward/ledger.csv (one row per market and month-end, as issued). web/data/country_rr.json is written only if a later verdict reaches FIT WITH CONDITIONS.",
+ "links": {
+  "code": "pipeline/model_country_rr.py",
+  "dev_doc_md": "models/M-028/docs/DEV_M-028_v1.md",
+  "validation_doc_md": "models/M-028/docs/VAL_M-028_v1.md",
+  "evidence": [
+   "models/M-028/SPEC.md",
+   "models/M-028/experiments.log",
+   "models/M-028/docs/RESULTS_M-028_v1.md",
+   "models/M-028/docs/INVENTORY_2026-10-19_deep.md",
+   "models/M-028/artifacts/results_final.json"
+  ]
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView deep pull (models/M-028/data/deep_phase1-3.parquet, 2026-10-19)",
+   "use": "European/Canadian/Nordic/Polish indexes, FX_IDC legs, iShares ETFs, 2Y/10Y, CN + EU ECONOMICS",
+   "pit": true,
+   "caveat": "static; latest bars come from the live stores (live wins on overlap)"
+  },
+  {
+   "name": "TradingView live stores (xasset_history final bars, macro_history, fx_series)",
+   "use": "Asian composites, US calendar, yields, ECONOMICS CPI/policy/ToT, live tails",
+   "pit": true,
+   "caveat": "ECONOMICS values are latest-revised, not vintages (lags 45 / 75 d applied)"
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Nothing beats 12-1 momentum of the composites, and momentum itself has no out-of-sample edge (WF IC -0.005 h63, -0.026 h126).",
+   "evidence": [
+    {
+     "label": "B1 12-1 momentum",
+     "value": "IC -0.005",
+     "vs": "0",
+     "note": "t -0.10, 120 dates"
+    },
+    {
+     "label": "Best variant V5",
+     "value": "IC +0.026",
+     "vs": "B1 -0.005",
+     "note": "gain +0.031, BH q 0.56"
+    },
+    {
+     "label": "Supplementary 2004-23, B1",
+     "value": "IC +0.008",
+     "vs": "0",
+     "note": "t +0.24, 232 dates incl. 2008"
+    }
+   ],
+   "caveats": [
+    "price returns only; cap weights back-drifted (issuance ignored)",
+    "real-rate sign negative in both sub-periods, opposite to the pre-registered sign (not flipped)"
+   ]
+  },
+  "period": {
+   "train": "2004-09 → (expanding, refit each January)",
+   "test": "2014-01 → 2023-12 walk-forward; 2024-01 → 2026-06 hold-out"
+  },
+  "performance": {
+   "standard": [
+    {
+     "key": "rank_ic_B1_h63",
+     "value": -0.00471,
+     "unit": "",
+     "ci": [
+      -0.0926,
+      0.0831
+     ],
+     "vs": null,
+     "window": "2014-01-31→2023-12-29",
+     "source": "artifacts/results_final.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "rank_ic_V1_h63",
+     "value": 0.00631,
+     "unit": "",
+     "ci": [
+      -0.068,
+      0.0806
+     ],
+     "vs": -0.00471,
+     "window": "2014-01-31→2023-12-29",
+     "source": "artifacts/results_final.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "rank_ic_V5_h63",
+     "value": 0.02648,
+     "unit": "",
+     "ci": [
+      -0.0391,
+      0.092
+     ],
+     "vs": -0.00471,
+     "window": "2014-01-31→2023-12-29",
+     "source": "artifacts/results_final.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "rank_ic_B1_h126",
+     "value": -0.02645,
+     "unit": "",
+     "ci": [
+      -0.1382,
+      0.0853
+     ],
+     "vs": null,
+     "window": "2014-01-31→2023-12-29",
+     "source": "artifacts/results_final.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "rank_ic_V1_h126",
+     "value": -0.00238,
+     "unit": "",
+     "ci": [
+      -0.0998,
+      0.0951
+     ],
+     "vs": -0.02645,
+     "window": "2014-01-31→2023-12-29",
+     "source": "artifacts/results_final.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "rank_ic_V5_h126",
+     "value": 0.01454,
+     "unit": "",
+     "ci": [
+      -0.0801,
+      0.1092
+     ],
+     "vs": -0.02645,
+     "window": "2014-01-31→2023-12-29",
+     "source": "artifacts/results_final.json",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "calibration",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": null,
+     "measurable": false,
+     "reason": "rank-only output: no level or probability is claimed"
+    }
+   ]
+  },
+  "purpose": "Context for the country sleeve: which markets to lean toward or away from over the next quarter.",
+  "use": "Not used. Shadow scoring for forward tracking only."
+ },
+ "validation": {
+  "summary": {
+   "verdict": "NOT FIT: no pre-registered rule beats 12-1 momentum (all BH q >= 0.56) and momentum fails the display bar (WF t -0.10 / -0.46).",
+   "rating": "NOT FIT",
+   "may_use": [
+    "The walk-forward record as evidence that simple momentum / carry / macro ranks of the 22 composites carried no measurable 3-6 month relative-return information 2004-2023",
+    "The shadow ledger for forward tracking (a v2 needs a new SPEC)"
+   ],
+   "must_not": [
+    "Display or act on the shadow ranking as a forecast",
+    "Claim a country-rotation edge from any variant",
+    "Flip the real-rate sign and re-test on the same data"
+   ],
+   "top_findings": [
+    {
+     "id": "V-1",
+     "severity": "High",
+     "title": "No rule beats 12-1 momentum; momentum has no OOS edge"
+    },
+    {
+     "id": "V-2",
+     "severity": "Medium",
+     "title": "Low power: ~0.111 minimum detectable IC; small edges undetectable"
+    },
+    {
+     "id": "V-3",
+     "severity": "Medium",
+     "title": "Price-return target ignores dividend-yield gaps across markets"
+    }
+   ],
+   "open_high": 1,
+   "open_conditions": [],
+   "date": "2026-10-19",
+   "validator": "lane E4 self-validation + independent replication (separate session, own code)"
+  },
+  "date": "2026-10-19",
+  "rating": "NOT FIT",
+  "reliance": "none for decisions; descriptive shadow only",
+  "conditions": []
+ },
+ "monitoring": {
+  "designed": "2026-10-19",
+  "metric": "forward mean rank IC of every rule's AS-ISSUED score vs matured y63 / y126",
+  "population": "22 markets per month-end, as issued (ledger), never refit",
+  "writer": "python3 pipeline/model_country_rr.py --score (scoreboard)",
+  "reference": {
+   "ic_wf_b1_63": -0.00471,
+   "ic_wf_b1_126": -0.02645,
+   "ic_wf_best_63": 0.02648
+  },
+  "thresholds": {
+   "ok": "forward IC of every rule within ±0.10 after >= 24 matured month-ends (consistent with v1)",
+   "watch": "any rule's forward IC >= 0.10 after 12 matured month-ends",
+   "breach": "any rule's forward IC >= 0.10 with t >= 2 after 24 matured month-ends -> open a v2 SPEC"
+  },
+  "actions": [
+   "Review the scoreboard each January",
+   "A v2 is a new SPEC (new features, e.g. valuation once 5 y of snapshots exist), never a re-test of v1 rules"
+  ],
+  "caveat": "First 63-session maturity ~2026-12-29; first verdict-quality read needs ~2028-10."
+ }
+}

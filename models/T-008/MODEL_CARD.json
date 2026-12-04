@@ -1,0 +1,199 @@
+{
+ "id": "T-008",
+ "name": "IBD Scoreboard",
+ "slug": "ibd-scoreboard",
+ "category": "Equity performance tracker · scores IBD's own calls forward",
+ "asset_class": "US listed equities (incl. ADRs)",
+ "perf_class": "tool",
+ "horizon_sessions": 20,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country (US)",
+  "problem": "Did Investor's Business Daily's own Bases-and-Breakouts (bullish) and Breakdowns (bearish) calls actually move, scored on real forward prices with no lookahead?",
+  "method": "Fixed-horizon forward-return tracker (W1-W4 = 5/10/15/20 sessions) vs SPY and the name's own GICS-sector SPDR ETF, applied to a curated log of IBD's emailed calls",
+  "inputs": "data/ibd_emails.json (curated call log: symbol, email_date, action_date, call type); OHLCV panel + IBKR-sourced IBD store for price history",
+  "output": "One row per (email x symbol) with W1-W4 return/alpha/sector-alpha/verdict, plus an aggregate scoreboard of hit rates",
+  "method_name": "Fixed-horizon forward tracker",
+  "inputs_short": "IBD email log + OHLCV price history",
+  "features": [
+   "IBD emailed calls (curated log)",
+   "Call date and bull/bear type",
+   "Daily price history (OHLCV panel)",
+   "IBKR price store for other names",
+   "SPY and sector-ETF returns"
+  ],
+  "output_short": "W1-W4 return/alpha + hit-rate scoreboard",
+  "horizon": "5/10/15/20 trading sessions from entry",
+  "universe": "Whichever US names (incl. ADRs) IBD has emailed",
+  "used_for": [
+   "IBD tab — scores IBD's own calls forward (monitoring/research only)"
+  ],
+  "perf": [
+   [
+    "Design",
+    "no-lookahead entry (first session on/after the email date)"
+   ],
+   [
+    "Scope",
+    "measures a third party's (IBD's) calls, not a dashboard-generated signal"
+   ],
+   [
+    "Status",
+    "report/tracker — no predictive claim of its own"
+   ]
+  ],
+  "surface": {
+   "tab": "IBD",
+   "face": "Scoreboard"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "tool",
+  "subtype": "report",
+  "tests": {
+   "complex": false,
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T0/T1 fail: score_entry() applies a fixed horizon return calc (W1-W4 vs SPY/sector ETF) to calls a third party already made — a deterministic report of realized outcomes, not a fitted estimate of an unknown. Tool · report.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A monitoring/research report; it does not size, screen or trade anything itself — it only measures whether a third party's (IBD's) calls worked, for the owner's own reading."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "A fixed-horizon return/alpha calculation reusing shared scoring logic (engine_ibd.score_entry); no fitted parameters, two blended price sources plus one manually curated log."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "outputs": null,
+ "outputs_note": "One row per (email x symbol) plus an aggregate scoreboard of hit rates — a performance report on IBD's own calls, not a ranked list of names to act on.",
+ "links": {
+  "code": "pipeline/engine_ibd.py",
+  "dev_doc_md": "data/mrm_docs/T-008/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-008/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_ibd.py"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-008"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "data/ibd_emails.json (curated, manually maintained)",
+   "use": "the call log itself: symbol, email_date, action_date, bullish/bearish type",
+   "pit": true,
+   "caveat": "Manually curated as emails arrive; only as complete as the owner's own logging."
+  },
+  {
+   "name": "Local OHLCV panel + IBKR-sourced IBD store (data/ibd_ohlcv.parquet)",
+   "use": "forward price history for W1-W4/alpha/MFE-MAE scoring",
+   "pit": true,
+   "caveat": "Two-source blend: the main panel first, then the IBKR store where deeper — the 'deeper store wins unless stale' rule has not been independently reconciled between the two adjustment bases."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "A no-lookahead tracker (entry = first session on/after the email, horizons null until elapsed) that avoids the old stale-state defect; its main open risk is silent disagreement between its two blended price sources.",
+   "evidence": [
+    {
+     "label": "Anchoring rule",
+     "value": "entry = first close on/after the email date",
+     "vs": "the email's own action_date (the prior session)",
+     "note": "gap carried explicitly as entry_slip_pct"
+    },
+    {
+     "label": "Horizon handling",
+     "value": "null until elapsed, never zero",
+     "vs": "the retired IBD tab's old defect (stale word shown as current)",
+     "note": "explicitly fixed in this design"
+    },
+    {
+     "label": "Bearish calls scored short",
+     "value": "a falling stock = a win",
+     "vs": "a naive long-only scorer",
+     "note": "Breakdowns direction handled explicitly, not an afterthought"
+    }
+   ],
+   "caveats": [
+    "Two price sources are blended (main panel + IBKR IBD store); no reconciliation check between their adjustment bases was found in reviewed evidence.",
+    "Sector alpha subtracts the raw SPDR ETF return, not a beta-adjusted sector return."
+   ]
+  },
+  "purpose": "Score every stock IBD flagged (Bases & Breakouts = bullish/long, Breakdowns = bearish/short) forward on real prices, so the owner can read whether IBD's own calls actually worked rather than trusting the newsletter's framing.",
+  "use": "Monitoring/research only — informs how much weight to give IBD's calls; not a screen, not sized, not fed into any other model.",
+  "data_inputs": "data/ibd_emails.json (curated log); price history from the main OHLCV panel first, then the IBKR-sourced IBD store (data/ibd_ohlcv.parquet, via ibd_history.py) for names outside the panel or where it is deeper and still updating.",
+  "methodology": "Entry = close of the first session on/after the email date (no lookahead); the email's own action_date close is carried separately as signal_close, gap as entry_slip_pct. Horizons W1-W4 = 5/10/15/20 trading sessions (HORIZONS). Bullish calls scored long; bearish (Breakdowns) scored short (a falling stock = a win). Alpha vs SPY (BENCH) and vs the name's own GICS-sector SPDR ETF (SECTOR_ETF map, 11 sectors). Working/failed split uses a noise band (FLAT_ATR_MULT=0.5, FLAT_MIN/MAX_PCT=0.5/3.0) rather than a bare sign test.",
+  "how_built": "pipeline/engine_ibd.py: sector_lookup() (universe.csv first, IBD_GICS hand-maintained dict for the rest) -> build_history() (two-source price blend) -> score_entry() (shared with engine_paper.py and engine_picks.py's SCORE mode) -> web/data/ibd.json with per-row verdicts and a scoreboard envelope.",
+  "assumptions": [
+   "IBD's own action_date/email_date convention is read correctly from the curated log; no independent check against IBD's original publication exists.",
+   "SPDR sector ETFs are a fair proxy for 'the stock's own sector' beta; no adjustment for the stock's individual beta within that sector."
+  ],
+  "limitations": [
+   "Sector coverage for names outside universe.csv relies on a hand-maintained dict (IBD_GICS); a new IBD name not yet added carries no verified sector until patched.",
+   "No reconciliation audit between the two blended price sources' adjustment bases was found.",
+   "Sector alpha is raw-ETF-relative, not beta-adjusted — a high-beta name in a moving sector can show sector alpha that is really beta."
+  ],
+  "testing": "No dedicated backtest applies — this is a realized-outcome tracker, not a model with a train/test split. Correctness checks available: the no-lookahead anchoring rule and the null-until-elapsed horizon handling are both explicit in the code and were read against the live output schema.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Anchoring",
+     "no-lookahead (first close on/after the email)"
+    ],
+    [
+     "Horizons",
+     "W1-W4 = 5/10/15/20 sessions, null until elapsed"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "n/a",
+  "note": "tool — reviewed for correctness, not validated for predictive use (it reports realized outcomes of a third party's calls, not a dashboard-generated forecast)",
+  "date": "2026-09-03",
+  "findings": [
+   "Medium — two price sources (main OHLCV panel and the IBKR-sourced IBD store) are blended by a 'deeper store wins unless stale' rule; no reconciliation check between their adjustment bases was found in reviewed evidence, so a silent disagreement on overlapping names would not be caught.",
+   "Low — IBD_GICS is a hand-maintained sector dict for names outside universe.csv; a newly-flagged IBD name not yet added shows no verified sector until manually patched.",
+   "Low — sector alpha subtracts the raw SPDR ETF return rather than a beta-adjusted sector return, so it can conflate sector beta with stock-specific performance."
+  ]
+ }
+}

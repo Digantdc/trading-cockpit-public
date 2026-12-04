@@ -1,0 +1,10 @@
+{
+ "part1": true,
+ "part2": true,
+ "n_files": 32,
+ "n_rows": 57503,
+ "violations": 0,
+ "b3_20_max_diff": 0.0,
+ "b3_all_folds_max_diff": 0.0,
+ "b3_all_rows": 42916
+}

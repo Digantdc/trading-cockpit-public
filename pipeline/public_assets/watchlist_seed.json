@@ -1,0 +1,11 @@
+{
+  "symbols": ["NVDA","AVGO","TSM","ASML","AMD","MU","ARM","ANET","VRT","CDNS","SNPS","MRVL","KLAC","LRCX","AMAT","SMCI","DELL","MSFT"],
+  "meta": {
+    "NVDA": {"added": "2026-07-24", "note": "AI compute — demand anchor of the whole chain"},
+    "AVGO": {"added": "2026-07-24", "note": "Custom silicon + networking"},
+    "TSM":  {"added": "2026-07-24", "note": "Foundry — every advanced node routes through here"},
+    "ASML": {"added": "2026-07-24", "note": "EUV lithography monopoly (WFE)"},
+    "VRT":  {"added": "2026-07-24", "note": "Datacenter power & thermal — 800V buildout"},
+    "ANET": {"added": "2026-07-24", "note": "AI-fabric networking"}
+  }
+}

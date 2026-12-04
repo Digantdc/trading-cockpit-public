@@ -1,0 +1,426 @@
+{
+ "window": [
+  "2000-01-03",
+  "2006-11-29"
+ ],
+ "n_rows": 1738,
+ "base_rate": 0.214,
+ "rho_max": 0.85,
+ "kept": [
+  "vix_log",
+  "vix_pct1y",
+  "spy_ret21",
+  "spy_vs200",
+  "breadth_add21",
+  "hy_oas_chg21",
+  "curve_10y3m",
+  "curve_chg63",
+  "audjpy_ret21",
+  "dxy_ret21",
+  "cuau_ret63"
+ ],
+ "dropped": {
+  "rv21_log": {
+   "with": "vix_log",
+   "rho": 0.9
+  },
+  "hy_oas": {
+   "with": "vix_log",
+   "rho": 0.903
+  }
+ },
+ "spearman": {
+  "vix_log": {
+   "vix_log": 1.0,
+   "vix_pct1y": 0.577,
+   "spy_ret21": -0.301,
+   "spy_vs200": -0.652,
+   "rv21_log": 0.9,
+   "breadth_add21": -0.326,
+   "hy_oas": 0.903,
+   "hy_oas_chg21": 0.181,
+   "curve_10y3m": 0.196,
+   "curve_chg63": 0.292,
+   "audjpy_ret21": -0.017,
+   "dxy_ret21": 0.002,
+   "cuau_ret63": -0.53
+  },
+  "vix_pct1y": {
+   "vix_log": 0.577,
+   "vix_pct1y": 1.0,
+   "spy_ret21": -0.475,
+   "spy_vs200": -0.681,
+   "rv21_log": 0.54,
+   "breadth_add21": -0.566,
+   "hy_oas": 0.364,
+   "hy_oas_chg21": 0.406,
+   "curve_10y3m": -0.248,
+   "curve_chg63": 0.048,
+   "audjpy_ret21": -0.102,
+   "dxy_ret21": 0.064,
+   "cuau_ret63": -0.212
+  },
+  "spy_ret21": {
+   "vix_log": -0.301,
+   "vix_pct1y": -0.475,
+   "spy_ret21": 1.0,
+   "spy_vs200": 0.469,
+   "rv21_log": -0.234,
+   "breadth_add21": 0.733,
+   "hy_oas": -0.191,
+   "hy_oas_chg21": -0.467,
+   "curve_10y3m": 0.03,
+   "curve_chg63": -0.006,
+   "audjpy_ret21": 0.206,
+   "dxy_ret21": -0.079,
+   "cuau_ret63": 0.12
+  },
+  "spy_vs200": {
+   "vix_log": -0.652,
+   "vix_pct1y": -0.681,
+   "spy_ret21": 0.469,
+   "spy_vs200": 1.0,
+   "rv21_log": -0.599,
+   "breadth_add21": 0.374,
+   "hy_oas": -0.664,
+   "hy_oas_chg21": -0.236,
+   "curve_10y3m": 0.024,
+   "curve_chg63": -0.164,
+   "audjpy_ret21": 0.003,
+   "dxy_ret21": -0.036,
+   "cuau_ret63": 0.47
+  },
+  "rv21_log": {
+   "vix_log": 0.9,
+   "vix_pct1y": 0.54,
+   "spy_ret21": -0.234,
+   "spy_vs200": -0.599,
+   "rv21_log": 1.0,
+   "breadth_add21": -0.349,
+   "hy_oas": 0.807,
+   "hy_oas_chg21": 0.235,
+   "curve_10y3m": 0.092,
+   "curve_chg63": 0.239,
+   "audjpy_ret21": -0.044,
+   "dxy_ret21": 0.011,
+   "cuau_ret63": -0.494
+  },
+  "breadth_add21": {
+   "vix_log": -0.326,
+   "vix_pct1y": -0.566,
+   "spy_ret21": 0.733,
+   "spy_vs200": 0.374,
+   "rv21_log": -0.349,
+   "breadth_add21": 1.0,
+   "hy_oas": -0.139,
+   "hy_oas_chg21": -0.613,
+   "curve_10y3m": 0.129,
+   "curve_chg63": 0.009,
+   "audjpy_ret21": 0.297,
+   "dxy_ret21": -0.236,
+   "cuau_ret63": 0.018
+  },
+  "hy_oas": {
+   "vix_log": 0.903,
+   "vix_pct1y": 0.364,
+   "spy_ret21": -0.191,
+   "spy_vs200": -0.664,
+   "rv21_log": 0.807,
+   "breadth_add21": -0.139,
+   "hy_oas": 1.0,
+   "hy_oas_chg21": 0.124,
+   "curve_10y3m": 0.266,
+   "curve_chg63": 0.329,
+   "audjpy_ret21": 0.044,
+   "dxy_ret21": -0.004,
+   "cuau_ret63": -0.586
+  },
+  "hy_oas_chg21": {
+   "vix_log": 0.181,
+   "vix_pct1y": 0.406,
+   "spy_ret21": -0.467,
+   "spy_vs200": -0.236,
+   "rv21_log": 0.235,
+   "breadth_add21": -0.613,
+   "hy_oas": 0.124,
+   "hy_oas_chg21": 1.0,
+   "curve_10y3m": -0.286,
+   "curve_chg63": -0.247,
+   "audjpy_ret21": -0.225,
+   "dxy_ret21": 0.104,
+   "cuau_ret63": -0.127
+  },
+  "curve_10y3m": {
+   "vix_log": 0.196,
+   "vix_pct1y": -0.248,
+   "spy_ret21": 0.03,
+   "spy_vs200": 0.024,
+   "rv21_log": 0.092,
+   "breadth_add21": 0.129,
+   "hy_oas": 0.266,
+   "hy_oas_chg21": -0.286,
+   "curve_10y3m": 1.0,
+   "curve_chg63": 0.366,
+   "audjpy_ret21": 0.089,
+   "dxy_ret21": -0.169,
+   "cuau_ret63": -0.149
+  },
+  "curve_chg63": {
+   "vix_log": 0.292,
+   "vix_pct1y": 0.048,
+   "spy_ret21": -0.006,
+   "spy_vs200": -0.164,
+   "rv21_log": 0.239,
+   "breadth_add21": 0.009,
+   "hy_oas": 0.329,
+   "hy_oas_chg21": -0.247,
+   "curve_10y3m": 0.366,
+   "curve_chg63": 1.0,
+   "audjpy_ret21": 0.068,
+   "dxy_ret21": -0.022,
+   "cuau_ret63": -0.136
+  },
+  "audjpy_ret21": {
+   "vix_log": -0.017,
+   "vix_pct1y": -0.102,
+   "spy_ret21": 0.206,
+   "spy_vs200": 0.003,
+   "rv21_log": -0.044,
+   "breadth_add21": 0.297,
+   "hy_oas": 0.044,
+   "hy_oas_chg21": -0.225,
+   "curve_10y3m": 0.089,
+   "curve_chg63": 0.068,
+   "audjpy_ret21": 1.0,
+   "dxy_ret21": -0.138,
+   "cuau_ret63": 0.035
+  },
+  "dxy_ret21": {
+   "vix_log": 0.002,
+   "vix_pct1y": 0.064,
+   "spy_ret21": -0.079,
+   "spy_vs200": -0.036,
+   "rv21_log": 0.011,
+   "breadth_add21": -0.236,
+   "hy_oas": -0.004,
+   "hy_oas_chg21": 0.104,
+   "curve_10y3m": -0.169,
+   "curve_chg63": -0.022,
+   "audjpy_ret21": -0.138,
+   "dxy_ret21": 1.0,
+   "cuau_ret63": 0.185
+  },
+  "cuau_ret63": {
+   "vix_log": -0.53,
+   "vix_pct1y": -0.212,
+   "spy_ret21": 0.12,
+   "spy_vs200": 0.47,
+   "rv21_log": -0.494,
+   "breadth_add21": 0.018,
+   "hy_oas": -0.586,
+   "hy_oas_chg21": -0.127,
+   "curve_10y3m": -0.149,
+   "curve_chg63": -0.136,
+   "audjpy_ret21": 0.035,
+   "dxy_ret21": 0.185,
+   "cuau_ret63": 1.0
+  }
+ },
+ "univariate": {
+  "vix_log": {
+   "mean": 2.9381,
+   "sd": 0.3414,
+   "auc_train": 0.6659,
+   "auc_2000_03": 0.5908,
+   "auc_2004_06": 0.5269,
+   "expected_sign": "+",
+   "doc": [
+    "ln VIX close",
+    "CBOE:VIX",
+    "same session",
+    "+",
+    "label VIX leg (at t+21)"
+   ]
+  },
+  "vix_pct1y": {
+   "mean": 0.4037,
+   "sd": 0.3224,
+   "auc_train": 0.6917,
+   "auc_2000_03": 0.6511,
+   "auc_2004_06": 0.7341,
+   "expected_sign": "+",
+   "doc": [
+    "share of the trailing 252 VIX closes (incl. t) at or below VIX_t",
+    "CBOE:VIX",
+    "same session",
+    "+",
+    "label VIX leg (same rule at t: persistence term)"
+   ]
+  },
+  "spy_ret21": {
+   "mean": 0.0007,
+   "sd": 0.0459,
+   "auc_train": 0.3668,
+   "auc_2000_03": 0.3943,
+   "auc_2004_06": 0.3208,
+   "expected_sign": "-",
+   "doc": [
+    "SPY_t / SPY_t-21 - 1",
+    "AMEX:SPY",
+    "same session",
+    "-",
+    "label SPY leg (trailing: persistence)"
+   ]
+  },
+  "spy_vs200": {
+   "mean": -0.0031,
+   "sd": 0.076,
+   "auc_train": 0.2989,
+   "auc_2000_03": 0.342,
+   "auc_2004_06": 0.3838,
+   "expected_sign": "-",
+   "doc": [
+    "ln(SPY_t / SMA200)",
+    "AMEX:SPY",
+    "same session",
+    "-",
+    "six-flag 'trend' (on SPX)"
+   ]
+  },
+  "rv21_log": {
+   "mean": -1.8951,
+   "sd": 0.4568,
+   "auc_train": 0.6703,
+   "auc_2000_03": 0.5968,
+   "auc_2004_06": 0.5782,
+   "expected_sign": "+",
+   "doc": [
+    "ln annualised s.d. of 21 daily SPY log returns",
+    "AMEX:SPY",
+    "same session",
+    "+",
+    "-"
+   ]
+  },
+  "breadth_add21": {
+   "mean": 0.0949,
+   "sd": 0.2864,
+   "auc_train": 0.3296,
+   "auc_2000_03": 0.3823,
+   "auc_2004_06": 0.2005,
+   "expected_sign": "-",
+   "doc": [
+    "mean NYSE net advances over 21 sessions / s.d. of daily net advances over 252",
+    "USI:ADD",
+    "same session",
+    "-",
+    "-"
+   ]
+  },
+  "hy_oas": {
+   "mean": 5.8027,
+   "sd": 2.266,
+   "auc_train": 0.6387,
+   "auc_2000_03": 0.5876,
+   "auc_2004_06": 0.2964,
+   "expected_sign": "+",
+   "doc": [
+    "ICE BofA US HY OAS, pt",
+    "FRED:BAMLH0A0HYM2",
+    "lag 1 business day",
+    "+",
+    "six-flag 'credit' (change)"
+   ]
+  },
+  "hy_oas_chg21": {
+   "mean": -0.019,
+   "sd": 0.552,
+   "auc_train": 0.6078,
+   "auc_2000_03": 0.6119,
+   "auc_2004_06": 0.6174,
+   "expected_sign": "+",
+   "doc": [
+    "HY OAS change over 21 FRED observations, pt",
+    "FRED:BAMLH0A0HYM2",
+    "lag 1 business day",
+    "+",
+    "six-flag 'credit' (>= 0.30)"
+   ]
+  },
+  "curve_10y3m": {
+   "mean": 1.6582,
+   "sd": 1.3631,
+   "auc_train": 0.3916,
+   "auc_2000_03": 0.3589,
+   "auc_2004_06": 0.3706,
+   "expected_sign": "?",
+   "doc": [
+    "10y minus 3m Treasury, pt",
+    "FRED:T10Y3M",
+    "lag 1 business day",
+    "?",
+    "-"
+   ]
+  },
+  "curve_chg63": {
+   "mean": -0.0466,
+   "sd": 0.6214,
+   "auc_train": 0.5293,
+   "auc_2000_03": 0.3828,
+   "auc_2004_06": 0.8289,
+   "expected_sign": "?",
+   "doc": [
+    "10y-3m change over 63 observations, pt",
+    "FRED:T10Y3M",
+    "lag 1 business day",
+    "?",
+    "-"
+   ]
+  },
+  "audjpy_ret21": {
+   "mean": 0.0037,
+   "sd": 0.0314,
+   "auc_train": 0.3457,
+   "auc_2000_03": 0.2777,
+   "auc_2004_06": 0.5406,
+   "expected_sign": "-",
+   "doc": [
+    "ln AUDJPY change over 21 FX sessions",
+    "FX:AUDJPY",
+    "next SPY session",
+    "-",
+    "-"
+   ]
+  },
+  "dxy_ret21": {
+   "mean": -0.0022,
+   "sd": 0.0236,
+   "auc_train": 0.4551,
+   "auc_2000_03": 0.4789,
+   "auc_2004_06": 0.396,
+   "expected_sign": "+",
+   "doc": [
+    "ln DXY change over 21 sessions",
+    "TVC:DXY",
+    "next SPY session",
+    "+",
+    "-"
+   ]
+  },
+  "cuau_ret63": {
+   "mean": 0.0339,
+   "sd": 0.1098,
+   "auc_train": 0.4135,
+   "auc_2000_03": 0.3823,
+   "auc_2004_06": 0.7776,
+   "expected_sign": "-",
+   "doc": [
+    "63-session sum of roll-free log returns, copper minus gold",
+    "COMEX:HG1!@adj, COMEX:GC1!@adj",
+    "next SPY session",
+    "-",
+    "-"
+   ]
+  }
+ }
+}

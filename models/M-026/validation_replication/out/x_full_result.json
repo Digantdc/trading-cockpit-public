@@ -1,0 +1,66 @@
+{
+ "rowset": {
+  "mine": 82445,
+  "panel": 82445,
+  "mine_not_panel": 0,
+  "panel_not_mine": 0
+ },
+ "B": {
+  "n": 82445,
+  "tm1_exact": 82445,
+  "y_move_maxdiff": 0.0,
+  "in_pop_agree": 82445
+ },
+ "C": {
+  "iv(T-1)": {
+   "finite_mine": 4564,
+   "finite_theirs": 4564,
+   "nan_mis": 0,
+   "max_diff": 0.0
+  },
+  "iv_R": {
+   "finite_mine": 4570,
+   "finite_theirs": 4570,
+   "nan_mis": 0,
+   "max_diff": 0.0
+  },
+  "y_crush": {
+   "finite_mine": 4563,
+   "finite_theirs": 4563,
+   "nan_mis": 0,
+   "max_diff": 0.0
+  },
+  "B1": {
+   "finite_mine": 4564,
+   "finite_theirs": 4564,
+   "nan_mis": 0,
+   "max_diff": 0.0
+  },
+  "iv_pre": {
+   "finite_mine": 4516,
+   "finite_theirs": 4516,
+   "nan_mis": 0,
+   "max_diff": 0.0
+  },
+  "B1x": {
+   "finite_mine": 4510,
+   "finite_theirs": 4510,
+   "nan_mis": 0,
+   "max_diff": 0.0
+  }
+ },
+ "D": {
+  "v1": {
+   "max_diff": 0.0,
+   "n_bad": 0,
+   "n_prev_mis": 0,
+   "nan_mis": 0
+  },
+  "v2": {
+   "max_diff": 0.0,
+   "n_bad": 0,
+   "n_prev_mis": 0,
+   "nan_mis": 0
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "Table": [
+  {
+   "CompanyName": "Platinum Industries Limited",
+   "Company_Short_Name": "PLATIND",
+   "IssuePrice": 171.0,
+   "ListedOn": "2024-03-05T00:00:00",
+   "ListingDayClose": 220.9,
+   "ListingDayGain": 49.9,
+   "CurrentPrice": 203.05,
+   "GainLoss": 32.05,
+   "Time": "2024-12-31T00:00:00",
+   "IMAGE": "https://www.bseindia.com/stock-share-price/platinum-industries-ltd/platind/544134/"
+  },
+  {
+   "CompanyName": "Northern Arc Capital Ltd.",
+   "Company_Short_Name": "NORTHARC",
+   "IssuePrice": 263.0,
+   "ListedOn": "2024-09-24T00:00:00",
+   "ListingDayClose": 323.6,
+   "ListingDayGain": 60.6,
+   "CurrentPrice": 282.1,
+   "GainLoss": 19.1,
+   "Time": "2024-12-31T00:00:00",
+   "IMAGE": "https://www.bseindia.com/stock-share-price/northern-arc-capital-ltd/northarc/544260/"
+  },
+  {
+   "CompanyName": "MAMATA MACHINERY LIMITED",
+   "Company_Short_Name": "MAMATA",
+   "IssuePrice": 243.0,
+   "ListedOn": "2024-12-27T00:00:00",
+   "ListingDayClose": 629.95,
+   "ListingDayGain": 386.95,
+   "CurrentPrice": 391.75,
+   "GainLoss": 148.75,
+   "Time": "2024-12-31T00:00:00",
+   "IMAGE": "https://www.bseindia.com/stock-share-price/mamata-machinery-ltd/mamata/544318/"
+  },
+  {
+   "CompanyName": "NTPC GREEN ENERGY LIMITED",
+   "Company_Short_Name": "NTPCGREEN",
+   "IssuePrice": 108.0,
+   "ListedOn": "2024-11-27T00:00:00",
+   "ListingDayClose": 122.1,
+   "ListingDayGain": 14.1,
+   "CurrentPrice": 90.69,
+   "GainLoss": -17.31,
+   "Time": "2024-12-31T00:00:00",
+   "IMAGE": "https://www.bseindia.com/stock-share-price/ntpc-green-energy-ltd/ntpcgreen/544289/"
+  }
+ ]
+}

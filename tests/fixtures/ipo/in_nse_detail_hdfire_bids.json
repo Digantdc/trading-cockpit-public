@@ -1,0 +1,655 @@
+{
+"companyName": "HDFIRE",
+"metaInfo": {},
+"bidDetails": [
+{
+"category": "Qualified Institutional Buyers(QIBs)",
+"noOfSharesOffered": "5242672",
+"noOfTime": "0.0014477350480823518",
+"noOfsharesBid": "7590",
+"srNo": "1"
+},
+{
+"category": "Foreign Institutional Investors(FIIs)",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "3740",
+"srNo": "1(a)"
+},
+{
+"category": "Domestic Financial Institutions(Banks/ Financial Institutions(FIs)/ Insurance Companies)",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "770",
+"srNo": "1(b)"
+},
+{
+"category": "Mutual funds",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "0",
+"srNo": "1(c)"
+},
+{
+"category": "Others",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "3080",
+"srNo": "1(d)"
+},
+{
+"category": "Non Institutional Investors",
+"noOfSharesOffered": "3932005",
+"noOfTime": "2.869913695430194",
+"noOfsharesBid": "11284515",
+"srNo": "2"
+},
+{
+"category": "Non Institutional Investors(Bid amount of more than Ten Lakh Rupees)",
+"noOfSharesOffered": "2621337",
+"noOfTime": "2.2610045942204304",
+"noOfsharesBid": "5926855",
+"srNo": "2.1"
+},
+{
+"category": "Corporates",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "26290",
+"srNo": "2.1(a)"
+},
+{
+"category": "Individuals(Other than RIIs)",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "5756080",
+"srNo": "2.1(b)"
+},
+{
+"category": "Others",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "144485",
+"srNo": "2.1(c)"
+},
+{
+"category": "Non Institutional Investors(Bid amount of more than Two Lakh Rupees upto Ten Lakh Rupees)",
+"noOfSharesOffered": "1310668",
+"noOfTime": "4.0877323624289295",
+"noOfsharesBid": "5357660",
+"srNo": "2.2"
+},
+{
+"category": "Corporates",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "3410",
+"srNo": "2.2(a)"
+},
+{
+"category": "Individuals(Other than RIIs)",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "5260750",
+"srNo": "2.2(b)"
+},
+{
+"category": "Others",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "93500",
+"srNo": "2.2(c)"
+},
+{
+"category": "Retail Individual Investors(RIIs)",
+"noOfSharesOffered": "9174677",
+"noOfTime": "1.560454389838465",
+"noOfsharesBid": "14316665",
+"srNo": "3"
+},
+{
+"category": "Cut Off",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "11564520",
+"srNo": "3(a)"
+},
+{
+"category": "Price bids",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "2752145",
+"srNo": "3(b)"
+},
+{
+"category": "Employees",
+"noOfSharesOffered": "71138",
+"noOfTime": "1.284967246759819",
+"noOfsharesBid": "91410",
+"srNo": "4"
+},
+{
+"category": "Cut Off",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "80795",
+"srNo": "4(a)"
+},
+{
+"category": "Price Bids",
+"noOfSharesOffered": "",
+"noOfTime": "",
+"noOfsharesBid": "10615",
+"srNo": "4(b)"
+},
+{
+"category": "Total",
+"noOfSharesOffered": "1.8420492E7",
+"noOfTime": "1.395195090337435",
+"noOfsharesBid": "2.570018E7",
+"srNo": null
+}
+],
+"issueInfo": {
+"dataList": [
+{
+"title": "HD Fire Protect Limited",
+"value": ""
+},
+{
+"title": null,
+"value": "\"*As per SEBI circular no SEBI/HO/CFD/DIL2/CIR/P/2019/76 dated 28 June 28 2019 all are requested to comply with the provisions of the aforementioned circular which states as below: Intermediaries shall retain physical application forms submitted by retail individual investors with UPI as a payment mechanism, for a period of six months and thereafter forward the same to the issuer/ Registrar to Issue. However in case of Electronic forms printouts of such applications need not be retained or sent to the issuer. Intermediaries shall at all times maintain the electronic records relating to such forms for a minimum period of three years.\""
+},
+{
+"title": "Symbol",
+"value": "HDFIRE"
+},
+{
+"title": "Issue Period",
+"value": "13-Oct-2026 to 15-Oct-2026"
+},
+{
+"title": "Cut-off time for UPI Mandate Confirmation",
+"value": "\"15-Oct-2026 (upto 5:00 PM) The new cut-off time for UPI mandate acceptance is 05:00 PM on last day of IPO bidding. Further bids with confirmed status of mandate amount blocked (RC100) shall be considered as valid applications and hence, investors are advised to submit their UPI applications in IPO well in advance to avoid any last minute technical/systemic constraints that may hamper their ability to participate in IPOs by successfully accepting the mandate.\""
+},
+{
+"title": "Issue Size",
+"value": "\"Initial Public offer comprising of Offer for sale up to 26,284,500 Equity Shares (Including Eligible Employee Reservation up to Rs. 17.50 million and Anchor portion 78,64,008 Equity Shares)\""
+},
+{
+"title": "Issue Type",
+"value": "Book Building"
+},
+{
+"title": "Price Range",
+"value": "Rs. 258 to Rs. 271 per Equity Share"
+},
+{
+"title": "Discount",
+"value": "Rs. 25/- per equity share is being offered to Eligible Employees Bidding in the Employee Reservation Portion"
+},
+{
+"title": "Face Value",
+"value": "Rs. 5 per Equity Share"
+},
+{
+"title": "Tick Size",
+"value": "Re. 1"
+},
+{
+"title": "Bid Lot",
+"value": "55 Equity Shares and in multiples thereof"
+},
+{
+"title": "Minimum Order Quantity",
+"value": "55 Equity Shares"
+},
+{
+"title": "Maximum Bid Quantity for QIB Investors",
+"value": "\"1,83,49,320 Equity Shares in multiple of 55 Equity Shares (Calculated at Higher Price band)\""
+},
+{
+"title": "Maximum Bid Quantity for NIB Investors",
+"value": "\"1,31,06,665 Equity Shares in multiple of 55 Equity Shares (Calculated at Higher Price band)\""
+},
+{
+"title": "Maximum Subscription Amount for Retail Investor",
+"value": "\"Rs. 2,00,000\""
+},
+{
+"title": "Maximum Subscription Amount for Employee",
+"value": "\"Rs. 5,00,000\""
+},
+{
+"title": "IPO Market Timings",
+"value": "10.00 a.m. to 5.00 p.m."
+},
+{
+"title": "Book Running Lead Managers",
+"value": "\"Ambit Private Limited, Anand Rathi Advisors Limited and IIFL Capital Services Limited\""
+},
+{
+"title": "Sponsor Bank",
+"value": "Kotak Mahindra Bank Limited and ICICI Bank Limited"
+},
+{
+"title": "Categories",
+"value": "\"FI, IC, MF, FII, OTH, CO, IND, and NOH\""
+},
+{
+"title": "Sub-Categories applicable for UPI",
+"value": "IND (upto 5 Lakhs)"
+},
+{
+"title": "Name of the Registrar",
+"value": "MUFG Intime India Private Limited"
+},
+{
+"title": "Address of the Registrar",
+"value": "\"C-101, Embassy 247, LBS Marg, Vikhroli (West) Mumbai 400 083 Maharashtra, India\""
+},
+{
+"title": "Contact person name number and Email id",
+"value": "\"Registrar contact (redacted), phone redacted, email redacted\""
+},
+{
+"title": "e-form link",
+"value": "https://bidcollection.nseindia.com/asba"
+},
+{
+"title": "Branches of Self Certified Syndicate Banks (SCSBs) where syndicate / sub syndicate member to submit ASBA form",
+"value": "<a href=http://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=35 target=new>SCSB List</a>"
+},
+{
+"title": "Ratios / Basis of Issue Price",
+"value": "https://nsearchives.nseindia.com/content/ipo/RATIOS_HDFIRE.zip"
+},
+{
+"title": "Red Herring Prospectus",
+"value": "https://nsearchives.nseindia.com/content/ipo/RHP_HDFIRE.zip"
+},
+{
+"title": "Bidding Centers",
+"value": "https://nsearchives.nseindia.com/content/ipo/BIDDING_CENTERS_HDFIRE.zip"
+},
+{
+"title": "Sample Application Forms",
+"value": "https://nsearchives.nseindia.com/content/ipo/FORMS_HDFIRE.zip"
+},
+{
+"title": "Security Parameters (Pre Anchor)",
+"value": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_HDFIRE.zip"
+},
+{
+"title": "Security Parameters (Post Anchor)",
+"value": "https://nsearchives.nseindia.com/content/ipo/POSTANCHOR_PARAMETERS_HDFIRE.zip"
+},
+{
+"title": "Anchor Allocation Report",
+"value": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_HDFIRE.zip"
+},
+{
+"title": "Processing of ASBA Applications",
+"value": "<a href=https://archives.nseindia.com/content/circulars/IPO53197.pdf target=new>NSE Circular on ASBA Application Processing</a>"
+},
+{
+"title": "Remark",
+"value": "\"The dedicated window provided for bid modification (modification of selected fields viz. DP ID/Client ID or Pan ID, Bank code and Location code) on T+1 day (T being last day of bidding) shall not be available now. The bid modification of selected fields shall be allowed during bidding period of IPO only.\""
+},
+{
+"title": "List of mobile applications accepting UPI as Payment Option",
+"value": "<a href=https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=43 target=new>Mobile APP for UPI</a>"
+},
+{
+"title": "Video link  for UPI based ASBA process",
+"value": "<a href=https://youtu.be/UJ394m2Q3rg target=new>UPI Based ASBA Process</a>"
+},
+{
+"title": "Video link  for BHIM UPI Registration",
+"value": "<a href=https://youtu.be/cIUJOIH0x4c target=new>BHIM UPI Registration</a>"
+}
+],
+"symbol": "HDFIRE"
+},
+"activeCat": {
+"dataList": [
+{
+"category": "Category",
+"noOfShareOffered": "No.of shares offered/reserved",
+"noOfSharesBid": "No. of shares bid for",
+"noOfTotalMeant": "No. of times of total meant for the category",
+"srNo": "Sr.No."
+},
+{
+"category": "Qualified Institutional Buyers(QIBs)",
+"noOfShareOffered": "5242672",
+"noOfSharesBid": "21340",
+"noOfTotalMeant": "0.004070443468521395",
+"srNo": "1"
+},
+{
+"category": "Foreign Institutional Investors(FIIs)",
+"noOfShareOffered": "",
+"noOfSharesBid": "3740",
+"noOfTotalMeant": "",
+"srNo": "1(a)"
+},
+{
+"category": "Domestic Financial Institutions(Banks/ Financial Institutions(FIs)/ Insurance Companies)",
+"noOfShareOffered": "",
+"noOfSharesBid": "770",
+"noOfTotalMeant": "",
+"srNo": "1(b)"
+},
+{
+"category": "Mutual funds",
+"noOfShareOffered": "",
+"noOfSharesBid": "0",
+"noOfTotalMeant": "",
+"srNo": "1(c)"
+},
+{
+"category": "Others",
+"noOfShareOffered": "",
+"noOfSharesBid": "16830",
+"noOfTotalMeant": "",
+"srNo": "1(d)"
+},
+{
+"category": "Non Institutional Investors",
+"noOfShareOffered": "3932005",
+"noOfSharesBid": "18996780",
+"noOfTotalMeant": "4.831321425074485",
+"srNo": "2"
+},
+{
+"category": "Non Institutional Investors(Bid amount of more than Ten Lakh Rupees)",
+"noOfShareOffered": "2621337",
+"noOfSharesBid": "11044825",
+"noOfTotalMeant": "4.213431924243239",
+"srNo": "2.1"
+},
+{
+"category": "Corporates",
+"noOfShareOffered": "",
+"noOfSharesBid": "78705",
+"noOfTotalMeant": "",
+"srNo": "2.1(a)"
+},
+{
+"category": "Individuals(Other than RIIs)",
+"noOfShareOffered": "",
+"noOfSharesBid": "10694420",
+"noOfTotalMeant": "",
+"srNo": "2.1(b)"
+},
+{
+"category": "Others",
+"noOfShareOffered": "",
+"noOfSharesBid": "271700",
+"noOfTotalMeant": "",
+"srNo": "2.1(c)"
+},
+{
+"category": "Non Institutional Investors(Bid amount of more than Two Lakh Rupees upto Ten Lakh Rupees)",
+"noOfShareOffered": "1310668",
+"noOfSharesBid": "7951955",
+"noOfTotalMeant": "6.067100898167957",
+"srNo": "2.2"
+},
+{
+"category": "Corporates",
+"noOfShareOffered": "",
+"noOfSharesBid": "4950",
+"noOfTotalMeant": "",
+"srNo": "2.2(a)"
+},
+{
+"category": "Individuals(Other than RIIs)",
+"noOfShareOffered": "",
+"noOfSharesBid": "7851195",
+"noOfTotalMeant": "",
+"srNo": "2.2(b)"
+},
+{
+"category": "Others",
+"noOfShareOffered": "",
+"noOfSharesBid": "95810",
+"noOfTotalMeant": "",
+"srNo": "2.2(c)"
+},
+{
+"category": "Retail Individual Investors(RIIs)",
+"noOfShareOffered": "9174677",
+"noOfSharesBid": "19578955",
+"noOfTotalMeant": "2.134021175895348",
+"srNo": "3"
+},
+{
+"category": "Cut Off",
+"noOfShareOffered": "",
+"noOfSharesBid": "16589980",
+"noOfTotalMeant": "",
+"srNo": "3(a)"
+},
+{
+"category": "Price bids",
+"noOfShareOffered": "",
+"noOfSharesBid": "2988975",
+"noOfTotalMeant": "",
+"srNo": "3(b)"
+},
+{
+"category": "Employees",
+"noOfShareOffered": "71138",
+"noOfSharesBid": "127545",
+"noOfTotalMeant": "1.7929236132587365",
+"srNo": "4"
+},
+{
+"category": "Cut Off",
+"noOfShareOffered": "",
+"noOfSharesBid": "110000",
+"noOfTotalMeant": "",
+"srNo": "4(a)"
+},
+{
+"category": "Price Bids",
+"noOfShareOffered": "",
+"noOfSharesBid": "17545",
+"noOfTotalMeant": "",
+"srNo": "4(b)"
+},
+{
+"category": "Total",
+"noOfShareOffered": "1.8420492E7",
+"noOfSharesBid": "3.872462E7",
+"noOfTotalMeant": "2.1022576378524525",
+"srNo": null
+}
+],
+"heading": null,
+"symbol": null,
+"updateTime": "Updated as on 13-Oct-2026 13:09:00"
+},
+"demandGraph": {
+"noOfShare": "Cumulative Demand(no. of shares in lakhs)",
+"note": "Cumulative (NSE) bid quantity at each price point includes the quantity (NSE) bidded at that relevant price point and all valid bids above that price point.",
+"totalBidAtCutOff": "11645315",
+"heading1": "HD Fire Protect Limited- Graphical display of bids received *",
+"TOTAL_BIDS": "25700180",
+"totalIssueSize": "18420492",
+"heading2": "(* indicates bids position and not necessarily the subscription to the issue)",
+"plotData": {
+"258": "2,57,00,180",
+"259": "2,56,87,035",
+"260": "2,56,86,320",
+"261": "2,56,61,790",
+"262": "2,56,60,910",
+"264": "2,56,60,745",
+"265": "2,56,60,195",
+"266": "2,56,57,555",
+"267": "2,56,57,335",
+"268": "2,56,57,225",
+"269": "2,56,56,785",
+"270": "2,56,54,475",
+"271": "2,56,48,590",
+"Cut-Off": "1,16,45,315"
+},
+"noOfTimesIssueSubscribed": "1.40",
+"graphData": [
+{
+"type": "258",
+"value": "0.131"
+},
+{
+"type": "259",
+"value": "0.007"
+},
+{
+"type": "260",
+"value": "0.245"
+},
+{
+"type": "261",
+"value": "0.009"
+},
+{
+"type": "262",
+"value": "0.002"
+},
+{
+"type": "264",
+"value": "0.005"
+},
+{
+"type": "265",
+"value": "0.026"
+},
+{
+"type": "266",
+"value": "0.002"
+},
+{
+"type": "267",
+"value": "0.001"
+},
+{
+"type": "268",
+"value": "0.004"
+},
+{
+"type": "269",
+"value": "0.023"
+},
+{
+"type": "270",
+"value": "0.059"
+},
+{
+"type": "271",
+"value": "140.033"
+},
+{
+"type": "Cut-off",
+"value": "116.453"
+}
+],
+"graphLogic": "https://nsearchives.nseindia.com/content/ipo/ipo_graph_logic.pdf",
+"totalBidRecieved": "25700180",
+"timestamp": "As on 13-Oct-2026 13:08:05 IST"
+},
+"demandGraphALL": {
+"noOfShare": "Cumulative Demand(no. of shares in lakhs)",
+"note": "Cumulative bid quantity at each price point includes the quantity bid at that relevant price point and all valid bids at the next higher price point.  The graph is updated every hour.",
+"totalBidAtCutOff": "16546750",
+"heading1": "HD Fire Protect Limited- Graphical display of bids received *",
+"TOTAL_BIDS": "38349355",
+"totalIssueSize": "18420492",
+"heading2": "(* indicates bids position and not necessarily the subscription to the issue)",
+"plotData": {
+"258": "3,83,49,355",
+"259": "3,83,30,765",
+"260": "3,83,29,830",
+"261": "3,83,03,265",
+"262": "3,83,01,120",
+"263": "3,83,00,790",
+"264": "3,83,00,735",
+"265": "3,83,00,130",
+"266": "3,82,93,530",
+"267": "3,82,93,420",
+"268": "3,82,93,310",
+"269": "3,82,91,935",
+"270": "3,82,86,215",
+"271": "3,82,77,415",
+"Cut-Off": "1,65,46,750"
+},
+"noOfTimesIssueSubscribed": "2.08",
+"graphData": [
+{
+"type": "258",
+"value": "0.186"
+},
+{
+"type": "259",
+"value": "0.009"
+},
+{
+"type": "260",
+"value": "0.266"
+},
+{
+"type": "261",
+"value": "0.021"
+},
+{
+"type": "262",
+"value": "0.003"
+},
+{
+"type": "263",
+"value": "0.001"
+},
+{
+"type": "264",
+"value": "0.006"
+},
+{
+"type": "265",
+"value": "0.066"
+},
+{
+"type": "266",
+"value": "0.001"
+},
+{
+"type": "267",
+"value": "0.001"
+},
+{
+"type": "268",
+"value": "0.014"
+},
+{
+"type": "269",
+"value": "0.057"
+},
+{
+"type": "270",
+"value": "0.088"
+},
+{
+"type": "271",
+"value": "217.307"
+},
+{
+"type": "Cut-off",
+"value": "165.468"
+}
+],
+"graphLogic": "https://nsearchives.nseindia.com/content/ipo/repcfpo_graph_logic.pdf",
+"totalBidRecieved": "38349355",
+"timestamp": "As on 13-Oct-2026 13:06:00 IST"
+},
+"_fixture_note": "live /api/ipo-detail reply for HDFIRE, fetched 2026-10-13 13:11 IST (bidding day 1); demandDataNSE/demandDataBSE price ladders removed to keep the file small"
+}

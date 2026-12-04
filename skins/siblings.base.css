@@ -1,0 +1,135 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════
+   SIBLING CHROME — the Cockpit's skins on Bonds & Credit and the Nation Tracker (2026-09-30).
+
+   Hand-written. skins/build_sibling_skins.py appends this to each sibling's generated
+   web/skins.css, after the tokens and the shared decor taken from skins/skins.base.css.
+   A section between a site marker and the end marker (see the bottom of this file) goes to
+   that site only; everything else goes to both.
+
+   Every rule here is keyed on :root[data-skin] and so is inert on Classic, except the skin
+   button, which is the picker's own styling. Rules keyed on [data-theme="dark"] are written
+   once: the generator adds the prefers-color-scheme twin the siblings need, because their
+   Auto mode leaves data-theme off and lets the OS decide. :where() keeps a rule at the
+   specificity of the site's own selector, so this file wins a tie by loading later while a
+   more specific rule of the site still beats it.
+
+   THE LINE: the chrome (sticky header, the main frame, footer) is glass over the backdrop;
+   cards, tables, charts and the map stay flat, opaque panels.
+   ═══════════════════════════════════════════════════════════════════════════════════════ */
+
+/* the page keeps the site's own type: the shared decor would swap in the Cockpit's stack */
+:where(:root[data-skin]) body { font-family: var(--sans); }
+/* Matrix sets the page in the mono stack, except the header's top row: its items fill that row
+   almost exactly on Classic, and a wider face would push them onto a second line.
+   --sans-site is this site's own --sans, kept by the generator in the alias block. */
+:root[data-skin="matrix"] { --sans: var(--mono); }
+:where(:root[data-skin="matrix"]) .hrow { font-family: var(--sans-site); --sans: var(--sans-site); }
+
+/* chrome = glass. The header is sticky, so it also frosts whatever scrolls under it. */
+:where(:root[data-skin]) header {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: var(--skin-shadow, none);
+}
+:where(:root[data-skin]) main,
+:where(:root[data-skin]) footer { background: var(--glass); }
+/* the data surfaces carry the Cockpit's table glow, never the backdrop */
+:where(:root[data-skin]) :is(.card, .kpi, .verdict) { box-shadow: var(--skin-table-shadow, none); }
+
+/* the brand line is the page title, so it takes the skin's title treatment; its subtitle stays muted.
+   Every treatment keeps the brand's width (no case, tracking or weight change; padding is paid back
+   with negative margins), because the header row has almost no spare width on Classic. */
+:where(:root[data-skin]) .brand {
+  background-image: var(--title-grad, none);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: var(--title-fill, currentColor);
+  filter: var(--title-glow, none);
+}
+:where(:root[data-skin]) .brand small {
+  -webkit-text-fill-color: var(--muted);
+  font-style: normal;
+}
+:where(:root[data-skin="synthwave"]) .brand { font-style: italic; }
+:where(:root[data-skin="matrix"]) .brand { color: var(--accent); font-family: var(--mono); }
+:where(:root[data-skin="matrix"][data-theme="dark"]) .brand { color: var(--accent-2); }
+:where(:root[data-skin="matrix"]) .brand small { font-family: var(--sans-site); }
+/* the brand dot becomes a blinking block cursor */
+:where(:root[data-skin="matrix"]) .brand :is(.dot, .flag) {
+  width: 8px; height: 13px; margin-right: 1px; border-radius: 1px; background: currentColor;
+  animation: sk-blink 1.15s steps(1) infinite;
+}
+:where(:root[data-skin="acid"]) .brand { background-size: 300% 100%; animation: sk-hue 16s linear infinite; }
+/* noir / hypno: no brand type change here — the Nation Tracker's header fits exactly at 434–446, 884 and 1406px,
+   and a serif or a 900 weight with tracking cost a row there (header_sweep, 2026-10-02) */
+:where(:root[data-skin="cyberpunk"]) .brand {
+  background: #0a0a0c; -webkit-text-fill-color: #fcee0a; color: #fcee0a;
+  padding: 1px 13px 1px 7px; margin: -1px -13px -1px -7px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  animation: sk-glitch 7s steps(1) infinite;
+}
+:where(:root[data-skin="cyberpunk"]) .brand small { -webkit-text-fill-color: #d9d4a3; }
+:where(:root[data-skin="cyberpunk"][data-theme="dark"]) .brand { background: #fcee0a; -webkit-text-fill-color: #0a0a0c; color: #0a0a0c; }
+:where(:root[data-skin="cyberpunk"][data-theme="dark"]) .brand small { -webkit-text-fill-color: #45420a; }
+/* cyberpunk marks the chrome's edge the way the Cockpit marks its nav bar and panel */
+:where(:root[data-skin="cyberpunk"]) header { box-shadow: var(--skin-shadow, none), inset 0 -2px 0 var(--accent-2); }
+/* motion is opt-out, as in the shared decor */
+:root[data-skin-motion="off"] .brand, :root[data-skin-motion="off"] .brand :is(.dot, .flag) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin] .brand, :root[data-skin] .brand :is(.dot, .flag) { animation: none !important; }
+}
+
+/* ───────────── the skin button (picker styling: applies on Classic too) ─────────────
+   It wears the site's .themebtn, so the two read as one pair of controls. It shows the icon only:
+   these header rows wrap and have little spare width (the Nation Tracker's has ~38px at 1440px,
+   and that moves with the text in its badges), so the button is kept to 24px and sits 4px from
+   the theme button (per-site margin below). The name stays in the button for screen readers (and
+   in Bonds' tooltip); a wide word gap pushes it past the fixed width, which clips it.
+   line-height is fixed so the emoji font cannot make the button taller than the theme button
+   (21px), which would grow the header row. */
+#skin-btn {
+  display: flex; align-items: center; justify-content: flex-start; flex: 0 0 auto;
+  width: 24px; overflow: hidden; word-spacing: 40px;
+  background: var(--panel2); color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px;
+  font: inherit; font-size: 11px; font-family: var(--mono); line-height: 13px; padding: 3px 0 3px 4px;
+}
+#skin-btn:hover { color: var(--text); border-color: var(--line2); }
+#skin-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+/* shape — only the skins that set --r-* change a radius (the shared decor already shapes .chip and .dsw a) */
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) :is(.card, .kpi, .verdict, .wrap, .tw, .basisbar, .etf, .sr, .ctip, .err) { border-radius: var(--r-box); }
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) :is(#map, #tip) { border-radius: var(--r-box); }
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) :is(.themebtn, .countrysel, button.more, .search input) { border-radius: var(--r-ctl); }
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) :is(select, input[type="text"], input[type="number"], input[type="search"]) { border-radius: var(--r-ctl); }
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) #skin-btn { border-radius: var(--r-ctl); }
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) :is(.badge, .pill) { border-radius: var(--r-pill); }
+
+/* THE SKIN BUTTON NEVER ADDS A HEADER ROW (fixed 2026-09-30, found on the live Nation Tracker:
+   at 1440px the button missed fitting by under a pixel, dropped to a row of its own and made the
+   header 27px taller — on Classic too). Three parts, per site:
+   - the button is 24px and sits 4px from the theme button, 28px in all;
+   - it travels WITH the theme button: that button reserves the 28px to its right and the skin
+     button sits inside the reservation (its negative margin cancels its own width and the row's
+     gap), so the pair wraps as one item and the skin button is never left on a row by itself;
+   - one element of the row may give that much rather than let the pair wrap: its flex-basis is
+     set below its natural width and it grows straight back to that width whenever the row has
+     room (grow 1000 against the spacer's 1, capped by max-width) — with room to spare nothing
+     changes, and when the row is tight that element is a little narrower instead of the header
+     gaining a row. */
+/*@site nation@*/
+.themebtn { margin-right: 28px; }
+#skin-btn { margin-left: -38px; }          /* -(the row's 14px gap + 24px) */
+#srcBadge { flex: 1000 1 320px; max-width: max-content; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/*@end@*/
+/*@site bonds@*/
+.themebtn { margin-right: 28px; }
+#skin-btn { margin-left: -36px; }          /* -(the row's 12px gap + 24px) */
+.search { flex: 1000 1 350px; max-width: 380px; }
+#builtBadge { flex: 1000 1 120px; max-width: max-content; min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* shares the phone row with the pair */
+/*@end@*/
+/* on a phone Matrix sets the brand in the site's own face: monospace made it 19px wider, enough to wrap the row */
+@media (max-width: 700px) { :where(:root[data-skin="matrix"]) .brand { font-family: var(--sans-site); } }
+/*@site nation@*/
+/* the map frame and its controls follow the skin's shape; the basemap itself is the map's own */
+:where(:root:is([data-skin="matrix"], [data-skin="acid"], [data-skin="cyberpunk"], [data-skin="noir"], [data-skin="lava"])) .maplibregl-ctrl-group { border-radius: var(--r-box) !important; }
+/*@end@*/

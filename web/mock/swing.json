@@ -1,0 +1,87 @@
+{
+  "as_of": "2026-07-01",
+  "method": "MOCK DATA for frontend development. Swing-entry quality metrics for every S&P 500 name (not signal-gated). rs_* are return percentiles vs the full index; rs_sector is 3m return minus the sector ETF's; trend_eff is the 20d Kaufman efficiency ratio; pullback_atr is distance below the 20d high in ATRs; bbw_pctile is Bollinger-width percentile vs own 1y; vol_accum is 20d up/down-day volume ratio; obv_slope is the volume-normalized 20d OBV slope; gap_follow is the share of past-1y >1% gaps that continued over 3 sessions. The 0-100 score is a rule-weighted composite; score_hold10 / score_up10 / score_exp10 are the measured forward stats of the score's decile over the full 3y × 500-symbol history — backtested, not asserted.",
+  "rows": [
+    {
+      "symbol": "NVDA", "name": "NVIDIA Corp", "sector": "Information Technology",
+      "close": 171.44, "avg_vol20": 188420000, "avg_val20": 32304000000, "days_to_earnings": 55,
+      "rs_1m": 94, "rs_3m": 97, "rs_6m": 91, "rs_sector": 12.4,
+      "trend_eff": 0.71, "pullback_atr": 0.58, "bbw_pctile": 44, "vol_accum": 1.62,
+      "obv_slope": 0.83, "gap_follow": 61.5, "atr_pct": 2.9,
+      "setup": "breakout_ready", "score": 87.4,
+      "score_hold10": 66.8, "score_up10": 63.2, "score_exp10": 2.1
+    },
+    {
+      "symbol": "AVGO", "name": "Broadcom Inc", "sector": "Information Technology",
+      "close": 288.37, "avg_vol20": 24610000, "avg_val20": 7096900000, "days_to_earnings": 62,
+      "rs_1m": 71, "rs_3m": 89, "rs_6m": 93, "rs_sector": 8.7,
+      "trend_eff": 0.54, "pullback_atr": 1.92, "bbw_pctile": 37, "vol_accum": 1.31,
+      "obv_slope": 0.42, "gap_follow": 58.3, "atr_pct": 3.1,
+      "setup": "pullback_buy", "score": 82.1,
+      "score_hold10": 65.4, "score_up10": 62.0, "score_exp10": 1.8
+    },
+    {
+      "symbol": "LLY", "name": "Eli Lilly & Co", "sector": "Health Care",
+      "close": 782.19, "avg_vol20": 3180000, "avg_val20": 2487400000, "days_to_earnings": 36,
+      "rs_1m": 62, "rs_3m": 58, "rs_6m": 74, "rs_sector": 4.2,
+      "trend_eff": 0.22, "pullback_atr": 1.15, "bbw_pctile": 6, "vol_accum": 1.18,
+      "obv_slope": 0.19, "gap_follow": 54.9, "atr_pct": 2.2,
+      "setup": "coiled_base", "score": 76.8,
+      "score_hold10": 63.9, "score_up10": 60.7, "score_exp10": 1.5
+    },
+    {
+      "symbol": "AMD", "name": "Advanced Micro Devices Inc", "sector": "Information Technology",
+      "close": 162.75, "avg_vol20": 41380000, "avg_val20": 6734600000, "days_to_earnings": null,
+      "rs_1m": 83, "rs_3m": 76, "rs_6m": 55, "rs_sector": 3.1,
+      "trend_eff": 0.61, "pullback_atr": 0.34, "bbw_pctile": 52, "vol_accum": 1.44,
+      "obv_slope": 0.57, "gap_follow": 63.8, "atr_pct": 3.8,
+      "setup": "breakout_ready", "score": 79.5,
+      "score_hold10": 64.6, "score_up10": 61.3, "score_exp10": 1.7
+    },
+    {
+      "symbol": "MSFT", "name": "Microsoft Corp", "sector": "Information Technology",
+      "close": 512.18, "avg_vol20": 21870000, "avg_val20": 11201000000, "days_to_earnings": 21,
+      "rs_1m": 68, "rs_3m": 72, "rs_6m": 81, "rs_sector": 2.3,
+      "trend_eff": 0.48, "pullback_atr": 1.41, "bbw_pctile": 29, "vol_accum": 1.22,
+      "obv_slope": 0.31, "gap_follow": 57.2, "atr_pct": 1.8,
+      "setup": "pullback_buy", "score": 74.3,
+      "score_hold10": 63.1, "score_up10": 60.0, "score_exp10": 1.4
+    },
+    {
+      "symbol": "COST", "name": "Costco Wholesale Corp", "sector": "Consumer Staples",
+      "close": 1012.55, "avg_vol20": 1980000, "avg_val20": 2004900000, "days_to_earnings": null,
+      "rs_1m": 55, "rs_3m": 61, "rs_6m": 66, "rs_sector": 5.8,
+      "trend_eff": 0.19, "pullback_atr": 0.92, "bbw_pctile": 9, "vol_accum": 1.09,
+      "obv_slope": 0.12, "gap_follow": 52.6, "atr_pct": 1.6,
+      "setup": "coiled_base", "score": 68.9,
+      "score_hold10": 61.8, "score_up10": 58.9, "score_exp10": 1.1
+    },
+    {
+      "symbol": "PFE", "name": "Pfizer Inc", "sector": "Health Care",
+      "close": 23.41, "avg_vol20": 42350000, "avg_val20": 991400000, "days_to_earnings": 27,
+      "rs_1m": 31, "rs_3m": 12, "rs_6m": 8, "rs_sector": -9.6,
+      "trend_eff": 0.35, "pullback_atr": 6.84, "bbw_pctile": 71, "vol_accum": 1.37,
+      "obv_slope": 0.28, "gap_follow": 44.1, "atr_pct": 2.4,
+      "setup": "oversold_reversal", "score": 54.6,
+      "score_hold10": 55.2, "score_up10": 53.4, "score_exp10": 0.6
+    },
+    {
+      "symbol": "XOM", "name": "Exxon Mobil Corp", "sector": "Energy",
+      "close": 104.37, "avg_vol20": 17650000, "avg_val20": 1842000000, "days_to_earnings": 30,
+      "rs_1m": 24, "rs_3m": 33, "rs_6m": 41, "rs_sector": -2.7,
+      "trend_eff": 0.41, "pullback_atr": 3.26, "bbw_pctile": 63, "vol_accum": 0.81,
+      "obv_slope": -0.44, "gap_follow": 49.5, "atr_pct": 1.9,
+      "setup": "none", "score": 38.2,
+      "score_hold10": 51.6, "score_up10": 49.8, "score_exp10": 0.1
+    },
+    {
+      "symbol": "T", "name": "AT&T Inc", "sector": "Communication Services",
+      "close": 27.84, "avg_vol20": 34120000, "avg_val20": 949900000, "days_to_earnings": null,
+      "rs_1m": 47, "rs_3m": 52, "rs_6m": 49, "rs_sector": null,
+      "trend_eff": 0.11, "pullback_atr": 1.73, "bbw_pctile": 18, "vol_accum": 0.97,
+      "obv_slope": -0.05, "gap_follow": null, "atr_pct": 1.4,
+      "setup": "none", "score": 41.7,
+      "score_hold10": 52.9, "score_up10": 50.6, "score_exp10": 0.3
+    }
+  ]
+}

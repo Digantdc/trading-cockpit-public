@@ -1,0 +1,12 @@
+/* vol_surface.css — the Volatility surface card in Competitor Analysis ▸ Charts (web/vol_surface.js, lane p2-core
+   2026-10-23). Chips come from chart_views.css (cvw-). Page tokens only. Prefix vols-. */
+.vols-card { margin-top: 12px; }
+.vols-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.vols-h h3 { margin: 0; }
+.vols-seg .cvw-chip:disabled { opacity: .45; cursor: not-allowed; }
+.vols-read { margin: 6px 0 8px; max-width: 980px; font-size: 13px; line-height: 1.5; color: var(--text); }
+.vols-one { margin: 0 0 6px; font-size: 11.5px; color: var(--muted); }
+.vols-views { min-height: 200px; }
+.vols-terms, .vols-foot { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
+.vols-terms b { color: var(--text); font-weight: 600; }
+@media (max-width: 760px) { .vols-read { font-size: 12.5px; } }

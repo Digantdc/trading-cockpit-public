@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+  health.html — self-contained board for GET /health (cockpit/serve_routes.py).
+  Fed entirely by GET /api/health (cockpit/health.py's collect() document).
+  No build step, no external script/stylesheet — this must render standalone
+  off pipeline/serve_local.py on a machine with no internet (lane B-C, 2026-09-25).
+
+  Verdict first: the overall GREEN/AMBER/RED banner and generated_at sit above
+  the fold; everything non-GREEN is listed before anything GREEN, so the one
+  thing worth acting on is never below a scroll of "all fine" rows.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit Health</title>
+<style>
+  :root {
+    --bg: #f6f8fa; --panel: #ffffff; --border: #e3e8ef; --accent: #2962ff;
+    --text: #1f2933; --muted: #6b7684;
+    --bull: #1a7f37; --bull-bg: #e6f4ea;
+    --bear: #c62828; --bear-bg: #fdecea;
+    --amber: #9a6700; --amber-bg: #fff3d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --panel: #161b22; --border: #30363d; --accent: #3b82f6;
+      --text: #e6edf3; --muted: #8b949e;
+      --bull: #3fb950; --bull-bg: #12261e;
+      --bear: #f85149; --bear-bg: #2d1618;
+      --amber: #d29922; --amber-bg: #2b2205;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--text);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  h1 { font-size: 16px; margin: 0; color: var(--muted); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+  #refresh {
+    border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    padding: 6px 14px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  }
+  #refresh:hover { border-color: var(--accent); color: var(--accent); }
+  #refresh:disabled { opacity: .5; cursor: default; }
+  #verdict {
+    border-radius: 10px; padding: 20px 22px; margin-bottom: 22px; border: 1px solid var(--border);
+  }
+  #verdict .word { font-size: 30px; font-weight: 800; letter-spacing: .02em; }
+  #verdict .meta { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .lvl-GREEN { background: var(--bull-bg); }
+  .lvl-GREEN .word { color: var(--bull); }
+  .lvl-AMBER { background: var(--amber-bg); }
+  .lvl-AMBER .word { color: var(--amber); }
+  .lvl-RED { background: var(--bear-bg); }
+  .lvl-RED .word { color: var(--bear); }
+  .group { margin-bottom: 20px; }
+  .group h2 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+    margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  }
+  ul.checks { list-style: none; margin: 0; padding: 0; }
+  ul.checks li {
+    display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border);
+  }
+  ul.checks li:last-child { border-bottom: none; }
+  .badge {
+    flex: 0 0 auto; font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+    padding: 2px 7px; border-radius: 4px; margin-top: 1px;
+  }
+  .badge.RED { background: var(--bear-bg); color: var(--bear); }
+  .badge.AMBER { background: var(--amber-bg); color: var(--amber); }
+  .badge.GREEN { background: var(--bull-bg); color: var(--bull); }
+  .id { font-weight: 600; }
+  .summary { color: var(--text); }
+  #empty, #error { color: var(--muted); padding: 12px 0; }
+  #error { color: var(--bear); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 12px; }
+  code { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cockpit Health</h1>
+    <button id="refresh" type="button">Refresh</button>
+  </header>
+
+  <div id="verdict" class="lvl-AMBER">
+    <div class="word" id="verdict-word">loading…</div>
+    <div class="meta" id="verdict-meta">&nbsp;</div>
+  </div>
+
+  <div id="error" hidden></div>
+  <div id="groups"></div>
+
+  <footer>
+    Served from <code>state/health.json</code> — cached up to 5 minutes;
+    Refresh forces a live recompute (<code>/api/health?refresh=1</code>).
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var LEVELS = ["RED", "AMBER", "GREEN"];
+  var LEVEL_LABEL = {RED: "Needs attention", AMBER: "Worth a look", GREEN: "All green"};
+
+  var verdictEl = document.getElementById("verdict");
+  var wordEl = document.getElementById("verdict-word");
+  var metaEl = document.getElementById("verdict-meta");
+  var groupsEl = document.getElementById("groups");
+  var errorEl = document.getElementById("error");
+  var refreshBtn = document.getElementById("refresh");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c];
+    });
+  }
+
+  function render(doc) {
+    var overall = doc.overall || "AMBER";
+    verdictEl.className = "lvl-" + overall;
+    wordEl.textContent = overall;
+    metaEl.textContent = "generated_at " + (doc.generated_at || "?") +
+      "  —  " + (doc.checks || []).length + " check(s)";
+
+    var byLevel = {RED: [], AMBER: [], GREEN: []};
+    (doc.checks || []).forEach(function (c) {
+      (byLevel[c.level] || byLevel.AMBER).push(c);
+    });
+
+    var html = "";
+    LEVELS.forEach(function (lvl) {
+      var checks = byLevel[lvl];
+      if (!checks.length) return;
+      html += '<div class="group"><h2>' + lvl + " — " + esc(LEVEL_LABEL[lvl]) +
+        " (" + checks.length + ")</h2><ul class=\"checks\">";
+      checks.forEach(function (c) {
+        html += '<li><span class="badge ' + lvl + '">' + lvl + '</span>' +
+          '<span><span class="id">' + esc(c.id) + ':</span> ' +
+          '<span class="summary">' + esc(c.summary) + "</span></span></li>";
+      });
+      html += "</ul></div>";
+    });
+    groupsEl.innerHTML = html || '<div id="empty">no checks reported</div>';
+  }
+
+  function showError(msg) {
+    errorEl.hidden = false;
+    errorEl.textContent = "Could not load /api/health: " + msg;
+  }
+
+  function load(refresh) {
+    errorEl.hidden = true;
+    refreshBtn.disabled = true;
+    var url = "/api/health" + (refresh ? "?refresh=1" : "");
+    fetch(url, {cache: "no-store"})
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(render)
+      .catch(function (e) { showError(e.message || String(e)); })
+      .finally(function () { refreshBtn.disabled = false; });
+  }
+
+  refreshBtn.addEventListener("click", function () { load(true); });
+  load(false);
+})();
+</script>
+</body>
+</html>

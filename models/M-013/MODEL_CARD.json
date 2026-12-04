@@ -1,0 +1,294 @@
+{
+ "id": "M-013",
+ "name": "Pre-open Gap Board",
+ "slug": "pre-open-gap-board",
+ "category": "Equity intraday · pre-open gap board (side/tradeability flag)",
+ "asset_class": "US listed equities",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country (US)",
+  "problem": "Which US names are gapping before the open, and does the evidence say the gap should be faded, read as a reversal candidate, or treated as context — given a naive gap-up-buy list is a measured loser (2.1M name-days)?",
+  "method": "Rule-threshold board: reversal band (-8%..-3% gap, above 200-DMA, RS6>=60, ATR%>=4) vs fade (>=+5% gap) vs context; ranked on gap/ATR% (gap_atr), the only version of the gap that predicts anything",
+  "inputs": "TradingView premarket fields (delayed_streaming_900, ~15min lag), prior close, 200-DMA, RS6, ATR%, $50M/day liquidity floor",
+  "output": "Per-name bucket (reversal / fade / too_deep / in_play) with gap/gap_atr/atr_usd/gap_usd and the session-state flag (thin/live/closed)",
+  "method_name": "Gap/ATR% threshold rules",
+  "inputs_short": "Premarket gap, 200-DMA, RS6, ATR%, liquidity",
+  "features": [
+   "Premarket gap %",
+   "Gap in ATR units",
+   "Above 200-day average",
+   "6-month relative strength",
+   "ATR% (volatility)"
+  ],
+  "output_short": "Per-name gap bucket, not a ranked list",
+  "horizon": "same-day open through ~10 sessions for the reversal thesis",
+  "universe": "US names >=$50M/day (~1,500 liquid names)",
+  "used_for": [
+   "Gap tab — pre-open board",
+   "25% momentum/swing sleeve — same-day discretionary context; not wired into any automated screen"
+  ],
+  "perf": [
+   [
+    "Reversal band alpha vs SPY, 10d",
+    "+1.14% (n=8,642)"
+   ],
+   [
+    "Naive gap-up >+15%, same-day O->C",
+    "-1.18% (n=1,382) — the design this board avoids"
+   ],
+   [
+    "ATR%<2.5 vs ATR%>6, +10%/10d touch odds",
+    "3.8% vs 51.5%"
+   ]
+  ],
+  "surface": {
+   "tab": "Gap",
+   "face": "Board"
+  }
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 10,
+ "benchmark": "SPY",
+ "target_return": null,
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-15",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-15",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "T0-T3 pass: gap bands (-8..-3% reversal, >=+5% fade) were tuned on a 2.1M name-day study of forward returns; the board labels which side to trade. Built specifically because the naive gap-up-buy version measured a loss.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "intraday",
+  "scoring_note": "run_gap.sh every 15 min, 20:00-22:45 SGT Mon-Fri (pre-open ladder ahead of the 09:15 ET / 21:15-22:15 SGT open)",
+  "data_refresh": "intraday",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "Bands (-8/-3% reversal, ATR%>=4, RS6>=60, +5% fade) were set from one 2018-2026 name-day study on 2026-08-15; would only change on a fresh re-audit, not a calendar refit.",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A same-day discretionary context board; not wired into any automated screen, not auto-sized, and not consumed by any other model."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "Deterministic threshold bands on premarket fields; no ML, no calibration layer, one data source (TradingView premarket scanner)."
+ },
+ "cadence": {
+  "last_retrain": "2026-08-15",
+  "last_validation": "2026-08-15"
+ },
+ "outputs": null,
+ "outputs_note": "Board with a side/tradeability flag per name (reversal/fade/too_deep/in_play), not a ranked list — there is no single score every row is ordered by.",
+ "links": {
+  "code": "pipeline/engine_gap.py",
+  "dev_doc_md": "data/mrm_docs/M-013/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-013/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_gap.py"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-013"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView premarket scanner fields (delayed_streaming_900)",
+   "use": "premarket price/volume, prior close, 200-DMA, RS6, ATR% for every US name >=$50M/day",
+   "pit": false,
+   "caveat": "~15-minute delayed feed; premarket indication vs the realised open gap can drift, especially before 08:00-09:00 ET size arrives — the board records both and the drift is not yet measured (young history)."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "Built after measuring that the obvious version — buy the biggest gap-ups — loses money on 2.1M name-days; the board flags a real reversal band and demotes gap-ups to fade/avoid, but the premarket-vs-open drift it depends on is unmeasured.",
+   "evidence": [
+    {
+     "label": "Gap up >+15%, same-day O->C",
+     "value": "-1.18%",
+     "vs": "+0.01% all-liquid baseline",
+     "note": "n=1,382; monotonically worse as the setup looks better beforehand"
+    },
+    {
+     "label": "Reversal band (-3..-8%, >200DMA, RS6>=60, ATR%>=4)",
+     "value": "+1.14% alpha/10d",
+     "vs": "-0.11% all-liquid baseline",
+     "note": "n=8,642, +-0.44 (2 s.e.), the one setup that clears 2 s.e. in this codebase"
+    },
+    {
+     "label": "ATR% vs ATR$ separation",
+     "value": "ATR%<2.5: 3.8% touch / ATR%>6: 51.5%",
+     "vs": "ATR$<$3: 15.0% / ATR$>$10: 23.4%",
+     "note": "percent ATR is the version that predicts; dollar ATR is mostly a price filter"
+    }
+   ],
+   "caveats": [
+    "The backtest measures the gap AT THE OPEN; the board reads the PREMARKET indication, a different, thinner number — the drift between them is recorded per row but not yet quantified (young history).",
+    "Single-regime evidence (2018-2026 US only); no train/test split on this specific board design."
+   ]
+  },
+  "purpose": "Show, before the US bell, which gapping names sit in the historically-reversal-prone band, which are extended gap-ups better faded or avoided, and which are context — replacing the intuitive but measured-losing 'buy the biggest gap' read.",
+  "use": "Same-day discretionary read ahead of the open. Not a screen, not sized, not auto-traded; the ranking column (gap_atr) orders the board but the board is read by bucket, not by rank alone.",
+  "business_need": "The obvious gap-up-buy version is a measured loser and gets WORSE the better the setup looks beforehand (a leader gapping up >5% lost -2.87%/5d, -3.65%/10d) — the same Volume Climax phenomenon at open-bell resolution. The one setup that clears 2 standard errors anywhere in this codebase's research is the mirror image: a -3%..-8% gap down in an intact uptrend.",
+  "data_inputs": "TradingView premarket fields for every US name >=$50M/day: premarket price/volume, prior close, 200-DMA, RS6, ATR%. The backtest behind the bands used 2.1M liquid US name-days, 2018-2026, entering at the realised OPEN (not the premarket indication the live board reads).",
+  "methodology": "reversal: -8%<=gap<=-3%, above the 200-DMA, RS6>=60, ATR%>=4 (REV_GAP_LO/HI, REV_MIN_RS6, REV_MIN_ATR). fade: gap>=+5% (FADE_GAP). Ranking uses gap_atr (gap / the name's own ATR%), not gap_usd or atr_usd, because that is the version the backtest shows predicts anything — a dollar-ATR filter is mostly a share-price filter (ATR$<$3 vs >$10 barely separates touch odds; ATR% separates them 13x).",
+  "how_built": "pipeline/engine_gap.py: bucket assignment (REV_GAP_LO=-8.0, REV_GAP_HI=-3.0, REV_MIN_ATR=4.0, REV_MIN_RS6=60.0, FADE_GAP=5.0, MIN_VAL=$50M) -> sort (reversal first, then fade by size) -> write web/data/gap.json with counts/session state -> a dated snapshot to data/gap_history/ so premarket-vs-realised-open drift becomes measurable over time.",
+  "assumptions": [
+   "The 2018-2026 open-gap backtest transfers to the premarket-indication board the live tool actually reads — not yet confirmed (see limitations).",
+   "gap_atr (percent-ATR-normalised) is the right ranking key; gap_usd/atr_usd are carried for context (options delta, fixed share count) but not used to rank."
+  ],
+  "limitations": [
+   "Backtest-vs-live gap: the historical edge is measured on the OPEN gap; the board reads the PREMARKET indication 15 minutes ahead, and the drift between the two is not yet quantified.",
+   "Single regime, one market (US 2018-2026); no held-out test period for this specific board design.",
+   "No forward scoreboard exists yet for the live board itself — the backtest is historical, not a tracked live record."
+  ],
+  "testing": "engine docstring cites the 2.1M name-day backtest (same-day O->C and 10-day forward returns by gap-size bucket; the reversal-band alpha vs SPY by band; ATR% vs ATR$ separation power). No independent replication or live forward-scoreboard exists for this board specifically.",
+  "period": {
+   "train": "2018→2026",
+   "test": "2018→2026",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Reversal band alpha vs SPY, 10d",
+     "+1.14% (n=8,642)"
+    ],
+    [
+     "Gap up >+15%, same-day O->C",
+     "-1.18% (n=1,382)"
+    ],
+    [
+     "ATR%>9 (high-beta), +10% touch odds, 10d",
+     "61.8%"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "excess_h",
+     "value": 1.14,
+     "unit": "pp",
+     "ci": [
+      0.7,
+      1.58
+     ],
+     "vs": "all-liquid −0.11",
+     "window": "2018–26 · reversal band",
+     "source": "models/M-013/DEVELOPMENT.md (±0.44 = 2 s.e.)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 8642,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "2018–26 · reversal-band events",
+     "source": "models/M-013/DEVELOPMENT.md",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "rank_ic",
+     "value": null,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-013/DEVELOPMENT.md",
+     "measurable": false,
+     "reason": "rule board; IC not measured"
+    },
+    {
+     "key": "hit_h",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-013/DEVELOPMENT.md",
+     "measurable": false,
+     "reason": "share beating SPY not recorded"
+    },
+    {
+     "key": "precision_k",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "models/M-013/DEVELOPMENT.md",
+     "measurable": false,
+     "reason": "no hit label for board picks"
+    }
+   ]
+  }
+ },
+ "validation": {
+  "summary": {
+   "verdict": "FIT FOR LIMITED USE as context: the reversal-band finding is a genuine, evidenced 2-s.e. result and the fade demotion is well-supported, but the live premarket read has not been validated against the backtest open-gap definition.",
+   "may_use": [
+    "The reversal bucket (-3..-8% gap, trend intact) as a real, 2-s.e.-clearing setup for same-day discretionary review.",
+    "Big gap-ups' fade/avoid labelling — the monotonic loss pattern is well evidenced.",
+    "gap_atr, not gap_usd, as the read on setup quality."
+   ],
+   "must_not": [
+    "Treat the board's live premarket gap as identical to the backtested open gap — the drift is unmeasured.",
+    "Auto-trade or size off this board; it has no forward scoreboard of its own."
+   ],
+   "top_findings": [
+    "M-1 no live scoreboard exists to confirm the historical open-gap edge survives on the premarket-indication numbers the board actually shows.",
+    "L-1 single-regime (2018-2026 US), one board design; no train/test split specific to this board."
+   ]
+  },
+  "date": "2026-09-03",
+  "validator": "Internal model-risk review (lane S) — read of pipeline/engine_gap.py and its in-file backtest citations; the 2.1M name-day study was not independently recomputed.",
+  "rating": "FIT FOR LIMITED USE",
+  "reliance": "Relies entirely on the engine docstring's own cited backtest; no independent replication.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Use the dated gap_history/ snapshots (premarket gap vs realised open gap) to measure the drift once enough history accrues, and confirm the reversal-band edge survives on the premarket number.",
+    "status": "open"
+   }
+  ],
+  "sections": {
+   "conceptual_soundness": "Strong: the design was explicitly built AFTER measuring the naive version loses, and the board is structured around that finding (leads with reversal, demotes fade) rather than around intuition.",
+   "data_quality": "Large backtest sample (2.1M name-days) but on the open gap, not the premarket indication the live board reads — see M-1.",
+   "backtesting": "One regime (2018-2026, US), one board design; the reversal-band result (+1.14%, n=8,642) is the strongest 2-s.e. finding in this codebase's research per its own framing.",
+   "monitoring": "No forward scoreboard for the live board; dated snapshots exist to build one but have not accrued enough history yet."
+  },
+  "counts": {
+   "High": 0,
+   "Medium": 1,
+   "Low": 1
+  }
+ },
+ "monitoring": {
+  "psi_max": 0.1084,
+  "status": "watch",
+  "as_of": "2026-11-30",
+  "source": "web/data/model_monitor.json"
+ }
+}

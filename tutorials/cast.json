@@ -1,0 +1,11 @@
+{
+  "_note": "Who appears in the stories. build_cast.py extracts their fields into web/data/tutor_cast.json (small). Symbols are rotation.json symbols; pairs are same-sector rivals a beginner knows.",
+  "pairs": [
+    ["KO", "PEP"], ["NVDA", "AMD"], ["NFLX", "DIS"], ["MCD", "SBUX"], ["AAPL", "MSFT"],
+    ["NKE", "HD"], ["TSLA", "RACE"], ["GOOGL", "META"], ["AMZN", "WMT"], ["COST", "TGT"],
+    ["UBER", "ABNB"], ["INTC", "MU"], ["SPOT", "RBLX"], ["BABA", "PDD"], ["ORCL", "CRM"]
+  ],
+  "rotation_fields": ["name", "sector", "region", "close", "r_1w", "r_1m", "r_3m", "r_6m", "r_1y", "ytd", "rs_1m", "rs_3m", "rs_6m", "rs_sec_3m", "mcap", "mom_bucket", "mom_score", "from_52w_high", "above200", "above50", "avg_val20", "beta_1y", "days_to_earnings", "accel", "vs50d"],
+  "fundamentals_fields": ["gross_margin", "op_margin", "fcf_margin", "fwd_pe", "pe", "ev_s", "ebit_ev", "de", "nd_ebitda", "div_yield", "eps_g", "rev_g", "ni_g", "fcf_g", "f_score", "g_score", "fcf_yield", "payout", "n_analysts", "roe", "roa", "current_ratio", "sbc_pct", "buyback_yield", "shares_g", "dilution"],
+  "valuation_fields": ["roic", "roic_spread", "implied_g", "implied_x", "hurdle", "req_cagr", "dcf_ok", "fdep", "debt_raised_pct", "capex_int", "equity_assets", "goodwill_pct", "asset_turn", "accruals", "coe", "credit_flag"]
+}

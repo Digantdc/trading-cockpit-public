@@ -1,0 +1,209 @@
+{
+ "id": "T-011",
+ "name": "FX / Currencies Board",
+ "slug": "fx-currencies-board",
+ "category": "Market data pipeline · cross-rate board + momentum/range/vol/stretch/carry calculator",
+ "asset_class": "G10 + EM FX (27 currencies, Singapore/India base)",
+ "perf_class": "tool",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "Global"
+  ],
+  "scope": "global cross-rate board (Singapore/India base)",
+  "problem": "What is every currency worth against USD/SGD/INR right now, and how stretched, carried and trending is each pair, on one board triangulated through USD?",
+  "method": "Deterministic cross-rate triangulation + momentum/range/vol/stretch(z-score)/carry(2y yield diff) per pair; its Trend chip is registered separately as rule model M-029 (D-006)",
+  "inputs": "TradingView real-time cross quotes (FX_IDC:BASEQUOTE) and OHLC bars (for real ATR); persisted 2y history (data/fx_series.parquet, re-seeded from TradingView); Yahoo gated behind ALLOW_YF=1, off by default; 2y government bond yields per currency",
+  "output": "27x27 cross-rate board (rate, 1-day chg) + ~22 pairs-vs-SGD/INR rows with momentum, range, vol, stretch, carry, trend",
+  "method_name": "Cross-rate triangulation",
+  "inputs_short": "TV FX quotes/OHLC + 2y bond yields",
+  "features": [
+   "Live FX cross-rate quotes",
+   "Real cross-pair price bars (ATR)",
+   "2-year daily currency history",
+   "2-year government bond yields",
+   "27 currencies, triangulated via USD"
+  ],
+  "output_short": "Cross-rate board + momentum/carry stats",
+  "horizon": "n/a — current-level board; carry/momentum stats quoted at multiple lookbacks (1D-60M)",
+  "universe": "27 currencies (AMER/APAC/EMEA), triangulated through USD",
+  "used_for": [
+   "FX tab — cross-rate board and momentum/vol/carry context",
+   "Feeds M-029 (the Trend chip, registered as its own rule model 2026-10-26); no other model consumes its output"
+  ],
+  "perf": [
+   [
+    "Trend chip",
+    "split out as rule model M-029 (D-006, 2026-10-26)"
+   ],
+   [
+    "Disclosed fade claim (t = −6.9)",
+    "not reproducible from any saved script; pre-registered DXY re-test NULL — see M-029"
+   ],
+   [
+    "Status",
+    "calculator; reviewed for correctness, not validated"
+   ]
+  ],
+  "surface": {
+   "tab": "FX",
+   "face": "Cross-rate board"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-09-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-03",
+   "summary": "See DEVELOPMENT.md change log."
+  }
+ ],
+ "classification": {
+  "class": "tool",
+  "subtype": "calculator",
+  "tests": {
+   "complex": false,
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T0/T1 fail: deterministic momentum/range/vol/stretch/carry statistics on observed FX levels — a calculator. Its Trend chip, disclosed as a fade signal, is registered as rule model M-029 (owner decision D-006).",
+  "feeds": [
+   "M-029"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_all.sh 22:30 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "Cross-rate/momentum/carry context for a Singapore/India base; not sized, not auto-traded, and no other model currently consumes its output."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "A deterministic cross-rate/momentum/range/vol/stretch/carry calculator across 27 currencies with a persisted history series; no ML fit, TradingView primary with the same Yahoo-emergency gating pattern as T-010."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "outputs": null,
+ "outputs_note": "A cross-rate board plus a pairs table (momentum/range/vol/stretch/carry) — descriptive current-state data, not a ranked list.",
+ "links": {
+  "code": "pipeline/engine_fx.py",
+  "dev_doc_md": "data/mrm_docs/T-011/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-011/VALIDATION.md",
+  "evidence": [
+   "pipeline/engine_fx.py",
+   "web/app.js (FX tab description, 2020-26 Trend-chip backtest)"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-011"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "TradingView real-time layer (FX_IDC:BASEQUOTE crosses)",
+   "use": "current board rates and real OHLC bars for ATR (data/fx_pairs_ohlc.parquet) — a triangulated cross's true high/low, not derived from two USD legs",
+   "pit": false
+  },
+  {
+   "name": "Persisted history (data/fx_series.parquet), re-seeded from TradingView",
+   "use": "~2y daily series per currency for momentum/range/vol/stretch",
+   "pit": false,
+   "caveat": "The module docstring says it \"fetches ~2y of daily FX from Yahoo\", but the actual yfinance call is gated behind ALLOW_YF=1 and off by default — live history relies on this persisted, TradingView-reseeded parquet, not a live Yahoo fetch. Documentation drift, not a functional defect."
+  },
+  {
+   "name": "2-year government bond yields per currency (data/fx_yields.parquet)",
+   "use": "carry proxy (yield differential)",
+   "pit": false,
+   "caveat": "Theoretical differential from government yields; a broker's swap spread makes realised carry smaller (disclosed in the tab's own copy)."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "A well-built deterministic cross-rate/momentum/carry calculator. Its Trend chip, once disclosed as a 2020-26 fade signal (t = −6.9), is now its own rule model, M-029: that claim is unreproduced and its DXY re-test NULL.",
+   "evidence": [
+    {
+     "label": "Real cross ATR",
+     "value": "computed on TradingView's actual cross bars",
+     "vs": "a derived ratio-of-two-USD-legs approximation",
+     "note": "the ratio of two daily highs is not the high of the cross — fixed by storing real cross OHLC"
+    },
+    {
+     "label": "Board coverage",
+     "value": "27 currencies, 78 pair rows",
+     "vs": "one quote per currency pair feed",
+     "note": "every cross triangulated through USD; rows vs USD, SGD and INR (fx.json as_of 2026-10-23)"
+    },
+    {
+     "label": "Trend chip",
+     "value": "registered as rule model M-029",
+     "vs": "a column inside this tool",
+     "note": "D-006 split, 2026-10-26: the 't = −6.9' fade claim is unreproduced and the pre-registered DXY re-test is NULL — governed on M-029's card"
+    }
+   ],
+   "caveats": [
+    "0.5-2% spreads on EM crosses and pegged names (VND, HKD) distort ATR-based ratios — disclosed in the tab's own copy.",
+    "The module docstring's Yahoo-fetch description is stale relative to the ALLOW_YF-gated, TradingView-reseeded reality (see data_sources)."
+   ]
+  },
+  "purpose": "Give a one-board cross-rate read (27 currencies, triangulated through USD) plus per-pair momentum/range/vol/stretch/carry stats for a Singapore/India-based trader, and disclose what history says about reading the Trend chip.",
+  "use": "FX tab context. Not a screen, not sized, not fed into any other model.",
+  "data_inputs": "27 currencies (`CURRENCIES`, AMER/APAC/EMEA); persisted ~2y daily series (`data/fx_series.parquet`); real cross OHLC bars (`data/fx_pairs_ohlc.parquet`) for ATR; 2-year government yields per currency (`data/fx_yields.parquet`) for carry. SEK/DKK/NOK/PLN added 2026-08-30 (\"Nordic + Warsaw markets\").",
+  "methodology": "Board: every currency quoted per 1 USD, then per SGD and per INR (numeraire-first, so one colour rule reads the whole table). Pairs table: momentum, 52-week range position, realized vol, 90-day stretch (z-score), carry (2y yield differential, scaled to a 20-session hold, `Carry 20d`), and trend state, computed per pair vs SGD/INR. ATR uses TradingView's real cross bars, not a ratio of two USD-leg highs/lows. Research aside: a 2020-26 per-currency-demeaned, date-clustered bootstrap found currencies that strengthened, or sat at their 52-week strongest, gave back value over the next 20 sessions — the descriptive Trend chip is disclosed as a fade indicator on this sample, not a trend-following one.",
+  "how_built": "pipeline/engine_fx.py: fetch each currency's series (TradingView primary; `os.environ.get('ALLOW_YF') != '1'` gates the Yahoo path off by default) -> normalize to \"per 1 USD\" -> persist to `fx_series.parquet` -> compute board + per-pair stats -> write `web/data/fx.json`.",
+  "assumptions": [
+   "TradingView's FX_IDC cross quotes are accurate and timely enough for a board read (not tick-precision, not a trading feed).",
+   "A 2-year government-yield differential is a fair carry proxy; broker swap spreads (not modelled) shrink realised carry.",
+   "The Trend-chip fade finding, measured over one dollar cycle (2020-26), is disclosed as sample-specific, not asserted as a stable law."
+  ],
+  "limitations": [
+   "Module docstring says it fetches Yahoo FX directly; the actual behavior is TradingView-primary with Yahoo gated off by default via ALLOW_YF — documentation drift.",
+   "The docstring's \"12x11 cross-rate matrix\" figure predates the 2026-08-30 Nordic+Warsaw expansion; the board now spans 27 currencies.",
+   "The Trend-chip fade backtest is one dollar cycle; EM-cross spreads (0.5-2%) and pegged names (VND, HKD) distort the ATR-based ratios it partly relies on."
+  ],
+  "testing": "No dedicated backtest applies to the board/calculator itself (deterministic arithmetic). The Trend-chip fade finding is a separately disclosed 2020-26 backtest (per-currency demeaned, date-clustered bootstrap) documented in the tab's own UI copy; not independently reproduced in this review.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Trend chip",
+     "split out as M-029 (D-006)"
+    ],
+    [
+     "Disclosed fade claim",
+     "unreproduced; DXY re-test NULL (see M-029)"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "n/a",
+  "note": "tool — reviewed for correctness, not validated for predictive use (a deterministic calculator; the one disclosed backtest is a research aside, not the tool's own output)",
+  "date": "2026-09-03",
+  "findings": [
+   "Low — the module docstring says it \"fetches ~2y of daily FX from Yahoo\", but the actual fetch is gated behind ALLOW_YF=1 and off by default; live history relies on the persisted, TradingView-reseeded parquet. Documentation drift, not a functional defect.",
+   "Low — the docstring's \"12x11 cross-rate matrix\" figure is stale: it predates the 2026-08-30 Nordic+Warsaw expansion, and the board now spans 27 currencies.",
+   "RESOLVED (2026-10-26, D-006) — the classification note on the Trend chip's fade implication: the chip is registered as its own rule model, M-029; the board stays a tool · calculator. Note for M-029: no saved script reproduces the t = −6.9 figure, and the pre-registered DXY re-test is NULL."
+  ]
+ }
+}

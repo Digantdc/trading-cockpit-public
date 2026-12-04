@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../styles.css"><style>body{background:var(--bg);color:var(--text);padding:16px;font-family:sans-serif}.c{max-width:760px;border:1px solid var(--border);background:var(--panel);padding:8px;margin:8px 0}</style></head>
+<body><div class="c" id="a"></div><pre id="out"></pre>
+<script src="../surface3d.js?v=t1"></script><script>
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
+const pts='NVDA AMD AVGO QCOM INTC MU TXN ADI MRVL ARM NXPI ON MCHP LSCC'.split(' ').map((l,i)=>{const x=rnd()*40, y=5+rnd()*35; return {label:l,x,y,z:2+0.12*x+0.25*y+(rnd()-0.5)*2+(i===0?6:0),self:i===0};});
+const h=S3D.scatter(document.getElementById('a'),{pts,xLabel:'ROIC %',yLabel:'Revenue growth %',zLabel:'EV/Sales',plane:true,shadows:true,height:380});
+const pl=h.plane(); document.getElementById('out').textContent=JSON.stringify({a:+pl.a.toFixed(2),b:+pl.b.toFixed(3),c:+pl.c.toFixed(3),r2:+pl.r2.toFixed(3),n:pl.n,nAll:pl.nAll,self:{z:+pl.self.z.toFixed(2),zhat:+pl.self.zhat.toFixed(2),resid:+pl.self.resid.toFixed(2)},mis_iso:+h.misread('iso').pct.toFixed(3),cam:h.camera()});
+</script></body></html>

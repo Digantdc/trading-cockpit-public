@@ -1,0 +1,48 @@
+/* cv3d.css — 3D prototypes inside Competitor Analysis ▸ Charts (lane lab3d-cv, localhost only). Page tokens only,
+   so light / dark / skins follow the site. Prefix cv3d-. */
+
+/* the 2D | 3D switch (panel captions, Positioning selects row) and the Level | 5-day change switch */
+.cv3d-seg {
+  display: inline-flex; flex: none; align-self: center; margin-left: auto; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 999px; font-size: 10.5px; line-height: 1.5;
+}
+.cmp-reset:not([hidden]) + .cv3d-seg { margin-left: 6px; }
+.cv3d-seg button { font: inherit; padding: 1px 9px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.cv3d-seg button + button { border-left: 1px solid var(--border); }
+.cv3d-seg button:hover:not(:disabled) { color: var(--text); }
+.cv3d-seg button.on { background: var(--accent); color: #fff; font-weight: 600; }
+.cv3d-seg button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* a Charts panel in 3D: the 2D plot steps aside, the panel takes the full row on wide screens */
+.cmp-panel.cv3d-on > .cmp-plot { display: none; }
+@media (min-width: 900px) { .cmp-panel.cv3d-on { grid-column: span 2; } }
+.cv3d-wrap { min-width: 0; }
+.cv3d-zrow { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 0 0 2px; }
+.cv3d-zrow .cmp-ax { margin: 0; }
+.cv3d-hz { font-size: 10.5px; color: var(--muted); }
+.cv3d-plot { min-height: 340px; }
+.cv3d-mis { margin: 4px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--text); }
+.cv3d-mis b { color: var(--accent); }
+.cv3d-mis-d { color: var(--muted); font-size: 10.5px; white-space: nowrap; }
+.cv3d-empty { margin: 0; padding: 40px 8px; text-align: center; font-size: 12px; color: var(--muted); }
+
+/* Overview Positioning (#cv-scatter) in 3D */
+.cv3d-pos.cv3d-on > :not(.cv3d-wrap) { display: none; }
+.cv3d-pz { margin-left: 8px; }
+.cv3d-note { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+
+/* the volatility surface card */
+.cv3d-volcard { margin-top: 12px; }
+.cv3d-vh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.cv3d-vh h3 { margin: 0; }
+.cv3d-vh .cv3d-seg { font-size: 11.5px; }
+.cv3d-read { margin: 6px 0 8px; max-width: 980px; font-size: 13px; line-height: 1.5; color: var(--text); }
+.cv3d-one { margin: 0 0 6px; font-size: 11.5px; color: var(--muted); }
+.cv3d-terms, .cv3d-foot { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
+.cv3d-terms b { color: var(--text); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .cv3d-read { font-size: 12.5px; }
+  .cv3d-hz { display: none; }
+  .cv3d-mis-d { white-space: normal; }
+}

@@ -1,0 +1,42 @@
+{
+  "file": "swing.json",
+  "format": "json",
+  "built_at": "2026-09-25T09:55:51+00:00",
+  "shape": "row_list",
+  "required_keys": [
+    "as_of",
+    "method",
+    "rows"
+  ],
+  "columns": {
+    "atr_pct": "float",
+    "avg_val20": "float",
+    "avg_vol20": "float",
+    "bbw_pctile": "float",
+    "close": "float",
+    "days_to_earnings": "mixed|null",
+    "gap5d": "mixed|null",
+    "gap_follow": "float",
+    "name": "str",
+    "obv_slope": "float",
+    "pullback_atr": "float",
+    "rs_1m": "float",
+    "rs_3m": "float",
+    "rs_6m": "float",
+    "rs_sector": "float",
+    "rvol5": "float",
+    "score": "float",
+    "score_exp10": "float",
+    "score_hold10": "float",
+    "score_up10": "float",
+    "sector": "str",
+    "setup": "str",
+    "si_chg": "null",
+    "si_date": "null",
+    "si_dtc": "null",
+    "si_pct": "null",
+    "symbol": "str",
+    "trend_eff": "float",
+    "vol_accum": "float"
+  }
+}

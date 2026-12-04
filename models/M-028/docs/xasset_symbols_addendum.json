@@ -1,0 +1,1055 @@
+{
+ "_how": "Merge into pipeline/xasset_symbols.json 'symbols' (shared file: snapshot + md5 + anchored edit), then: python3 pipeline/seed_xasset_history.py --topup --symbols <these keys> --max 80 (detached).",
+ "symbols": {
+  "TSX:TSX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "FTSE:UKX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "XETR:DAX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); TOTAL-RETURN index"
+  },
+  "XETR:DAXK": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); symbol unverified - drop if the topup logs symbol_error"
+  },
+  "EURONEXT:PX1": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "SIX:SMI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "EURONEXT:AEX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "INDEX:FTSEMIB": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "BME:IBC": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "OMXSTO:OMXS30": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "OMXCOP:OMXCPI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); symbol unverified - drop if the topup logs symbol_error"
+  },
+  "OMXCOP:OMXC20": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); symbol unverified - drop if the topup logs symbol_error"
+  },
+  "OSL:OBX": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); TOTAL-RETURN index"
+  },
+  "GPW:WIG20": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "OMXHEX:OMXH25": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "OMXHEX:OMXHPI": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 8.5,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); symbol unverified - drop if the topup logs symbol_error"
+  },
+  "ASX:XJO": {
+   "kind": "equity_index",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 6,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "FX_IDC:USDCAD": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "FX_IDC:GBPUSD": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "FX_IDC:USDCHF": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "FX_IDC:USDSEK": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "FX_IDC:USDNOK": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "FX_IDC:USDDKK": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "FX_IDC:USDPLN": {
+   "kind": "fx",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 24,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWJ": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWY": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWH": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWT": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWC": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWU": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWG": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWQ": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWL": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWN": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWI": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWP": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:EWD": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "CBOE:EDEN": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); symbol unverified - drop if the topup logs symbol_error"
+  },
+  "CBOE:ENOR": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); symbol unverified - drop if the topup logs symbol_error"
+  },
+  "AMEX:EPOL": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "CBOE:EFNL": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md); symbol unverified - drop if the topup logs symbol_error"
+  },
+  "NASDAQ:MCHI": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "AMEX:FXI": {
+   "kind": "etf",
+   "session_rule": "exchange_local",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 7.5,
+   "open_utc_hour": 13.5,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:GB02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:DE02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:CH02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:SE02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:DK02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:NO03Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:NO01Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:PL02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:CA02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:AU02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:JP02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:KR02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:HK02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:TW02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:IN02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:SG02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:CN02Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:GB10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:FR10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:IT10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:ES10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:NL10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:CH10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:SE10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:DK10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:NO10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:PL10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:FI10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:CA10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:AU10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:HK10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  },
+  "TVC:TW10Y": {
+   "kind": "rate",
+   "session_rule": "ts+6h",
+   "expected_lag_days": 2,
+   "publish_lag_sessions": 0,
+   "session_hours": 23,
+   "open_utc_hour": null,
+   "active": true,
+   "fallback": [],
+   "faces": [
+    "models"
+   ],
+   "note": "M-028 country relative-return panel (models/M-028/docs/PULL_PLAN.md)"
+  }
+ }
+}

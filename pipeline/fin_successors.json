@@ -1,0 +1,160 @@
+{
+ "about": "Lines TradingView stopped serving because the company now trades under another code (read by pipeline/fetch_financials.py, fill_gaps). same=true: the same company (board move, new ticker, rename, holding-company swap) - its Financials page shows the new line's statements. same=false: merged into another company - the page keeps its own last statements and links to the buyer. Checked 2026-11-11 with TradingView symbol search plus price bars (the new line's first trade follows the old line's last). US renames (same SEC registrant, new name and ticker) added 2026-11-11 from fin_sec_backfill's former-name matches.",
+ "map": {
+  "6467.TWO": {
+   "to": "6467.TW",
+   "same": true,
+   "why": "moved from TPEx to the Taiwan Stock Exchange"
+  },
+  "7710.TWO": {
+   "to": "7710.TW",
+   "same": true,
+   "why": "moved from TPEx to the Taiwan Stock Exchange"
+  },
+  "7855.TWO": {
+   "to": "7855.TW",
+   "same": true,
+   "why": "moved from TPEx to the Taiwan Stock Exchange"
+  },
+  "8908.TWO": {
+   "to": "8908.TW",
+   "same": true,
+   "why": "moved from TPEx to the Taiwan Stock Exchange"
+  },
+  "2915.HK": {
+   "to": "2670.HK",
+   "same": true,
+   "why": "this counter closed; the H shares trade as 2670"
+  },
+  "2922.HK": {
+   "to": "1196.HK",
+   "same": true,
+   "why": "temporary counter closed; the main counter is 1196"
+  },
+  "2923.HK": {
+   "to": "2113.HK",
+   "same": true,
+   "why": "temporary counter closed; the main counter is 2113"
+  },
+  "ACT.DE": {
+   "to": "ACT0.DE",
+   "same": true,
+   "why": "new Xetra ticker"
+  },
+  "PFSE.DE": {
+   "to": "PFS0.DE",
+   "same": true,
+   "why": "new Xetra ticker"
+  },
+  "BQF.SI": {
+   "to": "9PQ.SI",
+   "same": true,
+   "why": "new SGX code"
+  },
+  "1OKE.MI": {
+   "to": "OKE",
+   "same": true,
+   "why": "the Milan line closed; the primary listing is in New York"
+  },
+  "HEG.NS": {
+   "to": "HEGAM.NS",
+   "same": true,
+   "why": "renamed HEG Advanced Materials"
+  },
+  "PERR.PA": {
+   "to": "ALPER.PA",
+   "same": true,
+   "why": "moved to Euronext Growth Paris"
+  },
+  "SVEAF.ST": {
+   "to": "SVEAF-B.ST",
+   "same": true,
+   "why": "trades as the class B share"
+  },
+  "AII.TO": {
+   "to": "ALM",
+   "same": true,
+   "why": "left the TSX; trades on NASDAQ"
+  },
+  "FWZ.V": {
+   "to": "FWZ.TO",
+   "same": true,
+   "why": "moved from TSX Venture to the TSX"
+  },
+  "HSTR.V": {
+   "to": "HSTR.TO",
+   "same": true,
+   "why": "moved from TSX Venture to the TSX"
+  },
+  "SCZ.V": {
+   "to": "SCZ.TO",
+   "same": true,
+   "why": "moved from TSX Venture to the TSX"
+  },
+  "TALA.V": {
+   "to": "TALA.TO",
+   "same": true,
+   "why": "moved from TSX Venture to the TSX"
+  },
+  "NFG.V": {
+   "to": "NFGC.TO",
+   "same": true,
+   "why": "moved from TSX Venture to the TSX as NFGC"
+  },
+  "HOM-UN.TO": {
+   "to": "BSRT-UN.TO",
+   "same": true,
+   "why": "new TSX ticker"
+  },
+  "TXG.TO": {
+   "to": "TXR.TO",
+   "same": true,
+   "why": "renamed Torex Resources"
+  },
+  "9508.T": {
+   "to": "642A.T",
+   "same": true,
+   "why": "now held by KYUDEN Holdings after a holding-company reorganisation"
+  },
+  "7240.T": {
+   "to": "641A.T",
+   "same": true,
+   "why": "now held by NOK Group after a holding-company reorganisation"
+  },
+  "PSKY": {
+   "to": "SKYD",
+   "same": true,
+   "why": "renamed Skydance Corporation after the Warner Bros. Discovery merger"
+  },
+  "WBD": {
+   "to": "SKYD",
+   "same": false,
+   "why": "merged into Skydance Corporation, formerly Paramount Skydance"
+  },
+  "BBBY": {
+   "to": "NXH",
+   "same": true,
+   "why": "renamed Neighborhood Intelligence"
+  },
+  "BRR": {
+   "to": "SVIA",
+   "same": true,
+   "why": "renamed Silvia"
+  },
+  "CMII": {
+   "to": "IPXG",
+   "same": true,
+   "why": "renamed Inflection Point Acquisition Corp. VII"
+  },
+  "EQR": {
+   "to": "VMRK",
+   "same": true,
+   "why": "renamed Vivmark Residential"
+  },
+  "HLX": {
+   "to": "HOS",
+   "same": true,
+   "why": "renamed Hornbeck Offshore Services"
+  }
+ }
+}

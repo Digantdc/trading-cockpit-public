@@ -1,0 +1,7 @@
+/* col_presets.css — Swing · Value · Default chips beside ⚙ Columns (2026-10-16). Tokens only. */
+.col-presets{display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:middle}
+.col-presets[hidden]{display:none}
+.col-presets button{font:inherit;font-size:11.5px;line-height:1.2;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--muted);cursor:pointer}
+.col-presets button:hover{color:var(--accent);border-color:var(--accent)}
+.col-presets button.on{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.col-presets-note{font-size:11px;color:var(--muted);margin-left:4px}

@@ -1,0 +1,221 @@
+{
+ "id": "T-007",
+ "name": "IV history fetch",
+ "slug": "iv-history-fetch",
+ "category": "Options · data pipeline",
+ "asset_class": "US single-stock options",
+ "perf_class": "tool",
+ "horizon_sessions": null,
+ "benchmark": null,
+ "target_return": null,
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "IV rank is the most-used number on a vol desk and the options tab had none, because accruing daily snapshots off the chain walk produced 12 irregular files in six weeks.",
+  "method": "One IBKR reqHistoricalData call per symbol with whatToShow=OPTION_IMPLIED_VOLATILITY: two years of daily 30-day model IV on the underlying.",
+  "inputs": "IB Gateway historical data, one request per underlying",
+  "output": "data/iv_history.parquet — symbol, date, iv, hv",
+  "method_name": "IBKR historical IV pull",
+  "inputs_short": "IB Gateway historical IV request",
+  "features": [
+   "30-day model implied vol, daily",
+   "Up to 2 years per symbol",
+   "621 US underlying symbols"
+  ],
+  "output_short": "2y daily IV/HV history per symbol",
+  "horizon": "2 years of daily history per name",
+  "universe": "621 US underlyings, 312,967 daily rows, 2024-08-14 to 2026-09-01",
+  "used_for": [
+   "iv_rank / iv_pctile on the Options tab",
+   "5% options sleeve",
+   "The panel behind T-006, M-004 and M-006"
+  ],
+  "perf": [
+   [
+    "Rows / symbols",
+    "312,967 / 621"
+   ],
+   [
+    "Measured throughput",
+    "0.84 s/symbol"
+   ],
+   [
+    "Full 620-symbol backfill",
+    "~9 minutes"
+   ]
+  ],
+  "surface": {
+   "tab": "Options",
+   "face": "IV rank / percentile"
+  }
+ },
+ "status": "production",
+ "owner": "Digant",
+ "created": "2026-08-14",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-08-14",
+   "summary": "Replaced the failed daily-snapshot accrual with a direct historical pull. Measured against the live Gateway: 12/12 symbols, 0.84 s/symbol, no pacing violations, 251 daily bars for '1 Y' and 501 for '2 Y'.",
+   "metrics": {
+    "secs_per_symbol": 0.84,
+    "rows": 312967,
+    "symbols": 621
+   }
+  }
+ ],
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A single-table fetch that takes no position. It is the sole source of every IV-percentile field and of the audit panel, so a gap silently narrows what can be measured — but it shows as missing coverage, never as a trade."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "One historical request per symbol into a four-column parquet. No derived quantity, no fitting and no cross-sectional logic; the only real concerns are pacing and coverage."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": "2026-09-03"
+ },
+ "classification": {
+  "class": "tool",
+  "subtype": "data",
+  "tests": {
+   "complex": false,
+   "estimates_unknown": false,
+   "theory_assumptions": false,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "T0 already fails: a vendor time series copied to disk with no transformation. It estimates nothing and assumes nothing beyond the vendor's own IV definition — a data tool by every limb of the test.",
+  "feeds": [
+   "M-004",
+   "M-006",
+   "T-006"
+  ],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "run_options.sh ladder, appended after the chain walk; the store resumes on rc=0 and never restarts from scratch.",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "revalidation": "24m",
+  "monitoring": "row and symbol counts per run plus the max date in the parquet; a stale max date is the signal that the Gateway is wedged."
+ },
+ "development": {
+  "summary": {
+   "verdict": "Does exactly one thing correctly and cheaply. The only material caveat is survivorship: the store holds the names in today's options universe, and nothing delisted since 2024-08 was ever backfilled.",
+   "evidence": [
+    {
+     "label": "Store size",
+     "value": "312,967 rows / 621 symbols",
+     "vs": "12 irregular snapshots in six weeks under the old plan",
+     "note": "2024-08-14 to 2026-09-01; columns symbol, date, iv, hv; 2.2 MB on disk"
+    },
+    {
+     "label": "Measured throughput",
+     "value": "0.84 s/symbol",
+     "vs": "a 14.5-hour chain walk that produced 139 usable IVs",
+     "note": "12-symbol test against the live Gateway, 2026-08-14, no pacing violations"
+    },
+    {
+     "label": "Bars returned",
+     "value": "251 for '1 Y', 501 for '2 Y'",
+     "vs": "expected trading-day counts",
+     "note": "consistent with daily bars on a US calendar"
+    },
+    {
+     "label": "Cost model",
+     "value": "historical data under the flat subscription",
+     "vs": "streaming market-data lines",
+     "note": "consumes none of the ~100 streaming lines the chain walk fights over and needs no per-contract OPRA entitlement"
+    }
+   ],
+   "caveats": [
+    "Survivorship: only names in today's options universe, no delisted backfill — the bias that most flatters short-vol research built on this panel.",
+    "IBKR's 30-day model IV on the UNDERLYING is not a traded contract price: no strike, no expiry, no bid-ask, no roll."
+   ]
+  },
+  "purpose": "Hold a consistent daily 30-day implied-vol series per US underlying so the tab can compute a real IV rank and percentile, and so any vol rule can be measured at all.",
+  "use": "Feeds iv_rank and iv_pctile on the Options tab, the whole panel behind the tag audit (T-006), the AR(1) reversion and percentile cells in the lens suite (M-006), and the IV-percentile branches of the strategy tags (M-004).",
+  "data_inputs": "IB Gateway historical data only: reqHistoricalData with whatToShow='OPTION_IMPLIED_VOLATILITY', daily bars, up to 2 years per symbol. No scanner call, no web request, no billed per-use request.",
+  "methodology": "One request per underlying; the daily bar's close is stored as `iv` alongside `hv`, keyed on (symbol, date), appended into a single parquet that resumes rather than rebuilds. No smoothing, no interpolation, no forward-fill: a missing session stays missing.",
+  "how_built": "pipeline/fetch_iv_history.py -> data/iv_history.parquet, run from run_options.sh after the chain walk.",
+  "assumptions": [
+   "IBKR's 30-day constant-maturity model IV is a stable, comparable definition across names and across time.",
+   "A daily close of that series is the right granularity for a percentile and for a 21-session forward study.",
+   "Resuming an append-only store is safe — no historical value is ever revised by the vendor."
+  ],
+  "limitations": [
+   "Survivorship: 621 names as of today, no delisted backfill.",
+   "Two years maximum, so percentile fields with a strict 252-session window only exist over the most recent portion and cannot be split into two full halves.",
+   "IV on the underlying, not on a contract — every downstream vol-point figure is an upper bound.",
+   "A wedged Gateway simply produces no new rows; the store's max date is the only detector."
+  ],
+  "testing": "Correctness review only: store shape (312,967 x 4), symbol count (621), date range (2024-08-14 to 2026-09-01) and the documented throughput measurement read against the live file. No predictive test applies to a vendor series.",
+  "period": {
+   "train": "n/a",
+   "test": "n/a",
+   "oos": "none",
+   "as_of": "2026-09-03"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Rows / symbols in the store",
+     "312,967 / 621"
+    ],
+    [
+     "Date range",
+     "2024-08-14 to 2026-09-01"
+    ],
+    [
+     "Throughput (measured 2026-08-14)",
+     "0.84 s/symbol, no pacing violations"
+    ],
+    [
+     "Full backfill",
+     "~9 minutes for 620 symbols"
+    ]
+   ],
+   "standard": []
+  }
+ },
+ "validation": {
+  "status": "n/a",
+  "note": "tool — reviewed for correctness, not validated for predictive use",
+  "date": "2026-09-03",
+  "findings": [
+   "Medium — survivorship is the single most consequential property of this store, because every short-vol result on the dashboard is computed on it. It is disclosed in T-006 and M-006 but not in the parquet or in any UI surface.",
+   "Low — two years is the ceiling, which is what forces 'one regime' onto every options study built on it. A one-off longer pull, if the vendor allows it, would change what M-006's grid can claim.",
+   "Low — no integrity check on the store: nothing asserts that a symbol's series is monotonic in date or free of duplicate rows after a resume.",
+   "Low — the store's max date (currently 2026-09-01) is the de facto staleness detector, and it is not surfaced on the freshness banner alongside the tabs it feeds."
+  ]
+ },
+ "outputs": null,
+ "outputs_note": "No ranked list: this is a raw time-series store (symbol, date, iv, hv) read by other engines. It publishes nothing to the UI directly.",
+ "links": {
+  "code": "pipeline/fetch_iv_history.py",
+  "dev_doc_md": "data/mrm_docs/T-007/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/T-007/VALIDATION.md",
+  "evidence": [
+   "OPTIONS_ASSESSMENT.md",
+   "web/data/options_audit.json",
+   "valuation-models/OPTION_LENSES_VALIDATION.md"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/T-007"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "IB Gateway historical data (OPTION_IMPLIED_VOLATILITY)",
+   "use": "the entire store",
+   "pit": true,
+   "caveat": "IBKR's model IV on the underlying, 2-year ceiling, today's universe only"
+  }
+ ]
+}

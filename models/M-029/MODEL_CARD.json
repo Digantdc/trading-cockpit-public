@@ -1,0 +1,305 @@
+{
+ "id": "M-029",
+ "name": "FX Trend chip (SMA 50/200 state)",
+ "slug": "fx-trend-chip",
+ "category": "FX technical · three-state trend rule on the FX board (context-only)",
+ "asset_class": "G10 + EM FX (26 currencies × vs USD / SGD / INR = 78 board rows)",
+ "summary": {
+  "region": [
+   "Global"
+  ],
+  "scope": "global FX board rows (Singapore/India base)",
+  "problem": "Is each FX pair in an up, down or mixed trend — and does an 'up' chip carry the disclosed fade reading (strengthened currencies give back over the next 20 sessions), or is that claim not supported?",
+  "method": "up = rate > SMA50 > SMA200, down = the mirror, else flat, per pair on the persisted daily series; a disclosed fade reading (t = −6.9) that no saved script reproduces",
+  "inputs": "Persisted daily FX levels per currency (data/fx_series.parquet, TradingView), triangulated to each cross by T-011",
+  "output": "Trend chip (up / flat / down) on every FX board row and the 'All trends' filter",
+  "method_name": "SMA 50/200 trend state",
+  "inputs_short": "Daily FX levels from T-011",
+  "features": [
+   "Latest cross rate",
+   "50-session average",
+   "200-session average"
+  ],
+  "output_short": "up / flat / down chip per pair",
+  "horizon": "disclosed reading: next 20 sessions (re-test: 21 sessions)",
+  "universe": "78 FX board rows: 26 currencies vs USD, vs SGD and vs INR",
+  "used_for": [
+   "FX tab — Trend column and the 'All trends' chip filter (context)",
+   "Not a screen, not sized, feeds no other model"
+  ],
+  "perf": [
+   [
+    "Disclosed fade claim (2020-26, 'liquid pairs')",
+    "−0.39%/20d, t = −6.9 — not reproducible from any saved script"
+   ],
+   [
+    "Pre-registered re-test on DXY (2004-26, 21 sessions)",
+    "NULL: +0.15pp vs all days, 95% CI −0.15 to +0.47pp, q = 0.50"
+   ],
+   [
+    "Status",
+    "registered 2026-10-26 (D-006); not validated"
+   ]
+  ],
+  "surface": {
+   "tab": "FX",
+   "face": "Pairs table · Trend"
+  }
+ },
+ "status": "context-only — registered 2026-10-26 (D-006), not validated",
+ "owner": "Digant",
+ "created": "2026-10-26",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-10-26",
+   "summary": "Registered as its own rule model, split out of T-011 (owner decision D-006). The rule is unchanged from the board's existing chip (engine_fx.build_row): up = rate > SMA50 > SMA200, down = rate < SMA50 < SMA200, else flat; nothing it computes changed."
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "rule",
+  "tests": {
+   "complex": false,
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": false
+  },
+  "rationale": "The rule itself is a fixed SMA-order test (T0 no, so the tests say tool), but the chip was disclosed as a backtested fade signal (t = −6.9) — a claim about the next 20 sessions. Owner override (D-006): governed as a rule model.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": {
+   "class": "model",
+   "by": "Digant (owner)",
+   "date": "2026-10-26",
+   "why": "D-006: split from T-011 — the board stays a calculator; its Trend chip carries a disclosed, backtested fade reading, so it is registered and governed as a rule model even though the SMA rule alone is not complex."
+  }
+ },
+ "perf_class": "descriptive",
+ "horizon_sessions": 21,
+ "benchmark": "all-days average (DXY, 21 sessions)",
+ "target_return": null,
+ "frequency": {
+  "scoring": "daily",
+  "scoring_note": "computed with the FX board by pipeline/engine_fx.py in run_all.sh 22:30 SGT",
+  "data_refresh": "daily",
+  "retrain": "n/a (no fitted parameters)",
+  "retrain_note": "50 and 200 sessions are market conventions, not tuned on data; nothing is re-estimated.",
+  "revalidation": "36m",
+  "monitoring": "annual / on trigger; the pre-registered DXY test (fx_trend_fade_dxy) is re-measured with the Macro insight basetable"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "A context chip and filter on the FX tab: nothing is sized or traded on it, no other model consumes it, and the tab copy already says it is not a forecast."
+ },
+ "complexity": {
+  "rating": "Low",
+  "rationale": "Two moving averages and an order test per pair on one TradingView-sourced series; no fit, no calibration, one upstream (T-011)."
+ },
+ "cadence": {
+  "last_retrain": null,
+  "last_validation": null
+ },
+ "outputs": null,
+ "outputs_note": "A three-state chip on each FX board row (2026-10-23: 32 up, 28 flat, 18 down of 78) — descriptive state, not a ranked list.",
+ "links": {
+  "code": "pipeline/engine_fx.py (build_row: trend)",
+  "dev_doc_md": "data/mrm_docs/M-029/DEVELOPMENT.md",
+  "validation_doc_md": "data/mrm_docs/M-029/VALIDATION.md",
+  "evidence": [
+   "models/T-011/DEVELOPMENT.md §3 (the disclosed claim as registered 2026-09-03)",
+   "pipeline/baserates/fx.py (fx_trend_fade_dxy, rule frozen 2026-09-25)",
+   "data/insights_basetable_fx.json (measured 2026-10-20)",
+   "pipeline/engine_fx_insights.py ('unreproduced' block)"
+  ],
+  "github": "https://github.com/Digantdc/trading-cockpit/tree/main/models/M-029"
+ },
+ "github": null,
+ "data_sources": [
+  {
+   "name": "T-011 FX / Currencies Board (data/fx_series.parquet, TradingView)",
+   "use": "daily level of each cross, triangulated through USD; the chip reads the last close and its 50/200-session averages",
+   "pit": false,
+   "caveat": "Needs 200 sessions of history; a shorter series reads 'flat'. Pegged names (VND, HKD) sit near their averages and read 'flat' most of the time."
+  }
+ ],
+ "development": {
+  "summary": {
+   "verdict": "A fixed SMA 50/200 trend rule that was disclosed as a fade signal (t = −6.9). No saved script reproduces that number, and the one pre-registered re-test (DXY, 2004-26) is NULL with the opposite sign.",
+   "evidence": [
+    {
+     "label": "Disclosed fade claim (2020-26 liquid pairs)",
+     "value": "−0.39% over 20 sessions, t = −6.9",
+     "vs": "0% (no effect)",
+     "note": "hit 43.5%, per-currency demeaned, date-clustered bootstrap — as registered on T-011 2026-09-03; not reproducible from any saved script"
+    },
+    {
+     "label": "Pre-registered re-test: DXY 'up' → next 21 sessions",
+     "value": "+0.15pp",
+     "vs": "all-days average (+0.08%)",
+     "note": "95% CI −0.15 to +0.47pp, p = 0.31, q(BH) = 0.50, n = 1,718 days (115 non-overlapping), 2004-01 → 2026-09: NULL, and the wrong sign for a fade"
+    },
+    {
+     "label": "Split halves of the re-test",
+     "value": "+0.36pp / −0.01pp",
+     "vs": "a stable negative (fade) effect",
+     "note": "neither half shows a fade"
+    },
+    {
+     "label": "Chips on the board today",
+     "value": "32 up · 28 flat · 18 down",
+     "vs": "78 board rows",
+     "note": "fx.json as_of 2026-10-23"
+    }
+   ],
+   "caveats": [
+    "The re-test covers DXY only, not the 26-currency pairs the claim was about; the pairs-level claim is untested, not refuted.",
+    "The −0.39% / t = −6.9 figure still appears in two FX column tooltips (Δ1M / ATR, Carry 20d), attributed to extension rather than the chip."
+   ]
+  },
+  "purpose": "Label each FX board row's standing direction (up / flat / down) so the pairs table can be filtered by trend.",
+  "use": "FX tab context and the 'All trends' filter. Not a screen, not sized, feeds no other model.",
+  "business_need": "A one-glance direction read beside momentum, stretch and carry, for a Singapore/India-based trader.",
+  "data_inputs": "The daily level series of each cross from T-011 (data/fx_series.parquet via engine_fx.cross), forward-filled up to 3 missing sessions for levels only.",
+  "methodology": "Per pair: SMA50 and SMA200 of the level series. up when last > SMA50 > SMA200; down when last < SMA50 < SMA200; flat otherwise, or when fewer than 200 sessions exist. The fade reading attached to it (2026-09) said an 'up'/strengthened currency gives back about 0.39% over the next 20 sessions.",
+  "how_built": "pipeline/engine_fx.py build_row() computes vs50d, vs200d and trend in the same pass as the board; web/app.js renders the Trend column and the signalField 'trend' chip filter.",
+  "assumptions": [
+   "Moving-average order is a fair description of a standing trend (convention, not fitted).",
+   "Any forward reading of the chip must come from a reproducible, pre-registered test; the 2026-09 fade figure does not meet that bar."
+  ],
+  "limitations": [
+   "The t = −6.9 fade claim cannot be reproduced from any saved script (engine_fx_insights.py 'unreproduced'; baserates/fx.py).",
+   "The only reproducible re-test is on DXY, not on the board's pairs.",
+   "Pegged or managed currencies (VND, HKD) and wide EM spreads make the chip uninformative for those rows."
+  ],
+  "testing": "Pre-registered rule fx_trend_fade_dxy (frozen 2026-09-25, hash d4a3dded): circular moving-block bootstrap, block 21, 2,000 draws, reference = all days, Benjamini–Hochberg across the Macro insight basetable. Result NULL (CI spans 0).",
+  "period": {
+   "train": "not stated",
+   "test": "2004-01→2026-09",
+   "oos": "pre-registered test",
+   "as_of": "2026-10-20"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Disclosed fade claim",
+     "−0.39%/20d, t = −6.9 (unreproduced)"
+    ],
+    [
+     "DXY re-test (pre-registered)",
+     "+0.15pp, CI −0.15 to +0.47pp, NULL"
+    ]
+   ],
+   "standard": [
+    {
+     "key": "edge_pp",
+     "value": 0.15,
+     "unit": "pp",
+     "ci": [
+      -0.15,
+      0.47
+     ],
+     "vs": "all-days DXY 21-session mean (+0.08%)",
+     "window": "2004-01→2026-09",
+     "source": "data/insights_basetable_fx.json · fx_trend_fade_dxy (measured 2026-10-20)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "cells_tested",
+     "value": 1,
+     "unit": "",
+     "ci": null,
+     "vs": "pre-registered DXY test",
+     "window": "2004-01→2026-09",
+     "source": "data/insights_basetable_fx.json · fx_trend_fade_dxy (measured 2026-10-20)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "cells_surviving",
+     "value": 0,
+     "unit": "",
+     "ci": null,
+     "vs": "1 tested (BH q = 0.50)",
+     "window": "2004-01→2026-09",
+     "source": "data/insights_basetable_fx.json · fx_trend_fade_dxy (measured 2026-10-20)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "n_obs",
+     "value": 1718,
+     "unit": "",
+     "ci": null,
+     "vs": "115 non-overlapping windows, 31 episodes",
+     "window": "2004-01→2026-09",
+     "source": "data/insights_basetable_fx.json · fx_trend_fade_dxy (measured 2026-10-20)",
+     "measurable": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "status": "not validated",
+  "note": "Registered 2026-10-26 (D-006) without a model validation. What exists: an unreproducible disclosed claim and one pre-registered re-test on DXY that is NULL. No validation report has been written for the chip as a model.",
+  "summary": {
+   "verdict": "NOT VALIDATED. Read the chip as a description of where the rate sits, never as a fade or trend-following signal: the t = −6.9 claim is unreproduced and the DXY re-test is NULL.",
+   "may_use": [
+    "As a description of where the rate sits against its 50- and 200-session averages, as the tab copy says."
+   ],
+   "must_not": [
+    "Fade an 'up' chip (or follow it) on the strength of the −0.39% / t = −6.9 figure — no saved script reproduces it.",
+    "Quote the DXY re-test as evidence for the board's pairs; it tests DXY only."
+   ],
+   "top_findings": [
+    "HIGH — the disclosed fade claim (t = −6.9) is not reproducible from any saved script.",
+    "MEDIUM — the pre-registered DXY re-test is NULL (+0.15pp, CI −0.15 to +0.47pp), opposite in sign to a fade.",
+    "LOW — the figure survives in the Δ1M / ATR and Carry 20d tooltips on the FX tab."
+   ]
+  },
+  "rating": "NOT VALIDATED — fade claim unreproduced; pre-registered DXY re-test NULL",
+  "reliance": "CAN rely on the chip as a description of moving-average order. CANNOT rely on it as a forecast in either direction.",
+  "observations": [
+   {
+    "id": "O-1",
+    "severity": "High",
+    "title": "The disclosed fade claim (−0.39%/20d, t = −6.9) is not reproducible from any saved script",
+    "remediation": "Closes when the claim is off every surface (condition C2), or when a pre-registered pairs-level test (26 currencies, per-currency demeaned, date-clustered) reproduces it",
+    "status": "open"
+   },
+   {
+    "id": "O-2",
+    "severity": "Medium",
+    "title": "The only reproducible re-test (DXY, 2004-26) is NULL and has the opposite sign",
+    "remediation": "Recorded; re-measured with the Macro insight basetable",
+    "status": "standing"
+   },
+   {
+    "id": "O-3",
+    "severity": "Low",
+    "title": "The −0.39% / t = −6.9 figure still appears in the Δ1M / ATR and Carry 20d tooltips (web/app.js)",
+    "remediation": "Main session: reword both tooltips (exact edit in state/LANE_dec-governance.md)",
+    "status": "open"
+   }
+  ],
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "No surface may present the chip, or extension, as a fade signal until a reproducible pairs-level test passes.",
+    "status": "standing",
+    "owner": "Digant"
+   },
+   {
+    "id": "C2",
+    "text": "Remove the unreproduced −0.39% / t = −6.9 figure from the Δ1M / ATR and Carry 20d tooltips.",
+    "status": "open",
+    "owner": "Digant",
+    "due": "2026-11-30"
+   }
+  ]
+ }
+}

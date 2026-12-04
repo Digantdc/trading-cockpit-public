@@ -1,0 +1,78 @@
+/* lab.css — the localhost 3D lab page (web/lab3d/index.html). Site tokens come from ../styles.css + skins. */
+html, body { background: var(--bg); color: var(--text); }
+body { margin: 0; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; overflow-x: hidden; }
+.lab { max-width: 1280px; margin: 0 auto; padding: 10px 16px 48px; box-sizing: border-box; }
+.lab-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lab-top h1 { font-size: 17px; margin: 0; flex: 1 1 320px; min-width: 0; }
+.lab-top h1 span { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+.lab-back { color: var(--accent); text-decoration: none; font-size: 12px; white-space: nowrap; }
+.lab-asof { color: var(--muted); font-size: 11.5px; margin: 4px 0 8px; }
+.lab-verdict { border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--panel); border-radius: 6px;
+  padding: 9px 12px; font-size: 14px; line-height: 1.5; margin: 0 0 10px; }
+.lab-verdict b { font-weight: 650; }
+.lab-tblwrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); max-width: 100%; }
+table.lab-sb { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+table.lab-sb th { background: var(--thead); color: var(--muted); font-weight: 600; font-size: 11px; text-align: left; white-space: nowrap;
+  padding: 6px 8px; border-bottom: 1px solid var(--border); position: sticky; top: 0; }
+table.lab-sb td { padding: 6px 8px; border-bottom: 1px solid var(--row-border); vertical-align: middle; }
+table.lab-sb tr:last-child td { border-bottom: 0; }
+table.lab-sb td.uc a { color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap; }
+table.lab-sb td.uc a:hover { color: var(--accent); }
+table.lab-sb td.small { color: var(--muted); font-size: 11.5px; min-width: 110px; max-width: 220px; }
+table.lab-sb .shp { color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 2px; white-space: nowrap; }
+table.lab-sb td.rk { color: var(--muted); width: 18px; }
+.ib { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ib i { display: block; height: 9px; border-radius: 2px; background: var(--bear); opacity: .75; min-width: 1px; }
+.ib.zero i { background: var(--bull); }
+.ib .bt { position: relative; flex: 0 0 40px; height: 9px; background: var(--row-border); border-radius: 2px; overflow: hidden; }
+.ib .bt i { position: absolute; left: 0; top: 0; bottom: 0; }
+.ib span { min-width: 30px; text-align: right; }
+.ib em { font-style: normal; color: var(--muted); font-size: 10.5px; }
+.vd { font-weight: 650; white-space: nowrap; padding: 2px 7px; border-radius: 10px; font-size: 11px; }
+.vd-keep { color: var(--bull); background: var(--bull-bg); }
+.vd-extra { color: var(--amber); background: var(--amber-bg); }
+.vd-2d { color: var(--grey-chip); background: var(--grey-chip-bg); }
+.rng { color: var(--muted); font-size: 10.5px; margin-top: 2px; white-space: nowrap; }
+.why { color: var(--muted); font-size: 10.5px; margin-top: 3px; min-width: 130px; line-height: 1.35; }
+.lab-note { color: var(--muted); font-size: 11.5px; margin: 6px 0 4px; }
+.lab-note a, .how a { color: var(--accent); }
+section.uc { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px 12px; margin: 14px 0; min-width: 0; }
+section.uc h2 { font-size: 15px; margin: 0 0 6px; }
+section.uc h2 b { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; margin-right: 4px; }
+.ctl { display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--muted); }
+.ctl label { display: inline-flex; align-items: center; gap: 5px; }
+.ctl input, .ctl select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 3px 6px; max-width: 100%; }
+.ctl input { width: 92px; text-transform: uppercase; }
+.ctl select#pnlPick { max-width: 330px; }
+.ctl-note { font-size: 11.5px; }
+.read { margin: 7px 0 9px; font-size: 13px; line-height: 1.55; }
+.read b { font-weight: 650; }
+.read .warn { color: var(--amber); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.pane { min-width: 0; }
+.pane h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 4px; }
+.meas { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.meas b { color: var(--text); font-weight: 600; }
+.empty { color: var(--muted); font-size: 12px; padding: 30px 8px; text-align: center; border: 1px dashed var(--border); border-radius: 6px; }
+details.how { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 14px 0; }
+details.how summary { cursor: pointer; font-weight: 600; }
+.how-body p { margin: 8px 0; line-height: 1.55; }
+/* small SVG charts (line + bubble) */
+.l2 { position: relative; }
+.l2 svg { display: block; width: 100%; overflow: visible; }
+.l2 text { font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--muted); }
+.l2 text.t { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: var(--text); }
+.l2 .gl { stroke: var(--row-border); stroke-width: 1; }
+.l2 .ax { stroke: var(--border); stroke-width: 1; }
+.l2 .zero { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.l2 .lg { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); margin: 0 0 3px; }
+.l2 .lg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+.l2 .tip { display: none; position: absolute; pointer-events: none; background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 8px; font: 11px/1.45 -apple-system, BlinkMacSystemFont, sans-serif; z-index: 30; box-shadow: 0 6px 20px rgba(0,0,0,.16);
+  white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .lab-top h1 span { display: block; margin: 2px 0 0; }
+  .ctl select#pnlPick { max-width: 250px; }
+}

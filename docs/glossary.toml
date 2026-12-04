@@ -1,0 +1,416 @@
+# docs/glossary.toml — plain-English glossary of Trading Cockpit metrics.
+# Schema per [[term]]: key (as in code), label, where, plain, example, formula,
+# source_script, caveats. Read via `python3 -m cockpit.glossary gloss <term>`.
+# Formulas are only written down where a source document or source-code line
+# confirmed them; anything the writer could not confirm in this pass says so
+# under caveats rather than guessing.
+
+[[term]]
+key = "req_g0"
+label = "Required Growth, 7-year (Req g)"
+where = "Markets -> Capital face, Implied band (purple), column 'Req g'"
+plain = """The revenue growth rate a company must sustain for the next 7 years, compounding on a straight-line fade down to a 4% terminal, for today's enterprise value to be justified -- with the terminal itself pinned at that same 4%. It is the reverse DCF's Solve A output: instead of guessing growth and computing a value, the model takes the price as fixed and solves backwards for the growth that reproduces it."""
+example = """SNDK (2026-08-25 live inputs): bisection lands on a starting intercept of 56.22%, fading straight-line to 4% by year 7. Year-1 growth 48.8%, year-7 growth 4.0%, revenue compounds from $20.2bn to $99.2bn -- a path that compounds to Req g = 25.5% CAGR. Explicit-year PV ($124,523m) plus terminal PV at 4% ($89,537m) = $214,060m, matching SNDK's actual enterprise value (round-trip error ~4e-15)."""
+formula = """Solve for the growth-fade intercept g0 in g(year) = g0 + (4% - g0) x year/7, applied to revenue for 7 years with a margin fade toward maturity NOPAT margin, discounted at WACC (mid-year convention), plus a terminal value at the pinned 4% bar, such that PV(7-year path) + PV(terminal) = today's enterprise value. Solved by bisection (48 iterations, bounds [-50%, +150%]). Req g is the CAGR the resulting 7-year path compounds to, not g0 itself."""
+source_script = "pipeline/fetch_valuation.py (reverse_dcf, Solve A); REVERSE_DCF_EXPLAINED.md Step 6; rendered web/app.js rotValCols (~10987-11035)"
+caveats = """Do not read the decimal: a 1pp WACC error moves this ~7.7-11pp, and 5-year beta estimation error alone is of that order, so only the RANKING across names is reliable, not the level. Nulled if bisection hits a bound, if free cash flow is negative (~51% of the tape), or for Financials/Real Estate (masked entirely)."""
+
+[[term]]
+key = "hurdle"
+label = "Hurdle (Req g minus trailing growth)"
+where = "Markets -> Capital face, Implied band, column 'Hurdle'"
+plain = """Req g minus the company's own trailing 5-year revenue CAGR -- literally 'does the price need this company to accelerate, or does it already accept a slowdown'. It restates Req g in units a PM actually thinks in (revenue growth, not a discount-rate-sensitive level) and grounds it against the strongest regularity the platform has measured: high growth does not persist."""
+example = """Illustrative: a company that grew revenue 30% CAGR over the trailing 5 years, priced for a 12% Req g, has Hurdle = 12% - 30% = -18% -- the price already accepts deceleration, consistent with the measured base rate that 93.8% of companies growing 25-50% over 3 years decelerate over the next 4 (owner research notes, 2026-08-23, n=1,501 SEC XBRL filers)."""
+formula = "Hurdle = Req g (7-year compounded CAGR from the reverse-DCF Solve A) - trailing 5-year revenue CAGR."
+source_script = "pipeline/fetch_valuation.py (reverse_dcf, Solve A); rendered web/app.js:11004 (rotValCols)"
+caveats = """Inherits Req g's estimation noise (dominated by WACC/beta error), so treat the sign as informative and the exact magnitude as approximate. A positive Hurdle bets against the platform's strongest measured regularity (growth decay), so it deserves real skepticism before acting on it."""
+
+[[term]]
+key = "roic"
+label = "Return on Invested Capital"
+where = "Markets -> Capital face, Implied band (paired with WACC); Fundamentals face"
+plain = """What a dollar of capital actually earns inside the business: net operating profit after tax (NOPAT) divided by invested capital, computed net of cash so a company sitting on a large treasury balance isn't penalised for holding it. It is the 'does this business earn its keep' half of the ROIC-WACC gate."""
+example = """SNDK's trailing ROIC is 88.1% (REVERSE_DCF_EXPLAINED.md, 2026-08-25 inputs) -- capped at the model's 60% ceiling and faded halfway toward WACC for the terminal-value calculation, landing at 39.8% terminal ROIC."""
+formula = "ROIC = NOPAT / Invested Capital, where Invested Capital excludes cash and equivalents and NOPAT = EBIT x (1 - tax rate)."
+source_script = "web/app.js:6598 (_wtAgg scope); web/data/fundamentals.json and valuation.json column 'roic'; sector/market aggregate at web/app.js ~6534 (Sum/Sum)"
+caveats = """The exact invested-capital construction (which balance-sheet lines are netted beyond cash) was not re-derived from pipeline source in this pass -- cross-check pipeline/fetch_fundamentals.py before quoting an exact definition to a third party. caveats=unverified for the precise invested-capital line items. Individual-company ROIC is capped at 60% and floored at WACC when used as the DCF terminal input."""
+
+[[term]]
+key = "wacc"
+label = "Weighted Average Cost of Capital"
+where = "Markets -> Capital face, Confidence band (grey); DCF input"
+plain = """The discount rate: the blended return a business must beat for the capital tied up in it to have been worth supplying, combining what shareholders require (cost of equity) and what lenders charge (after-tax cost of debt), weighted by market-value weights. Feeds the DCF; does not come out of it."""
+example = """SNDK: 5-year beta 5.19 clipped to the model's 3.0 ceiling; cost of equity = risk-free 4.71% + 3.0 x equity risk premium 5.0% = 19.7%; blended WACC = 19.69%. META: beta 1.25 (no clipping needed); cost of equity = 4.71% + 1.25 x 5.0% = 10.9%; WACC = 10.52%. Same engine, very different discount rates."""
+formula = """WACC = E/(D+E) x CostOfEquity + D/(D+E) x CostOfDebt x (1 - tax rate), where CostOfEquity = risk-free rate + beta x equity risk premium (CAPM), beta capped at 3.0, and D/E use market-value weights. Every constant (risk-free rate, ERP) is set per market."""
+source_script = "pipeline/fetch_valuation.py (reverse_dcf, Step 1); rendered web/app.js:11035 (rotValCols); REVERSE_DCF_EXPLAINED.md Step 1"
+caveats = """This single input does more work than anything else on the tab: a 1pp WACC error moves Req g ~7.7pp. A 5-year beta above ~2 alone can push WACC near 15%, so a high-WACC read is often a statement about beta estimation, not the business."""
+
+[[term]]
+key = "roic_spread"
+label = "ROIC - WACC (the value-creation gate)"
+where = "Markets -> Capital face, Implied band, column 'ROIC-WACC'; leads the one-line screen"
+plain = """Whether a dollar reinvested in the business earns more than it costs. This is the gate to check BEFORE any valuation column: below zero, growth is bad news (every reinvested dollar makes the owner poorer) and 'the price demands little growth' is the market being right, not a mispricing."""
+example = """As of 2026-08-23, 53% of covered US names show ROIC-WACC negative. For SNDK (ROIC 88.1%, WACC 19.69%), ROIC-WACC = +68.4pp -- comfortably positive, so its growth adds value even though Req g/Hurdle look demanding for other reasons."""
+formula = """roic_spread = ROIC - WACC (both net of cash / on the same invested-capital base). At the sector or market level this is NOT a mean of per-company spreads: it is Sum/Sum (total NOPAT / total invested capital, minus a cap-weighted WACC) -- see the sector_sum_sum entry."""
+source_script = "web/app.js:10989 (rotValCols); web/data/valuation.json column 'roic_spread'; sector aggregation at web/app.js ~6534"
+caveats = """The per-company gate is a hard cutoff (<0 = value-destroying); the sector/market Sum/Sum version corrected a prior bug where a cap-weighted mean of per-company ROIC read 13.9% against a pooled truth of 10.2% (web/app.js ~6537)."""
+
+[[term]]
+key = "implied_x"
+label = "Implied Exit Multiple (internal/code name)"
+where = "Markets -> Capital face, Implied band; UI label is now 'Exit x' (see exit_multiple)"
+plain = """The code/data column name for what the UI displays as 'Exit x'. Renamed in the UI on 2026-08-23 from 'Impl x' to 'Exit x' because 'implied' described which direction the model ran, not what the number means -- but the underlying data column kept its original name."""
+example = "See the exit_multiple entry for the full worked SNDK/META example -- same number, two names."
+formula = "Identical to exit_multiple: the EV/EBITDA multiple implied by the reverse DCF's Solve B (growth pinned at the company's own trailing record, capped 25%; terminal solved to match the price)."
+source_script = "web/app.js:10990 (rotValCols, key 'implied_x'); web/data/valuation.json and data/valuation_history.parquet column 'implied_x'"
+caveats = "Search the codebase for 'implied_x' to find this column, and for 'Exit' to find the UI copy -- they are the same metric under two names, not two different metrics."
+
+[[term]]
+key = "exit_multiple"
+label = "Exit Multiple (Exit x)"
+where = "Markets -> Capital face, Implied band, column 'Exit x' (paired with EV/EBITDA)"
+plain = """'For today's price to make sense, someone must buy this business in 7 years at this multiple of its EBITDA then.' The reverse DCF's Solve B: pin growth at the company's own trailing record (capped at 25%), run the DCF forward once, and solve only the terminal value for the EV/EBITDA multiple that closes the gap to today's price. Always read next to today's actual EV/EBITDA, never in isolation."""
+example = """SNDK: trailing growth +175% (a spin-off artefact) clipped to the model's 25% cap, fading to 4% -> revenue x2.329 by year 7, FCF $22,944m. Explicit PV = $72,245m (34% of the $214,060m price = FDep). Residual $141,815m un-discounted to $456,061m must come from the terminal; terminal EBITDA = $29,391m, so Exit x = 456,061 x sqrt(1.1969) / 29,391 = 16.98x, against 16.97x today -> Re-rate +0.01x (essentially no re-rating needed)."""
+formula = """Exit x = PV(terminal, un-discounted to year 7) / Year-7 EBITDA, where the terminal is solved (via bisection on the perpetual growth rate) so that PV(7-year path at capped trailing growth) + PV(terminal) = today's enterprise value."""
+source_script = "pipeline/fetch_valuation.py (reverse_dcf, Solve B); REVERSE_DCF_EXPLAINED.md Step 6 / worked SNDK-META section; rendered web/app.js:10990"
+caveats = "Lower = cheaper, but only meaningful paired with today's EV/EBITDA (the reference point). Nulled when EBITDA is under 5% of revenue or EV is negative (multiples become noise)."
+
+[[term]]
+key = "mcap_ff"
+label = "Float-Adjusted Market Cap Weight"
+where = "Markets face, 'Wt %' column; Macro/Countries face own-mix; Attribution weighting"
+plain = """Market capitalisation adjusted for free float (the share of shares outstanding that actually trade, excluding strategic/government/founder holdings), used for WEIGHT only. Full market cap is kept as the 'Mkt Cap' figure everywhere; only the percentage weight a portfolio could actually hold uses the float-adjusted figure."""
+example = """India is only ~47% float on average, and China Mobile's float was a TradingView-null filled at 28.7% via float_overrides.py -- so a country or company can show a large full market cap but a much smaller float-adjusted weight, which is the number that matters for 'how much of this can actually be owned'."""
+formula = "mcap_ff = market_cap x free_float_pct, where free_float_pct comes from TradingView and is patched via float_overrides.py where TradingView reports null."
+source_script = "web/data/fundamentals.json and rotation.json column 'mcap_ff'; pipeline/float_overrides.py"
+caveats = """Full 'Mkt Cap' is never float-adjusted (by design -- it represents the whole company); only 'Wt %' uses mcap_ff. A second listing of the same company weighs zero and an A+H line carries its own share-class cap, so a company's float weight is only counted once (cross-listing dedupe logic)."""
+
+[[term]]
+key = "sector_sum_sum"
+label = "Sum/Sum Sector or Market Aggregate"
+where = "Markets face sector leaderboard and 'All sectors (market)' total row; Capital face sector rollups"
+plain = """The rule for combining per-company ratios into one sector- or market-level number: solve the group as if it were ONE company (sum of the numerators over the sum of the denominators), never average the individual companies' ratios. A Sum/Sum P/E is Sum(market caps)/Sum(net income), not the mean of each company's P/E."""
+example = """Return on capital at the sector/market level is taken Sum/Sum (total NOPAT over total invested capital). Switching FROM a cap-weighted mean of per-company ROIC TO Sum/Sum fixed a bias where 'world ROIC' read 13.9% against a pooled truth of 10.2% (web/app.js ~6534-6537)."""
+formula = """Sum/Sum ratio = Sum(numerator across all companies in the group) / Sum(denominator across all companies in the group) -- e.g. sector P/E = Sum(market cap) / Sum(net income), sector ROIC = Sum(NOPAT) / Sum(invested capital). An outlier guard floors each company's own multiple at the group median x 8 (WINSOR_K) before it contributes its EARNINGS (not its cap) to the denominator, so one company with near-zero or negative earnings can't dominate the aggregate."""
+source_script = "web/app.js ~6316-6335 (WINSOR_K guard), ~6525-6545 (Sum/Sum ROIC/WACC solve), ~6888-6899 (market total row); pipeline/fetch_fundamentals.py::_agg/_winsor_den"
+caveats = """It is NOT the sum of the per-sector rows, and a market Sum/Sum multiple is not the sum of sectors' multiples -- the only correct total is a fresh re-aggregate over every underlying company. Rates that are genuinely rates (WACC, growth) stay cap-weighted MEANS; only quantities the model SOLVES FOR (ROIC feeding the terminal) must be Sum/Sum."""
+
+[[term]]
+key = "r_1m"
+label = "1-Month Return (21-session)"
+where = "Markets face rotation/momentum columns; Swing, Gap, Picks tabs"
+plain = "Close-to-close total price return over the trailing 21 trading sessions (approximately one calendar month). The base building block for momentum scoring (Mom Score) and relative-strength ranks."
+example = "A stock at $100 twenty-one sessions ago and $108 today has r_1m = +8.0%. Other windows on the same tab use the same convention: r_1w = 5 sessions, r_3m = 63, r_6m = 126, r_1y = 252 sessions."
+formula = "r_1m = (Close_today / Close_21_sessions_ago) - 1, expressed as a percent. No dividend adjustment, no transaction costs."
+source_script = "pipeline/engine_rotation.py; rendered web/app.js:4270 (tab:rotation); web/data/rotation.json and picks.json column 'r_1m'"
+caveats = """Descriptive momentum read, not a forward base rate by itself -- the platform's own validated findings show plain moving-average/momentum levels carry little to no forward-return edge in isolation (owner research notes, 2026-08-17); pair with Swing/Highs&Lows for an actual entry read."""
+
+[[term]]
+key = "rs_1m"
+label = "1-Month Relative Strength (within-market percentile)"
+where = "Markets face rotation columns; Swing tab"
+plain = "The stock's r_1m return converted into a percentile rank AGAINST every other liquid name in its OWN market/region (100 = strongest in the region, 0 = weakest). Answers 'is this name outperforming its peers', not 'is it up or down'."
+example = "A stock up only +2% over the trailing month could still show rs_1m = 92 if most of its market fell during the same window -- relative strength, not absolute return."
+formula = "rs_1m = percentile_rank(r_1m of this name, r_1m of every other liquid name in the same region), scaled 0-100."
+source_script = "pipeline/engine_rotation.py; rendered web/app.js:3477 (tab:swing) and the rotation tab; web/data/gap.json, picks.json, rotation.json column 'rs_1m'"
+caveats = """A within-MARKET percentile, not within-sector -- the platform has a separate rs_sec_1m column for the intra-sector read. RS thresholds (RS3, RS6) appear inside the platform's one measured gap-down edge (see docs/findings.jsonl id gap_down_reversal_band), but RS/momentum levels alone were not found to carry independent forward edge."""
+
+[[term]]
+key = "mom_bucket"
+label = "Momentum Tier (Leader / Strong / Neutral / Weak / Laggard)"
+where = "Markets face, Rotation tab, column 'Mom Tier'"
+plain = "The word version of Mom Score, bucketed into five named tiers so a rank can be scanned at a glance. It is a rank within the name's own MARKET (region), not its sector -- a 'leader' leads the whole regional tape, not just its sector."
+example = "A US stock with Mom Score 85 shows mom_bucket = 'leader' (>=80, top 20% of the US tape). A score of 55 shows 'neutral' (40-60)."
+formula = "leader: Mom Score >= 80 (top 20%); strong: 60-80; neutral: 40-60; weak: 20-40; laggard: <20 (bottom 20%), where Mom Score = region-percentile of a 30/40/30 weighted blend of the 1M/3M/6M returns."
+source_script = "web/app.js:4241 (momTier, tab:rotation); web/data/rotation.json columns 'mom_bucket', 'mom_score'"
+caveats = "Tier and score are the same measurement (never contradictory) -- for the intra-sector read use RS Sec instead. Pair with Accel (RS_1m - RS_6m) to see whether a leader is still accelerating or already cooling."
+
+[[term]]
+key = "above50"
+label = "Above 50-day SMA (trend flag)"
+where = "Markets face rotation/gap columns, 'Trend' column (paired with above200)"
+plain = "Whether the latest close sits above (true) or below (false) the stock's own 50-session simple moving average -- a basic trend filter, shown as up/down arrows paired with the 200-day version."
+example = "above50=true and above200=true renders as a double up-arrow ('clean uptrend'); above50=false with above200=true is a pullback inside a longer uptrend, the setup the Gap-board and Swing reversal reads gate on."
+formula = "above50 = (Close_today > SMA(Close, 50 sessions))"
+source_script = "web/app.js:4275 (tab:rotation); web/data/gap.json and rotation.json column 'above50'"
+caveats = """The platform's own MA-entry-level study found pullback entries relative to short MAs carry ~zero forward RETURN edge (train and test); the real payoff of trading off these flags is risk/drawdown shape, not return (see docs/findings.jsonl id vf_ma_entry_no_return_edge)."""
+
+[[term]]
+key = "above200"
+label = "Above 200-day SMA (long-trend flag)"
+where = "Markets face rotation/gap columns; required gate for the Gap 'Reversal' read"
+plain = """Whether the latest close sits above (true) or below (false) the stock's own 200-session simple moving average -- the long-trend filter. Required true for the platform's one validated gap-down reversal edge: 'the whole thesis is a dip inside an intact uptrend, not a falling knife.'"""
+example = "The only 2-standard-error gap edge found on this platform requires above200=true plus RS6>=60 plus ATR%>=4 on a 3-8% gap DOWN: +1.14pp of 10-session alpha vs SPY (see docs/findings.jsonl id gap_down_reversal_band)."
+formula = "above200 = (Close_today > SMA(Close, 200 sessions))"
+source_script = "web/app.js:4797 (gapCols); web/data/gap.json and rotation.json column 'above200'"
+caveats = "Buying BELOW the 200 SMA was the one statistically significant MA-level result in the platform's own study, and it was NEGATIVE (-0.8pp at 63 days) -- above200 works better as an exclusion filter than as a standalone buy trigger."
+
+[[term]]
+key = "from_52w_high"
+label = "Percent Below 52-Week High"
+where = "Markets face rotation/picks columns, 'vs High' column"
+plain = "How far today's close sits below the stock's own trailing 52-week high, as a percent (0 = at the high). A small number means the stock is near breakout territory; the platform's premarket-gap research shows height alone is not the same as being 'extended'."
+example = "A stock whose 52-week high was $50 and is now at $46 has from_52w_high = -8.0%. The platform's own MA study found being within 2% of the 52-week high had the SHALLOWEST drawdown of anything tested (-8.2% vs -10.8% base) with zero return edge either way -- height isn't the risk, distance from the mean is."
+formula = "from_52w_high = (Close_today / High_52_week) - 1, expressed as a percent (always <= 0)."
+source_script = "pipeline/engine_rotation.py; rendered web/app.js:4284 (tab:rotation); web/data/gap.json, picks.json, rotation.json column 'from_52w_high'"
+caveats = "A companion column, rng52w_pos, expresses the same idea on a 0-100 scale (0=at the 52w low, 100=at the high) instead of a signed percent -- don't confuse the two when reading a row."
+
+[[term]]
+key = "pe"
+label = "Price / Earnings (trailing)"
+where = "Markets face Fundamentals block; Capital face reference (E/P baseline)"
+plain = "Price per share divided by trailing twelve-month earnings per share -- the classic 'how many years of current profit am I paying for' multiple. Used in DCF_FORWARD_VALIDATION.md as the naive baseline the reverse-DCF columns were asked to beat (they did not, at 2 s.e., but neither did trailing P/E)."
+example = "A $120 stock with $6 of trailing EPS has PE = 20.0x -- the market is paying 20 years of current earnings for the business at today's price."
+formula = "pe = Price per share / Trailing 12-month EPS (equivalently Market Cap / Trailing Net Income for the whole company)."
+source_script = "web/app.js:6596 (_wtAgg scope); web/data/fundamentals.json column 'pe'"
+caveats = "At the sector/market level this must be aggregated Sum/Sum (see sector_sum_sum), not averaged. Standard ratio, formula not project-specific; exact treatment of one-off/negative-earnings rows in the pipeline was not re-verified in this pass."
+
+[[term]]
+key = "fwd_pe"
+label = "Price / Earnings (forward, consensus)"
+where = "Markets face Fundamentals block, beside trailing P/E"
+plain = "Price per share divided by NEXT twelve months' consensus (or modelled) earnings per share, instead of trailing. Lower than trailing P/E when earnings are expected to grow, higher when they are expected to shrink."
+example = "The same $120 stock with $6 trailing EPS but $7.50 of expected forward EPS has fwd_pe = 16.0x, a cheaper-looking multiple purely because the denominator is expected to grow 25%."
+formula = "fwd_pe = Price per share / Forward 12-month consensus EPS."
+source_script = "web/app.js:6596 (_wtAgg scope); web/data/fundamentals.json column 'fwd_pe'"
+caveats = "Depends on the quality/coverage of forward estimates per market; India and some non-US markets have thinner consensus coverage (see multi-market-fundamentals, owner research notes)."
+
+[[term]]
+key = "ps"
+label = "Price / Sales"
+where = "Markets face Fundamentals block"
+plain = "Price (or market cap) divided by trailing revenue -- used mainly for companies without positive earnings, where P/E is undefined or meaningless."
+example = "A company with a $2bn market cap and $400m trailing revenue has P/S = 5.0x."
+formula = "ps = Market Cap / Trailing 12-month Revenue."
+source_script = "web/data/fundamentals.json column 'ps' (also 'ps_g', 'ps_p' variants)"
+caveats = "Standard ratio; the exact 'ps_g'/'ps_p' variant definitions (growth-adjusted vs plain) were not individually re-derived from pipeline source in this pass -- caveats=unverified for those two variants specifically."
+
+[[term]]
+key = "pb"
+label = "Price / Book"
+where = "Markets face Fundamentals block; valuation_models.json"
+plain = "Price (or market cap) divided by book value of equity -- what the market pays per dollar of accounting net worth. Most informative for capital-intensive or financial businesses where book value tracks tangible assets."
+example = "A bank with a $10bn market cap and $8bn of book equity trades at P/B = 1.25x."
+formula = "pb = Market Cap / Book Value of Equity (total assets minus total liabilities)."
+source_script = "web/app.js:6598 (_wtAgg scope); web/data/fundamentals.json and valuation_models.json column 'pb'"
+caveats = "Goodwill-heavy balance sheets inflate book value with acquisition premiums (see the Capital tab's own Goodwill column) -- a low P/B on a goodwill-heavy name can be less cheap than it looks."
+
+[[term]]
+key = "ev_ebitda"
+label = "Enterprise Value / EBITDA"
+where = "Markets -> Capital face, Implied band, column 'EV/EBITDA' (the reference point beside Exit x)"
+plain = "What the whole business (equity plus net debt) costs today, measured against trailing EBITDA -- the reference multiple that Exit x is compared against to compute Re-rate. Not itself scored; it's the yardstick."
+example = "SNDK's terminal-year EBITDA-based multiple today is 16.97x (REVERSE_DCF_EXPLAINED.md); its Solve-B-implied Exit x of 16.98x is almost exactly equal, so Re-rate is only +0.01x -- the price needs essentially no change in how the market values its EBITDA."
+formula = "ev_ebitda = Enterprise Value / Trailing 12-month EBITDA, where Enterprise Value = Market Cap + Total Debt - Cash."
+source_script = "web/app.js:10987 (rotValCols, key 'ev_ebitda_now'); web/data/valuation.json column 'ev_ebitda_now'"
+caveats = "Nulled when EBITDA is under 5% of revenue or EV is negative, same guard as Exit x, because the ratio becomes noise or flips sign at that point."
+
+[[term]]
+key = "rev_g"
+label = "Revenue Growth"
+where = "Markets face Fundamentals block"
+plain = "The trailing (historical) revenue growth rate used both as a standalone fundamentals column and as the raw input the reverse DCF clips and fades in Solve B (see exit_multiple)."
+example = "SNDK's trailing growth was +175% (a spin-off artefact) -- the fundamentals column reports that raw number, while the DCF clips it to a 25% cap before using it as a model input, which is why the two can look very different for the same company."
+formula = "rev_g = (Revenue_current_period / Revenue_prior_period) - 1, over the platform's standard trailing window (see source script for the exact period used)."
+source_script = "web/app.js:6597 (_wtAgg scope); web/data/fundamentals.json column 'rev_g' (also 'rev_g_g' variant)"
+caveats = """The platform's own persistence study found high FCF/revenue growth does not persist (median 7y FCF CAGR 6.6%, only 13.4% of 25-50%-growth 2018-21 names stayed above 25% through 2021-25) -- see docs/findings.jsonl id vf_fcf_growth_no_persistence. Exact trailing window length (1yr vs multi-year CAGR) for the plain rev_g column was not re-verified in this pass; the 'rev_g_g' variant's precise definition is caveats=unverified."""
+
+[[term]]
+key = "eps_g"
+label = "EPS Growth"
+where = "Markets face Fundamentals block"
+plain = "The trailing (historical) earnings-per-share growth rate, the profit-side counterpart to rev_g. Useful alongside rev_g to see whether growth is coming with or without margin expansion."
+example = "A company growing revenue 10% but EPS 25% is expanding margins as it grows; the reverse gap (EPS growing slower than revenue) signals margin compression."
+formula = "eps_g = (EPS_current_period / EPS_prior_period) - 1, over the platform's standard trailing window."
+source_script = "web/app.js:6597 (_wtAgg scope); web/data/fundamentals.json column 'eps_g'; valuation_models.json column 'eps_g5' (5-year variant)"
+caveats = "EPS growth is noisier than revenue growth (share buybacks, one-off items, tax-rate changes all move it without an operating cause) -- exact treatment of negative-base-year EPS growth in the pipeline is caveats=unverified in this pass."
+
+[[term]]
+key = "resid_1m"
+label = "Residual 1-Month Return (attribution)"
+where = "Attribution engine / Strategy/Rotation cross-reference (web/data/attribution.json)"
+plain = "The slice of a stock's 21-session return that is NOT explained by its market beta or its sector beta -- i.e. genuinely stock-specific performance, after backing out 'the market was up' and 'the sector was up' effects."
+example = "If a stock returned +5% over 21 sessions, its market component (beta_mkt x market return) was +3.6%, and its sector component was +0.8%, then resid_1m = 5% - 3.6% - 0.8% = +0.6% -- the part of the move attributable to the company itself, not its market or sector."
+formula = """market = beta_mkt x (own market's realised return over the window); sector = beta_sec x (own sector's return minus the market's return, over the same window -- a second-stage loading net of the market, so sector never double-counts what market already explains); resid_1m = ret_1m - market - sector (defined as the remainder so the three always sum to the total return)."""
+source_script = "pipeline/engine_attribution.py; web/data/attribution.json columns 'resid_1m', 'beta_mkt', 'beta_sec', 'mkt_1m', 'sec_1m', 'ret_1m', 'r2_mkt', 'r2_sec'"
+caveats = """Both betas are estimated ONCE per name on the 252 sessions ending 63 sessions before its own last trading day -- strictly before both the 1m and 3m windows being attributed, so there is no look-ahead. Each name needs >=6 other names in its market/sector composite (leave-one-out) and >=315 sessions of history to appear at all; trust a beta more when its paired r2_mkt/r2_sec is not tiny. Weights are TODAY's fundamentals snapshot, not point-in-time."""
+
+[[term]]
+key = "beta_mkt"
+label = "Market Beta (attribution stage)"
+where = "Attribution engine (web/data/attribution.json); also 'Beta 1Y/3Y' on the Rotation tab (a related but separately-computed figure)"
+plain = "The OLS slope of a stock's daily returns against its OWN region's market index (e.g. US ^GSPC, India NIFTY) -- how much the stock has historically moved for each 1% the market moved, estimated over a fixed prior window so later attribution has no look-ahead."
+example = "A beta_mkt of 1.2 means: over the estimation window, for every 1% the market moved, this stock moved about 1.2% on average. If the market returned +3% over the attributed window, this stock's market component of return is 1.2 x 3% = +3.6%."
+formula = "beta_mkt = Cov(stock daily return, own-market daily return) / Var(own-market daily return), OLS-estimated over 252 sessions ending 63 sessions before the name's own last trading day."
+source_script = "pipeline/engine_attribution.py; web/data/attribution.json column 'beta_mkt'; a separate 'Beta 1Y/3Y' pair lives in pipeline/engine_rotation.py over 252/756 sessions on the Rotation tab"
+caveats = """The Rotation tab's own method text is explicit that beta is often not trustworthy: median R2 is only ~9% and over half of liquid names above $3bn sit under 10% R2 -- 'trust beta when the two windows [1Y/3Y] agree AND R2 > 20%; treat it as noise otherwise.' The 1Y standard error is typically 0.2-0.3, so two betas 0.3 apart are usually not distinguishable. Descriptive, not a forward base rate."""
+
+[[term]]
+key = "real_rate"
+label = "Real 10-Year Rate"
+where = "Macro face (Countries/Macro), per-market curve block, column 'real_10y'"
+plain = "A country's nominal 10-year government bond yield minus its trailing year-over-year CPI inflation -- the return a 10-year government bond actually offers after inflation, which is what makes yields comparable across countries with very different inflation rates."
+example = "India's ~6.9% nominal 10-year yield looks high next to a developed market's, but beside India's own ~4.5% inflation it is not an unusually high REAL rate -- comparing real rates instead of nominal ones is the point of this column."
+formula = "real_10y = Nominal_10Y_Yield - CPI_YoY_pct (a simple Fisher approximation using TRAILING inflation, not a market-implied breakeven)."
+source_script = "pipeline/fetch_country_macro.py:618-628 (real_10y, real_policy); TVC:{ISO}10Y minus ECONOMICS:{ISO}IRYY"
+caveats = """This uses TRAILING CPI year-over-year as the inflation proxy, not a forward-looking market breakeven (TIPS-style) spread -- a meaningfully simpler methodology than the textbook definition, worth flagging when comparing to a Bloomberg/FRED 'real yield' series that IS breakeven-based. A related column, real_policy, uses the same CPI proxy against the policy rate instead of the 10Y. Per the platform's own macro-verification discipline (see docs/findings.jsonl topics macro), verify any single country's real rate against a published figure before relying on it."""
+
+[[term]]
+key = "carry"
+label = "FX Carry (2-year rate differential)"
+where = "Macro face, FX tab, column 'carry' (and 'carry_20d')"
+plain = "The interest-rate advantage of holding the base currency of an FX pair versus the quote currency, measured off each country's 2-year government yield -- the classic 'carry trade' return before any spot price movement, positive when the base currency's short-term government yield is higher."
+example = "If a pair's base-currency 2-year yield is 5.5% and the quote currency's is 1.5%, carry = 5.5% - 1.5% = +4.0% -- being long that pair earns roughly 4 percentage points a year from the rate differential alone, before any FX move. carry_20d scales that same differential to a 20-session hold."
+formula = "carry = Base_currency_2Y_govt_yield - Quote_currency_2Y_govt_yield (read from TVC:xx02Y; another tenor is substituted and flagged via carry_tenor where no 2Y exists on TradingView)."
+source_script = "pipeline/engine_fx.py; web/data/fx.json columns 'carry', 'carry_20d', 'carry_as_of', 'carry_tenor'"
+caveats = "PKR has no yield curve on TradingView (blank). Both ATR and carry blank themselves when their inputs are more than 5 sessions stale, and a single-session yield step of >=100bp within the last 60 sessions is treated as a vendor re-point (the pre-step level is used and the row flagged) rather than a real rate move."
+
+[[term]]
+key = "curve_slope"
+label = "Yield Curve Slope (10Y minus 2Y)"
+where = "Macro face, per-market curve block, column 'slope_10_2' (a 'slope_30_10' variant also exists); Gauges face shows the US t10y2y series"
+plain = "The gap between a country's 10-year and 2-year government bond yields -- positive (a normal, upward-sloping curve) most of the time; a flat or negative (inverted) slope has historically been watched as a recession signal, though this platform does not score it as simply good or bad."
+example = "If a country's 10-year yield is 4.2% and its 2-year is 4.6%, curve_slope = 4.2% - 4.6% = -0.4pp -- an inverted curve."
+formula = "slope_10_2 = Yield_10Y - Yield_2Y (both from the same day's sovereign curve store); slope_30_10 = Yield_30Y - Yield_10Y, the long-end counterpart."
+source_script = "pipeline/fetch_country_macro.py:279-280,606-611; pipeline/engine_gauges_insights.py:55 (US t10y2y, FRED:T10Y2Y)"
+caveats = """The pipeline's own spec marks this column's 'good' direction as neutral, not simply 'down is bad' -- it is context, not a scored signal, on this platform. One-session vendor spikes are dropped and a >=100bp single-session step within the last 60 sessions is treated as a re-point, per the sovereign-yield bad-print guard (see 'TV economics series traps', owner research notes)."""
+
+[[term]]
+key = "iv_rank"
+label = "IV Rank (position in own 1-year hi-lo range)"
+where = "Options tab, Volatility level and rank block"
+plain = "Where today's implied volatility sits between this name's own highest and lowest IV over the past year, on a 0-100 scale. Measured and found NOT to carry a forward volatility-selling edge on this platform -- superseded by iv_pctile."
+example = "If a stock's 1-year IV range is 20 (low) to 80 (high) and today's IV is 35, iv_rank = (35-20)/(80-20) = 25 -- a quarter of the way up its own range. A single past spike to 80 would make even a moderately elevated 40 IV look artificially low on this scale."
+formula = "iv_rank = (IV_today - IV_min_1y) / (IV_max_1y - IV_min_1y) x 100."
+source_script = "pipeline/engine_options.py; rendered web/app.js:3870 (tab:options); web/data/option_lenses.json and options.json column 'iv_rank'"
+caveats = """MEASURED NO EDGE on this platform: -0.31 vol-pt edge vs the always-sell baseline, with a confidence interval about 6x wider than iv_pctile's, because dividing by a hi-lo range one single spike sets is a noisy denominator. Use iv_pctile instead (OPTIONS_METRICS_GUIDE.md Tier C, 2026-08-15)."""
+
+[[term]]
+key = "iv_pctile"
+label = "IV Percentile (share of the past year spent below today's IV)"
+where = "Options tab, Volatility level and rank block -- Tier A, the platform's clearest measured options edge"
+plain = "The percentage of trading days in the past year where implied volatility was BELOW today's level. Unlike iv_rank, a range, this is a percentile, so one outlier spike day can't distort it the same way. The platform's one clean 'regime switch' signal for buying or avoiding option premium."
+example = "iv_pctile = 8 means IV has been below today's level only 8% of the past year -- today is unusually cheap for options on this name, historically. Measured result: IV percentile <= 10 preceded a +2.57 vol-point edge (buying vol) vs a +1.09 vol-point always-sell baseline, 95% CI [+1.54, +4.50], over 134,604 symbol-days / 602 symbols (moving-block bootstrap, 21-day blocks, date-clustered)."
+formula = "iv_pctile = percentage of the trailing 1-year trading days with IV_30d < IV_30d_today."
+source_script = "pipeline/engine_options.py; rendered web/app.js:3871 (tab:options); web/data/option_lenses.json, models.json, options.json column 'iv_pctile'"
+caveats = "Tier A but still a first audit: ~11 months of data, one volatility regime, no train/test split, and 8 sub-tests run without a Benjamini-Hochberg correction (OPTIONS_METRICS_GUIDE.md section 0-1, 2026-08-15) -- treat as a strong candidate signal, not yet a fully validated edge."
+
+[[term]]
+key = "iv30"
+label = "30-Day Implied Volatility (ATM)"
+where = "Options tab, Volatility level and rank block -- the base input everything else is relative to"
+plain = "The at-the-money implied volatility for the ~30-day option, annualized as a percent -- the market's current price for optionality on this name. Every other volatility metric on the tab (vrp, iv_rank, iv_pctile) is defined relative to this number."
+example = "iv30 = 45% means the options market is pricing this stock to move (up or down) at an annualized rate consistent with a 45%-vol lognormal process over the next month -- context for everything else on the tab."
+formula = "iv30 = at-the-money implied volatility interpolated to a ~30-calendar-day expiry, annualized."
+source_script = "pipeline/engine_options.py; rendered web/app.js:3853 (tab:options); web/data/models.json column 'iv30'"
+caveats = """Two sources feed this column and are NOT on the same scale: chain-derived IV (real quotes) runs a median +1.57 vol points above model-derived IV (IBKR tick-106 on the underlying), +2.65 when the near expiry is under 25 days. Ranking across names is unaffected (Spearman 0.990 between sources) but LEVEL reads are not -- check the iv_src column before comparing an absolute IV level across two names."""
+
+[[term]]
+key = "rv20"
+label = "Realized Volatility, 20-session"
+where = "Options tab (input to VRP); FX tab"
+plain = "The stock's (or FX pair's) OWN historical volatility, annualized, over the trailing 20 trading sessions -- what actually happened, as opposed to iv30's price of what the market expects to happen. An input to other metrics, not a signal by itself."
+example = "rv20 = 32% alongside iv30 = 45% means the options market is pricing about 13 vol points more movement than the stock has actually delivered over the past month -- the raw ingredients of the VRP column."
+formula = "rv20 = annualized standard deviation of the last 20 daily log returns (a return spanning a missing session is dropped)."
+source_script = "web/app.js:3867 (tab:options); web/data/fx.json and options data columns 'rv20' (also 'rv60', a 60-session variant)"
+caveats = """Explicitly Tier C on this platform: 'inputs, not signals' (OPTIONS_METRICS_GUIDE.md). Trailing RV is a known-biased forecast of FUTURE RV because volatility mean-reverts -- a HAR-RV forecast was flagged as a wanted upgrade but not built as of the 2026-08-15 audit."""
+
+[[term]]
+key = "vrp"
+label = "Variance Risk Premium (iv30 minus rv20)"
+where = "Options tab -- Tier A both directions, alongside iv_pctile the platform's clearest measured options edge"
+plain = "How much more (or less) the options market is charging for expected volatility than the stock has actually realized recently. Structurally positive on average across the market (options tend to overprice risk, the classic VRP) -- this platform measured which extremes of it actually predict anything."
+example = "iv30 = 45%, rv20 = 32% gives vrp = 13 vol points -- rich, a candidate to sell premium. Measured: VRP > 8 preceded a +1.18 vol-point edge selling vol (95% CI [+0.45, +1.98]); VRP < 2 preceded a +0.71 vol-point edge buying vol (95% CI [+0.31, +1.11]), both against a +1.09 always-sell baseline, 134,604 symbol-days / 602 symbols."
+formula = "vrp = iv30 - rv20 (both annualized vol percentages; a positive VRP means options are priced above recent realized movement)."
+source_script = "pipeline/engine_options.py; rendered web/app.js:3869 (tab:options); web/data/models.json, option_lenses.json column 'vrp'"
+caveats = "Same first-audit caveats as iv_pctile (~11 months, one regime, no train/test split, no multiple-testing correction across the 8 sub-tests). Also mixes horizons (30-day IV vs 20-day RV) and uses a trailing, mean-reverting RV as the volatility forecast -- a real weakness the guide flags but has not fixed."
+
+[[term]]
+key = "skew"
+label = "Volatility Skew (fixed 5% OTM put minus call)"
+where = "Options tab, Surface shape block"
+plain = "How much more expensive downside protection (a put) is priced than equivalent upside (a call), both struck a fixed 5% away from the money. Positive skew (the usual case for equities) means the market is charging more for crash insurance than for upside speculation."
+example = "skew = 3.5 means the 5%-OTM put's implied vol is 3.5 points above the 5%-OTM call's -- puts are relatively expensive, consistent with the market pricing downside jump risk higher than upside."
+formula = "skew = IV(5% OTM put) - IV(5% OTM call)."
+source_script = "pipeline/engine_options.py; rendered web/app.js:3875 (tab:options); web/data/option_lenses.json, options.json column 'skew'"
+caveats = """Tier C: 'not comparable across names' -- a fixed 5%-out strike is 0.3 standard deviations on a 90%-vol name but 1.3 standard deviations on a 20%-vol name, so two names' skew numbers are not on the same scale. The platform's own guide recommends skew_25d (IV at 25-delta put minus 25-delta call, a desk-standard, vol-normalized measure) instead, though that column was only 7 rows filled as of the 2026-08-15 audit (chain-sampling gap)."""
+
+[[term]]
+key = "term_slope"
+label = "Volatility Term Structure Slope"
+where = "Options tab, Surface shape block"
+plain = "The difference between a longer-dated and a nearer-dated option's implied volatility on the same name. Negative (front month richer than back month) usually signals a specific near-term event the market is pricing (earnings, a binary catalyst); flat-to-positive is the normal, no-event shape."
+example = "A stock with a near-dated IV of 65% into an earnings print and a far-dated IV of 40% has term_slope = 40 - 65 = -25 vol points -- a steep front-month event premium."
+formula = "term_slope = IV(far expiry) - IV(near expiry)."
+source_script = "pipeline/engine_options.py; rendered web/app.js:3874 (tab:options); web/data/option_lenses.json, options.json column 'term_slope'"
+caveats = "Tier B (structurally sound, unmeasured for forward edge). The platform's own guide recommends using a proper forward-volatility calculation between the two expiries instead of the raw slope for calendar-spread decisions, but that upgrade was not built as of the 2026-08-15 audit -- flagged as the top wanted improvement."
+
+[[term]]
+key = "gex"
+label = "Dealer Gamma Exposure (GEX) / gamma regime"
+where = "OI tab, gex_regime / gex_1pct_musd / gamma_flip / gamma_peak_strike columns"
+plain = """Whether options-market-maker hedging is expected to DAMPEN or AMPLIFY a stock's moves, inferred from how much delta-hedging flow dealers must do as price moves, assuming the standard convention that dealers are net long calls and short puts. 'Long gamma' = dealers buy weakness and sell strength (moves dampen, this is what a real pin is). 'Short gamma' = dealers must sell into weakness and buy into strength (moves amplify), which is why a name can trend violently straight through a strike that looks like resistance."""
+example = "A name showing gex_regime = long_gamma with a large gex_1pct_musd near its current price is a pin candidate: dealer hedging flow should dampen moves around there. The same name flipping to gex_regime = short_gamma below gamma_flip means the SAME price level now amplifies moves instead of damping them -- 'a wall in a short-gamma name is not a wall.'"
+formula = "gex_regime = 'long_gamma' if net dealer gamma > 0 else 'short_gamma'; gamma_flip = the spot price where net dealer gamma crosses zero; gamma_peak_strike = the strike with the largest absolute dollar-gamma (the strike dealers must hedge hardest, i.e. the real pin candidate); gex_1pct_musd = net dealer dollar-gamma per 1% underlying move, in $m (computed only for <=90-day options; gamma scales ~1/sqrt(T) so LEAPS carry almost none)."
+source_script = "pipeline/engine_option_models.py (OI tab); rendered web/app.js:3947,3955-3957 (tab:oi); web/data/oi.json columns 'gex_regime', 'gex_1pct_musd', 'gamma_flip', 'gamma_peak_strike'"
+caveats = """The dealer-long-calls/short-puts sign convention is an ASSUMPTION, not a measurement -- open interest never records who is long vs short, and the convention inverts for covered-call ETFs and heavily-overwritten single names where customers are net call SELLERS. Levels are understated because the option chain is sampled (gamma concentrates near spot, so the profile SHAPE and gamma_flip level survive better than the absolute magnitude). Compare a name against its own history, not against other names. Structurally sound desk practice but unvalidated against forward returns on this platform (OPTIONS_METRICS_GUIDE.md section 4)."""
+
+[[term]]
+key = "max_pain"
+label = "Max Pain Strike"
+where = "OI tab, max_pain / mp_dist_pct columns"
+plain = "The strike price at which the total intrinsic value paid out to ALL option holders at expiry would be smallest -- a folk-wisdom idea that price 'gravitates' toward this strike into expiry. This platform demotes it: it assumes every contract is held to expiry and cannot see which side of open interest is actually hedged, so gamma_peak_strike is the better pin estimate."
+example = "If a stock's option chain has the smallest total holder payout concentrated around $100, max_pain = $100 regardless of where dealer hedging flow actually concentrates -- which the platform's own audit found is often a different strike than gamma_peak_strike."
+formula = "max_pain = argmin over strikes K of [Sum over all calls of max(0, Spot_at_expiry - K) x OI_call + Sum over all puts of max(0, K - Spot_at_expiry) x OI_put], i.e. the strike minimizing total option-holder intrinsic value at expiry."
+source_script = "pipeline/engine_option_models.py; rendered web/app.js:3945 (tab:oi); web/data/oi.json columns 'max_pain', 'max_pain_exp'"
+caveats = "Explicitly demoted on this platform ('folk metric') -- it assumes 100% of contracts are held to expiry (most are closed early) and open interest has two sides it cannot distinguish. Use gamma_peak_strike instead, which weights by the gamma dealers must actually hedge rather than raw intrinsic value (OPTIONS_METRICS_GUIDE.md Tier C)."
+
+[[term]]
+key = "expected_move"
+label = "Expected Move (ATM straddle-implied)"
+where = "Options tab, Expected vs actual movement block, column 'exp_move'"
+plain = "What the options market is charging, via the at-the-money straddle price, for how far the stock will move (in either direction) by expiry. The direct options-priced counterpart to 'how much will this actually move' (emp_move_mean)."
+example = "A $100 stock with an ATM straddle priced at $6 has exp_move = 6% -- the market is charging a straddle premium consistent with a 6% move by expiry. If the stock's own historical mean absolute move over the same horizon (emp_move_mean) is 5.4%, straddle_edge = 5.4/6 = 0.90: options have historically been priced slightly rich to this name's actual movement."
+formula = "exp_move = ATM straddle price / Spot price, expressed as a percent."
+source_script = "pipeline/engine_options.py; rendered web/app.js:3878 (tab:options); web/data/options.json, options_india.json column 'exp_move'"
+caveats = "Sparsely filled (140 of 2,181 rows as of the 2026-08-15 audit) because it needs a live ATM straddle quote. Read together with straddle_edge and emp_move_mean rather than alone -- exp_move alone doesn't say whether the market's charge is rich or cheap versus history."
+
+[[term]]
+key = "straddle_edge"
+label = "Straddle Edge (empirical move / expected move)"
+where = "Options tab, Expected vs actual movement block; the primary read for straddle/strangle structures"
+plain = "Whether options have historically been underpriced or overpriced relative to how far this specific stock actually moves. Above 1 means options have, historically, underpriced this name's real movement (favors buying premium); below 1 means the opposite (favors selling)."
+example = "A units bug in this column was fixed on 2026-08-14 (it had compared a MEDIAN historical move against a MEAN-priced straddle, a flat -18% understatement); after the fix the platform-wide median straddle_edge moved from 0.76 to 0.90, and the number of names flagged 'long_premium'-attractive went from 1 (of 2,183 rows) to 4."
+formula = "straddle_edge = emp_move_mean / exp_move, where emp_move_mean is the MEAN absolute historical move over the option's horizon (matching what a straddle actually prices, E[|move|]) and exp_move is the ATM-straddle-implied move."
+source_script = "pipeline/engine_options.py; rendered web/app.js:3881 (tab:options); web/data/options.json, options_india.json column 'straddle_edge'"
+caveats = "Was also linked to the Strategy Board's separate, larger variance-scaling bug (see docs/findings.jsonl id strategy_board_variance_bug/strategy_board_edge_after_fix) -- both bugs pushed the same family of 'empirical vs implied' comparisons toward overstating long-volatility attractiveness before their respective 2026-08-14 and 2026-08-30 fixes. Structurally sound (Tier B/A boundary) but this specific column's own forward P&L (not just touch/pricing accuracy) has not been separately backtested."
+
+[[term]]
+key = "no_measured_edge"
+label = "\"NO MEASURED EDGE\" (verdict label)"
+where = "Findings/facts store verdicts; edge-lab final_verdicts.json; SIGNALS_ASSESSMENT.md; app.js tooltip copy on several tabs"
+plain = """The platform's standard verdict label for a metric or setup that was actually re-tested out-of-sample (not just described in-sample) and found to carry no statistically reliable forward edge -- as distinct from 'untested' (never re-tested at all) or 'rejected' (tested and found to point the WRONG way). It is the single most common verdict this project produces."""
+example = """edge-lab's re-test of the platform's swing_score found NO MEASURED EDGE with sign instability: the D10-D1 up-rate spread was -1.14pp in train and +2.51pp in test (v1), and +1.39pp with p=0.480 (fails Benjamini-Hochberg) in v2 -- yet engine_picks.py still hard-gated on this score, deleting 90% of otherwise-qualified Daily Picks candidates (SIGNALS_ASSESSMENT.md, 2026-09-01; see docs/findings.jsonl id signals_swing_score_gate_defect)."""
+formula = "Not a computed metric -- a governance/verdict label applied when: (1) a metric was tested against a held-out or out-of-sample period, using a matched control where relevant, with date-clustered confidence intervals, and (2) the resulting effect's confidence interval spans zero, or fails a pre-registered multiple-testing correction (typically Benjamini-Hochberg)."
+source_script = "SIGNALS_ASSESSMENT.md section 1-2; edge-lab results/final_verdicts.json; validated-trading-findings.md and related owner research notes; docs/findings.jsonl verdict field"
+caveats = """Distinguish from a column that is merely UNTESTED (edge-lab has not re-tested it at all, e.g. engine_volume.py's pool_up20 as of 2026-09-01) -- 'untested' is not the same claim as 'no measured edge', and several in-sample tables on this platform were, as of the 2026-09-01 audit, still dressed up as if validated when they were in fact simply untested or already refuted (SIGNALS_ASSESSMENT.md verdict-up-front)."""
+
+[[term]]
+key = "trading_session"
+label = "US Trading Session Phase"
+where = "Scheduling/gating logic behind the Gap board, the options ladder and other intraday-aware jobs"
+plain = "Which part of today's US market day it currently is, evaluated on the New York clock rather than a fixed Singapore-time schedule, so a job stays correctly aligned across US daylight-saving changes without needing a seasonal edit."
+example = "us_session_phase() returns 'pre' before 09:30 ET, 'open' from 09:30 to 16:00 ET, 'post' for a grace window after the 16:00 close, and 'closed' on a weekend, holiday, or once the post-close grace window has elapsed -- the options ladder's Singapore-time rungs each ask this question so they still land inside the real US session in both DST regimes."
+formula = """phase = 'closed' if not a US trading day; else 'pre' if now < 09:30 ET; 'open' if 09:30 ET <= now < 16:00 ET; 'post' if 16:00 ET <= now < 16:00 ET + US_POST_CLOSE_GRACE_MIN; else 'closed'."""
+source_script = "pipeline/market_calendar.py:80-117 (function us_session_phase); companion function is_us_session in the same module"
+caveats = "Introduced 2026-08-24 specifically because a fixed Singapore-time schedule drifts an hour relative to the real US session across the US DST boundary (Singapore never changes its own clock) -- any job that still gates on a raw SGT time-of-day rather than this function is exposed to that drift (see 'launchd timezone drift', owner research notes)."
+
+[[term]]
+key = "qa_gate"
+label = "QA Gate (C1-C17 data-consistency checks)"
+where = "bin/cockpit brief / status output ('QA red=.. amber=.. ok=..'); pipeline/qa_checks.py; gates the 06:15 publish"
+plain = "The platform's read-only data-consistency suite: seventeen checks (C1-C17), each written after a REAL historical failure of this pipeline (a stale options tab reading green, a 27-row FX wipe, misclassified GBX pence values, and more), run over the shipped web/data/*.json and data/*.parquet files before a publish is allowed to go out."
+example = "As of 2026-09-25, bin/cockpit brief reported 'QA red=15 amber=13 ok=18 (of 46)' with the reddest checks being repeated C1/C3 failures -- a RED result on this gate is what has been blocking the automatic 06:15 morning publish (see 'QA gate + TWS wedge', owner research notes, 2026-09-15)."
+formula = "Exit code 1 if any check is RED (unless run with --no-fail); each check's RED/AMBER/GREEN threshold is defined per-check inside qa_checks.py against a one-time-seeded baseline (data/qa_baseline.json) that is never auto-updated, so a check stays RED until the underlying repair actually lands, not until someone re-seeds the baseline."
+source_script = "pipeline/qa_checks.py:1-2167 (module docstring + all 17 checks); invoked from run_all.sh; report written to web/data/qa_report.json"
+caveats = "READ-ONLY by contract -- qa_checks.py never imports engine modules (only market_calendar.py, share_classes.py, float_overrides.py and yield_guard.py are allowed leaf imports) so the gate itself cannot be the thing that corrupts data. --self-test replays 4 of the 17 checks (C3/C9/C11/C16) against archived known-broken fixtures as an acceptance test that the gate still catches those specific historical failures."

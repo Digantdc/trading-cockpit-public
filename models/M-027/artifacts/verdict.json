@@ -1,0 +1,76 @@
+{
+ "rating": "NOT FIT",
+ "rating_calibrated": "NOT FIT",
+ "champion": "V_EQ",
+ "headline": "NOT FIT — nothing beats 12-1 momentum at 12 months. 2021-24: the routed composite's within-sector IC +0.119 vs momentum +0.029, but the gap (+0.090, t +1.3, 2/4 years) is noise, its own IC fails placebo calibration (t +1.5), 2012-19 was flat (+0.018) and 2025 reversed (-0.140).",
+ "frozen": {
+  "champion": "V_EQ",
+  "challenger_switch": [],
+  "signal": true,
+  "beats": {
+   "B_MOM": false,
+   "B_EP": true,
+   "B_M001": true
+  },
+  "sector_edges": [
+   "Communication Services",
+   "Consumer Discretionary",
+   "Consumer Staples",
+   "Financials",
+   "Real Estate",
+   "Utilities"
+  ],
+  "investigate": [
+   "V_FIT|Utilities|12m",
+   "B_M001|POOLED|12m",
+   "B_M001|Communication Services|12m",
+   "B_M001|Health Care|12m",
+   "B_M001|Industrials|12m",
+   "V_FIT|Utilities|6m",
+   "B_M001|POOLED|6m",
+   "B_M001|Communication Services|6m",
+   "B_M001|Energy|6m",
+   "B_M001|Health Care|6m",
+   "B_M001|Industrials|6m",
+   "B_M001|Information Technology|6m",
+   "B_M001|Materials|6m"
+  ],
+  "placebo_passes": [
+   "Consumer Discretionary|12m",
+   "Consumer Staples|12m",
+   "Financials|12m",
+   "Health Care|12m",
+   "Utilities|12m",
+   "Consumer Staples|6m"
+  ],
+  "rating": "NOT FIT",
+  "any_candidate_beats_momentum": [
+   "V_EQ|6m",
+   "V_EQMOM|6m"
+  ],
+  "champion_cell": {
+   "h": "12m",
+   "variant": "V_EQ",
+   "group": "POOLED",
+   "p": 0.005094,
+   "t": 2.938795,
+   "mean": 0.118982,
+   "bh": true,
+   "q": 0.019993
+  }
+ },
+ "calibrated": {
+  "signal": false,
+  "beats": {
+   "B_MOM": false,
+   "B_EP": false,
+   "B_M001": false
+  },
+  "placebo_passes": [
+   "Consumer Staples|6m"
+  ],
+  "sector_edges": [],
+  "rating": "NOT FIT"
+ },
+ "run_at": "2026-10-19T03:10:45Z"
+}

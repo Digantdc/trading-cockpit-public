@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Keeps every com.digant.* job on Singapore time whatever zone the Mac is in (ops/launchd_tz_sync.py).
+       Fires at load, every 15 min, and when /etc/localtime changes. StartInterval is zone-independent.
+       Install: sed "s#__HOME__#$HOME#g" this file > ~/Library/LaunchAgents/com.digant.tzsync.plist, then
+       launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.digant.tzsync.plist -->
+  <key>Label</key>
+  <string>com.digant.tzsync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Library/Frameworks/Python.framework/Versions/3.13/bin/python3</string>
+    <string>__HOME__/Trading View/sp500-dashboard/ops/launchd_tz_sync.py</string>
+    <string>--quiet</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>WatchPaths</key>
+  <array>
+    <string>/private/etc/localtime</string>
+  </array>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Trading View/sp500-dashboard/logs/launchd_tz_sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Trading View/sp500-dashboard/logs/launchd_tz_sync.log</string>
+</dict>
+</plist>

@@ -1,0 +1,467 @@
+[
+{
+ "sym": "WOLF", "name": "Wolfspeed", "as_of": "2026-11-18",
+ "window": {"label": "1M", "from": "2026-10-20", "to": "2026-11-18", "move_pct": -3.06},
+ "direction": "down",
+ "headline": "Wolfspeed ended the month almost flat (−3%) after a violent round trip: it fell with the chip sell-off, jumped on a conditional $1.5B Pentagon loan and in-line results, then gave back 18% in the last week as chips slid again and investors weighed how much dilution the loan's conditions require.",
+ "summary": [
+  "The month hides three big swings. The stock fell 11.9% on Oct 30 in a chip sell-off, rose 16.9% on Nov 6 after results, and then lost 17.7% in the week to Nov 18 as the chip index fell about 12%.",
+  "The quarter was on plan but still loss-making. Revenue was $155.0M (down 21% from a year earlier, up 4% from the prior quarter), non-GAAP gross margin was −13%, and free cash flow was −$96.5M. The Q2 guide is $155–175M with gross margin 'approaching breakeven'.",
+  "The main new item was a conditional 30-year, up to $1.5B loan from the Department of War, announced Oct 7. It would refinance the costly 2030 notes, but it comes with warrants for up to 7.5% of the company and needs definitive agreements and appropriations.",
+  "The stock carries one of the highest short interests in US tech (about 54% of the float, 9.7 days to cover in our data), so each news day becomes a squeeze or a slump. Our attribution says the market and chip group alone would have taken it down about 29%, but with a beta near 3 that estimate is noisy.",
+  "Analysts trimmed targets (Susquehanna Oct 21, TD Cowen Nov 5) and stayed at Hold. Nothing in the window changed the core question: can utilisation at the Mohawk Valley fab rise fast enough before the cash runs down?"
+ ],
+ "verdict": {
+  "reaction": "unclear",
+  "reaction_why": "Over the month the price barely moved while the fundamentals also barely moved: revenue landed at the guide midpoint and the margin path is unchanged. The wild daily swings reflect a 54%-of-float short base and a chip-sector beta near 3, not new information about the business. The loan is a real positive for interest costs but its dilution and conditions are not yet known, so we cannot say the market has mispriced it.",
+  "thesis": "intact",
+  "stance": "wait",
+  "conviction": "low",
+  "horizon": "6–12 months",
+  "why": [
+   "The turnaround is tracking its own plan: revenue $155.0M, slightly above the guide midpoint; non-GAAP gross margin up about 7 points from the prior quarter; adjusted EBITDA −$54.7M, $8M better.",
+   "Cash burn is still large. Free cash flow was −$96.5M in the quarter and cash fell from $1,088.6M to $995.1M, against a $350M minimum-cash covenant on the senior notes.",
+   "The $1.5B loan would cut interest costs (the company says by more than $50M a year), but it is conditional and brings warrants for up to 7.5% of the company plus pressure to raise equity and convert notes, so shareholders may see heavy dilution before they see the savings.",
+   "Valuation gives no clear signal. EV/sales is 3.2x, the median of the stock's own short post-bankruptcy history and far below the peer median of 13.5x, but free cash flow is −31% of market value.",
+   "Base rates are poor. After comparable months, the median US stock in our sample returned −1.5% over the next month and −4.4% over three months, with 37% beating the market over three months."
+  ],
+  "trigger": "Definitive agreements for the Department of War loan with a clear dilution count (warrants, note conversions, any equity raise), and Q2 FY27 results (late January 2027) that show non-GAAP gross margin near breakeven on revenue inside $155–175M.",
+  "kill": "The loan fails to close or needs a large discounted equity raise; gross margin stalls below zero; or cash falls fast toward the $350M covenant floor."
+ },
+ "drivers": [
+  {"id": "d1", "type": "sector", "level": "macro", "title": "Chip and market sell-off (see backdrop)", "detail": "A Fed still hiking with 10-year yields above 5%, the Democratic midterm sweep and Nvidia's CEO ouster hit all chips. Wolfspeed fell 11.9% on Oct 30 in a chip sell-off and 17.7% in the week to Nov 18, when US semiconductors fell about 12%. With a beta near 3 to the market, these days explain most of its down-moves.", "date": "2026-10-30/2026-11-18", "share": 45, "impact": "neg", "new_info": false, "durability": "cyclical", "src": ["s8", "s4"]},
+  {"id": "d2", "type": "financing", "level": "company", "title": "Conditional $1.5B Pentagon loan, with strings", "detail": "On Oct 7 the Office of Strategic Capital offered a conditional 30-year delayed-draw loan of up to $1.5B; the first $600M would refinance the 2030 senior notes. Wolfspeed would issue warrants for up to 7.5% of its fully diluted equity as tranches fund, and later tranches need other financing and de-risking steps. The company reminded investors with the Nov 4 results that closing is not assured.", "date": "2026-10-07/2026-11-04", "share": 25, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s2", "s1", "s3", "s6"]},
+  {"id": "d3", "type": "earnings", "level": "company", "title": "In-line quarter, still burning cash", "detail": "Q1 FY27 revenue was $155.0M, slightly above the guide midpoint, with Power up 10% from the prior quarter and Materials down. Non-GAAP gross margin was −13% and free cash flow −$96.5M. The stock fell 10.7% on Nov 5 (also the election crash day) and rose 16.9% on Nov 6.", "date": "2026-11-04/2026-11-06", "share": 15, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s1", "s3", "s5"]},
+  {"id": "d4", "type": "positioning", "level": "flows", "title": "A huge short base amplifies every move", "detail": "Short interest is about 54% of the float (up 5.9% over the latest period) with 9.7 days to cover in our data, and GuruFocus listed Wolfspeed as the most-shorted US tech stock. That turns ordinary news days into double-digit moves in both directions and explains why the stock moves about 7% on a typical day.", "date": "2026-10-20/2026-11-18", "share": 10, "impact": "neg", "new_info": false, "durability": "cyclical", "src": ["s9", "s4"]},
+  {"id": "d5", "type": "analyst", "level": "company", "title": "Target cuts, ratings left at Hold", "detail": "Susquehanna cut its target from $30 to $25 on Oct 21 (Neutral) and TD Cowen from $25 to $23 on Nov 5 (Hold). The cuts confirm that the Street sees no quick margin recovery, but no one moved to Sell.", "date": "2026-10-21/2026-11-05", "share": 5, "impact": "neg", "new_info": false, "durability": "one_off", "src": ["s4"]}
+ ],
+ "timeline": [
+  {"d": "2026-10-07", "event": "Conditional commitment for up to $1.5B, 30-year loan from the Department of War's Office of Strategic Capital, with warrants for up to 7.5% of fully diluted equity.", "kind": "company", "rx": null, "src": ["s2"]},
+  {"d": "2026-10-14", "event": "Hot inflation data and AI-funding worries hit tech; Wolfspeed falls 14.0%, its worst day of the quarter.", "kind": "macro", "rx": null, "src": ["s8"]},
+  {"d": "2026-10-21", "event": "Susquehanna cuts its target to $25 from $30, keeps Neutral.", "kind": "analyst", "rx": null, "src": ["s4"]},
+  {"d": "2026-10-30", "event": "Chip sell-off; Wolfspeed gaps down 9.4% and closes −11.9%.", "kind": "sector", "rx": null, "src": ["s8"]},
+  {"d": "2026-11-04", "event": "Q1 FY27 results after the close: revenue $155.0M, non-GAAP gross margin −13%, FCF −$96.5M; Q2 guide $155–175M; Infineon wafer deal extended to 200mm; BorgWarner 800V supply deal.", "kind": "company", "rx": null, "src": ["s1", "s3"]},
+  {"d": "2026-11-05", "event": "Election-day crash (chip index −12.3%); TD Cowen cuts its target to $23 from $25. Wolfspeed −10.7%.", "kind": "sector", "rx": null, "src": ["s8", "s4"]},
+  {"d": "2026-11-06", "event": "Wolfspeed rebounds 16.9% on thin volume as the post-results selling reverses.", "kind": "flows", "rx": null, "src": ["s5"]},
+  {"d": "2026-11-16", "event": "New AI-chip export curbs hit chips; Wolfspeed falls about 9% to near $22.5.", "kind": "sector", "rx": null, "src": ["s4"]},
+  {"d": "2026-11-18", "event": "Closes at $22.78, −17.7% for the week and −72% from its 52-week high.", "kind": "flows", "rx": null, "src": ["s4"]}
+ ],
+ "concerns": [
+  {"id": "c1", "concern": "Rescue financing will dilute shareholders heavily", "detail": "The Pentagon loan brings warrants for up to 7.5% of the company and needs other financing; the 1.5-lien convertible notes registered for resale can convert into about 18.8M shares against 53.6M outstanding.", "bull_view": "The loan replaces expensive secured notes with 30-year money and saves more than $50M a year in interest, which helps the equity more than the warrants cost.", "evidence": "The Oct 7 release caps the warrants at 7.5% and says there is no assurance definitive agreements will be signed; the June S-1 registered 18.8M conversion shares; management said later tranches need financial commitments and limited equity raises.", "validity": "valid", "priced_in": "partly", "sev": "h", "watch": "Definitive loan agreements and any equity raise or note-conversion offer", "by": "2027-Q1", "src": ["s2", "s11", "s3", "s7"]},
+  {"id": "c2", "concern": "Gross margin will stay negative for too long", "detail": "The fab is under-used, so every wafer carries heavy fixed cost.", "bull_view": "Margin improved about 7 points in one quarter, management guides toward breakeven in Q2, and the breakeven revenue level is now said to be below $200M a quarter.", "evidence": "Non-GAAP gross margin −12.8% in Q1 vs about −20% the quarter before; breakeven needs roughly 25–30% utilisation, which the CFO says is on track.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Q2 FY27 non-GAAP gross margin vs the 'approaching breakeven' guide", "by": "2027-01-27", "src": ["s1", "s3"]},
+  {"id": "c3", "concern": "Revenue is shrinking as EV demand and pricing weaken", "detail": "Revenue fell 21% from a year earlier, and Materials revenue fell from $65.0M to $38.2M.", "bull_view": "The year-ago comparison crosses the bankruptcy reset; revenue rose 4% from the prior quarter and AI data-centre revenue more than doubled.", "evidence": "Power products $116.8M vs $131.8M a year earlier; management cites continued pricing pressure but a growing AI data-centre order book.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Whether Q2 revenue lands in the upper half of $155–175M", "by": "2027-01-27", "src": ["s1", "s3"]},
+  {"id": "c4", "concern": "Cash will run down before the turnaround lands", "detail": "Free cash flow was −$96.5M in one quarter and cash dropped about $94M.", "bull_view": "At this burn rate the $995M of cash covers several years above the $350M covenant floor, and working-capital release and lower interest help.", "evidence": "Cash $995.1M at Sept 27; minimum cash covenant $350M; management states sufficient liquidity for at least the next year.", "validity": "overblown", "priced_in": "partly", "sev": "m", "watch": "Quarterly cash change and whether Tranche A refinances the 2030 notes", "by": "2027-Q2", "src": ["s1", "s7"]}
+ ],
+ "bull": [
+  {"point": "A cheaper, longer balance sheet is in sight", "evidence": "A 30-year, up to $1.5B government loan would refinance the 2030 notes and save more than $50M a year in interest.", "src": ["s2", "s3"]},
+  {"point": "Margins are moving the right way", "evidence": "Non-GAAP gross margin improved about 7 points in one quarter and is guided toward breakeven in Q2.", "src": ["s1", "s3"]},
+  {"point": "New demand outside cars", "evidence": "AI data-centre revenue more than doubled; new BorgWarner 800V and extended Infineon 200mm wafer agreements.", "src": ["s1", "s3"]},
+  {"point": "Shorts are crowded", "evidence": "About 54% of the float is sold short (our data), so good news can force fast buying, as on Nov 6 (+16.9%).", "src": ["s9", "s5"]}
+ ],
+ "bear": [
+  {"point": "Dilution is the price of survival", "evidence": "Warrants for up to 7.5% to the government, about 18.8M convertible-note shares registered, and later loan tranches tied to raising more equity.", "src": ["s2", "s11", "s3"]},
+  {"point": "Still deeply loss-making", "evidence": "GAAP net loss $143.8M in the quarter, adjusted EBITDA −$54.7M, FCF −$96.5M.", "src": ["s1"]},
+  {"point": "Shrinking top line in a price war", "evidence": "Revenue −21% from a year earlier; management cites continued pricing pressure in silicon carbide.", "src": ["s1", "s3"]},
+  {"point": "Extreme volatility", "evidence": "About 116% annualised volatility and a beta near 3 in our data; the stock is 72% below its 52-week high.", "src": ["s4"]}
+ ],
+ "fundamentals_vs_price": {
+  "price_chg": -3.06,
+  "est_chg": "No consensus revision series found. Q1 was about in line with the guide; analysts cut targets (Susquehanna $30→$25, TD Cowen $25→$23), which points to small downward revisions.",
+  "est_chg_pct": null,
+  "guide_chg": "held — Q2 FY27 revenue $155–175M brackets the Q1 run-rate; margin guided toward breakeven",
+  "read": "Price −3% with the guide held: the business news was neutral and the month's swings were beta and short-interest noise, not a re-rating. EV/sales moved from 3.1x to 3.2x."
+ },
+ "flows": {
+  "text": "Short interest about 54% of the float, up 5.9% in the latest period, with 9.7 days to cover; implied volatility 97% (rank 28%), put/call 0.64. The Nov 6 rally came on volume about 66% below average, and the Nov 16 drop on low volume too, which fits a thinly traded, short-heavy stock. Hedge-fund de-grossing in chips (see backdrop) and tax-loss selling in a name 72% off its high add pressure into year-end.",
+  "insider": "None found in the window (no Form 4 reviewed; MarketBeat lists none).",
+  "analyst_actions": [
+   {"d": "2026-10-21", "firm": "Susquehanna", "action": "pt_cut", "note": "$30 to $25, Neutral", "src": ["s4"]},
+   {"d": "2026-11-05", "firm": "TD Cowen", "action": "pt_cut", "note": "$25 to $23, Hold", "src": ["s4"]}
+  ]
+ },
+ "readacross": [
+  {"sym": "ON", "name": "onsemi", "link": "competitor", "effect": "Rival silicon-carbide supplier; Wolfspeed's pricing-pressure comments point to the same weak SiC pricing."},
+  {"sym": "IFX.DE", "name": "Infineon", "link": "customer", "effect": "Extended wafer deal to 200mm; Infineon secures supply while Wolfspeed gains volume."},
+  {"sym": "NVTS", "name": "Navitas", "link": "competitor", "effect": "Defendant in Wolfspeed's patent suit; Navitas has asked for a stay pending patent re-examination."},
+  {"sym": "BWA", "name": "BorgWarner", "link": "customer", "effect": "Majority-share supplier for its 800V SiC inverter platform."}
+ ],
+ "pm_questions": [
+  {"q": "Is the move about Wolfspeed or about chips?", "a": "Mostly chips. The two biggest down legs (Oct 30 and the week to Nov 18) came on sector sell-off days, and with a beta near 3 the market and group explain more than the whole move. The company-specific news (results, loan) was roughly neutral to positive.", "src": ["s8", "s4"]},
+  {"q": "Was the information genuinely new?", "a": "Partly. The loan was new on Oct 7 (before this window) and the quarter was close to guidance. The new part on Nov 4 was detail on what the loan requires: later tranches tied to other financing and limited equity raises.", "src": ["s2", "s3"]},
+  {"q": "Does the loan help or hurt the equity?", "a": "Both. It replaces the 2030 notes with 30-year money and saves more than $50M a year in interest, but it costs up to 7.5% in warrants and seems to need more equity and note conversions. Until definitive terms exist, the net effect cannot be measured.", "src": ["s2", "s3", "s6"]},
+  {"q": "Who is selling, and is it done?", "a": "Shorts hold about 54% of the float and add on rallies; long holders face tax-loss season in a stock 72% off its high. With 9.7 days to cover, a squeeze is possible, but a squeeze is not a thesis.", "src": ["s9"]},
+  {"q": "What happened after similar moves?", "a": "In our US sample of months with a −10…+10% excess move and earnings inside, the median next-month return was −1.5% (41% hit rate) and the 3-month median −4.4% (37%). The sample is survivor-biased, which flatters these odds.", "src": []},
+  {"q": "What settles the debate?", "a": "Signed loan documents with a dilution count, then the late-January Q2 print: does gross margin reach about breakeven, as guided?", "src": ["s1", "s2"]},
+  {"q": "Is there a cleaner way to own silicon carbide?", "a": "Diversified power-chip makers (Infineon, onsemi) carry SiC exposure without the post-bankruptcy balance sheet and short base, at the cost of less upside if the turnaround works.", "src": []}
+ ],
+ "catalysts": [
+  {"d": "2026-12-31", "event": "Target date for later-tranche de-risking steps (management said ideally before year-end)", "why": "Shows how much equity or note conversion the loan requires"},
+  {"d": "2027-Q1", "event": "Definitive agreements for the Office of Strategic Capital loan", "why": "Turns a conditional commitment into cash and fixes the warrant dilution"},
+  {"d": "2027-01-27", "event": "Q2 FY27 results", "why": "Tests the 'approaching breakeven' gross-margin guide and revenue inside $155–175M"}
+ ],
+ "sources": [
+  {"id": "s1", "title": "Wolfspeed Reports Financial Results for the First Quarter of Fiscal 2027 (8-K Ex. 99.1)", "pub": "Wolfspeed / SEC", "date": "2026-11-04", "url": "https://www.sec.gov/Archives/edgar/data/0000895419/000089541926000075/ex991q1-27.htm", "tier": "primary"},
+  {"id": "s2", "title": "Wolfspeed conditional $1.5B loan commitment from the Department of War (8-K Ex. 99.1)", "pub": "Wolfspeed / SEC", "date": "2026-10-07", "url": "https://www.sec.gov/Archives/edgar/data/0000895419/000119312526416987/d122407dex991.htm", "tier": "primary"},
+  {"id": "s3", "title": "Wolfspeed Inc (WOLF) Q1 2027 Earnings Call Highlights (GuruFocus)", "pub": "Yahoo Finance", "date": "2026-11-05", "url": "https://finance.yahoo.com/markets/stocks/articles/wolfspeed-inc-wolf-q1-2027-051249264.html", "tier": "tier2"},
+  {"id": "s4", "title": "Wolfspeed (NYSE:WOLF) Shares Down 9.4% - Should You Sell?", "pub": "MarketBeat", "date": "2026-11-16", "url": "https://www.marketbeat.com/instant-alerts/price-wolfspeed-nyse-wolf-shares-down-94-should-you-sell-2026-11-16/", "tier": "tier2"},
+  {"id": "s5", "title": "Wolfspeed (NYSE:WOLF) Stock Jumps 12% - Time to Buy?", "pub": "MarketBeat", "date": "2026-11-06", "url": "https://www.marketbeat.com/instant-alerts/price-wolfspeed-nyse-wolf-stock-jumps-12-time-to-buy-2026-11-06/", "tier": "tier2"},
+  {"id": "s6", "title": "Pentagon offers Wolfspeed a $1.5bn loan for a stake of up to 7.5%", "pub": "The Next Web", "date": "2026-10-07", "url": "https://thenextweb.com/news/wolfspeed-loan-1-5bn-department-of-war", "tier": "tier2"},
+  {"id": "s7", "title": "Wolfspeed Form 10-Q for the quarter ended Sept 27, 2026", "pub": "SEC", "date": "2026-11", "url": "https://www.sec.gov/Archives/edgar/data/0000895419/000089541926000081/wolf-20260927.htm", "tier": "primary"},
+  {"id": "s8", "title": "Stocks plunge as election outcome and AI worries crush tech shares", "pub": "NBC News", "date": "2026-11-05", "url": "https://www.nbcnews.com/business/markets/tech-stocks-plunge-ai-midterms-rcna607650", "tier": "tier1"},
+  {"id": "s9", "title": "Wolfspeed (WOLF) Leads Most Shorted Tech Stocks Amid Sector Downturn", "pub": "GuruFocus", "date": "2026-11", "url": "https://www.gurufocus.com/news/9166390/wolfspeed-wolf-leads-most-shorted-tech-stocks-amid-sector-downturn", "tier": "tier2"},
+  {"id": "s11", "title": "Wolfspeed Form S-1 resale registration (selling stockholders, 1.5L convertible note shares)", "pub": "SEC", "date": "2026-06-09", "url": "https://www.sec.gov/Archives/edgar/data/0000895419/000119312526263909/d125615ds1.htm", "tier": "primary"}
+ ]
+},
+{
+ "sym": "ANET", "name": "Arista Networks", "as_of": "2026-11-18",
+ "window": {"label": "1M", "from": "2026-10-20", "to": "2026-11-18", "move_pct": 7.04},
+ "direction": "up",
+ "headline": "Arista rose 7% in a month while its networking peers fell 22%: a big beat, a fourth raise to its 2026 outlook and a first 2027 guide of 38–40% growth outweighed the election-day crash, so the stock earned its gain with numbers rather than a re-rating.",
+ "summary": [
+  "Q3 revenue was $3.66B, up 58.5% from a year earlier and well above the $3.3B guide; non-GAAP EPS was $1.20 vs about $1.08 expected. Q4 is guided to $3.9–4.0B, 2026 to $13.3B (+48%), and 2027 to 38–40% growth (about $18.5B).",
+  "The stock rose about 5% on Nov 4 after the report, then fell 10.8% on Nov 5 in the election-day crash, when Cisco was downgraded and Ciena fell 15%. It recovered over the next week with the short-covering bounce (+9.0% on Nov 9).",
+  "Our attribution: the market and tech sector alone would have taken it down about 16%; the stock rose 7%, so about 23 points were its own. It ranks 2nd of 6 in its group over the month.",
+  "Forward estimates rose with the guide. Our trailing P/E fell from 57 to 52 because earnings jumped, while EV/sales slipped from 20.4x to 19.4x: the price rise was backed by numbers, not a higher multiple.",
+  "The debate now is valuation and supply: the stock trades at 34x forward earnings vs 19x for peers, gross margin is guided down to 62–64% for 2027, and inventory and purchase commitments are rising fast."
+ ],
+ "verdict": {
+  "reaction": "fair",
+  "reaction_why": "The price rose 7% while the 2026 outlook went up again and 2027 was guided to roughly $18.5B, so revenue expectations rose by at least as much as the price. Multiples (EV/sales, trailing P/E) actually fell. The stock held up against a group that fell 22%, which fits a company that kept beating while second-tier AI hardware sold off.",
+  "thesis": "improved",
+  "stance": "wait",
+  "conviction": "medium",
+  "horizon": "6–12 months",
+  "why": [
+   "Growth is real and broadening: AI fabric revenue is expected to roughly double from about $3.5B in 2026 to about $7B in 2027, and management expects at least three and possibly four 10%-plus customers.",
+   "The valuation already prices much of this: 34x forward earnings vs a peer median of 19x, EV/sales at the 72nd percentile of its 3-year range, and an implied growth requirement of about 74% in our model vs 38–40% guided for 2027.",
+   "Margin pressure is creeping in: gross margin is guided to 62–64% for 2027 vs 64% in Q3 and 65.2% a year earlier, and R&D jumped to 11.2% of revenue.",
+   "The stock still swings with the AI trade: a 2.4 beta and about 57% annualised volatility, with −7% to −11% days on Oct 22, Oct 30 and Nov 5 that had no Arista news.",
+   "Base rates after a +10…+20% excess month with earnings inside are slightly negative: the median next month is −1.8% and the next three months −4.7% in our sample."
+  ],
+  "trigger": "A pullback toward the low 30s forward P/E with the 2027 guide intact, or Q4 results (around Feb 15, 2027) that show revenue at or above $4.0B, year-end deferred revenue above last year's level and gross margin at or above 63%.",
+  "kill": "A cut to the 2027 growth guide, a top cloud customer shifting spend to Nvidia Spectrum-X or white-box switches, or gross margin falling below 62% on memory and component costs."
+ },
+ "drivers": [
+  {"id": "d1", "type": "earnings", "level": "company", "title": "Big beat and a fourth raise", "detail": "Q3 revenue was $3,657.6M (+58.5%), above the $3.3B guide, with non-GAAP operating margin of 49.1% and non-GAAP EPS of $1.20 vs about $1.08 expected. The Q4 guide is $3.9–4.0B with EPS of $1.26–1.30, and the 2026 outlook was raised for the fourth time, to $13.3B. Shares jumped about 12% after hours and closed about 5% higher on Nov 4.", "date": "2026-11-03/2026-11-04", "share": 45, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s1", "s2", "s10"]},
+  {"id": "d2", "type": "guidance", "level": "company", "title": "First 2027 guide: 38–40% growth", "detail": "Management guided 2027 revenue growth of 38–40% (about $18.5B at the midpoint), with AI fabric revenue roughly doubling to about $7B and campus to about $2B. Six brokers raised targets the next day (Morgan Stanley, UBS, Melius, Piper Sandler, JPMorgan, Truist); Wells Fargo trimmed on supply timing.", "date": "2026-11-03/2026-11-04", "share": 25, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s2", "s3", "s4", "s5"]},
+  {"id": "d3", "type": "sector", "level": "macro", "title": "AI-hardware sell-off (see backdrop)", "detail": "Rates above 5%, the Democratic midterm sweep and AI-financing worries hit networking stocks. Arista fell 7.2% on Oct 22 (after Meta's spending squeezed its cash flow), 8.3% on Oct 30 and 10.8% on Nov 5, when Ciena fell 15% and Cisco 7%. On Nov 16 it fell 5.2% with 12 of 14 large communications-equipment stocks.", "date": "2026-10-22/2026-11-16", "share": 20, "impact": "neg", "new_info": false, "durability": "cyclical", "src": ["s6", "s8", "s11", "s12"]},
+  {"id": "d4", "type": "flows", "level": "flows", "title": "Short-covering bounce and rotation to AI winners", "detail": "When hedge funds bought back hedges after near-record tech selling, Arista rose 9.0% on Nov 9 and 7.3% on Nov 6. Money inside AI moved toward perceived winners (Broadcom, Arista, AMD) and away from optics and second-tier hardware; Arista rose another 3.7–4.0% on Nov 18.", "date": "2026-11-06/2026-11-18", "share": 10, "impact": "pos", "new_info": false, "durability": "cyclical", "src": ["s13", "s9"]}
+ ],
+ "timeline": [
+  {"d": "2026-10-21", "event": "Meta Q3: revenue +26% but AI spending squeezes profit and free cash flow; Arista (Meta is a top customer) falls 7.2% the next day.", "kind": "peer", "rx": null, "src": ["s12"]},
+  {"d": "2026-10-30", "event": "Chip and AI-hardware sell-off; Arista gaps down 5.8% and closes −8.3%.", "kind": "sector", "rx": null, "src": ["s11"]},
+  {"d": "2026-11-03", "event": "Q3 results after the close: revenue $3.66B (+58.5%), EPS $1.20; Q4 guide $3.9–4.0B; 2026 outlook $13.3B; 2027 guide +38–40%. Shares +12% after hours.", "kind": "company", "rx": null, "src": ["s1", "s2"]},
+  {"d": "2026-11-04", "event": "Six brokers raise targets (Morgan Stanley, UBS, Melius, Piper Sandler, JPMorgan, Truist); Wells Fargo trims on supply timing. Stock closes about 5% higher.", "kind": "analyst", "rx": null, "src": ["s3", "s4", "s5", "s10"]},
+  {"d": "2026-11-05", "event": "Election-day crash: Morgan Stanley downgrades Cisco, Ciena −15%, Arista −10.8%.", "kind": "sector", "rx": null, "src": ["s6", "s11"]},
+  {"d": "2026-11-09", "event": "Short-covering bounce in chips and AI hardware; Arista +9.0%.", "kind": "flows", "rx": null, "src": ["s13"]},
+  {"d": "2026-11-13", "event": "Cisco raises its AI outlook to $9B but falls 5% as Citi says growth may have peaked; Arista falls about 3%.", "kind": "peer", "rx": null, "src": ["s7"]},
+  {"d": "2026-11-16", "event": "Export-curb sell-off; Arista −5.2% with no company news.", "kind": "sector", "rx": null, "src": ["s8"]},
+  {"d": "2026-11-18", "event": "Renewed buying in AI infrastructure; Arista +4.0% to $193.90.", "kind": "flows", "rx": null, "src": ["s9"]}
+ ],
+ "concerns": [
+  {"id": "c1", "concern": "The valuation already prices the growth", "detail": "Arista trades at 34x forward earnings and about 19x EV/sales, far above networking peers.", "bull_view": "Growth of 48% this year and 38–40% next with 49% operating margins justifies a premium; the trailing P/E fell over the month because earnings rose faster than the price.", "evidence": "Forward P/E 34.2 vs peer median 18.9; EV/sales at the 72nd percentile of its 3-year range; our implied-growth requirement about 74%.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Whether 2027 estimates keep rising faster than the price", "by": "2027-02-15", "src": ["s1", "s2"]},
+  {"id": "c2", "concern": "Gross margin is being squeezed by component costs and mix", "detail": "Memory and component inflation and heavy cloud mix push margins down.", "bull_view": "Q3 margin rose from 63.4% to 64.0% and multi-year memory and silicon agreements limit the damage.", "evidence": "2027 gross margin guide 62–64% vs 65.2% a year earlier; purchase commitments $11.4B (from $9.7B), inventory $3.2B (from $2.5B).", "validity": "valid", "priced_in": "partly", "sev": "m", "watch": "Q4 gross margin vs the 63–64% guide", "by": "2027-02-15", "src": ["s2"]},
+  {"id": "c3", "concern": "Too dependent on a few cloud giants that are under spending pressure", "detail": "Meta and Microsoft are the largest customers, and Meta's AI spending squeezed its free cash flow.", "bull_view": "Management expects three or four 10%-plus customers, with neoclouds and enterprises broadening the base, and scale-across demand is at least a third of AI orders.", "evidence": "Management said it expects to add 'at least one, maybe two' 10% customers; international revenue fell to 18.6% of sales.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Hyperscaler 2027 capex guides", "by": "2027-02", "src": ["s2", "s12"]},
+  {"id": "c4", "concern": "Nvidia's Spectrum-X and Cisco take share in AI Ethernet", "detail": "Competitors are pushing their own AI switching, and Cisco raised its AI outlook to $9B.", "bull_view": "Arista's AI fabric revenue is expected to double in 2027 and it now supports more than 10 accelerator types, so it gains from customers wanting a non-Nvidia network.", "evidence": "AI fabrics about $3.5B in 2026 to about $7B in 2027; Cisco shares fell on 'growth may have peaked' worries.", "validity": "unproven", "priced_in": "partly", "sev": "m", "watch": "AI back-end share data and Nvidia networking revenue", "by": "2027-H1", "src": ["s2", "s7"]}
+ ],
+ "bull": [
+  {"point": "Beat and raise, four times in one year", "evidence": "Q3 revenue $3.66B vs a $3.3B guide; 2026 outlook raised to $13.3B (+48%).", "src": ["s1", "s2"]},
+  {"point": "Visible 2027 growth", "evidence": "2027 guided to +38–40% with AI fabrics roughly doubling to about $7B.", "src": ["s2"]},
+  {"point": "Very profitable with a big cash pile", "evidence": "Non-GAAP operating margin 49.1%; about $14.4B of cash and marketable securities.", "src": ["s1"]},
+  {"point": "Held up in a crash", "evidence": "+7% in a month when the communications-equipment group fell 16% and peers' median fell 22% (our data).", "src": ["s6"]}
+ ],
+ "bear": [
+  {"point": "Premium valuation", "evidence": "34x forward earnings vs 19x for peers; implied growth requirement about 74% in our model.", "src": ["s1"]},
+  {"point": "Margins drifting down", "evidence": "2027 gross margin guide 62–64% vs 65.2% a year earlier; R&D up to 11.2% of revenue.", "src": ["s2"]},
+  {"point": "Working capital is ballooning", "evidence": "Inventory $3.2B (from $2.5B) and purchase commitments $11.4B (from $9.7B) in one quarter; deferred revenue dipped to $6.8B.", "src": ["s2"]},
+  {"point": "High beta to a fragile AI trade", "evidence": "Fell 10.8% on Nov 5 and 5.2% on Nov 16 with no company news.", "src": ["s6", "s8"]}
+ ],
+ "fundamentals_vs_price": {
+  "price_chg": 7.04,
+  "est_chg": "The 2026 outlook rose to $13.3B and 2027 was guided to about $18.5B (38–40% growth); brokers raised targets by 4–12%. Our forward-EPS series moved only slightly, so the exact consensus change is not measured.",
+  "est_chg_pct": null,
+  "guide_chg": "raised — 2026 outlook up a fourth time to $13.3B; first 2027 guide +38–40%; Q4 $3.9–4.0B",
+  "read": "Price +7% while guidance rose and trailing EPS jumped: the trailing P/E fell from 57 to 52 and EV/sales from 20.4x to 19.4x, so the gain came from numbers, not a re-rating."
+ },
+ "flows": {
+  "text": "Short interest is tiny (0.95% of float, 1.4 days to cover), so the Nov 9 bounce reflected index and ETF hedges being bought back rather than an Arista squeeze. Implied volatility is 63% (rank 61%), up from 57% a month ago; put/call 0.53. The stock sits 15% above its 200-day average and 11% below its 52-week high. Money rotated inside AI toward Arista, Broadcom and AMD and away from optics and second-tier hardware.",
+  "insider": "Not reviewed in the window (no Form 4 checked).",
+  "analyst_actions": [
+   {"d": "2026-11-04", "firm": "Morgan Stanley", "action": "pt_raise", "note": "$220 to $230; TAM above $220B", "src": ["s3"]},
+   {"d": "2026-11-04", "firm": "UBS", "action": "pt_raise", "note": "$259 to $291", "src": ["s4"]},
+   {"d": "2026-11-04", "firm": "Melius", "action": "pt_raise", "note": "$275 to $305", "src": ["s4"]},
+   {"d": "2026-11-04", "firm": "Piper Sandler", "action": "pt_raise", "note": "$240 to $261", "src": ["s4"]},
+   {"d": "2026-11-04", "firm": "JPMorgan", "action": "pt_raise", "note": "$250 to $270", "src": ["s5"]},
+   {"d": "2026-11-04", "firm": "Wells Fargo", "action": "pt_cut", "note": "$255 to $245; supply timing", "src": ["s4"]}
+  ]
+ },
+ "readacross": [
+  {"sym": "CSCO", "name": "Cisco", "link": "competitor", "effect": "Raised its AI outlook to $9B but was downgraded and sold; investors prefer Arista's growth."},
+  {"sym": "NVDA", "name": "Nvidia", "link": "competitor", "effect": "Spectrum-X competes in AI Ethernet; Nvidia's turmoil helped rotation toward independent networking."},
+  {"sym": "META", "name": "Meta Platforms", "link": "customer", "effect": "Largest customer; its capex and free-cash-flow squeeze is the main demand risk."},
+  {"sym": "CIEN", "name": "Ciena", "link": "peer", "effect": "Fell 22% in the month; scale-across demand helps both, but optics took the brunt of the sell-off."}
+ ],
+ "pm_questions": [
+  {"q": "Is the move about Arista or its group?", "a": "Arista. The group fell (communications equipment −16%, peer median −22%) while Arista rose 7%; our attribution assigns about 23 points to the stock itself, driven by the Nov 3 beat and 2027 guide.", "src": ["s1"]},
+  {"q": "Did estimates move as much as the price?", "a": "At least as much. The 2026 outlook was raised to $13.3B and 2027 guided to about $18.5B; EV/sales and the trailing P/E both fell over the month.", "src": ["s1", "s2"]},
+  {"q": "What does the price imply vs what Arista delivers?", "a": "At 34x forward earnings our model needs about 74% growth to justify the price, vs 48% delivered this year and 38–40% guided for 2027. The premium rests on growth staying near 40% beyond 2027.", "src": ["s2"]},
+  {"q": "Who was selling on the down days, and is it done?", "a": "Macro and de-grossing sellers: the −10.8% Nov 5 and −5.2% Nov 16 days had no Arista news and hit the whole group. Hedge-fund gross leverage fell the most since March 2020, which suggests much of the forced selling is done.", "src": ["s6", "s8", "s13"]},
+  {"q": "What would make you wrong?", "a": "A cut to the 2027 guide, gross margin under 62%, or a top customer moving AI back-end spend to Nvidia or white-box switches.", "src": ["s2"]},
+  {"q": "What happened after similar moves?", "a": "After a +10…+20% excess month with earnings inside, the median US stock in our sample returned −1.8% next month (41% hit) and −4.7% over three months (40%). The sample is survivor-biased.", "src": []},
+  {"q": "Is there a cleaner way to own AI networking?", "a": "Arista is the cleanest pure play on AI Ethernet switching; Broadcom owns the switch silicon beneath it at a lower forward P/E but with customer-financing questions.", "src": []}
+ ],
+ "catalysts": [
+  {"d": "2026-12-09", "event": "FOMC decision", "why": "Rates drive the high-multiple AI hardware group"},
+  {"d": "2027-02", "event": "Hyperscaler Q4 results and 2027 capex guides (Meta, Microsoft)", "why": "Confirms or cuts the demand behind the 2027 guide"},
+  {"d": "2027-02-15", "event": "Arista Q4 2026 results", "why": "Tests the $3.9–4.0B guide, 63–64% gross margin and year-end deferred revenue"}
+ ],
+ "sources": [
+  {"id": "s1", "title": "Arista Networks, Inc. Reports Third Quarter 2026 Financial Results (8-K Ex. 99.1)", "pub": "Arista Networks / SEC", "date": "2026-11-03", "url": "https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000252/ex991q326-earningsrelease.htm", "tier": "primary"},
+  {"id": "s2", "title": "Earnings call transcript: Arista Networks tops Q3 2026 estimates, shares jump", "pub": "Investing.com", "date": "2026-11-04", "url": "https://ca.investing.com/news/stock-market-news/earnings-call-transcript-arista-networks-tops-q3-2026-estimates-shares-jump-93CH-4927221", "tier": "tier2"},
+  {"id": "s3", "title": "Morgan Stanley raises Arista Networks price target on TAM expansion", "pub": "Investing.com", "date": "2026-11-04", "url": "https://www.investing.com/news/analyst-ratings/morgan-stanley-raises-arista-networks-price-target-on-tam-expansion-93CH-4998462", "tier": "tier2"},
+  {"id": "s4", "title": "UBS raises Arista Networks stock price target on strong AI demand", "pub": "Investing.com", "date": "2026-11-04", "url": "https://www.investing.com/news/analyst-ratings/ubs-raises-arista-networks-stock-price-target-on-strong-ai-demand-93CH-4998433", "tier": "tier2"},
+  {"id": "s5", "title": "Arista Networks (NYSE:ANET) Price Target Raised to $270.00", "pub": "MarketBeat", "date": "2026-11-04", "url": "https://www.marketbeat.com/instant-alerts/analyst-arista-networks-nyse-anet-price-target-raised-to-27000-2026-11-04/", "tier": "tier2"},
+  {"id": "s6", "title": "Cisco Falls 7% on Morgan Stanley Downgrade; Ciena Plunges 15%, Arista Networks Tumbles 10%", "pub": "24/7 Wall St.", "date": "2026-11-05", "url": "https://247wallst.com/investing/2026/11/05/cisco-falls-7-on-morgan-stanley-downgrade-ciena-plunges-15-arista-networks-tumbles-10/", "tier": "tier2"},
+  {"id": "s7", "title": "Cisco Slides 5% Despite Raising AI Outlook to $9 Billion as Citi Says Growth May Have Peaked", "pub": "24/7 Wall St.", "date": "2026-11-13", "url": "https://247wallst.com/investing/2026/11/13/cisco-slides-5-despite-raising-ai-outlook-to-9-billion-as-citi-says-growth-may-have-peaked-hewlett-packard-enterprise-retreats-5-arista-falls-3/", "tier": "tier2"},
+  {"id": "s8", "title": "Why Did Arista Networks Stock Lose 5%?", "pub": "Trefis", "date": "2026-11-17", "url": "https://www.trefis.com/stock/anet/articles/625838/why-did-arista-networks-stock-fall-5/2026-11-17", "tier": "tier2"},
+  {"id": "s9", "title": "Arista Networks Inc Stock (ANET) Moved Up by 3.71% on Nov 18", "pub": "TradingKey", "date": "2026-11-18", "url": "https://www.tradingkey.com/news/market-movers/262311695-market-movers-anet-20261118", "tier": "tier2"},
+  {"id": "s10", "title": "Arista Networks stock gets fresh backing from Jim Cramer and Wall Street", "pub": "Yahoo Finance", "date": "2026-11-05", "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-stock-gets-fresh-004505334.html", "tier": "tier2"},
+  {"id": "s11", "title": "Stocks plunge as election outcome and AI worries crush tech shares", "pub": "NBC News", "date": "2026-11-05", "url": "https://www.nbcnews.com/business/markets/tech-stocks-plunge-ai-midterms-rcna607650", "tier": "tier1"},
+  {"id": "s12", "title": "Meta's revenue surges 26% to $64.6 billion, but AI spending turns screws on profit, free cash flow", "pub": "Fortune", "date": "2026-10-21", "url": "https://fortune.com/2026/10/21/meta-q3-earnings-mark-zuckerberg-capex-muse/", "tier": "tier1"},
+  {"id": "s13", "title": "Hedge funds cut tech exposure at near-record pace as Nasdaq drops 6.4%", "pub": "Investing.com via Yahoo Finance", "date": "2026-11-10", "url": "https://finance.yahoo.com/markets/stocks/articles/hedge-funds-cut-tech-exposure-161540678.html", "tier": "tier2"}
+ ]
+},
+{
+ "sym": "ENTG", "name": "Entegris", "as_of": "2026-11-18",
+ "window": {"label": "1M", "from": "2026-10-20", "to": "2026-11-18", "move_pct": 0.62},
+ "direction": "up",
+ "headline": "Entegris ended the month flat (+0.6%) while chip-equipment and materials peers fell about 18%: a record quarter, a higher Q4 guide and an investor day promising about 15% yearly growth plus a $500M buyback offset two 13% sector-driven drops.",
+ "summary": [
+  "The stock swung hard but went nowhere. It fell 13.1% on Oct 22, when Lam Research's warning about supply bottlenecks hit equipment stocks, and 12.7% in the Nov 5 election-day crash. It rose 9.4% on Nov 9 (investor day plus a short-covering bounce) and 11.3% on Nov 11.",
+  "Q3 was a record: sales $1,005.7M (+24.6%), above the $905–935M guide, with adjusted EPS of $1.23 vs a $0.96–1.04 guide. The Q4 guide is $1,025–1,055M in sales and $1.32–1.40 adjusted EPS.",
+  "On Nov 9 management set a long-term model of about 15% revenue growth, about 35% adjusted operating margin and about 30% adjusted EPS growth a year, authorised a $500M buyback and plans a 10% dividend rise.",
+  "Our attribution: the market, tech sector and its sub-industry alone would have taken it down about 22%; it ended flat, so about 23 points were its own. It ranks 1st of 12 in its group over the month.",
+  "The trailing P/E fell from 72 to 56 as earnings jumped, while the forward P/E (26x) barely moved: the stock held its price on better numbers, not on a higher multiple."
+ ],
+ "verdict": {
+  "reaction": "fair",
+  "reaction_why": "Earnings and guidance rose (adjusted EPS about 23% above the guide midpoint and a higher Q4 guide) while the price was flat, so the multiple compressed in line with the sector sell-off. Holding flat while peers fell 18% matches a company whose numbers improved; nothing suggests the market has ignored new damage or new upside.",
+  "thesis": "improved",
+  "stance": "wait",
+  "conviction": "medium",
+  "horizon": "6–12 months",
+  "why": [
+   "Fundamentals are improving: Q3 sales +24.6%, Advanced Purity Solutions +31.3%, adjusted gross margin 48.9%, and about $224M of quarterly free cash flow used to repay $200M of debt.",
+   "The investor-day model (about 15% revenue growth and about 30% EPS growth a year) and a $500M buyback give a clearer path, but the company did not tie the targets to a year.",
+   "It is not cheap: 26x forward earnings vs a peer median of 20x, EV/sales at the 75th percentile of its 3-year range, and Goldman Sachs keeps a Sell rating.",
+   "It is very sensitive to the chip cycle: beta about 3 to the market in our data, and two −13% days this month came from sector news, not Entegris news.",
+   "Base rates after comparable months are slightly negative (median −1.5% next month, −4.4% over three months in our sample)."
+  ],
+  "trigger": "Q4 results (around Feb 16, 2027) at or above the $1,025–1,055M guide with a 2027 outlook consistent with about 15% growth, plus steady memory and logic capex plans from chipmakers; or a sector pullback that brings the forward P/E nearer the peer median with the guide intact.",
+  "kill": "Chipmakers cut 2027 wafer-fab spending (especially memory), new export rules hit China sales, or adjusted gross margin falls back below about 46%."
+ },
+ "drivers": [
+  {"id": "d1", "type": "earnings", "level": "company", "title": "Record quarter and a higher Q4 guide", "detail": "Q3 sales were $1,005.7M (+24.6%), above the $905–935M guide, with adjusted EPS of $1.23 vs a $0.96–1.04 guide. The Q4 guide is $1,025–1,055M and adjusted EPS $1.32–1.40. Citigroup, Truist and Barclays raised targets after the report.", "date": "2026-10-29/2026-10-30", "share": 35, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s1", "s7", "s8"]},
+  {"id": "d2", "type": "guidance", "level": "company", "title": "Investor day: 15% growth model and a $500M buyback", "detail": "On Nov 9 Entegris set a long-term model of about 15% revenue growth, about 55% adjusted gross margin, about 35% adjusted operating margin and about 30% adjusted EPS growth a year, authorised a $500M buyback and said it expects a 10% dividend rise from Q1 2027. The stock rose 9.4% that day, which was also the sector's short-covering bounce.", "date": "2026-11-09", "share": 25, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s2", "s3", "s4"]},
+  {"id": "d3", "type": "sector", "level": "macro", "title": "Chip and market sell-off (see backdrop)", "detail": "Rates above 5%, AI-funding worries, the Democratic midterm sweep and export curbs hit chip equipment and materials. Entegris fell 12.7% on Nov 5 and gave back 6.8% in the week to Nov 18. With a beta near 3, the market alone explains a double-digit drop.", "date": "2026-10-30/2026-11-18", "share": 25, "impact": "neg", "new_info": false, "durability": "cyclical", "src": ["s9", "s12"]},
+  {"id": "d4", "type": "sub_sector", "level": "sub_sector", "title": "Lam's supply-bottleneck warning hits equipment stocks", "detail": "On Oct 22 equipment and test stocks fell after Lam Research flagged component bottlenecks and cleanroom-space limits on its call. Entegris fell 13.1% with no company news, partly positioning before its Oct 29 results.", "date": "2026-10-22", "share": 10, "impact": "neg", "new_info": true, "durability": "cyclical", "src": ["s5", "s6"]},
+  {"id": "d5", "type": "flows", "level": "flows", "title": "Short-covering and rotation into quality", "detail": "Hedge funds cut tech exposure at a near-record pace in the week to Nov 6, then bought back hedges; Entegris rose 9.4% on Nov 9 and 11.3% on Nov 11 as money moved toward chip names with rising estimates.", "date": "2026-11-06/2026-11-11", "share": 5, "impact": "pos", "new_info": false, "durability": "one_off", "src": ["s10"]}
+ ],
+ "timeline": [
+  {"d": "2026-10-22", "event": "Equipment stocks sell off after Lam Research flags supply bottlenecks; Entegris −13.1% with no company news.", "kind": "peer", "rx": null, "src": ["s5", "s6"]},
+  {"d": "2026-10-29", "event": "Q3 results: record sales $1,005.7M (+24.6%), adjusted EPS $1.23, $200M of debt repaid; Q4 guide $1,025–1,055M.", "kind": "company", "rx": null, "src": ["s1"]},
+  {"d": "2026-10-30", "event": "Citigroup ($200), Truist ($199) and Barclays ($224) raise targets; Goldman Sachs keeps Sell. Chip sell-off that day.", "kind": "analyst", "rx": null, "src": ["s7", "s8"]},
+  {"d": "2026-11-05", "event": "Election-day crash, chip index −12.3%; Entegris −12.7%.", "kind": "sector", "rx": null, "src": ["s9"]},
+  {"d": "2026-11-09", "event": "Capital Markets Day: about 15% revenue CAGR, about 30% EPS CAGR model, $500M buyback, planned 10% dividend rise; chip short-covering bounce. Entegris +9.4%.", "kind": "company", "rx": null, "src": ["s2", "s10"]},
+  {"d": "2026-11-11", "event": "Entegris +11.3%, extending the post-investor-day rebound (no separate news found).", "kind": "flows", "rx": null, "src": []},
+  {"d": "2026-11-16", "event": "New AI-chip export curbs hit chips; Entegris gives back part of the rally.", "kind": "macro", "rx": null, "src": []},
+  {"d": "2026-11-18", "event": "Closes at $143.80, +0.6% for the month and 23% below its 52-week high.", "kind": "flows", "rx": null, "src": []}
+ ],
+ "concerns": [
+  {"id": "c1", "concern": "Chipmakers will cut 2027 fab spending, especially in memory", "detail": "Memory-glut fears and AI-funding worries hit the whole equipment chain.", "bull_view": "Entegris sells consumables tied to wafer output and process complexity, not only to new tools, so it is less exposed to capex swings than equipment makers.", "evidence": "Advanced Purity Solutions sales rose 31.3% and the Q4 guide rose again; peers fell 18% in a month.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "2027 wafer-fab equipment outlooks from Lam, Applied and memory makers", "by": "2027-02", "src": ["s1", "s12"]},
+  {"id": "c2", "concern": "The valuation is rich for a materials company", "detail": "26x forward earnings and EV/sales at the 75th percentile of its own range.", "bull_view": "A 30% EPS-growth model, record margins and a new buyback support a premium; the trailing P/E fell from 72 to 56 in a month.", "evidence": "Forward P/E 26.3 vs peer median 20.0; Goldman Sachs Sell rating with a $135 target.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Whether 2027 estimates rise toward the 30% EPS-growth model", "by": "2027-02-16", "src": ["s7"]},
+  {"id": "c3", "concern": "The long-term targets have no date", "detail": "The release gives no time frame, and the slides describe 'long-term' as three to five years.", "bull_view": "Recent growth (+24.6% sales, adjusted EPS well above guide) already runs ahead of a 15% revenue model.", "evidence": "Release states targets without a year; secondary reports cite a roughly $6B revenue goal vs $3.2B in 2025.", "validity": "partly_valid", "priced_in": "partly", "sev": "l", "watch": "2027 guidance in February", "by": "2027-02-16", "src": ["s2", "s4"]},
+  {"id": "c4", "concern": "Debt is still large", "detail": "Long-term debt was $3.26B against $357M of cash at quarter-end.", "bull_view": "Record cash flow is paying it down fast ($515M repaid this year) and the company has room for a $500M buyback.", "evidence": "Q3 operating cash flow $266.8M, capex $43.2M, $200M repaid in the quarter.", "validity": "overblown", "priced_in": "fully", "sev": "l", "watch": "Net leverage at year-end", "by": "2027-02-16", "src": ["s1"]}
+ ],
+ "bull": [
+  {"point": "Record results above guidance", "evidence": "Sales $1,005.7M vs a $905–935M guide; adjusted EPS $1.23 vs $0.96–1.04.", "src": ["s1"]},
+  {"point": "A clear growth and capital-return plan", "evidence": "About 15% revenue CAGR and about 30% EPS CAGR model, $500M buyback, planned 10% dividend rise.", "src": ["s2"]},
+  {"point": "Purity and materials intensity rise with AI chips", "evidence": "Advanced Purity Solutions sales +31.3%; CEO says AI is driving a new era of semiconductor innovation.", "src": ["s1", "s2"]},
+  {"point": "Relative strength", "evidence": "Flat in a month when its sub-industry fell about 17% and peers' median fell 18% (our data).", "src": []}
+ ],
+ "bear": [
+  {"point": "Premium to peers", "evidence": "26x forward earnings vs 20x for peers; EV/sales 7.1x vs 3.2x (our data).", "src": []},
+  {"point": "High beta to a fragile chip cycle", "evidence": "Fell 13.1% on Oct 22 and 12.7% on Nov 5 with no company news.", "src": ["s5", "s9"]},
+  {"point": "A respected bear stays bearish", "evidence": "Goldman Sachs keeps a Sell rating with a $135 target.", "src": ["s7"]},
+  {"point": "Leverage", "evidence": "$3.26B of long-term debt vs $357M of cash.", "src": ["s1"]}
+ ],
+ "fundamentals_vs_price": {
+  "price_chg": 0.62,
+  "est_chg": "Q4 guide ($1,025–1,055M, adjusted EPS $1.32–1.40) is above the Q3 run-rate and brokers raised targets by 3–6%; our forward-EPS series was roughly flat over the month, so the consensus change is not measured.",
+  "est_chg_pct": null,
+  "guide_chg": "raised — Q3 beat the guide and Q4 was guided higher; a long-term model of about 15% revenue and about 30% EPS growth was added on Nov 9",
+  "read": "Price flat while trailing earnings jumped: the trailing P/E fell from 72 to 56 and EV/EBITDA from 27.9 to 25.0, so the multiple compressed with the sector while the numbers improved."
+ },
+ "flows": {
+  "text": "Short interest is moderate (5.6% of float, 2.2 days to cover, unchanged). Implied volatility is 79% (rank 60%) and the put/call ratio is 1.29, so traders are paying for downside protection. The swings followed sector flows: near-record hedge-fund tech selling into Nov 6, then a short-covering bounce on Nov 9.",
+  "insider": "Not reviewed in the window (no Form 4 checked).",
+  "analyst_actions": [
+   {"d": "2026-10-30", "firm": "Citigroup", "action": "pt_raise", "note": "$195 to $200", "src": ["s7"]},
+   {"d": "2026-10-30", "firm": "Truist", "action": "pt_raise", "note": "$190 to $199", "src": ["s8"]},
+   {"d": "2026-10-30", "firm": "Barclays", "action": "pt_raise", "note": "$212 to $224, Overweight", "src": ["s7"]},
+   {"d": "2026-10-30", "firm": "Goldman Sachs", "action": "pt_raise", "note": "raised to $135, keeps Sell", "src": ["s7"]}
+  ]
+ },
+ "readacross": [
+  {"sym": "LRCX", "name": "Lam Research", "link": "customer", "effect": "Its supply-bottleneck warning triggered the Oct 22 sell-off; equipment demand drives Entegris's filter and component sales."},
+  {"sym": "MU", "name": "Micron", "link": "customer", "effect": "Memory capex doubts are the main cyclical risk to materials demand."},
+  {"sym": "ONTO", "name": "Onto Innovation", "link": "peer", "effect": "Posted a record quarter the same week; process-control and materials names held up better than equipment."},
+  {"sym": "FORM", "name": "FormFactor", "link": "peer", "effect": "Fell 23% in a month; shows how hard the sub-industry was hit while Entegris held flat."}
+ ],
+ "pm_questions": [
+  {"q": "Is the move about Entegris or its group?", "a": "Both, pulling opposite ways. The group fell about 18% and took Entegris down 13% twice on sector days; company news (record quarter, higher guide, investor day) pulled it back to flat. Our attribution gives about 23 points to the stock itself.", "src": ["s1", "s2", "s5"]},
+  {"q": "Did estimates move as much as the price?", "a": "More. Q3 beat the guide by a wide margin and Q4 was guided higher, so the trailing P/E fell from 72 to 56 with a flat price.", "src": ["s1"]},
+  {"q": "Is the long-term thesis broken or only the timing?", "a": "Neither; it improved. Materials intensity rises with each new chip node, and the investor-day model formalises about 30% EPS growth. The risk is timing: a 2027 memory-capex pause.", "src": ["s2"]},
+  {"q": "Who was selling, and is it done?", "a": "Sector de-grossers: both −13% days were group-wide. Hedge-fund gross leverage fell the most since March 2020, which suggests forced selling is largely done, but a 1.29 put/call shows traders still hedging.", "src": ["s10"]},
+  {"q": "What would make you wrong?", "a": "A cut to 2027 wafer-fab spending by the big chipmakers, new export rules on China, or margins slipping back while the stock trades at a premium.", "src": []},
+  {"q": "What happened after similar moves?", "a": "In our US sample of months with a −10…+10% excess move and earnings inside, the median next month was −1.5% (41% hit) and the next three months −4.4% (37%). The sample is survivor-biased.", "src": []}
+ ],
+ "catalysts": [
+  {"d": "2026-12-09", "event": "FOMC decision", "why": "Rates drive the high-beta chip group"},
+  {"d": "2027-01", "event": "TSMC and memory makers' 2027 capex plans", "why": "Sets wafer-start and materials demand for 2027"},
+  {"d": "2027-02-16", "event": "Entegris Q4 2026 results and 2027 outlook", "why": "Tests the Q4 guide and whether 2027 tracks the 15% growth model"}
+ ],
+ "sources": [
+  {"id": "s1", "title": "Entegris Reports Results for Third Quarter of 2026 (8-K Ex. 99.1)", "pub": "Entegris / SEC", "date": "2026-10-29", "url": "https://www.sec.gov/Archives/edgar/data/0001101302/000110130226000159/entgq32026ex991.htm", "tier": "primary"},
+  {"id": "s2", "title": "Entegris details growth strategy and long-term financial model at 2026 Capital Markets Day (8-K Ex. 99.1)", "pub": "Entegris / SEC", "date": "2026-11-09", "url": "https://www.sec.gov/Archives/edgar/data/0001101302/000114036126042892/ef20085135_ex99-1.htm", "tier": "primary"},
+  {"id": "s3", "title": "Entegris Targets 15% Revenue CAGR as AI Drives Materials-Limited Era", "pub": "Futurum Group", "date": "2026-11", "url": "https://futurumgroup.com/insights/entegris-targets-15-revenue-cagr-as-ai-drives-materials-limited-era/", "tier": "tier2"},
+  {"id": "s4", "title": "Entegris Targets About $6B Revenue, Nearly 2x 2025, on AI", "pub": "FourWeekMBA", "date": "2026-11", "url": "https://fourweekmba.com/ai-entegris-targets-about-6b-revenue-nearly-2x-2025-on-ai/", "tier": "tier2"},
+  {"id": "s5", "title": "Entegris (NASDAQ:ENTG) Stock Price Down 10.1% - Time to Sell?", "pub": "MarketBeat", "date": "2026-10-22", "url": "https://www.marketbeat.com/instant-alerts/price-entegris-nasdaq-entg-stock-price-down-101-time-to-sell-2026-10-22/", "tier": "tier2"},
+  {"id": "s6", "title": "Allegro MicroSystems, Lattice Semiconductor, Amkor, Teradyne, and Entegris shares plummet, what you need to know", "pub": "StockStory via Yahoo Finance", "date": "2026-10-22", "url": "https://finance.yahoo.com/markets/stocks/articles/allegro-microsystems-lattice-semiconductor-amkor-000553158.html", "tier": "tier2"},
+  {"id": "s7", "title": "Entegris (NASDAQ:ENTG) Price Target Raised to $200.00", "pub": "MarketBeat", "date": "2026-10-30", "url": "https://www.marketbeat.com/instant-alerts/analyst-entegris-nasdaq-entg-price-target-raised-to-20000-2026-10-30/", "tier": "tier2"},
+  {"id": "s8", "title": "Entegris (NASDAQ:ENTG) Stock Price Target Raised at Truist Financial", "pub": "MarketBeat", "date": "2026-10-30", "url": "https://www.marketbeat.com/instant-alerts/analyst-entegris-nasdaq-entg-stock-price-target-raised-at-truist-financial-2026-10-30/", "tier": "tier2"},
+  {"id": "s9", "title": "Stocks plunge as election outcome and AI worries crush tech shares", "pub": "NBC News", "date": "2026-11-05", "url": "https://www.nbcnews.com/business/markets/tech-stocks-plunge-ai-midterms-rcna607650", "tier": "tier1"},
+  {"id": "s10", "title": "Hedge funds cut tech exposure at near-record pace as Nasdaq drops 6.4%", "pub": "Investing.com via Yahoo Finance", "date": "2026-11-10", "url": "https://finance.yahoo.com/markets/stocks/articles/hedge-funds-cut-tech-exposure-161540678.html", "tier": "tier2"},
+  {"id": "s12", "title": "AI stocks tumble in global tech rout on AI funding worries", "pub": "CNBC", "date": "2026-10-15", "url": "https://www.cnbc.com/2026/10/15/sk-hynix-samsung-softbank-stocks-asia-tech-rout-ai-funding-worries.html", "tier": "tier1"}
+ ]
+},
+{
+ "sym": "AMD", "name": "Advanced Micro Devices", "as_of": "2026-11-18",
+ "window": {"label": "1M", "from": "2026-10-20", "to": "2026-11-18", "move_pct": -0.86},
+ "direction": "down",
+ "headline": "AMD ended the month flat (−0.9%) while chip peers fell 13%: a big beat, a $17B Q4 guide and a call for more than 80% growth in 2027, plus money rotating away from Nvidia, offset a 17% election-day crash and new export curbs, so the multiple shrank while estimates rose.",
+ "summary": [
+  "Q3 revenue was a record $13.4B (+45%), data centre $8.5B (+97%) as MI450 GPUs launched, and non-GAAP EPS $2.09 vs about $1.97 expected. The Q4 guide is about $17B ±3% vs a $16.3B consensus, and Lisa Su said revenue should grow more than 80% in 2027.",
+  "The stock rose only 1% on Nov 4, then fell 17.3% on Nov 5 in the election-day crash with no AMD news. It rebounded 11.0% on Nov 6 and 13.3% on Nov 9, when Oppenheimer upgraded it and investors bought alternatives to Nvidia as its CEO crisis began.",
+  "It then fell 8.8% on Nov 13 and 5.6% on Nov 16 (new AI-chip export curbs) before rising 5.3% on Nov 18. Our attribution: the market and sector alone would have taken it down about 22%; it was flat, so about 22 points were its own.",
+  "The trailing P/E fell from 137 to 115 and EV/sales from 21.0x to 19.0x: the price held while earnings rose, so the multiple compressed.",
+  "After the window, on Nov 19, short seller Hunterbrook alleged AMD technology still reaches a blacklisted Chinese server maker, and the stock fell about 7%. The report says its findings do not establish a legal violation, and AMD had not responded."
+ ],
+ "verdict": {
+  "reaction": "unclear",
+  "reaction_why": "On the numbers alone the stock under-reacted: estimates and guidance rose sharply while the price was flat and the multiple fell about 10–16%. But two new risks arrived in the same weeks, tighter US export rules (Nov 16) and a short seller's China allegations (Nov 19), and neither can be sized yet. Until those are, we cannot call the flat price a mispricing.",
+  "thesis": "improved",
+  "stance": "wait",
+  "conviction": "medium",
+  "horizon": "6–12 months",
+  "why": [
+   "The AI business is ramping fast: data-centre revenue +97% to $8.5B, a Q4 guide about 4% above consensus implying about 66% growth, and management calling for more than 80% revenue growth in 2027.",
+   "The China question is open: new export curbs hit on Nov 16, and Hunterbrook alleges firmware reaches a blacklisted server maker and that more than 20% of revenue is billed to China and Hong Kong. AMD has not answered the specific claims.",
+   "Cash conversion weakened: Q3 free cash flow was $554M (4% of revenue) vs $1,558M in Q2, as the ramp ties up cash.",
+   "The valuation is high on history but not on the guide: 35x forward earnings vs a 22x peer median and EV/sales at the 86th percentile of its 3-year range, but the trailing P/E is in the 36th percentile.",
+   "Base rates after comparable months are slightly negative (median −1.5% next month, −4.4% over three months in our sample)."
+  ],
+  "trigger": "AMD clarifies its export licences and China exposure (or regulators decline to act) and the new export rules prove limited for its products; then Q4 results (around Feb 2, 2027) at or above $17B with the 2027 growth call intact.",
+  "kill": "Evidence of an export-law violation or a licence loss, new rules that cut a material share of China and Hong Kong revenue, or a slip in the MI450/Helios ramp that cuts the 2027 growth call."
+ },
+ "drivers": [
+  {"id": "d1", "type": "earnings", "level": "company", "title": "Beat, $17B guide and a call for 80%+ growth in 2027", "detail": "Q3 revenue was $13,377M (+45%) with data centre $8,546M (+97%) and non-GAAP EPS $2.09. The Q4 guide is about $17B ±3% with about 55% gross margin, above a $16.3B consensus. Lisa Su said she now expects revenue to grow more than 80% in 2027 and server revenue to double. BofA raised its 2027–28 estimates.", "date": "2026-11-03/2026-11-04", "share": 35, "impact": "pos", "new_info": true, "durability": "structural", "src": ["s1", "s2", "s10"]},
+  {"id": "d2", "type": "sector", "level": "macro", "title": "Chip and market sell-off (see backdrop)", "detail": "A Fed still hiking with 10-year yields above 5%, the Democratic midterm sweep and AI-funding worries hit chips. AMD fell 10.9% on Oct 30 and 17.3% on Nov 5, when the chip index lost 12.3%, with no AMD news. It fell 8.8% on Nov 13, again with no company news.", "date": "2026-10-30/2026-11-13", "share": 30, "impact": "neg", "new_info": false, "durability": "cyclical", "src": ["s6", "s12", "s4"]},
+  {"id": "d3", "type": "competition", "level": "company", "title": "Rotation from Nvidia during its CEO crisis", "detail": "As Nvidia's board probe into Jensen Huang began and he was pushed out on Nov 12, investors bought the alternatives: AMD rose 13.3% on Nov 9, helped by an Oppenheimer upgrade to Outperform that projects 135% data-centre growth in 2027, and rose again when Huang left.", "date": "2026-11-09/2026-11-12", "share": 20, "impact": "pos", "new_info": true, "durability": "cyclical", "src": ["s9", "s11"]},
+  {"id": "d4", "type": "regulation", "level": "company", "title": "New export curbs and China exposure", "detail": "New US restrictions on advanced AI-chip exports, including to Southeast Asia, hit on Nov 16 and AMD fell 5.6%. A day after the window, Hunterbrook disclosed a short and alleged AMD firmware still reaches blacklisted IEIT Systems and that over 20% of revenue is billed to China and Hong Kong; AMD fell about 7%.", "date": "2026-11-16/2026-11-19", "share": 15, "impact": "neg", "new_info": true, "durability": "structural", "src": ["s5", "s13", "s7", "s8"]}
+ ],
+ "timeline": [
+  {"d": "2026-10-30", "event": "Chip sell-off; AMD gaps down 10.2% and closes −10.9%.", "kind": "sector", "rx": null, "src": []},
+  {"d": "2026-11-03", "event": "Q3 results after the close: revenue $13.4B (+45%), data centre $8.5B (+97%), non-GAAP EPS $2.09; Q4 guide about $17B; 'more than 80%' revenue growth expected in 2027.", "kind": "company", "rx": null, "src": ["s1", "s2"]},
+  {"d": "2026-11-04", "event": "Brokers split: Stifel raises its target to $725, JPMorgan to $575 (Neutral); BofA and Mizuho cut targets on lower sector multiples while BofA raises estimates. Stock +1%.", "kind": "analyst", "rx": null, "src": ["s10"]},
+  {"d": "2026-11-05", "event": "Election-day crash, chip index −12.3%; AMD −17.3% with no company news.", "kind": "sector", "rx": null, "src": ["s6", "s12"]},
+  {"d": "2026-11-09", "event": "Oppenheimer upgrades to Outperform; chip short-covering bounce as the Nvidia board probe begins. AMD +13.3%.", "kind": "analyst", "rx": null, "src": ["s9", "s14"]},
+  {"d": "2026-11-12", "event": "Nvidia's board pushes out Jensen Huang; Nvidia falls while AMD and Broadcom rise.", "kind": "peer", "rx": null, "src": ["s11"]},
+  {"d": "2026-11-13", "event": "AMD −8.8% to $534.06 with no AMD-specific news.", "kind": "flows", "rx": null, "src": ["s4"]},
+  {"d": "2026-11-16", "event": "New US export restrictions on advanced AI chips; AMD −5.6%.", "kind": "macro", "rx": null, "src": ["s5", "s13"]},
+  {"d": "2026-11-18", "event": "AMD +5.3% to $530.10 after Nvidia's record quarter.", "kind": "peer", "rx": null, "src": []},
+  {"d": "2026-11-19", "event": "After the window: Hunterbrook discloses a short and alleges China exposure (firmware to blacklisted IEIT, >20% of revenue billed to China/Hong Kong); AMD about −7%.", "kind": "company", "rx": null, "src": ["s7", "s8"]}
+ ],
+ "concerns": [
+  {"id": "c1", "concern": "AMD has its own China and export-control problem", "detail": "Hunterbrook alleges firmware still reaches blacklisted IEIT Systems and that over 20% of revenue is billed to China and Hong Kong; new export curbs landed on Nov 16.", "bull_view": "Hunterbrook says its findings do not establish an export-law violation; billing location is not the same as end demand; the 2027 growth call rests on US hyperscalers and OpenAI.", "evidence": "CNBC did not verify the claims and AMD had not responded; the Q3 release only lists export rules among generic risks.", "validity": "unproven", "priced_in": "partly", "sev": "h", "watch": "AMD's response, any Commerce Department action, the detail of the new rules", "by": "2027-02-02", "src": ["s7", "s8", "s1"]},
+  {"id": "c2", "concern": "The valuation leaves no room for a stumble", "detail": "35x forward earnings and EV/sales at the 86th percentile of its 3-year range.", "bull_view": "On the 2027 growth call (more than 80%) the forward multiple falls quickly; the trailing P/E is in the 36th percentile of its range.", "evidence": "Forward P/E 35.1 vs peer median 22.0; EV/sales 19.0x; trailing P/E down from 137 to 115 in a month (our data).", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Whether consensus 2027 EPS rises toward the 80% growth call", "by": "2027-02-02", "src": ["s1"]},
+  {"id": "c3", "concern": "Cash is being consumed by the ramp", "detail": "Q3 free cash flow fell to $554M (4% of revenue) from $1,558M in Q2.", "bull_view": "Inventory and capex build ahead of a guided 27% sequential revenue jump; cash should return as MI450 ships.", "evidence": "Operating cash flow $1,202M, capex $648M in Q3.", "validity": "partly_valid", "priced_in": "partly", "sev": "m", "watch": "Q4 free cash flow", "by": "2027-02-02", "src": ["s1"]},
+  {"id": "c4", "concern": "PCs and gaming are weakening", "detail": "Gaming fell 40% and memory shortages are lifting PC component costs.", "bull_view": "Data centre is now about 64% of revenue and growing 97%; client still grew 7%.", "evidence": "Client and Gaming $3,722M (−8%); Gaming $773M (−40%).", "validity": "valid", "priced_in": "fully", "sev": "l", "watch": "Client revenue in Q4", "by": "2027-02-02", "src": ["s1", "s2"]}
+ ],
+ "bull": [
+  {"point": "AI revenue is inflecting", "evidence": "Data centre +97% to $8.5B; Q4 guide about $17B; more than 80% revenue growth expected in 2027.", "src": ["s1", "s2"]},
+  {"point": "Main beneficiary of Nvidia's turmoil", "evidence": "Rose on Nov 9 and Nov 12 while Nvidia fell; Oppenheimer sees 135% data-centre growth in 2027.", "src": ["s9", "s11"]},
+  {"point": "Multiple already compressed", "evidence": "Trailing P/E down from 137 to 115 and EV/sales from 21.0x to 19.0x in a month while estimates rose (our data).", "src": []},
+  {"point": "Margins rising", "evidence": "Non-GAAP gross margin 56%, up 2 points from a year earlier.", "src": ["s1"]}
+ ],
+ "bear": [
+  {"point": "Unanswered China allegations", "evidence": "Hunterbrook short report on Nov 19; AMD did not respond to CNBC.", "src": ["s7"]},
+  {"point": "Export rules are tightening", "evidence": "New US curbs on advanced AI chips on Nov 16, including Southeast Asia.", "src": ["s13"]},
+  {"point": "Weak cash conversion", "evidence": "Q3 free cash flow $554M on $13.4B of revenue.", "src": ["s1"]},
+  {"point": "Analysts split on valuation", "evidence": "BofA and Mizuho cut targets after the beat; JPMorgan stays Neutral.", "src": ["s10"]}
+ ],
+ "fundamentals_vs_price": {
+  "price_chg": -0.86,
+  "est_chg": "Estimates rose: the Q4 guide ($17B) was about 4% above the $16.3B consensus, BofA raised its 2027–28 estimates, and management guided more than 80% growth in 2027. Our forward-EPS series moved little, so the size of the consensus change is not measured.",
+  "est_chg_pct": null,
+  "guide_chg": "raised — Q4 about $17B ±3% vs $16.3B consensus; 2027 revenue growth 'more than 80%'",
+  "read": "Price flat while estimates rose: the trailing P/E fell 16% and EV/sales 9%, so the month was multiple compression from sector selling and new China risk, not weaker numbers."
+ },
+ "flows": {
+  "text": "Short interest is low (2.35% of float, 1 day to cover), so the big days were driven by sector de-grossing and short-covering in index and ETF hedges, not an AMD squeeze. Implied volatility jumped to 76% from 60% a month ago (rank 75%) and the put/call ratio is 1.12, so traders are paying for protection. Money rotated inside AI from Nvidia toward AMD and Broadcom.",
+  "insider": "Not reviewed in the window (no Form 4 checked).",
+  "analyst_actions": [
+   {"d": "2026-11-04", "firm": "Stifel", "action": "pt_raise", "note": "$700 to $725", "src": ["s10"]},
+   {"d": "2026-11-04", "firm": "JPMorgan", "action": "pt_raise", "note": "to $575, Neutral", "src": ["s10"]},
+   {"d": "2026-11-04", "firm": "Mizuho", "action": "pt_cut", "note": "$705 to $610, Outperform", "src": ["s10"]},
+   {"d": "2026-11-04", "firm": "BofA", "action": "pt_cut", "note": "to $650 on lower sector multiples; estimates raised", "src": ["s10"]},
+   {"d": "2026-11-09", "firm": "Oppenheimer", "action": "upgrade", "note": "to Outperform, $600", "src": ["s9"]}
+  ]
+ },
+ "readacross": [
+  {"sym": "NVDA", "name": "Nvidia", "link": "competitor", "effect": "Its CEO crisis and China-free guide pushed money into AMD; the same export rules hit both."},
+  {"sym": "AVGO", "name": "Broadcom", "link": "competitor", "effect": "The other Nvidia alternative (custom chips); rose on the same days."},
+  {"sym": "INTC", "name": "Intel", "link": "competitor", "effect": "Server-CPU rival; fell 40% in a month while AMD expects server revenue to double in 2027."},
+  {"sym": "ANET", "name": "Arista Networks", "link": "peer", "effect": "Arista's AI networking supports more than 10 accelerator types, including AMD's; both held up in the sell-off."}
+ ],
+ "pm_questions": [
+  {"q": "Is the move about AMD or the group?", "a": "The down days were the group (Nov 5, Nov 13 and Nov 16 had no AMD news); the up days were AMD (results, the Oppenheimer upgrade, rotation from Nvidia). Net, AMD was flat while the chip group fell 13%.", "src": ["s4", "s6", "s9"]},
+  {"q": "Did estimates move as much as the price?", "a": "Estimates went up and the price did not: the Q4 guide beat consensus by about 4% and 2027 was guided to more than 80% growth, while the trailing P/E fell 16%.", "src": ["s1", "s2"]},
+  {"q": "Is the China allegation a thesis risk or noise?", "a": "Unproven but material. The short seller itself says its findings do not prove a violation, yet more than 20% of revenue billed to China and Hong Kong plus new export rules make it a real risk until AMD answers.", "src": ["s7", "s8"]},
+  {"q": "Who was selling, and is it done?", "a": "Funds de-grossing tech at a near-record pace into Nov 6, then traders hedging (implied volatility up to 76%). Short interest is low, so there is no forced buying to lean on.", "src": ["s14"]},
+  {"q": "What does the price imply vs what AMD is delivering?", "a": "At 35x forward earnings the price needs the 2027 growth call to be met; if 2027 revenue grows more than 80% as guided, the multiple on 2027 earnings is much lower. The risk is execution and export rules, not demand.", "src": ["s2"]},
+  {"q": "What happened after similar moves?", "a": "In our US sample of months with a −10…+10% excess move and earnings inside, the median next month was −1.5% (41% hit) and next three months −4.4% (37%). The sample is survivor-biased.", "src": []},
+  {"q": "What settles the debate?", "a": "AMD's answer on export licences and the detail of the new rules, then Q4 results around Feb 2, 2027.", "src": []}
+ ],
+ "catalysts": [
+  {"d": "2026-12", "event": "AMD response to the Hunterbrook report and detail of the new export rules", "why": "Sizes the China risk"},
+  {"d": "2026-12-09", "event": "FOMC decision", "why": "Rates drive the high-multiple AI group"},
+  {"d": "2027-02-02", "event": "Q4 2026 results and 2027 outlook", "why": "Tests the $17B guide and the 80%-plus 2027 growth call"}
+ ],
+ "sources": [
+  {"id": "s1", "title": "AMD Reports Third Quarter 2026 Financial Results", "pub": "AMD", "date": "2026-11-03", "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results", "tier": "primary"},
+  {"id": "s2", "title": "AMD Stock Surges After Hours As Q3 Sales Surge 45% On AI Boom, And Expectations For 80% Revenue Jump In 2027", "pub": "StockTwits via Yahoo Finance", "date": "2026-11-04", "url": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-surges-hours-q3-223831468.html", "tier": "tier2"},
+  {"id": "s4", "title": "Why Did AMD Stock Fall Nearly 9%?", "pub": "Trefis", "date": "2026-11-16", "url": "https://www.trefis.com/stock/amd/articles/625220/amd-stock-falls-8-8-to-534-06-with-no-amd-news/2026-11-16", "tier": "tier2"},
+  {"id": "s5", "title": "What Is Behind AMD Stock's Nearly 6% Slide?", "pub": "Trefis", "date": "2026-11-17", "url": "https://www.trefis.com/stock/amd/articles/625816/why-did-amd-stock-fall-nearly-6/2026-11-17", "tier": "tier2"},
+  {"id": "s6", "title": "AMD tumbles from $452 open as chip stocks crater", "pub": "Rolling Out", "date": "2026-11-05", "url": "https://rollingout.com/2026/11/05/amd-stock-falls-4-reasons/", "tier": "tier2"},
+  {"id": "s7", "title": "AMD falls on short-seller report of alleged China exposure", "pub": "CNBC", "date": "2026-11-19", "url": "https://www.cnbc.com/2026/11/19/amd-falls-on-short-seller-report-of-alleged-china-exposure.html", "tier": "tier1"},
+  {"id": "s8", "title": "Short seller Hunterbrook shorts AMD citing concerns over China exports", "pub": "Investing.com", "date": "2026-11-19", "url": "https://uk.investing.com/news/stock-market-news/short-seller-hunterbrook-shorts-amd-citing-concerns-over-china-exports-4993871", "tier": "tier2"},
+  {"id": "s9", "title": "AMD Soars 12% on 'Undeniable' Data Center Success per Oppenheimer Upgrade", "pub": "TIKR", "date": "2026-11-09", "url": "https://www.tikr.com/blog/amd-soars-12-on-undeniable-data-center-success-per-oppenheimer-upgrade", "tier": "tier2"},
+  {"id": "s10", "title": "AMD Earnings 'Checked Every Box,' But Wall Street Remains Split On The Stock", "pub": "StockTwits", "date": "2026-11-04", "url": "https://stocktwits.com/news-articles/markets/equity/amd-earnings-checked-every-box-but-wall-street-remains-split-on-the-stock/cNGLXFjR930", "tier": "tier2"},
+  {"id": "s11", "title": "Nvidia's Huang ousted by board in move that roils AI industry", "pub": "Bloomberg via News Tribune / TNS", "date": "2026-11-13", "url": "https://www.newstribune.com/news/2026/nov/13/nvidias-huang-ousted-by-board-in-move-that-roils/", "tier": "tier1"},
+  {"id": "s12", "title": "Stocks plunge as election outcome and AI worries crush tech shares", "pub": "NBC News", "date": "2026-11-05", "url": "https://www.nbcnews.com/business/markets/tech-stocks-plunge-ai-midterms-rcna607650", "tier": "tier1"},
+  {"id": "s13", "title": "Stock Market Today, Nov. 16: Tech Selloff Deepens as AI Leadership Crisis Rattles Nasdaq", "pub": "The Motley Fool", "date": "2026-11-16", "url": "https://www.fool.com/coverage/stock-market-today/2026/11/16/stock-market-today-nov-16-tech-selloff-deepens-as-ai-leadership-crisis-rattles-nasdaq/", "tier": "tier2"},
+  {"id": "s14", "title": "Hedge funds cut tech exposure at near-record pace as Nasdaq drops 6.4%", "pub": "Investing.com via Yahoo Finance", "date": "2026-11-10", "url": "https://finance.yahoo.com/markets/stocks/articles/hedge-funds-cut-tech-exposure-161540678.html", "tier": "tier2"}
+ ]
+}
+]

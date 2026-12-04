@@ -1,0 +1,803 @@
+{
+ "_doc": "M-011 Reward/Risk calibration \u2014 written by pipeline/measure_picks_rr.py, read by engine_picks.py (picks_rr.bucket_for). Buckets = ATR% quintiles of the replayed picks per track (production table = all nights; *_is = in-sample fit). Rates in %.",
+ "generated": "2026-10-26 14:47",
+ "markets": [
+  "US"
+ ],
+ "window": [
+  "2021-09-15",
+  "2026-10-23"
+ ],
+ "in_sample": [
+  "2021-09-15",
+  "2024-06-28"
+ ],
+ "out_of_sample": [
+  "2024-07-01",
+  "2026-10-23"
+ ],
+ "horizon_sessions": 10,
+ "tracks": {
+  "quality_dip": {
+   "rule": {
+    "stop": "atr",
+    "k": 1.5,
+    "target": "pct",
+    "pct": 10.0
+   },
+   "rule_id": "atr1.5_t10pct",
+   "stop_rule": "1.5\u00d7ATR",
+   "rule_label": "1.5\u00d7ATR \u00b7 +10%",
+   "edges": [
+    4.52,
+    5.398,
+    6.667,
+    8.859
+   ],
+   "buckets": [
+    {
+     "bucket": 1,
+     "atr_lo": null,
+     "atr_hi": 4.52,
+     "n": 493,
+     "p_target_first": 24.7,
+     "p_stop_first": 46.0,
+     "p_neither": 29.2,
+     "exp_r": -0.008,
+     "exp_r_ci95": [
+      -0.133,
+      0.118
+     ],
+     "median_r": -0.401,
+     "median_rr": 1.58,
+     "breakeven_p_target": 38.8,
+     "mean_ret_pct": -0.06
+    },
+    {
+     "bucket": 2,
+     "atr_lo": 4.52,
+     "atr_hi": 5.4,
+     "n": 494,
+     "p_target_first": 31.6,
+     "p_stop_first": 45.3,
+     "p_neither": 23.1,
+     "exp_r": -0.014,
+     "exp_r_ci95": [
+      -0.126,
+      0.097
+     ],
+     "median_r": -0.351,
+     "median_rr": 1.36,
+     "breakeven_p_target": 42.4,
+     "mean_ret_pct": -0.12
+    },
+    {
+     "bucket": 3,
+     "atr_lo": 5.4,
+     "atr_hi": 6.67,
+     "n": 495,
+     "p_target_first": 39.6,
+     "p_stop_first": 46.1,
+     "p_neither": 14.3,
+     "exp_r": -0.025,
+     "exp_r_ci95": [
+      -0.13,
+      0.08
+     ],
+     "median_r": -0.206,
+     "median_rr": 1.12,
+     "breakeven_p_target": 47.3,
+     "mean_ret_pct": -0.24
+    },
+    {
+     "bucket": 4,
+     "atr_lo": 6.67,
+     "atr_hi": 8.86,
+     "n": 495,
+     "p_target_first": 47.7,
+     "p_stop_first": 42.0,
+     "p_neither": 10.3,
+     "exp_r": -0.038,
+     "exp_r_ci95": [
+      -0.124,
+      0.049
+     ],
+     "median_r": 0.059,
+     "median_rr": 0.88,
+     "breakeven_p_target": 53.4,
+     "mean_ret_pct": -0.47
+    },
+    {
+     "bucket": 5,
+     "atr_lo": 8.86,
+     "atr_hi": null,
+     "n": 496,
+     "p_target_first": 55.4,
+     "p_stop_first": 35.5,
+     "p_neither": 9.1,
+     "exp_r": -0.065,
+     "exp_r_ci95": [
+      -0.141,
+      0.01
+     ],
+     "median_r": 0.345,
+     "median_rr": 0.61,
+     "breakeven_p_target": 63.9,
+     "mean_ret_pct": -1.31
+    }
+   ],
+   "edges_is": [
+    4.348,
+    4.953,
+    5.928,
+    7.621
+   ],
+   "buckets_is": [
+    {
+     "bucket": 1,
+     "atr_lo": null,
+     "atr_hi": 4.35,
+     "n": 264,
+     "p_target_first": 23.9,
+     "p_stop_first": 44.3,
+     "p_neither": 31.8,
+     "exp_r": 0.047,
+     "exp_r_ci95": [
+      -0.128,
+      0.222
+     ],
+     "median_r": -0.223,
+     "median_rr": 1.61,
+     "breakeven_p_target": 38.4,
+     "mean_ret_pct": 0.29
+    },
+    {
+     "bucket": 2,
+     "atr_lo": 4.35,
+     "atr_hi": 4.95,
+     "n": 264,
+     "p_target_first": 31.1,
+     "p_stop_first": 47.7,
+     "p_neither": 21.2,
+     "exp_r": -0.006,
+     "exp_r_ci95": [
+      -0.151,
+      0.138
+     ],
+     "median_r": -0.48,
+     "median_rr": 1.45,
+     "breakeven_p_target": 40.9,
+     "mean_ret_pct": -0.06
+    },
+    {
+     "bucket": 3,
+     "atr_lo": 4.95,
+     "atr_hi": 5.93,
+     "n": 264,
+     "p_target_first": 32.6,
+     "p_stop_first": 42.8,
+     "p_neither": 24.6,
+     "exp_r": -0.017,
+     "exp_r_ci95": [
+      -0.141,
+      0.108
+     ],
+     "median_r": -0.27,
+     "median_rr": 1.24,
+     "breakeven_p_target": 44.7,
+     "mean_ret_pct": -0.14
+    },
+    {
+     "bucket": 4,
+     "atr_lo": 5.93,
+     "atr_hi": 7.62,
+     "n": 264,
+     "p_target_first": 40.2,
+     "p_stop_first": 47.3,
+     "p_neither": 12.5,
+     "exp_r": -0.096,
+     "exp_r_ci95": [
+      -0.232,
+      0.041
+     ],
+     "median_r": -0.365,
+     "median_rr": 1.0,
+     "breakeven_p_target": 50.1,
+     "mean_ret_pct": -0.91
+    },
+    {
+     "bucket": 5,
+     "atr_lo": 7.62,
+     "atr_hi": null,
+     "n": 265,
+     "p_target_first": 51.3,
+     "p_stop_first": 38.9,
+     "p_neither": 9.8,
+     "exp_r": -0.084,
+     "exp_r_ci95": [
+      -0.201,
+      0.033
+     ],
+     "median_r": 0.332,
+     "median_rr": 0.71,
+     "breakeven_p_target": 59.9,
+     "mean_ret_pct": -1.18
+    }
+   ],
+   "oos_check": {
+    "n": 1152,
+    "brier_bucket": 0.2379,
+    "brier_constant": 0.2544,
+    "skill_vs_constant_pct": 6.5,
+    "ic_atr_vs_target_first_oos": 0.218,
+    "ic_atr_vs_R_oos": -0.071,
+    "by_bucket": [
+     {
+      "bucket": 1,
+      "n_oos": 105,
+      "p_target_is": 23.9,
+      "p_target_oos": 21.9,
+      "exp_r_is": 0.047,
+      "exp_r_oos": -0.161
+     },
+     {
+      "bucket": 2,
+      "n_oos": 140,
+      "p_target_is": 31.1,
+      "p_target_oos": 29.3,
+      "exp_r_is": -0.006,
+      "exp_r_oos": -0.019
+     },
+     {
+      "bucket": 3,
+      "n_oos": 186,
+      "p_target_is": 32.6,
+      "p_target_oos": 37.1,
+      "exp_r_is": -0.017,
+      "exp_r_oos": 0.01
+     },
+     {
+      "bucket": 4,
+      "n_oos": 252,
+      "p_target_is": 40.2,
+      "p_target_oos": 51.6,
+      "exp_r_is": -0.096,
+      "exp_r_oos": 0.086
+     },
+     {
+      "bucket": 5,
+      "n_oos": 469,
+      "p_target_is": 51.3,
+      "p_target_oos": 53.1,
+      "exp_r_is": -0.084,
+      "exp_r_oos": -0.079
+     }
+    ]
+   }
+  },
+  "momentum": {
+   "rule": {
+    "stop": "atr",
+    "k": 1.5,
+    "target": "pct",
+    "pct": 10.0
+   },
+   "rule_id": "atr1.5_t10pct",
+   "stop_rule": "1.5\u00d7ATR",
+   "rule_label": "1.5\u00d7ATR \u00b7 +10%",
+   "edges": [
+    5.2,
+    5.482,
+    5.892,
+    6.665
+   ],
+   "buckets": [
+    {
+     "bucket": 1,
+     "atr_lo": null,
+     "atr_hi": 5.2,
+     "n": 148,
+     "p_target_first": 29.7,
+     "p_stop_first": 49.3,
+     "p_neither": 20.9,
+     "exp_r": -0.078,
+     "exp_r_ci95": [
+      -0.257,
+      0.101
+     ],
+     "median_r": -0.651,
+     "median_rr": 1.31,
+     "breakeven_p_target": 43.3,
+     "mean_ret_pct": -0.61
+    },
+    {
+     "bucket": 2,
+     "atr_lo": 5.2,
+     "atr_hi": 5.48,
+     "n": 149,
+     "p_target_first": 30.2,
+     "p_stop_first": 51.7,
+     "p_neither": 18.1,
+     "exp_r": -0.151,
+     "exp_r_ci95": [
+      -0.324,
+      0.022
+     ],
+     "median_r": -1.0,
+     "median_rr": 1.25,
+     "breakeven_p_target": 44.4,
+     "mean_ret_pct": -1.23
+    },
+    {
+     "bucket": 3,
+     "atr_lo": 5.48,
+     "atr_hi": 5.89,
+     "n": 150,
+     "p_target_first": 34.0,
+     "p_stop_first": 48.7,
+     "p_neither": 17.3,
+     "exp_r": -0.076,
+     "exp_r_ci95": [
+      -0.25,
+      0.098
+     ],
+     "median_r": -0.807,
+     "median_rr": 1.18,
+     "breakeven_p_target": 45.9,
+     "mean_ret_pct": -0.68
+    },
+    {
+     "bucket": 4,
+     "atr_lo": 5.89,
+     "atr_hi": 6.67,
+     "n": 149,
+     "p_target_first": 47.7,
+     "p_stop_first": 37.6,
+     "p_neither": 14.8,
+     "exp_r": 0.125,
+     "exp_r_ci95": [
+      -0.014,
+      0.263
+     ],
+     "median_r": 0.483,
+     "median_rr": 1.07,
+     "breakeven_p_target": 48.3,
+     "mean_ret_pct": 1.18
+    },
+    {
+     "bucket": 5,
+     "atr_lo": 6.67,
+     "atr_hi": null,
+     "n": 150,
+     "p_target_first": 58.7,
+     "p_stop_first": 36.0,
+     "p_neither": 5.3,
+     "exp_r": 0.085,
+     "exp_r_ci95": [
+      -0.095,
+      0.266
+     ],
+     "median_r": 0.734,
+     "median_rr": 0.89,
+     "breakeven_p_target": 53.6,
+     "mean_ret_pct": 1.23
+    }
+   ],
+   "edges_is": [
+    5.144,
+    5.399,
+    5.632,
+    6.079
+   ],
+   "buckets_is": [
+    {
+     "bucket": 1,
+     "atr_lo": null,
+     "atr_hi": 5.14,
+     "n": 52,
+     "p_target_first": 25.0,
+     "p_stop_first": 46.2,
+     "p_neither": 28.8,
+     "exp_r": -0.131,
+     "exp_r_ci95": [
+      -0.417,
+      0.155
+     ],
+     "median_r": -0.465,
+     "median_rr": 1.32,
+     "breakeven_p_target": 43.1,
+     "mean_ret_pct": -1.0
+    },
+    {
+     "bucket": 2,
+     "atr_lo": 5.14,
+     "atr_hi": 5.4,
+     "n": 52,
+     "p_target_first": 32.7,
+     "p_stop_first": 51.9,
+     "p_neither": 15.4,
+     "exp_r": -0.107,
+     "exp_r_ci95": [
+      -0.464,
+      0.249
+     ],
+     "median_r": -1.0,
+     "median_rr": 1.27,
+     "breakeven_p_target": 44.1,
+     "mean_ret_pct": -0.87
+    },
+    {
+     "bucket": 3,
+     "atr_lo": 5.4,
+     "atr_hi": 5.63,
+     "n": 51,
+     "p_target_first": 39.2,
+     "p_stop_first": 49.0,
+     "p_neither": 11.8,
+     "exp_r": -0.03,
+     "exp_r_ci95": [
+      -0.323,
+      0.262
+     ],
+     "median_r": -0.718,
+     "median_rr": 1.22,
+     "breakeven_p_target": 45.2,
+     "mean_ret_pct": -0.25
+    },
+    {
+     "bucket": 4,
+     "atr_lo": 5.63,
+     "atr_hi": 6.08,
+     "n": 52,
+     "p_target_first": 26.9,
+     "p_stop_first": 53.8,
+     "p_neither": 19.2,
+     "exp_r": -0.271,
+     "exp_r_ci95": [
+      -0.543,
+      0.001
+     ],
+     "median_r": -1.0,
+     "median_rr": 1.14,
+     "breakeven_p_target": 46.8,
+     "mean_ret_pct": -2.33
+    },
+    {
+     "bucket": 5,
+     "atr_lo": 6.08,
+     "atr_hi": null,
+     "n": 52,
+     "p_target_first": 40.4,
+     "p_stop_first": 46.2,
+     "p_neither": 13.5,
+     "exp_r": -0.077,
+     "exp_r_ci95": [
+      -0.282,
+      0.129
+     ],
+     "median_r": -0.242,
+     "median_rr": 1.01,
+     "breakeven_p_target": 50.4,
+     "mean_ret_pct": -0.7
+    }
+   ],
+   "oos_check": {
+    "n": 487,
+    "brier_bucket": 0.2469,
+    "brier_constant": 0.2587,
+    "skill_vs_constant_pct": 4.58,
+    "ic_atr_vs_target_first_oos": 0.252,
+    "ic_atr_vs_R_oos": -0.032,
+    "by_bucket": [
+     {
+      "bucket": 1,
+      "n_oos": 61,
+      "p_target_is": 25.0,
+      "p_target_oos": 36.1,
+      "exp_r_is": -0.131,
+      "exp_r_oos": 0.064
+     },
+     {
+      "bucket": 2,
+      "n_oos": 90,
+      "p_target_is": 32.7,
+      "p_target_oos": 26.7,
+      "exp_r_is": -0.107,
+      "exp_r_oos": -0.227
+     },
+     {
+      "bucket": 3,
+      "n_oos": 61,
+      "p_target_is": 39.2,
+      "p_target_oos": 39.3,
+      "exp_r_is": -0.03,
+      "exp_r_oos": 0.097
+     },
+     {
+      "bucket": 4,
+      "n_oos": 76,
+      "p_target_is": 26.9,
+      "p_target_oos": 35.5,
+      "exp_r_is": -0.271,
+      "exp_r_oos": 0.035
+     },
+     {
+      "bucket": 5,
+      "n_oos": 199,
+      "p_target_is": 40.4,
+      "p_target_oos": 58.8,
+      "exp_r_is": -0.077,
+      "exp_r_oos": 0.13
+     }
+    ]
+   }
+  }
+ },
+ "meta": {
+  "rule": {
+   "quality_dip": "1.5\u00d7ATR \u00b7 +10%",
+   "momentum": "1.5\u00d7ATR \u00b7 +10%"
+  },
+  "why": {
+   "quality_dip": "in-sample best atr1_t2R vs incumbent z=0.54 < 2.75 (the bar for 17 alternatives): incumbent kept",
+   "momentum": "in-sample best swing10_t2R vs incumbent z=2.53 < 2.75 (the bar for 17 alternatives): incumbent kept; it clears the pre-registered 2.0 but not the multiple-testing bar, and out of sample it is -0.017R vs the incumbent"
+  },
+  "windows": {
+   "in_sample": [
+    "2021-09-15",
+    "2024-06-28"
+   ],
+   "out_of_sample": [
+    "2024-07-01",
+    "2026-10-23"
+   ]
+  },
+  "n": {
+   "quality_dip": {
+    "picks_is": 1321,
+    "picks_oos": 1152,
+    "candidates_all": 103742
+   },
+   "momentum": {
+    "picks_is": 259,
+    "picks_oos": 487,
+    "candidates_all": 12945
+   }
+  },
+  "expectancy_r": {
+   "quality_dip": {
+    "in_sample": -0.031,
+    "in_sample_ci95": [
+     -0.117,
+     0.054
+    ],
+    "out_of_sample": -0.029,
+    "out_of_sample_ci95": [
+     -0.107,
+     0.049
+    ],
+    "p_target_oos": 44.4,
+    "p_stop_oos": 41.6
+   },
+   "momentum": {
+    "in_sample": -0.124,
+    "in_sample_ci95": [
+     -0.271,
+     0.023
+    ],
+    "out_of_sample": 0.037,
+    "out_of_sample_ci95": [
+     -0.074,
+     0.148
+    ],
+    "p_target_oos": 43.9,
+    "p_stop_oos": 42.1
+   }
+  },
+  "rank_ic_rr_vs_R": {
+   "quality_dip": {
+    "picks_oos": 0.071,
+    "candidates_oos": 0.065,
+    "candidates_oos_xs": 0.082
+   },
+   "momentum": {
+    "picks_oos": 0.032,
+    "candidates_oos": 0.121,
+    "candidates_oos_xs": 0.156
+   }
+  },
+  "calibration": {
+   "quality_dip": {
+    "edges": [
+     4.52,
+     5.398,
+     6.667,
+     8.859
+    ],
+    "buckets": [
+     {
+      "bucket": 1,
+      "atr_lo": null,
+      "atr_hi": 4.52,
+      "n": 493,
+      "p_target_first": 24.7,
+      "p_stop_first": 46.0,
+      "exp_r": -0.008,
+      "median_rr": 1.58
+     },
+     {
+      "bucket": 2,
+      "atr_lo": 4.52,
+      "atr_hi": 5.4,
+      "n": 494,
+      "p_target_first": 31.6,
+      "p_stop_first": 45.3,
+      "exp_r": -0.014,
+      "median_rr": 1.36
+     },
+     {
+      "bucket": 3,
+      "atr_lo": 5.4,
+      "atr_hi": 6.67,
+      "n": 495,
+      "p_target_first": 39.6,
+      "p_stop_first": 46.1,
+      "exp_r": -0.025,
+      "median_rr": 1.12
+     },
+     {
+      "bucket": 4,
+      "atr_lo": 6.67,
+      "atr_hi": 8.86,
+      "n": 495,
+      "p_target_first": 47.7,
+      "p_stop_first": 42.0,
+      "exp_r": -0.038,
+      "median_rr": 0.88
+     },
+     {
+      "bucket": 5,
+      "atr_lo": 8.86,
+      "atr_hi": null,
+      "n": 496,
+      "p_target_first": 55.4,
+      "p_stop_first": 35.5,
+      "exp_r": -0.065,
+      "median_rr": 0.61
+     }
+    ],
+    "oos_brier_skill_pct": 6.5
+   },
+   "momentum": {
+    "edges": [
+     5.2,
+     5.482,
+     5.892,
+     6.665
+    ],
+    "buckets": [
+     {
+      "bucket": 1,
+      "atr_lo": null,
+      "atr_hi": 5.2,
+      "n": 148,
+      "p_target_first": 29.7,
+      "p_stop_first": 49.3,
+      "exp_r": -0.078,
+      "median_rr": 1.31
+     },
+     {
+      "bucket": 2,
+      "atr_lo": 5.2,
+      "atr_hi": 5.48,
+      "n": 149,
+      "p_target_first": 30.2,
+      "p_stop_first": 51.7,
+      "exp_r": -0.151,
+      "median_rr": 1.25
+     },
+     {
+      "bucket": 3,
+      "atr_lo": 5.48,
+      "atr_hi": 5.89,
+      "n": 150,
+      "p_target_first": 34.0,
+      "p_stop_first": 48.7,
+      "exp_r": -0.076,
+      "median_rr": 1.18
+     },
+     {
+      "bucket": 4,
+      "atr_lo": 5.89,
+      "atr_hi": 6.67,
+      "n": 149,
+      "p_target_first": 47.7,
+      "p_stop_first": 37.6,
+      "exp_r": 0.125,
+      "median_rr": 1.07
+     },
+     {
+      "bucket": 5,
+      "atr_lo": 6.67,
+      "atr_hi": null,
+      "n": 150,
+      "p_target_first": 58.7,
+      "p_stop_first": 36.0,
+      "exp_r": 0.085,
+      "median_rr": 0.89
+     }
+    ],
+    "oos_brier_skill_pct": 4.58
+   }
+  },
+  "verdict": "R/R is NOT informative: with a +10% target, R/R = 10 / (1.5 x ATR%) is inverse volatility. A higher R/R hits its target first less often (rank IC of R/R vs target-first, out of sample: quality_dip -0.218, momentum -0.252 on picks) by about as much as it pays more, so expected R is flat across R/R quintiles (top minus bottom quintile, candidates out of sample: quality_dip z=1.08, momentum z=0.65; in sample 0.35 / -0.06). Every one of the 18 stop/target rules has mean R within noise of zero in both periods \u2014 the screen finds +10% movers, not a positive-expectancy bet.",
+  "lead": "p_target_first",
+  "lead_why": "Show what is risked (risk_pct / stop_px) beside the measured odds of the target before the stop (p_target_first; out-of-sample Brier skill vs a flat rate: quality_dip 6.5%, momentum 4.58%). R/R alone reads as an edge it does not have; exp_r is the honest check but sits at about 0R in every bucket, so it belongs beside the odds, not instead of them.",
+  "rr_informative": false,
+  "no_rule_has_edge": true,
+  "selection": {
+   "quality_dip": {
+    "best_in_sample": "atr1_t2R",
+    "paired_vs_incumbent_is": {
+     "n": 1321,
+     "diff_mean_r": 0.014,
+     "se_block10": 0.025,
+     "z": 0.54,
+     "ci95_block10": [
+      -0.036,
+      0.063
+     ]
+    },
+    "paired_vs_incumbent_oos": {
+     "n": 1152,
+     "diff_mean_r": 0.003,
+     "se_block10": 0.0299,
+     "z": 0.11,
+     "ci95_block10": [
+      -0.055,
+      0.062
+     ]
+    },
+    "adopted_under_prereg_bar": "atr1.5_t10pct",
+    "z_bars": {
+     "prereg": 2.0,
+     "bonferroni": 2.75,
+     "n_alternatives": 17
+    }
+   },
+   "momentum": {
+    "best_in_sample": "swing10_t2R",
+    "paired_vs_incumbent_is": {
+     "n": 259,
+     "diff_mean_r": 0.112,
+     "se_block10": 0.044,
+     "z": 2.53,
+     "ci95_block10": [
+      0.025,
+      0.198
+     ]
+    },
+    "paired_vs_incumbent_oos": {
+     "n": 486,
+     "diff_mean_r": -0.017,
+     "se_block10": 0.0397,
+     "z": -0.43,
+     "ci95_block10": [
+      -0.095,
+      0.061
+     ]
+    },
+    "adopted_under_prereg_bar": "swing10_t2R",
+    "z_bars": {
+     "prereg": 2.0,
+     "bonferroni": 2.75,
+     "n_alternatives": 17
+    }
+   }
+  },
+  "target_pct": 10.0,
+  "trade": "entry = close of the session after the signal night; stop/target as % of entry from the signal night's ATR14%; first touch over the next 10 sessions, a session touching both = stop, stop filled at min(stop, open); neither -> 10th close; R = (exit - entry) / (entry - stop)",
+  "population": "PIT replay of the screen's structural gates (earnings gate, H&L veto and score gate not rebuilt), replayed picks 2 quality_dip + 1 momentum a night, US only",
+  "source": "state/picks_rr_measure.json (pipeline/measure_picks_rr.py)"
+ }
+}
